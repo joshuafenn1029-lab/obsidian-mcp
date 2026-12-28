@@ -1,0 +1,38 @@
+# ChessQuest
+
+A Duolingo-meets-RPG chess trainer. Expo SDK 58, React Native 0.88, React 19, TypeScript strict, `chess.js`.
+
+The repo root also holds an unrelated Python project, the Obsidian MCP connector: `server.py`, `requirements.txt` and `README.md`. Never edit, move or delete those three files as part of ChessQuest work.
+
+## File ownership (strict)
+
+Write only to files you own. Reading anything is fine. If you need a change in a file you don't own, report it to the Lead Architect with the exact change you want. Do not make it yourself, even if it is one line and it would unblock you.
+
+| Path | Only writer |
+|---|---|
+| `package.json`, `package-lock.json`, `App.tsx`, `src/navigation/**` | Lead Architect (the main session) |
+| `src/data/lessons/lesson-XXX.json` | The one `lesson-builder` assigned lesson XXX |
+
+- A content subagent writes exactly one file: its assigned `src/data/lessons/lesson-XXX.json`. It never touches another lesson, the schema, the scripts or the lesson index, and never leaves scratch files in the repo.
+- `puzzle-validator` writes nothing. It reports.
+- Nobody but the Lead runs `npm install <pkg>`, `npx expo install` or anything else that rewrites `package.json`. If you need a dependency, ask the Lead.
+- Several agents share this working tree. Never run `git checkout`, `git restore`, `git stash`, `git reset`, `git clean` or `git commit`. The Lead commits.
+
+## Chess correctness (non-negotiable)
+
+Every FEN and every solution move, in both SAN and UCI, must pass validation through `chess.js`:
+
+```bash
+node scripts/validate-lessons.mjs src/data/lessons/lesson-007.json   # one lesson
+node scripts/validate-lessons.mjs --all                              # everything
+```
+
+- A lesson is finished only when this prints `PASS` for it.
+- When a check fails, fix the position. Never weaken the validator, relabel a puzzle's goal, or delete the puzzle to get a pass.
+- Never write a FEN, a legal move or "this is mate" from memory. Check it with `chess.js` first.
+
+## Working with this stack
+
+- Expo and React Native APIs change every SDK. Before using one, read its types in `node_modules/<pkg>`; do not trust memory.
+- Import icons one at a time (`lucide-react-native/icons/swords`), never from the package root, which drags in thousands of modules.
+- `npx tsc --noEmit` must stay at zero errors.
