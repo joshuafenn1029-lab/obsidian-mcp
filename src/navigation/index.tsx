@@ -71,7 +71,7 @@ function Tabs() {
 
 export function Navigation() {
   return (
-    <NavigationContainer theme={theme} linking={Platform.OS === 'web' ? linking : undefined} documentTitle={{ formatter: () => 'ChessQuest' }}>
+    <NavigationContainer theme={theme} linking={__DEV__ && Platform.OS === 'web' ? linking : undefined} documentTitle={{ formatter: () => 'ChessQuest' }}>
       <Stack.Navigator screenOptions={{ headerShown: false, animation: 'fade', contentStyle: { backgroundColor: color.lampblack } }}>
         <Stack.Screen name="Tabs" component={Tabs} />
         <Stack.Screen name="Lesson" component={LessonScreen} options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
