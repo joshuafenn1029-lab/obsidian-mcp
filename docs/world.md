@@ -48,5 +48,5 @@ Guests speak rarely, one or two bubbles, and only when the brief suggests it or 
 - The joke is always about chess, or about this character, right now. If it could appear in any app, cut it.
 - Understatement beats shouting. One exclamation mark per lesson is plenty. Bosses may have a few more.
 - Wrong-move replies must be true. Say what happens on the board, then let that be funny.
-- Hints start as chalk notes scratched on the wall by pawns who came this way before you. They are short, tired, and often a bit too late.
+- The first hint of every step is a note chalked on the wall by a pawn who came this way before you. Short, tired, often a bit too late. Write only the note; the app draws the chalk.
 - Each boss has one obsession. Every taunt comes from it.

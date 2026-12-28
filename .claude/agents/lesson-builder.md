@@ -36,6 +36,7 @@ node scripts/chess-lab.mjs help                         # everything else
 - `play` prints your line as JSON, ready to paste. Paste it rather than typing SAN and UCI yourself.
 - Run `find` and `best` on every puzzle. If they show moves you didn't intend, change the position until the answer is the one you mean, unless every listed move is a fair answer to your prompt. A player who finds something better than your answer must never be told they are wrong.
 - Run `why` on every wrong move before you write its reply, and write the reply from what it tells you. This is where false claims creep in: "nothing takes back" when something does, "that is mate" when there is a block. The validator cannot catch those. You can.
+- For 'win-material', set `atLeast` to what your answer really wins. Every first move that wins that much counts as correct, so `chess-lab goal` must list nothing you don't accept.
 - After a tactic, look at the opponent's best reply. A "winning fork" where the forking piece can just be captured is not a tactic, it's a blunder with good marketing.
 - Vary the board: different corners, both colours to move where it suits, different pieces as the victim. No two puzzles in a lesson should feel like the same photo.
 - If a fix isn't working after two tries, throw the position away and build a new one.
@@ -57,7 +58,7 @@ node scripts/chess-lab.mjs help                         # everything else
 - Short lines. One thought per bubble, 140 characters at most. People read this on a phone.
 - Specific beats generic. "That rook just resigned on your behalf" is a joke. "Oops, wrong move!" is a system message.
 - Wrong-move feedback does two jobs: it is funny, and it says what is actually wrong with that move on that board.
-- Hint one is a chalk note left on the wall by a pawn who came this way before. Tired, short, a bit too late. Never start two hints in your lesson the same way.
+- Hint one is a note chalked on the wall by a pawn who came this way before. Write only the note: the app draws the chalk. Tired, short, a bit too late, and never two that open the same way.
 - Use the comedic angle from your brief and let it develop through the lesson. Other builders have other angles, so stay in your lane and the whole game stays fresh.
 - Avoid the jokes everyone reaches for first: "checkmate, mate", "knight to meet you", "pawn-derful", "it's not over till the queen sings".
 - Your boss has one obsession, given in the brief. Every taunt comes from it. Theatrical, vain, a little sad, beatable.

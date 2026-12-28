@@ -48,6 +48,11 @@ export class Searcher {
     return score;
   }
 
+  /** Score of the current position for the side to move, looking `depth` half-moves ahead. */
+  value(depth: number): number {
+    return this.negamax(depth, -Infinity, Infinity, 0);
+  }
+
   /** Captures first, biggest victim by smallest attacker. */
   order(moves: FastMove[], ply: number): FastMove[] {
     const s = this.board.squares;

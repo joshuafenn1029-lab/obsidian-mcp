@@ -68,8 +68,9 @@ export interface Challenge {
   /** What to do, in one line. Max 120 characters. */
   prompt: string;
   /**
-   * 2-3 hints that escalate. The first reads as chalk left on the wall by an earlier pawn
-   * and only nudges towards the idea; the last nearly gives it away. Max 120 characters each.
+   * 2-3 hints that escalate. The first is a note an earlier pawn chalked on the wall: write only the
+   * note, the app draws the chalk. It nudges towards the idea. The last nearly gives it away.
+   * Max 120 characters each.
    */
   hints: string[];
   /** Shown when solved: what was good about it. Max 140 characters. */
@@ -163,7 +164,10 @@ export type PuzzleGoal =
   | { kind: 'stalemate' }
   /** Capture the piece on `target` without losing more than you win. */
   | { kind: 'capture'; target: Square }
-  /** Come out ahead by this many points (P1 N3 B3 R5 Q9) after the opponent's best reply. */
+  /**
+   * Come out ahead by this many points (P1 N3 B3 R5 Q9) after the opponent's best reply. Set it to what your answer really
+   * wins: every first move that wins at least this much must be accepted.
+   */
   | { kind: 'win-material'; atLeast: number }
   /** One piece attacks all targets at once and cannot simply be taken. Each target is a king, worth more than the forker, or undefended. */
   | { kind: 'fork'; targets: Square[] }
@@ -176,7 +180,10 @@ export type PuzzleGoal =
   /** The enemy piece on `target` is attacked and has nowhere safe to go. */
   | { kind: 'trap'; target: Square }
   | { kind: 'escape-check'; how?: 'move' | 'block' | 'capture' }
-  /** Your piece on `piece` was about to be lost and no longer is. */
+  /**
+   * Your piece on `piece` was about to be lost and no longer is. 'move': it moved itself. 'capture': its attacker was
+   * taken. 'block': something stepped into the line. 'defend': anything else, including a piece that moved so as to guard it.
+   */
   | { kind: 'rescue'; piece: Square; how?: 'move' | 'defend' | 'block' | 'capture' }
   | { kind: 'castle'; side: 'king' | 'queen' }
   | { kind: 'en-passant' }

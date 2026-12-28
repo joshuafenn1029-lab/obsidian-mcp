@@ -41,7 +41,7 @@
         { "square": "g6", "text": "Pawns guard diagonally forward. For Black, forward is down the board, away from h7." }
       ],
       "hints": [
-        "Chalk on the wall: one of them jumps. I did not look up. Look up.",
+        "One of them jumps. I did not look up. Look up.",
         "A king guards every square he can touch. So does the knight on f6."
       ],
       "success": "The knight and the king. Two guards, so your queen stays home for now.",
@@ -63,7 +63,7 @@
         { "uci": "c2b3", "san": "Bb3", "text": "You moved the bodyguard. Now if the queen lands on h7, the king simply eats her." }
       ],
       "hints": [
-        "Chalk on the wall: only the king was guarding it. I noticed too late. I was the pawn.",
+        "Only the king was guarding it. I noticed too late. I was the pawn.",
         "Which black pawn has one guard and two attackers lined up at it?",
         "Send the queen to h7. The bishop on c2 has her back."
       ],
@@ -86,7 +86,7 @@
       ],
       "claim": { "kind": "status", "is": "checkmate" },
       "hints": [
-        "Chalk on the wall: he looked left, he looked right, he looked at the bishop.",
+        "He looked left, he looked right, he looked at the bishop.",
         "Can the king capture on h7 if a white piece guards that square?"
       ],
       "success": "Right. The front piece attacks, the back piece makes the capture illegal.",
@@ -106,7 +106,7 @@
       "maxMoves": 4,
       "route": ["c1a3", "a3e7", "e7f8", "f8h6"],
       "hints": [
-        "Chalk on the wall: every star is on a dark square. So is he. Forever.",
+        "Every star is on a dark square. So is he. Forever.",
         "From a3 the bishop looks straight at e7. After that, one more corner to turn."
       ],
       "success": "All three. A bishop never changes colour, but he gets around.",
@@ -140,7 +140,7 @@
         { "uci": "g1f1", "san": "Kf1", "text": "Very tidy. Black now takes on d2 first, and your lovely ambush becomes a boring trade." }
       ],
       "hints": [
-        "Chalk on the wall: count them. Two of us, one guard. Well. Two of you.",
+        "Count them. Two of us, one guard. Well. Two of you.",
         "The rook on d8 is guarded once. You attack down that file twice.",
         "Take on d8, let him take back, then take again."
       ],
@@ -160,7 +160,7 @@
       "maxMoves": 10,
       "botLevel": 1,
       "hints": [
-        "Chalk on the wall: one of them locks the row. The other one steps past it.",
+        "One of them locks the row. The other one steps past it.",
         "Give check on one rank while the other piece guards the rank in front of him."
       ],
       "success": "Row by row, politely, until he ran out of board.",
@@ -205,7 +205,7 @@
           { "uci": "b8a7", "san": "Ba7", "text": "The bishop left the diagonal, so nobody protects the queen on h2 any more." }
         ],
         "hints": [
-          "Chalk on the wall: same trick, upside down. I was upside down at the time.",
+          "Same trick, upside down. I was upside down at the time.",
           "Follow the diagonal from b8. Whose king lives at the end of it?"
         ],
         "success": "Same battery, other side of the board. It works for everyone.",
@@ -226,7 +226,7 @@
           { "square": "d6", "text": "The rook on d2 sees all the way up the d-file. That square is lava." }
         ],
         "hints": [
-          "Chalk on the wall: a king next to an open file is a king next to a cliff.",
+          "A king next to an open file is a king next to a cliff.",
           "He can step anywhere around him except onto the d-file."
         ],
         "success": "A whole file gone. That is what a battery does before it even captures anything.",
@@ -252,7 +252,7 @@
           { "uci": "e2b5", "san": "Qb5", "text": "You left the file. The rook on e8 takes on e1 with check, and now the ambush is his." }
         ],
         "hints": [
-          "Chalk on the wall: it feels wrong. Do it anyway.",
+          "It feels wrong. Do it anyway.",
           "A queen is worth nine points. A king is worth the game.",
           "Take on e8 with the queen, then take back with the rook."
         ],

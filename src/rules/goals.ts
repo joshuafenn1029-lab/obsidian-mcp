@@ -1,9 +1,9 @@
 /** Decides whether a move achieves a puzzle goal, by looking at the board and nothing else. */
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import type { PuzzleGoal } from '../types/lesson.ts';
-import { FastBoard, toIndex } from './fast-board.ts';
+import { FastBoard, moveTo, toIndex, toUci } from './fast-board.ts';
 import { PIECE_NAMES, POINTS, opposite, piecesOf, playUci, withTurn } from './position.ts';
-import { exchangeGain } from './search.ts';
+import { MATE, Searcher, exchangeGain } from './search.ts';
 
 export interface GoalVerdict {
   ok: boolean;
@@ -62,6 +62,39 @@ export function passedPawns(chess: Chess, color: Color): Square[] {
 }
 
 /**
+ * What these goals must leave the player with, in points, once the opponent has replied as well as possible.
+ * Without this, a "discovered attack" that also drops your queen would count.
+ */
+const MUST_KEEP: Partial<Record<PuzzleGoal['kind'], number>> = {
+  fork: 1, skewer: 1, 'discovered-attack': 1, trap: 1,
+  pin: 0, check: 0, 'double-check': 0, capture: 0, rescue: 0, develop: 0, center: 0,
+};
+
+/** Points the move wins or loses for the player after best play. Mates count as 100. */
+export function outcomeOf(before: Chess, after: Chess): number {
+  const start = new FastBoard(before.fen()).material();
+  const score = -new Searcher(new FastBoard(after.fen()), { maxNodes: 20_000 }).value(2);
+  if (Math.abs(score) > MATE / 2) return score > 0 ? 100 : -100;
+  return (score - start) / 100;
+}
+
+/** The capture that wins the piece on `square`, as SAN, for whoever is to move. */
+function refutation(after: Chess, square: Square): string {
+  const board = new FastBoard(after.fen());
+  let best: { uci: string; gain: number } | undefined;
+  const value = [0, 1, 3, 3, 5, 9, 0];
+  for (const m of board.legalMoves()) {
+    if (moveTo(m) !== toIndex(square)) continue;
+    const victim = value[board.squares[toIndex(square)]! & 7]!;
+    board.make(m);
+    const gain = victim - exchangeGain(board, toIndex(square)) / 100;
+    board.unmake(m);
+    if (!best || gain > best.gain) best = { uci: toUci(m), gain };
+  }
+  return best ? (after.moves({ verbose: true }).find((m) => m.lan === best.uci)?.san ?? best.uci) : 'a capture';
+}
+
+/**
  * Does playing `uci` in `fen` achieve `goal`?
  *
  * `win-material`, `hold` and `line` cannot be judged from one move, so they are only ever satisfied by
@@ -72,7 +105,13 @@ export function achievesGoal(fen: string, uci: string, goal: PuzzleGoal): GoalVe
   const after = new Chess(fen);
   const move = playUci(after, uci);
   if (!move) return no(`${uci} is not a legal move here`);
-  return judge(before, after, move, goal);
+  const verdict = judge(before, after, move, goal);
+  const floor = MUST_KEEP[goal.kind];
+  if (!verdict.ok || floor === undefined || after.isCheckmate()) return verdict;
+  const points = outcomeOf(before, after);
+  if (points >= floor) return verdict;
+  if (points <= -100) return no(`${verdict.why}, but then you get mated`);
+  return no(points < 0 ? `${verdict.why}, but it loses ${-points} point(s) after the best reply` : `${verdict.why}, but after the best reply nothing is won`);
 }
 
 function judge(before: Chess, after: Chess, move: Move, goal: PuzzleGoal): GoalVerdict {
@@ -93,7 +132,7 @@ function judge(before: Chess, after: Chess, move: Move, goal: PuzzleGoal): GoalV
     const p = after.get(square);
     return p?.color === them ? p.type : null;
   };
-  const hangs = no(`${name(move.to)} can simply be taken`);
+  const hangs = loses(move.to) ? no(`${name(move.to)} can simply be taken by ${refutation(after, move.to)}`) : yes('');
 
   switch (goal.kind) {
     case 'checkmate':
@@ -206,7 +245,7 @@ function judge(before: Chess, after: Chess, move: Move, goal: PuzzleGoal): GoalV
         : move.captured && attackers.includes(move.to) ? 'capture'
         : after.attackers(goal.piece, them).length < attackers.length ? 'block'
         : 'defend';
-      if (loses(now)) return no(`${name(now)} can still be won`);
+      if (loses(now)) return no(`${name(now)} can still be won by ${refutation(after, now)}`);
       if (loses(move.to)) return hangs;
       return !goal.how || goal.how === how ? yes(`saves it: ${how}`) : no(`this saves it by "${how}", not "${goal.how}"`);
     }

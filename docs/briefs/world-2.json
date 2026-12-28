@@ -251,7 +251,8 @@
     "build": [
       "Puzzles with goal 'rescue' using different 'how' values, and 'win-material' where a chased pinner is lost.",
       "One where the pinned piece breaks out with a check or a bigger threat.",
-      "Say each time which of the four ways it was."
+      "Say each time which of the four ways it was.",
+      "'Move what stands behind' is a 'rescue' with how 'defend' when the piece that moves now guards the pinned one. Otherwise use 'win-material'."
     ],
     "angle": "Pulling out a nail while its owner insists it is decorative.",
     "boss": {

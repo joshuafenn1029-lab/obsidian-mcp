@@ -89,6 +89,16 @@ switch (command) {
     load(fen);
     const goal = JSON.parse(rest[0]);
     const chess = new Chess(fen);
+    const us = chess.turn();
+    const sanOf = (u) => chess.moves({ verbose: true }).find((m) => m.lan === u).san;
+    if (goal.kind === 'win-material') {
+      const now = pointsFor(chess, us) - pointsFor(chess, opposite(us));
+      const good = rankMoves(fen, { depth: 4, maxNodes: 900_000 }).map((m) => [m.uci, m.mate > 0 ? 'mate' : Math.round(m.score / 100 - now)]).filter(([, w]) => w === 'mate' || w >= goal.atLeast);
+      say(good.length ? `First moves that win at least ${goal.atLeast}: ${good.map(([u, w]) => `${sanOf(u)} (${w})`).join(', ')}\nAll of them must be accepted: the answer plus alsoGood.` : `Nothing here wins ${goal.atLeast}. Try: chess-lab best`);
+      break;
+    }
+    if (goal.kind === 'hold') { say('Use: chess-lab ending "<FEN>". It shows what every move does to the result.'); break; }
+    if (goal.kind === 'line') { say('A "line" goal has no test of its own: the listed moves are the answer. Check them with: chess-lab play'); break; }
     const found = movesAchieving(fen, goal);
     say(found.length ? `Moves that achieve it: ${found.map((u) => `${chess.moves({ verbose: true }).find((m) => m.lan === u).san} (${u})`).join(', ')}` : 'No legal move achieves this goal. Reasons, move by move:');
     if (!found.length) for (const m of chess.moves({ verbose: true }).slice(0, 40)) say(`  ${m.san}: ${achievesGoal(fen, m.lan, goal).why}`);

@@ -78,6 +78,7 @@ export function checkLesson(lesson, brief) {
   const challenge = (where, step, fens) => {
     text(`${where}.prompt`, step.prompt, 120);
     texts(`${where}.hints`, step.hints, [2, 3], 120);
+    if (/^\W*chalk/i.test(step.hints[0] ?? '')) error(`${where}.hints[0]`, 'write only the note; the app already draws it as chalk on a wall');
     text(`${where}.success`, step.success, 140);
     texts(`${where}.oops`, step.oops, [2, 4], 140);
     if (fens.length) {
@@ -162,15 +163,16 @@ export function checkLesson(lesson, brief) {
       }
       if (single && moves.length > 2) warn(where, `${moves.length} different moves give mate; is this really a puzzle?`, { fen });
     } else if (goal.kind === 'win-material') {
-      const depth = Math.min(6, Math.max(3, line.length + 1));
+      const depth = Math.min(6, Math.max(4, line.length + 1));
       const before = pointsFor(start, us) - pointsFor(start, opposite(us));
       const gain = balanceAfter(fens.at(-1), us, 3) - before;
       if (gain < goal.atLeast) error(where, `after the best reply the line wins ${gain.toFixed(0)} point(s), not ${goal.atLeast}`, { fen: fens.at(-1), move: last.san });
       const ranked = rankMoves(fen, { depth, maxNodes: 900_000 });
       const mine = ranked.find((m) => m.uci === first.uci);
-      const rivals = ranked.filter((m) => m.uci !== first.uci && m.score >= mine.score - 50 && m.score / 100 - before >= goal.atLeast);
-      const missing = rivals.filter((m) => !listed.has(m.uci));
-      if (missing.length) error(where, `${list(missing.map((m) => sanOf(m.uci)))} win(s) as much; add to alsoGood or change the position`, { fen });
+      const won = (m) => Math.round(Math.min(m.score, 100_000) / 100 - before);
+      const missing = ranked.filter((m) => !listed.has(m.uci) && won(m) >= goal.atLeast);
+      if (missing.length) error(where, `${list(missing.map((m) => `${sanOf(m.uci)} (wins ${won(m) > 99 ? 'by mate' : won(m)})`))} also win(s) at least ${goal.atLeast}; your answer wins ${won(mine) > 99 ? 'by mate' : won(mine)}. Raise atLeast, add to alsoGood, or change the position`, { fen });
+      for (const m of step.alsoGood ?? []) { const r = ranked.find((x) => x.uci === m); if (r && won(r) < goal.atLeast) error(`${where}.alsoGood`, `${sanOf(m)} only wins ${won(r)}, not ${goal.atLeast}`, { fen }); }
     } else if (goal.kind === 'hold') {
       if (!single) error(where, 'a "hold" puzzle is one move');
       const result = (uci) => { const c = new Chess(fen); playUci(c, uci); return kpkResult(c.fen()); };
