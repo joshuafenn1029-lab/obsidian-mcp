@@ -1,0 +1,600 @@
+{
+  "schema": 1,
+  "id": "lesson-022",
+  "number": 22,
+  "world": "beginner-dungeon",
+  "title": "Small Helpers, Big Finish",
+  "subtitle": "Somebody has to hold the doors",
+  "objectives": [
+    "Spot which squares a helper takes away from the king",
+    "Mate with a queen or rook backed by a knight or bishop",
+    "Deliver mate with a knight or a pawn"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "Welcome to the First Annual Awards for Standing Slightly to the Left of the Hero."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "The piece that gives check gets the statue. The helpers take away the exits. Nobody claps for exits."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Tonight we clap. First nominee: the knight on f6, who is about to do nothing, brilliantly."
+        }
+      ],
+      "board": {
+        "fen": "7k/1R6/5N2/8/8/8/r7/6K1 w - - 0 1",
+        "marks": [
+          {
+            "square": "f6",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap every square the knight on f6 guards.",
+      "board": {
+        "fen": "7k/1R6/5N2/8/8/8/r7/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "attacked-by",
+        "square": "f6"
+      },
+      "answer": [
+        "e4",
+        "g4",
+        "d5",
+        "h5",
+        "d7",
+        "h7",
+        "e8",
+        "g8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "g7",
+          "text": "Close, but a knight never guards the square diagonally next to him. He jumps in an L."
+        },
+        {
+          "square": "h8",
+          "text": "The black king is on h8, and he is not in check. Yet. The knight covers his neighbours."
+        }
+      ],
+      "hints": [
+        "They never thank the horse. I didn't. I regret it mostly on Sundays.",
+        "A knight jumps two squares one way, then one to the side. There are eight landings.",
+        "Start at g8 and h7, then go round: h5, g4, e4, d5, d7, e8."
+      ],
+      "success": "All eight. Look at g8 and h7: two of the king's exits, shut by someone who never raised his voice.",
+      "oops": [
+        "Count it out: two along, one across. The knight insists.",
+        "That square is not on his list. He keeps a very short, very bendy list."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "The knight has shut g8 and h7. Give the rook its big moment: mate in one.",
+      "board": {
+        "fen": "7k/1R6/5N2/8/8/8/r7/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rh7#",
+          "uci": "b7h7"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b7b8",
+          "san": "Rb8+",
+          "text": "A check, but the king strolls to g7. You left the back door open to shout through the front."
+        },
+        {
+          "uci": "b7g7",
+          "san": "Rg7",
+          "text": "The king simply takes the rook on g7. Nothing was guarding it. Not even moral support."
+        }
+      ],
+      "hints": [
+        "Walk right up to him. Someone has your back. Someone with hooves.",
+        "Which square next to the king does the knight on f6 already protect?",
+        "Put the rook on h7, where the knight guards it."
+      ],
+      "success": "Checkmate. The rook takes a bow. The knight stands slightly to the left and pretends not to mind.",
+      "oops": [
+        "He lives. The knight did all that standing around for nothing.",
+        "Look for a check the king cannot answer by taking. Who is guarded?"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Black to move. The bishop on b7 is up for Best Supporting Diagonal. Mate in one.",
+      "board": {
+        "fen": "6k1/1b3ppp/8/6q1/8/8/5PPP/5RK1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qxg2#",
+          "uci": "g5g2"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g5c1",
+          "san": "Qc1",
+          "text": "The rook on f1 takes her. She arrived at the ceremony and was immediately confiscated."
+        },
+        {
+          "uci": "b7g2",
+          "san": "Bxg2",
+          "text": "The bishop went first and stole the speech. No check, and your queen is left without a microphone."
+        },
+        {
+          "uci": "g5d2",
+          "san": "Qd2",
+          "text": "No check at all. White gets a free turn, and the bishop's long diagonal goes to waste."
+        }
+      ],
+      "hints": [
+        "Look far away. My helper was in another postcode and still did the work.",
+        "The bishop on b7 looks all the way down to g2. Who could stand there safely?",
+        "Take the pawn on g2 with the queen. The bishop guards her."
+      ],
+      "success": "Mate. The king cannot take her because of a bishop five squares away. Remote support.",
+      "oops": [
+        "The bishop cleared his whole diagonal and you did not send anyone.",
+        "Somewhere near the white king is a square your bishop already owns."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "nona",
+          "mood": "proud",
+          "text": "I was the ninth pawn. I stood beside every great checkmate. Slightly to the left."
+        },
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "There were only eight pawns."
+        },
+        {
+          "speaker": "nona",
+          "mood": "happy",
+          "text": "Yes, dear. That is how good I was at it. Now watch two bishops share one prize."
+        }
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 2,
+      "prompt": "The bishop on f4 is already helping. Tap the one square the black king can still step to.",
+      "board": {
+        "fen": "2kr4/3p4/8/8/5B2/8/4B3/6K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "king-escapes"
+      },
+      "answer": [
+        "b7"
+      ],
+      "wrongSquares": [
+        {
+          "square": "c7",
+          "text": "The bishop on f4 looks through e5 and d6 straight at c7. Closed for the ceremony."
+        },
+        {
+          "square": "b8",
+          "text": "That bishop on f4 has a long reach. Its diagonal runs up to b8."
+        }
+      ],
+      "hints": [
+        "His own friends fill half the room. I checked the other half too late.",
+        "His rook and pawn block two sides. The bishop on f4 watches c7 and b8.",
+        "Look to the upper left of the king: b7."
+      ],
+      "success": "Only b7. So the winning check has to reach the king and b7 at once. Remember that.",
+      "oops": [
+        "Follow the diagonal from f4 upward. Then see what is left.",
+        "He cannot step onto his own rook or pawn. He is not that sort of king."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Two bishops, one king, one exit left. Mate in one.",
+      "board": {
+        "fen": "2kr4/3p4/8/8/5B2/8/4B3/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ba6#",
+          "uci": "e2a6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e2b5",
+          "san": "Bb5",
+          "text": "No check. The bishop stares at the pawn on d7 while the king remains perfectly well."
+        },
+        {
+          "uci": "e2g4",
+          "san": "Bg4",
+          "text": "No check, and the rook can slide to g8 and collect that bishop. A very short speech."
+        },
+        {
+          "uci": "e2f3",
+          "san": "Bf3",
+          "text": "Nobody is in check. The rook can step to f8 and ask your other bishop some hard questions."
+        }
+      ],
+      "hints": [
+        "Crisscross. I only brought one direction. Bring both.",
+        "One bishop holds c7 and b8. The other must check him and cover b7.",
+        "Move the bishop on e2 to a6."
+      ],
+      "success": "Mate. One diagonal checks, the other locks up. Joint winners, and neither will admit it.",
+      "oops": [
+        "The king is still breathing. Check him from the side your other bishop cannot.",
+        "A bishop on f4 did half the job. Finish the other half."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Tonight the helper is the big one. Let the rook hold doors while the knight mates.",
+      "board": {
+        "fen": "1q5k/7p/8/4N3/8/8/8/6RK w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nf7#",
+          "uci": "e5f7"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e5g6",
+          "san": "Ng6+",
+          "text": "The pawn on h7 takes the knight. A short career, and he had prepared remarks."
+        },
+        {
+          "uci": "g1g8",
+          "san": "Rg8+",
+          "text": "The king just takes the rook on g8. The knight was nowhere near enough to guard it."
+        },
+        {
+          "uci": "e5f3",
+          "san": "Nf3",
+          "text": "The knight stepped back politely. No check, and Black's queen is still very much awake."
+        }
+      ],
+      "hints": [
+        "Let the tall one stand still. He hated it. It worked.",
+        "The rook already owns g8 and g7. Which knight jump gives check?",
+        "Jump the knight to f7."
+      ],
+      "success": "Mate by knight. The rook covered g8 and g7 and will be receiving a small certificate.",
+      "oops": [
+        "The rook is holding two doors. All you need is someone to knock.",
+        "Think in L shapes. One of them ends right next to the king, with a view."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "The smallest nominee. Give checkmate with a pawn.",
+      "board": {
+        "fen": "8/8/6pp/7k/8/5N1P/6P1/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "g4#",
+          "uci": "g2g4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g2g3",
+          "san": "g3",
+          "text": "One cautious step, no check. Black uses the free turn to push g5 and make himself some room."
+        },
+        {
+          "uci": "f3h4",
+          "san": "Nh4",
+          "text": "The king takes the knight on h4. The knight was a helper, not a snack."
+        },
+        {
+          "uci": "f3g5",
+          "san": "Ng5",
+          "text": "The king takes the knight on g5. You awarded him your best assistant."
+        }
+      ],
+      "hints": [
+        "Being small, I went two steps at once. Just the once. Glorious.",
+        "The knight covers g5 and h4. Which pawn can give check and be guarded?",
+        "Push the g2 pawn two squares, to g4."
+      ],
+      "success": "Mate with a pawn. The knight held the exits and h3 held your hand. I am not crying.",
+      "oops": [
+        "The king has no good exits. He just needs someone to say check.",
+        "Think smaller. Smaller than that. There."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Snob of the Back Row",
+    "title": "Does Not Speak to Pawns",
+    "tier": "mini",
+    "look": {
+      "piece": "b",
+      "skin": "moonlit",
+      "hat": "top-hat"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "I have the finest seat at the back. I speak to bishops, rooks, and on holidays, knights."
+      },
+      {
+        "speaker": "coach",
+        "mood": "happy",
+        "text": "Good evening! I am Sir Pawnsalot, and these are my small friends."
+      },
+      {
+        "speaker": "boss",
+        "mood": "thinking",
+        "text": "Did somebody hear something? Down there? No. Nobody did."
+      }
+    ],
+    "taunts": [
+      "I am not addressing whatever is by my shoe.",
+      "Would someone tall repeat that move? Better.",
+      "A blunder. I shall tell someone of rank.",
+      "From the back row, that looked dreadful.",
+      "I heard nothing. I saw nothing short."
+    ],
+    "ouches": [
+      "My hat! Who reached up that high?",
+      "Someone of consequence did that. Surely.",
+      "I refuse to notice who is helping you.",
+      "This seat was reserved!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Black to move. White's king is boxed in by his own side. Mate in one.",
+        "board": {
+          "fen": "6k1/5ppp/8/8/1n6/8/PP3PPP/KR6 b - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nc2#",
+            "uci": "b4c2"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "b4a2",
+            "san": "Nxa2",
+            "text": "The king takes your knight on a2. All that way for one small snack."
+          },
+          {
+            "uci": "b4d3",
+            "san": "Nd3",
+            "text": "No check. White's rook can come to d1 and ask your knight to leave."
+          },
+          {
+            "uci": "b4d5",
+            "san": "Nd5",
+            "text": "A lovely central square with no check. Then the white rook comes to d1 to collect."
+          }
+        ],
+        "hints": [
+          "His own furniture trapped him. I only had to cough.",
+          "The rook and two pawns fill every exit. Who can jump in with check?",
+          "Jump the knight to c2."
+        ],
+        "success": "Mate. White's own rook and pawns were your helpers. They will not be attending the ceremony.",
+        "oops": [
+          "The white king cannot move at all. One check is the whole job.",
+          "Pieces in his way are on your team tonight. Jump."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The rook on e1 gives check. Tap every square the black king can still step to.",
+        "board": {
+          "fen": "4kb2/8/8/3N4/7B/8/8/4R1K1 b - - 0 1",
+          "orientation": "w"
+        },
+        "rule": {
+          "kind": "king-escapes"
+        },
+        "answer": [
+          "d7",
+          "f7"
+        ],
+        "wrongSquares": [
+          {
+            "square": "d8",
+            "text": "The bishop on h4 sees d8 through g5, f6 and e7. Quietly, from the side."
+          },
+          {
+            "square": "e7",
+            "text": "The knight on d5 guards e7, and so does the bishop. The rook is looking too."
+          },
+          {
+            "square": "f8",
+            "text": "His own bishop is sitting on f8 and has no intention of getting up."
+          }
+        ],
+        "hints": [
+          "Count the doors, then count the doormen. I lost count at two.",
+          "Check each neighbour against the rook, the knight and the bishop.",
+          "Two squares are left, one on each side of the e-file: d7 and f7."
+        ],
+        "success": "Just d7 and f7. The bishop and knight closed the others while the rook took all the credit.",
+        "oops": [
+          "The knight and bishop are working. Check their squares before you tap.",
+          "A king cannot step along the line that is checking him."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Force the king forward, then let the littlest one finish. Mate in two.",
+        "board": {
+          "fen": "1r6/1b5p/6nk/8/3N1P2/7P/6P1/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nf5+",
+            "uci": "d4f5",
+            "say": "The knight clears his throat."
+          },
+          {
+            "by": "opponent",
+            "san": "Kh5",
+            "uci": "h6h5"
+          },
+          {
+            "by": "player",
+            "san": "g4#",
+            "uci": "g2g4",
+            "ask": "The king has stepped out. Who is small enough to finish this?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g2g4",
+            "san": "g4",
+            "text": "Too early. No check yet, and the knight on g6 takes your pawn on f4."
+          },
+          {
+            "uci": "d4f3",
+            "san": "Nf3",
+            "text": "The knight on g6 takes on f4. You retreated and left a helper behind."
+          },
+          {
+            "uci": "h3h4",
+            "san": "h4",
+            "text": "The knight on g6 takes on h4. Black has plenty of pieces; you only need the king."
+          }
+        ],
+        "hints": [
+          "Send the horse first. The little one likes to arrive late.",
+          "Find a knight check that leaves the king just one square.",
+          "Check with the knight on f5, then push the g2 pawn two squares."
+        ],
+        "success": "Mate by a pawn. Black has more pieces and it does not matter in the slightest.",
+        "oops": [
+          "Black is richer than you. Do not count coins, count exits.",
+          "The knight should push him somewhere a pawn can reach."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "Mated... by a... by a... someone. A person of no particular height."
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "I shall not say the word. I have gone a thousand years without it."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "He will be thinking about us all night. Well done, everyone slightly to the left."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Do tell your tall friends they were very welcome. Only them."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He did not look down once. Excellent. That is where we are coming from."
+      }
+    ]
+  },
+  "recap": [
+    "One piece gives check. Its helpers cover the squares the king would run to.",
+    "Next to the king, your checker needs a guard, or the king just takes it.",
+    "Knights and bishops cover squares that rooks and queens miss.",
+    "Any piece can give the mate, even a knight or a pawn."
+  ]
+}
