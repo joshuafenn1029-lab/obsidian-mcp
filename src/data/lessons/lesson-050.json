@@ -1,0 +1,1005 @@
+{
+  "schema": 1,
+  "id": "lesson-050",
+  "number": 50,
+  "world": "tactical-arena",
+  "title": "The Eight-Step Dance",
+  "subtitle": "Every arena tactic, one after another",
+  "objectives": [
+    "Spot checks, captures and threats in that order",
+    "Use forks, pins, skewers and discovered attacks",
+    "Finish with back-rank, smothered and sacrifice mates"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "The Broken Lists. Ten thousand seats, nobody in them, and one knight bowing to every single one."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "She has eight legs, one for each jump. I have two and I lose track of one."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Nothing new today. Every trick from the arena, back to back, with a twist."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "One habit: checks, then captures, then threats. Every move. Even the boring ones."
+        }
+      ],
+      "board": {
+        "fen": "6k1/8/8/8/4N3/8/8/6K1 w - - 0 1",
+        "marks": [
+          {
+            "square": "e4",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Warm-up. Tap all eight squares the knight on e4 attacks.",
+      "board": {
+        "fen": "6k1/8/8/8/4N3/8/8/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "attacked-by",
+        "square": "e4"
+      },
+      "answer": [
+        "d2",
+        "f2",
+        "c3",
+        "g3",
+        "c5",
+        "g5",
+        "d6",
+        "f6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e5",
+          "text": "Straight ahead is for people with ordinary legs. The knight turns a corner."
+        },
+        {
+          "square": "f5",
+          "text": "One across, one up. That is a stumble. The knight goes two one way, one the other."
+        }
+      ],
+      "hints": [
+        "Counted them twice. Got seven, then nine. Sit down first.",
+        "Two squares one way, then one to the side. Go round the clock.",
+        "d6, f6, g5, g3, f2, d2, c3 and c5."
+      ],
+      "success": "All eight. She practised that for centuries. You did it before lunch.",
+      "oops": [
+        "Not one of the eight. Two one way, one sideways.",
+        "Your knight appears to have invented a ninth leg."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Revisit: checks first. There is a queen to eat on b3. Find something better.",
+      "board": {
+        "fen": "6k1/5ppp/8/8/8/1q6/2B2PPP/4R1K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Re8#",
+          "uci": "e1e8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c2b3",
+          "san": "Bxb3",
+          "text": "A whole queen, very nice. You also had checkmate. That is like taking the napkins and leaving the feast."
+        },
+        {
+          "uci": "e1d1",
+          "san": "Rd1",
+          "text": "No check, no capture, no mate. The queen strolls off to b6 and thanks you."
+        },
+        {
+          "uci": "e1b1",
+          "san": "Rb1",
+          "text": "Offering a rook to chase a queen. It works out, but the king on g8 could have been mated already."
+        }
+      ],
+      "hints": [
+        "Grabbed the queen. Missed the mate. Chalking this with regret.",
+        "Look at every check before you touch anything. Which rook move reaches the back row?",
+        "Put the rook on e8."
+      ],
+      "success": "Checkmate, queen untouched. She can stay there and think about it.",
+      "oops": [
+        "The queen is shiny. The king is the point.",
+        "Checks first. There is one that ends the whole conversation."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "The habit. In what order should you look, before every move?",
+      "options": [
+        {
+          "text": "Checks, captures, threats",
+          "correct": true,
+          "reply": "Loudest first. A check gives the other side the fewest choices."
+        },
+        {
+          "text": "Captures, snacks, checks",
+          "correct": false,
+          "reply": "Captures are tasty. Look for checks first or you will eat a queen and miss a mate."
+        },
+        {
+          "text": "Whatever looks shiny",
+          "correct": false,
+          "reply": "That is how magpies play. Swindle has lost four hundred games that way."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "Standard calculation habit: examine checks, then captures, then threats, as forcing moves limit the replies."
+      },
+      "hints": [
+        "Skipped the first one. Was checked. Never recovered.",
+        "Start with the move that the other side must answer.",
+        "Checks, then captures, then threats."
+      ],
+      "success": "Loud moves first. It saves an enormous amount of embarrassment. I would know.",
+      "oops": [
+        "Order matters. Which kind of move cannot be ignored?",
+        "Begin with the move that shouts at the king."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Revisit: the knight fork. This time you have black. Hit two things at once.",
+      "board": {
+        "fen": "6k1/5ppp/8/8/3n4/2Q5/5PPP/6K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "c3",
+          "g1"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ne2+",
+          "uci": "d4e2"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d4f3",
+          "san": "Nf3+",
+          "text": "Check, yes. Also free. The pawn on g2 takes your knight and sends no card."
+        },
+        {
+          "uci": "d4b5",
+          "san": "Nb5",
+          "text": "It does glare at the queen. She answers with Qc8, and that is checkmate."
+        },
+        {
+          "uci": "d4e6",
+          "san": "Ne6",
+          "text": "A sensible retreat from a queen you could have won. Sensible is not the arena look."
+        }
+      ],
+      "hints": [
+        "She forked me from behind. I did not know knights had a behind.",
+        "Find a square that checks the king on g1 and also touches the queen on c3.",
+        "Jump the knight to e2."
+      ],
+      "success": "King and queen, one hoof. He must move the king, and then she is yours.",
+      "oops": [
+        "One target is a snack. Two is a fork.",
+        "The king on g1 and the queen on c3 are waiting to be introduced."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Revisit: the pin. Twist: nail the queen to her own king.",
+      "board": {
+        "fen": "6k1/6pp/4q3/8/8/8/P1B2PPP/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "pin",
+        "pinned": "e6",
+        "behind": "g8"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bb3",
+          "uci": "c2b3"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c2h7",
+          "san": "Bxh7+",
+          "text": "The king takes your bishop, the queen later takes a pawn, and you take a moment."
+        },
+        {
+          "uci": "c2a4",
+          "san": "Ba4",
+          "text": "You left the back row unguarded in spirit. Qe1 is checkmate. Your king had no window."
+        },
+        {
+          "uci": "c2d3",
+          "san": "Bd3",
+          "text": "No pin, and the queen helps herself to the pawn on a2."
+        }
+      ],
+      "hints": [
+        "Queen and king on one slant. I walked past. Twice.",
+        "Trace the diagonal from g8 downwards. Where can your bishop join it, with a friend behind?",
+        "Bishop to b3, guarded by the pawn on a2."
+      ],
+      "success": "She cannot leave that line, and if she takes the bishop, the pawn on a2 takes her.",
+      "oops": [
+        "A pin needs the queen and king in one straight line. Find the line.",
+        "That bishop move pins nothing but your hopes."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Revisit: the skewer. Twist: the king is in front and the prize hides behind him.",
+      "board": {
+        "fen": "8/p5r1/8/4k3/8/8/6PP/1KB5 w - - 0 1"
+      },
+      "goal": {
+        "kind": "skewer",
+        "front": "e5",
+        "behind": "g7"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bb2+",
+          "uci": "c1b2",
+          "say": "Excuse me, Your Majesty. You are standing in front of something."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c1f4",
+          "san": "Bf4+",
+          "text": "A check, and the king simply eats the bishop. Checks still have to be safe."
+        },
+        {
+          "uci": "c1g5",
+          "san": "Bg5",
+          "text": "The rook takes it straight up the file. That was less skewer, more donation."
+        },
+        {
+          "uci": "c1e3",
+          "san": "Be3",
+          "text": "It blocks the view and frightens nobody. The king steps to e4 and keeps his rook."
+        }
+      ],
+      "hints": [
+        "Saw the king and the rook on a slant. Admired it. Did nothing.",
+        "The king on e5 and rook on g7 share a diagonal. Check him from the other end.",
+        "Bishop to b2, with your king guarding it."
+      ],
+      "success": "Check. He must step off, and your bishop collects the rook. The longest diagonal does the rudest work.",
+      "oops": [
+        "Line up the king and the rook. Then poke the front one.",
+        "The rook on g7 is hiding behind a crown. Move the crown."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "Revisit: discovered attack. Twist: the piece that steps away gets a snack first.",
+      "board": {
+        "fen": "3q2k1/5ppp/8/8/8/3B4/5PPP/3R2K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "discovered-attack",
+        "attacker": "d1",
+        "target": "d8"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxh7+",
+          "uci": "d3h7",
+          "say": "Rude, brief and with a mouthful of pawn."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d3a6",
+          "san": "Ba6",
+          "text": "The line opens, but with no check. Her Majesty takes the rook on d1 first."
+        },
+        {
+          "uci": "d3f5",
+          "san": "Bf5",
+          "text": "Uncovered, and unwise. Qxd1 is checkmate. Please mind your own back row."
+        },
+        {
+          "uci": "d3e2",
+          "san": "Be2",
+          "text": "You opened the file politely. The queen had time to stroll to e7."
+        }
+      ],
+      "hints": [
+        "Moved the bishop. Forgot it was a curtain.",
+        "The rook on d1 is staring at the queen through your bishop. Move it with check.",
+        "Take the h7 pawn with the bishop."
+      ],
+      "success": "He must answer the check, so Rxd8 comes next. A pawn and a queen for one bishop.",
+      "oops": [
+        "The curtain must leave loudly. Which bishop move gives check?",
+        "A quiet reveal gives her time to reply. Make noise."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p6",
+      "difficulty": 2,
+      "prompt": "Revisit: back-rank mate. Twist: queen side, and two rooks guard the door.",
+      "board": {
+        "fen": "1k1r3r/ppp5/8/8/8/8/3R1PPP/3Q2K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rxd8+",
+          "uci": "d2d8",
+          "say": "One guard removed. The other must come running."
+        },
+        {
+          "by": "opponent",
+          "san": "Rxd8",
+          "uci": "h8d8"
+        },
+        {
+          "by": "player",
+          "san": "Qxd8#",
+          "uci": "d1d8",
+          "ask": "The second rook took over. Who was waiting behind yours?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d2d7",
+          "san": "Rd7",
+          "text": "He trades rooks and the other rook stands guard. The door stays shut."
+        },
+        {
+          "uci": "d1c2",
+          "san": "Qc2",
+          "text": "The queen leaves the queue. Black swaps rooks and the mate evaporates."
+        },
+        {
+          "uci": "d1e1",
+          "san": "Qe1",
+          "text": "You left the file. The rook on d8 takes on d2, and all you get is a swap."
+        }
+      ],
+      "hints": [
+        "Two guards, two of mine. I sent none. Regrets.",
+        "Those three pawns are a wall round their own king. Keep hitting d8.",
+        "Take on d8 with the rook, then again with the queen."
+      ],
+      "success": "The pawns built his coffin lid and you only had to knock twice.",
+      "oops": [
+        "Stay on the d-file. It is the only door he has.",
+        "Count the d-file: your two against his, and yours arrive in order."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p7",
+      "difficulty": 2,
+      "prompt": "Revisit: smothered mate. Twist: queen side, and White is threatening to mate you.",
+      "board": {
+        "fen": "1k6/ppp5/8/7Q/1n6/8/PP6/KR6 b - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nc2#",
+          "uci": "b4c2"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b4d3",
+          "san": "Nd3",
+          "text": "Lovely square. White has Qe8, checkmate. You were on a clock and admiring the view."
+        },
+        {
+          "uci": "b4a2",
+          "san": "Nxa2",
+          "text": "A pawn for your trouble, and then White mates you on the back row."
+        },
+        {
+          "uci": "b4c6",
+          "san": "Nc6",
+          "text": "Running home does not help. Qe8 check, you block, and she takes the blocker with mate."
+        }
+      ],
+      "hints": [
+        "His own rook sat beside him like a sack of coal. Use that.",
+        "The white king on a1 cannot step anywhere. He only needs one check.",
+        "Knight to c2."
+      ],
+      "success": "Smothered by his own furniture. And her queen never got her turn.",
+      "oops": [
+        "He is boxed in already. One knight check is all it takes.",
+        "White is about to mate you. Speed, please."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p8",
+      "difficulty": 3,
+      "prompt": "Revisit: the sacrifice that mates. Twist: two bishops cross like swords. Mate in two.",
+      "board": {
+        "fen": "2kr4/pp1n4/2p5/8/5B2/5Q2/4B3/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qxc6+",
+          "uci": "f3c6",
+          "say": "The whole queen. I have gone very quiet."
+        },
+        {
+          "by": "opponent",
+          "san": "bxc6",
+          "uci": "b7c6"
+        },
+        {
+          "by": "player",
+          "san": "Ba6#",
+          "uci": "e2a6",
+          "ask": "The pawn left b7. What can see through that gap now?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e2a6",
+          "san": "Ba6",
+          "text": "Right idea, wrong order. The knight drops to b8 and the mate is gone."
+        },
+        {
+          "uci": "f3g4",
+          "san": "Qg4",
+          "text": "Keeping the queen safe. The knight breathes again, and so does everyone else."
+        },
+        {
+          "uci": "f3e3",
+          "san": "Qe3",
+          "text": "A quiet move in a loud position. c5 tells you where to go."
+        }
+      ],
+      "hints": [
+        "Kept my queen. Kept it all game. Lost all game.",
+        "The bishop on f4 holds b8 and c7. Open the a6 diagonal by force.",
+        "Give the queen on c6, then slide the bishop to a6."
+      ],
+      "success": "Two bishops, crossed, and no queen needed. That was properly beautiful. I mean it.",
+      "oops": [
+        "A queen is a fine thing to spend if the king is the change.",
+        "The pawn on b7 is in your bishop’s way. Make it move."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Oktavia",
+    "title": "Of the Eight Steps",
+    "tier": "world",
+    "look": {
+      "piece": "n",
+      "skin": "bone",
+      "hat": "none",
+      "portrait": "oktavia"
+    },
+    "trait": "hastens",
+    "windup": 40,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "Good evening, everyone. All of you. Yes, you in row nine thousand. I see you."
+      },
+      {
+        "speaker": "boss",
+        "mood": "excited",
+        "text": "Eight steps, eight legs, eight bows. Kindly hold your applause until I have taken your queen."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "There is nobody in row nine thousand. I checked. Twice. Do not tell her."
+      }
+    ],
+    "taunts": [
+      "Did you see that, row twelve? They did not.",
+      "You missed your step. I have spares.",
+      "The crowd gasps! I will do the gasping.",
+      "That move gets no flowers.",
+      "One move at a time? How quaint."
+    ],
+    "ouches": [
+      "Not in front of the audience!",
+      "I rehearsed that! For four hundred years!",
+      "Seventh leg, hold me. Sixth, look away.",
+      "Row three, please stop watching."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "She says hello. Fork the king and queen.",
+        "board": {
+          "fen": "2q3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "fork",
+          "targets": [
+            "c8",
+            "g8"
+          ]
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ne7+",
+            "uci": "d5e7"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d5f6",
+            "san": "Nf6+",
+            "text": "Check, and the g7 pawn takes your knight. She does not clap for that."
+          },
+          {
+            "uci": "d5c7",
+            "san": "Nc7",
+            "text": "You leapt beside the queen. She took you. Beside is not a fork."
+          },
+          {
+            "uci": "d5e3",
+            "san": "Ne3",
+            "text": "A tidy step away from glory. The queen on c8 sends her thanks."
+          }
+        ],
+        "hints": [
+          "Her first bow was a fork. I bowed back. Lost a queen.",
+          "Two knight checks exist. Only one is safe and also sees c8.",
+          "Knight to e7."
+        ],
+        "success": "Greeting returned, and yours was better.",
+        "oops": [
+          "A fork needs both hands. Well, both prongs.",
+          "Find the check that also touches the queen."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "You have black. Pin her queen to her king.",
+        "board": {
+          "fen": "r4k2/5ppp/8/8/4Q3/8/5PPP/4K3 b - - 0 1"
+        },
+        "goal": {
+          "kind": "pin",
+          "pinned": "e4",
+          "behind": "e1"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Re8",
+            "uci": "a8e8"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "a8a4",
+            "san": "Ra4",
+            "text": "She takes it with the queen. A rook for nothing is not a pin, it is a present."
+          },
+          {
+            "uci": "a8a1",
+            "san": "Ra1+",
+            "text": "A check that goes nowhere. The king strolls to d2 and keeps his queen free."
+          },
+          {
+            "uci": "a8d8",
+            "san": "Rd8",
+            "text": "Nearly the right file. Nearly is how the h7 pawn gets eaten."
+          }
+        ],
+        "hints": [
+          "Queen in front, king behind. They never learn.",
+          "Put a rook on the file they share, somewhere your king can guard it.",
+          "Rook to e8."
+        ],
+        "success": "Stuck fast. Eight legs and not one of hers can move that queen off the file.",
+        "oops": [
+          "Both royals are on the e-file. So should your rook be.",
+          "She can still dance. Pin her down."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 2,
+        "prompt": "Skewer her: king first, queen behind.",
+        "board": {
+          "fen": "8/2k4q/8/8/8/8/5PPP/R5K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "skewer",
+          "front": "c7",
+          "behind": "h7"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ra7+",
+            "uci": "a1a7"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "a1c1",
+            "san": "Rc1+",
+            "text": "A check from below. He steps to b8 and both royals survive."
+          },
+          {
+            "uci": "a1a6",
+            "san": "Ra6",
+            "text": "No check, so she moves first. Qb1 is checkmate on your own back row."
+          },
+          {
+            "uci": "a1a8",
+            "san": "Ra8",
+            "text": "Too far. No check, and Qb1 mates you. She bows to your king as he falls."
+          }
+        ],
+        "hints": [
+          "Same rank, same trouble. I was the rank.",
+          "King and queen share the seventh row. Check along it.",
+          "Rook to a7."
+        ],
+        "success": "Check. He must leave the row, and then your rook takes the queen on h7.",
+        "oops": [
+          "Think sideways. The seventh row is crowded.",
+          "Check the king along the line the queen is on."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-4",
+        "difficulty": 2,
+        "prompt": "You have black. One knight step, two threats.",
+        "board": {
+          "fen": "6k1/5ppp/8/8/r2n2Q1/8/5PPP/4K3 b - - 0 1"
+        },
+        "goal": {
+          "kind": "discovered-attack",
+          "attacker": "a4",
+          "target": "g4"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nc2+",
+            "uci": "d4c2"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d4f3",
+            "san": "Nf3+",
+            "text": "That one gives check too, but the queen on g4 takes the knight. Mind where you land."
+          },
+          {
+            "uci": "a4c4",
+            "san": "Rc4",
+            "text": "The rook leaves the row it was about to use. He tiptoes to d1."
+          },
+          {
+            "uci": "a4b4",
+            "san": "Rb4",
+            "text": "You moved the rook and forgot the queen. Qc8 is checkmate."
+          }
+        ],
+        "hints": [
+          "The rook saw her all along. Only the knight was in the way.",
+          "Your rook on a4 and her queen on g4 share a row. Move the knight with a safe check.",
+          "Knight to c2."
+        ],
+        "success": "The knight shouts, the rook swings the door. He must answer the check, so the queen on g4 is yours.",
+        "oops": [
+          "Move the curtain, and make it shout.",
+          "Look along the fourth row. Then move what is in the way."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 2,
+        "prompt": "You have black. Back-rank mate in two.",
+        "board": {
+          "fen": "4r1k1/5ppp/8/8/8/2q5/5PPP/3R2K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qe1+",
+            "uci": "c3e1"
+          },
+          {
+            "by": "opponent",
+            "san": "Rxe1",
+            "uci": "d1e1"
+          },
+          {
+            "by": "player",
+            "san": "Rxe1#",
+            "uci": "e8e1",
+            "ask": "Her last guard just moved. Finish."
+          }
+        ],
+        "alsoGood": [
+          "e8e1"
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c3c1",
+            "san": "Qc1",
+            "text": "The rook takes her at once. That is not a sacrifice. That is just leaving."
+          },
+          {
+            "uci": "c3d2",
+            "san": "Qd2",
+            "text": "Menacing, and slow. White slides the rook to f1 and the mate is gone."
+          },
+          {
+            "uci": "h7h6",
+            "san": "h6",
+            "text": "A window for your own king. Kind. White also found time to breathe."
+          }
+        ],
+        "hints": [
+          "His king had three pawns and no door. Knock hard.",
+          "Her king cannot leave the first row. Check him there, twice over.",
+          "Queen to e1, then take back with the rook."
+        ],
+        "success": "The queen went first, the rook got the applause. So it goes.",
+        "oops": [
+          "The first row is a corridor with no exits. Get in there.",
+          "Look at your checks. One of them looks insane. Good."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-6",
+        "difficulty": 3,
+        "prompt": "The smothered mate. Mate in two.",
+        "board": {
+          "fen": "r4r1k/6pp/7N/8/2Q5/8/5PPP/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qg8+",
+            "uci": "c4g8"
+          },
+          {
+            "by": "opponent",
+            "san": "Rxg8",
+            "uci": "f8g8"
+          },
+          {
+            "by": "player",
+            "san": "Nf7#",
+            "uci": "h6f7",
+            "ask": "His own rook has boxed him in. Now the knight."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "h6f7",
+            "san": "Nf7+",
+            "text": "Too soon. The rook on f8 takes your knight and the dance ends."
+          },
+          {
+            "uci": "c4c7",
+            "san": "Qc7",
+            "text": "A quiet queen in a loud arena. Ra1 check, and you are the one who gets mated."
+          },
+          {
+            "uci": "c4f7",
+            "san": "Qf7",
+            "text": "Rook to a1, checkmate. Your back row was open for visitors."
+          }
+        ],
+        "hints": [
+          "Gave the queen. Got a mate. Still cannot believe it.",
+          "The knight on h6 guards g8. Make his own rook stand there.",
+          "Queen to g8, then knight to f7."
+        ],
+        "success": "He could not take with the king, so the rook did, and the king suffocated politely.",
+        "oops": [
+          "The king needs to be surrounded. His friends can help you.",
+          "A check so silly that only a rook can answer it."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-7",
+        "difficulty": 3,
+        "prompt": "Her final step. Sacrifice, then mate in two.",
+        "board": {
+          "fen": "5r1k/4Nppp/8/7Q/8/4R3/5PPP/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qxh7+",
+            "uci": "h5h7"
+          },
+          {
+            "by": "opponent",
+            "san": "Kxh7",
+            "uci": "h8h7"
+          },
+          {
+            "by": "player",
+            "san": "Rh3#",
+            "uci": "e3h3",
+            "ask": "The king stepped onto the h-file. Who else can reach it?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e3h3",
+            "san": "Rh3",
+            "text": "Right file, wrong order. He plays h6 and your mate takes the night off."
+          },
+          {
+            "uci": "e7g6",
+            "san": "Ng6+",
+            "text": "The f7 pawn takes the knight. Brave knight. Brief knight."
+          },
+          {
+            "uci": "h5f5",
+            "san": "Qf5",
+            "text": "It threatens things. He plays h6 and keeps his king where it is."
+          }
+        ],
+        "hints": [
+          "Queen for a pawn. My mother would not speak to me. I won.",
+          "The knight on e7 holds g8 and g6. Drag the king out onto the h-file.",
+          "Take on h7 with the queen, then rook to h3."
+        ],
+        "success": "The queen for a pawn, the king for a rook. The empty stands are on their feet.",
+        "oops": [
+          "The h-file is a stage. Pull him onto it.",
+          "Spend the queen. The knight has the exits covered."
+        ]
+      }
+    ],
+    "secondPhase": {
+      "name": "Oktavia, All Eight at Once",
+      "title": "The Performance of Her Life",
+      "lines": [
+        {
+          "speaker": "boss",
+          "mood": "determined",
+          "text": "Enough rehearsal. All eight legs. All at once. Nobody leaves their seat."
+        },
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "She is doing all eight. I have never seen anyone do all eight. Honestly? Magnificent."
+        }
+      ]
+    },
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Was anyone... was anyone watching? Any of it?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "I was. Every step. That was the finest thing I have seen in this arena."
+      },
+      {
+        "speaker": "coach",
+        "mood": "happy",
+        "text": "Clap. Clap. I mean it, Oktavia. And you, pawn: you just beat all of that."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Bow with me. No? Then I shall bow twice as much. Sixteen times."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "She counts her steps. You count checks, captures, threats. Again."
+      }
+    ]
+  },
+  "recap": [
+    "Before every move, look at checks, then captures, then threats.",
+    "Forks, pins, skewers and discovered attacks all make one move do two jobs.",
+    "A king hemmed in by his own pieces can be mated by one check.",
+    "Count what you get before you sacrifice: the line must end in mate or gain."
+  ]
+}

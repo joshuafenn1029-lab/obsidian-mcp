@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "id": "lesson-043",
+  "number": 43,
+  "world": "tactical-arena",
+  "title": "Take the Bodyguard First",
+  "subtitle": "Every treasure has a minder. Start with the minder.",
+  "objectives": [
+    "Find the piece that guards your target",
+    "Capture the guard or chase it away",
+    "Collect the prize once nobody is minding it"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "happy", "text": "Welcome to the Broken Lists. Today we rob a bishop. Politely, and in the correct order." },
+        { "speaker": "coach", "mood": "thinking", "text": "The bishop has a bodyguard: that knight. Grab the bishop now and the knight grabs you back." },
+        { "speaker": "coach", "mood": "smug", "text": "So we remove the bodyguard first. I had a bodyguard once. I was guarding him. It was complicated." }
+      ],
+      "board": {
+        "fen": "6k1/5ppp/5n2/3b2B1/8/8/5PPP/3Q2K1 w - - 0 1",
+        "arrows": [{ "from": "f6", "to": "d5", "color": "red" }],
+        "marks": [{ "square": "d5", "color": "gold" }]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap the black piece that guards the bishop on d5.",
+      "board": { "fen": "6k1/5ppp/5n2/3b2B1/8/8/5PPP/3Q2K1 w - - 0 1" },
+      "rule": { "kind": "defenders-of", "square": "d5" },
+      "answer": ["f6"],
+      "wrongSquares": [
+        { "square": "g8", "text": "His Majesty is far too far from d5. A king guards only the squares he can touch." },
+        { "square": "f7", "text": "That pawn guards e6 and g6. It has never once thought about d5." }
+      ],
+      "hints": [
+        "Looked at the bishop. Should have looked at who was looking after it.",
+        "Which black piece could jump to d5 if something landed there?",
+        "The knight on f6."
+      ],
+      "success": "The knight on f6. One bodyguard, and he is standing right next to your bishop.",
+      "oops": [
+        "Standing about is not guarding. Who could take back on d5?",
+        "A fine piece with no job. Find the one that jumps to d5."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Win the bishop. Deal with its bodyguard first.",
+      "board": { "fen": "6k1/5ppp/5n2/3b2B1/8/8/5PPP/3Q2K1 w - - 0 1" },
+      "goal": { "kind": "win-material", "atLeast": 3 },
+      "line": [
+        { "by": "player", "san": "Bxf6", "uci": "g5f6", "say": "Bodyguard removed. An even swap, and worth every point." },
+        { "by": "opponent", "san": "gxf6", "uci": "g7f6" },
+        { "by": "player", "san": "Qxd5", "uci": "d1d5", "ask": "Look at the bishop now. Who is minding it?" }
+      ],
+      "wrongMoves": [
+        { "uci": "d1d5", "san": "Qxd5", "text": "The knight on f6 takes your queen. You paid nine points for a bishop. Swindle would like a word." },
+        { "uci": "g5h6", "san": "Bh6", "text": "The g7 pawn simply takes your bishop. That was not the bodyguard. That was a donation." },
+        { "uci": "g5f4", "san": "Bf4", "text": "Safe, and very far from the point. Your bishop was touching the bodyguard and let go." }
+      ],
+      "hints": [
+        "Grabbed the shiny one first. Do not ask where my queen is.",
+        "Your bishop on g5 can reach the knight that guards d5.",
+        "Take the knight on f6, let them take back, then take on d5."
+      ],
+      "success": "Guard, swap, prize. You traded evenly and walked off with a whole bishop.",
+      "oops": [
+        "The bodyguard is still on duty. He is very pleased about it.",
+        "Lovely move. The knight on f6 did not even have to stand up."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You need not capture a guard. Chase him off, then take the bishop.",
+      "board": { "fen": "6k1/5ppp/2n5/4b3/1P6/8/5PPP/4R1K1 w - - 0 1" },
+      "goal": { "kind": "win-material", "atLeast": 3 },
+      "line": [
+        { "by": "player", "san": "b5", "uci": "b4b5", "say": "Shoo. A pawn has spoken, and the knight must listen." },
+        { "by": "opponent", "san": "Na5", "uci": "c6a5" },
+        { "by": "player", "san": "Rxe5", "uci": "e1e5", "ask": "The knight ran away to save himself. What did he leave behind?" }
+      ],
+      "wrongMoves": [
+        { "uci": "e1e5", "san": "Rxe5", "text": "The knight on c6 takes your rook. Five points for three. The bodyguard sends his thanks." },
+        { "uci": "h2h3", "san": "h3", "text": "A calm little pawn move. So calm that the bishop slides away to d6 and keeps its life." }
+      ],
+      "hints": [
+        "Poked the knight too late. He had finished his lunch and so had the chance.",
+        "A knight hates being touched by a pawn. Which pawn can reach him?",
+        "Push the b-pawn to b5."
+      ],
+      "success": "The smallest piece on the board just sacked a bodyguard. I am not crying. It is the plume.",
+      "oops": [
+        "The knight on c6 has not been disturbed at all. He is practically asleep.",
+        "Look left. A pawn on b4 is desperate to be useful."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "The knight has fled to a5. Is the bishop on e5 still guarded?",
+      "board": { "fen": "6k1/5ppp/8/nP2b3/8/8/5PPP/4R1K1 w - - 0 1" },
+      "options": [
+        { "text": "No, nobody guards it", "correct": true, "reply": "Nobody at all. A bodyguard who has left the room is just a man in a room." },
+        { "text": "Yes, the knight still guards it", "correct": false, "reply": "From a5 the knight reaches b3, b7, c4 and c6. None of those is e5." },
+        { "text": "Yes, the king guards it", "correct": false, "reply": "The king on g8 is miles from e5. He waves. It does not count." }
+      ],
+      "claim": { "kind": "defended", "square": "e5", "is": false },
+      "hints": [
+        "Checked once, then the guard moved. Check again, friend.",
+        "Trace every black piece. Can any of them land on e5?"
+      ],
+      "success": "Unguarded. Ask this again every time a piece moves, because the answer changes.",
+      "oops": [
+        "Guarding is about where a piece can go now, not where it used to stand.",
+        "Count the black pieces that can reach e5. It will not take long."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "coach", "mood": "excited", "text": "Now the hard news. Some bodyguards have bodyguards. It goes up quite high." },
+        { "speaker": "coach", "mood": "thinking", "text": "You may still take the first one. An even swap is fine if it leaves the treasure alone." }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "You are Black. The knight on c5 has one bodyguard. Win that knight.",
+      "board": { "fen": "2r3k1/5ppp/8/2N2n2/8/4B3/5PPP/6K1 b - - 0 1" },
+      "goal": { "kind": "win-material", "atLeast": 3 },
+      "line": [
+        { "by": "player", "san": "Nxe3", "uci": "f5e3", "say": "The bodyguard is gone. His own bodyguard will be along shortly." },
+        { "by": "opponent", "san": "fxe3", "uci": "f2e3" },
+        { "by": "player", "san": "Rxc5", "uci": "c8c5", "ask": "The pawn took revenge. Who is left to protect c5?" }
+      ],
+      "wrongMoves": [
+        { "uci": "c8c5", "san": "Rxc5", "text": "The bishop on e3 takes your rook. You bought a knight and paid with a castle." },
+        { "uci": "f5d4", "san": "Nd4", "text": "The bishop on e3 just takes your knight. You delivered yourself to the bodyguard by hand." },
+        { "uci": "f5d6", "san": "Nd6", "text": "Nothing is lost and nothing is won. White sighs with relief and the guard keeps his job." }
+      ],
+      "hints": [
+        "Watched the knight. Never saw the bishop behind it. Rest in pieces, me.",
+        "Something on e3 protects c5, and your knight can reach it.",
+        "Take the bishop on e3, then use the rook on the c-file."
+      ],
+      "success": "Knight for bishop, then a free knight. The f2 pawn avenged one man and abandoned the other.",
+      "oops": [
+        "The bishop on e3 is still watching c5. He has not even blinked.",
+        "Your rook wants that knight. Clear the thing that says no."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "Win the bishop on e7. Its guard has a guard of his own.",
+      "board": { "fen": "6k1/1p2bppp/2n5/1B6/8/8/5PPP/4R1K1 w - - 0 1" },
+      "goal": { "kind": "win-material", "atLeast": 3 },
+      "line": [
+        { "by": "player", "san": "Bxc6", "uci": "b5c6", "say": "Yes, he is guarded. Take him anyway." },
+        { "by": "opponent", "san": "bxc6", "uci": "b7c6" },
+        { "by": "player", "san": "Rxe7", "uci": "e1e7", "ask": "The b7 pawn had his moment. Now what is free?" }
+      ],
+      "wrongMoves": [
+        { "uci": "e1e7", "san": "Rxe7", "text": "The knight on c6 takes your rook. Five for three, and he did it without looking." },
+        { "uci": "b5a6", "san": "Ba6", "text": "The b7 pawn eats your bishop. Even the bodyguard's bodyguard got a turn." },
+        { "uci": "b5d3", "san": "Bd3", "text": "You backed away from a guard who cannot even hurt you from there. The chance leaves with you." }
+      ],
+      "hints": [
+        "Counted the guards. Stopped at one. There was a pawn behind him. There always is.",
+        "It does not matter who guards the guard. What guards e7 once the knight is gone?",
+        "Bishop takes c6, then rook takes e7."
+      ],
+      "success": "You traded with the guard and ignored his manager. The b7 pawn cannot protect e7.",
+      "oops": [
+        "The knight on c6 is still minding e7. Kindly retire him.",
+        "Do not be put off by the pawn behind him. Ask what he can actually reach."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Bodyguard's Bodyguard",
+    "title": "It Goes Up Quite High",
+    "tier": "mini",
+    "look": { "piece": "r", "skin": "stone", "hat": "eyepatch" },
+    "windup": 45,
+    "intro": [
+      { "speaker": "boss", "mood": "determined", "text": "STOP. I guard the man who guards the man. Nobody gets past my man's man." },
+      { "speaker": "coach", "mood": "thinking", "text": "And who guards you?" },
+      { "speaker": "boss", "mood": "thinking", "text": "There is someone. Above me. I am fairly sure there is someone." }
+    ],
+    "taunts": [
+      "You skipped a level of management!",
+      "That goes through me. Then through him. Then the other him.",
+      "My superior will hear of this. Whoever that is.",
+      "Grab the treasure first! I love it when you do that."
+    ],
+    "ouches": [
+      "My man! You took my man!",
+      "Who was supposed to be watching HIM?",
+      "I must report this upward. Which way is upward?",
+      "That was a key hire."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. Win the bishop on e4 by moving its bodyguard along.",
+        "board": { "fen": "4r1k1/5ppp/8/1p6/4B3/2N5/5PPP/6K1 b - - 0 1" },
+        "goal": { "kind": "win-material", "atLeast": 3 },
+        "line": [
+          { "by": "player", "san": "b4", "uci": "b5b4", "say": "A pawn with a message for the knight. The message is leave." },
+          { "by": "opponent", "san": "Na4", "uci": "c3a4" },
+          { "by": "player", "san": "Rxe4", "uci": "e8e4", "ask": "He has gone to a4. Collect what he left." }
+        ],
+        "wrongMoves": [
+          { "uci": "e8e4", "san": "Rxe4", "text": "The knight on c3 takes your rook. You charged the desk while the guard was sitting at it." },
+          { "uci": "f7f5", "san": "f5", "text": "The bishop slips to d5 with check and escapes. You shouted at the treasure, not the guard." }
+        ],
+        "hints": [
+          "Waited for the knight to leave on his own. Still waiting.",
+          "A pawn can reach the knight on c3 in one small step.",
+          "Push the pawn from b5 to b4."
+        ],
+        "success": "Chased, not captured. The job is vacant either way.",
+        "oops": [
+          "The knight on c3 is comfortable. Make him uncomfortable.",
+          "Your pawn on b5 is the only one who can get his attention."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The knight on c6 guards the bishop. Tap both black pieces that guard the knight.",
+        "board": { "fen": "2r3k1/1p3ppp/2n5/4b3/8/8/5PPP/4R1K1 w - - 0 1" },
+        "rule": { "kind": "defenders-of", "square": "c6" },
+        "answer": ["b7", "c8"],
+        "wrongSquares": [
+          { "square": "e5", "text": "The bishop on e5 is the client. He guards c7 and nothing that could help the knight." },
+          { "square": "g8", "text": "The king is at the far side of the board. Senior, but not on duty." }
+        ],
+        "hints": [
+          "Found one. Celebrated. There were two.",
+          "One stands diagonally behind the knight. The other looks straight down the c-file.",
+          "A pawn on b7 and a rook on c8."
+        ],
+        "success": "Two bodyguards for the bodyguard. Impressive staffing, and none of them guard e5.",
+        "oops": [
+          "Who could take back if something captured on c6?",
+          "Pawns guard diagonally, and for Black that means down the board."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Win the bishop on b4. Find who is minding it.",
+        "board": { "fen": "6k1/5ppp/4p3/3n4/1b6/2N5/5PPP/1R4K1 w - - 0 1" },
+        "goal": { "kind": "win-material", "atLeast": 3 },
+        "line": [
+          { "by": "player", "san": "Nxd5", "uci": "c3d5", "say": "Knight for knight. Nobody gains, yet." },
+          { "by": "opponent", "san": "exd5", "uci": "e6d5" },
+          { "by": "player", "san": "Rxb4", "uci": "b1b4", "ask": "The new pawn on d5 cannot look backwards. Finish it." }
+        ],
+        "wrongMoves": [
+          { "uci": "b1b4", "san": "Rxb4", "text": "The knight on d5 takes your rook. The bishop had one bodyguard and you introduced yourself." },
+          { "uci": "c3e4", "san": "Ne4", "text": "You walked your knight away from the swap. The bishop strolls off to e7, guard and all." },
+          { "uci": "c3a4", "san": "Na4", "text": "Now your knight is on holiday at the edge. The bishop retreats to d6 and nobody is charged." }
+        ],
+        "hints": [
+          "Swapping felt pointless. Turns out it was the whole point.",
+          "A knight guards b4. Your knight on c3 can reach him.",
+          "Take on d5 with the knight, then take b4 with the rook."
+        ],
+        "success": "An even trade, then a free bishop. The chain of command has a gap in it.",
+        "oops": [
+          "The knight on d5 is still on the clock. Take him off it.",
+          "Look at b4, then look at who could jump there. Start with him."
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "shocked", "text": "You went through my man. And his man. There was no third man, was there?" },
+      { "speaker": "boss", "mood": "sad", "text": "I looked up, all these years. It was a ceiling." },
+      { "speaker": "coach", "mood": "proud", "text": "Guard first, prize second. You may tell your superiors. I am your superiors." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "smug", "text": "Protected! By me, on behalf of him, on behalf of somebody very important." },
+      { "speaker": "coach", "mood": "determined", "text": "Before you take anything, ask who minds it. Then we go and have a word with them." }
+    ]
+  },
+  "recap": [
+    "Before taking a guarded piece, look for its guard.",
+    "Capture the guard, or chase it with a pawn, and then take the prize.",
+    "An even trade is worth it when it removes the only guard."
+  ]
+}

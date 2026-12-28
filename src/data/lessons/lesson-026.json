@@ -1,0 +1,663 @@
+{
+  "schema": 1,
+  "id": "lesson-026",
+  "number": 26,
+  "world": "tactical-arena",
+  "title": "One Hoof, Two Problems",
+  "subtitle": "Book one knight, ruin two appointments",
+  "objectives": [
+    "Spot a knight attacking two pieces at once",
+    "Use a check to make the other piece wait",
+    "Make sure the fork square is safe, then collect"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "hobble",
+          "mood": "excited",
+          "text": "Two places at once! Oh, I do love this one. Hold my reins."
+        },
+        {
+          "speaker": "hobble",
+          "mood": "happy",
+          "text": "A knight attacks two pieces in one hop. That is a fork. Only one of them gets to leave."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "I once accepted two lunch invitations for noon. Nobody was in check, but it felt close."
+        }
+      ],
+      "board": {
+        "fen": "r3r1k1/2N5/8/8/8/8/8/6K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "c7",
+            "to": "a8",
+            "color": "gold"
+          },
+          {
+            "from": "c7",
+            "to": "e8",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The knight on c7 has two appointments. Tap both black pieces it is attacking.",
+      "board": {
+        "fen": "r3r1k1/2N5/8/8/8/8/8/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "captures-from",
+        "square": "c7"
+      },
+      "answer": [
+        "a8",
+        "e8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "g8",
+          "text": "His Majesty is nowhere near this diary. A knight hops two squares and then one to the side."
+        },
+        {
+          "square": "c7",
+          "text": "That is the knight himself. He is the problem, not one of the victims."
+        }
+      ],
+      "hints": [
+        "Two squares one way, one sideways. I counted on my fingers. I have none.",
+        "Look along the eighth rank, near the knight on c7.",
+        "Tap the rook on a8 and the rook on e8."
+      ],
+      "success": "Both rooks. One may run away. The other one has just been cancelled.",
+      "oops": [
+        "Not in the knight's diary. He moves in an L: two squares, then one across.",
+        "Somewhere else. Think crooked, like the horse."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Fork the king on e8 and the rook on a8.",
+      "board": {
+        "fen": "r3k3/8/8/1N6/8/8/8/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "a8",
+          "e8"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nc7+",
+          "uci": "b5c7",
+          "say": "Check. The king must leave, and the rook cannot come with him."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b5d6",
+          "san": "Nd6+",
+          "text": "Check, but only check. The king steps to d7 and the rook on a8 never even hears about it."
+        },
+        {
+          "uci": "b5a7",
+          "san": "Na7",
+          "text": "The rook on a8 takes him. You arrived early and alone."
+        },
+        {
+          "uci": "b5d4",
+          "san": "Nd4",
+          "text": "A lovely central square with nobody to meet there. The rook on a8 wanders off."
+        }
+      ],
+      "hints": [
+        "Came here once. Checked the king. Forgot the rook. Do both.",
+        "Which square touches both e8 and a8 by a knight's hop?",
+        "Jump from b5 to c7."
+      ],
+      "success": "Fork with check. His Majesty has a meeting he cannot miss, so the rook gets stood up.",
+      "oops": [
+        "One appointment is just a visit. We want two, at the same hour.",
+        "The knight wants a square that bothers e8 and a8 together."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 1,
+      "prompt": "Your turn with Black. Fork the king on g1 and the queen on c1.",
+      "board": {
+        "fen": "6k1/8/8/8/3n4/8/8/2Q3K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "c1",
+          "g1"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ne2+",
+          "uci": "d4e2",
+          "say": "The king or the queen? Protocol says king. The queen will remember this."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d4b3",
+          "san": "Nb3",
+          "text": "That bothers the queen and nobody else. She moves along, mildly annoyed, and that is that."
+        },
+        {
+          "uci": "d4f3",
+          "san": "Nf3+",
+          "text": "The king steps aside and the queen on c1 was never invited. One victim is not a fork."
+        },
+        {
+          "uci": "d4c2",
+          "san": "Nc2",
+          "text": "The queen on c1 takes him. He sat down right in front of her and waited."
+        }
+      ],
+      "hints": [
+        "Black knights do it too. Learned that from underneath one.",
+        "Find a square a knight's hop from both c1 and g1.",
+        "Drop the knight from d4 to e2."
+      ],
+      "success": "Check on g1, attack on c1. A queen of nine points, lost to a scheduling error.",
+      "oops": [
+        "He needs to be in two diaries: g1 and c1.",
+        "Somebody between them is free. Look on the second rank."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "The king and queen are at opposite ends of the row. Fork them.",
+      "board": {
+        "fen": "1k3q2/8/8/4N3/8/8/8/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "b8",
+          "f8"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nd7+",
+          "uci": "e5d7",
+          "say": "He cannot be in two places. You just were."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e5c6",
+          "san": "Nc6+",
+          "text": "Check, but c6 is next door to c7. The king steps there, then eats your knight."
+        },
+        {
+          "uci": "e5d3",
+          "san": "Nd3",
+          "text": "No check and no queen attacked. The king strolls to c7 with all afternoon free."
+        },
+        {
+          "uci": "e5f7",
+          "san": "Nf7",
+          "text": "The queen on f8 takes him. He stood directly under her and hoped."
+        }
+      ],
+      "hints": [
+        "Far apart, those two. Not too far for a horse. Ask me how I know.",
+        "A knight can reach b8 and f8 from one square between them.",
+        "Hop from e5 to d7."
+      ],
+      "success": "Nd7 with check. Even across four files, they share one terrible afternoon.",
+      "oops": [
+        "Halfway between b8 and f8, one row down. Just a thought.",
+        "Check is good. Check plus a queen is better."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "The knight just checked from c7, also hitting the rook. How is that fork doing?",
+      "board": {
+        "fen": "r3k3/2N5/8/4b3/8/8/8/6K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Badly: the bishop can take the knight",
+          "correct": true,
+          "reply": "Yes. The bishop on e5 takes on c7, and both appointments are cancelled."
+        },
+        {
+          "text": "Great: the king must move, so the rook falls",
+          "correct": false,
+          "reply": "The check must be answered, not necessarily by walking. Black can take the knight."
+        },
+        {
+          "text": "It is checkmate",
+          "correct": false,
+          "reply": "He has squares to go to, and a bishop with an opinion about c7."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "e5c7",
+        "is": true
+      },
+      "hints": [
+        "Looked at the king. Looked at the rook. Did not look for the bishop.",
+        "Before celebrating, ask who else can reach c7.",
+        "Follow the diagonal from the bishop on e5."
+      ],
+      "success": "A fork only counts if the knight survives it. Check the square before you jump.",
+      "oops": [
+        "Count the guests at c7. Somebody brought a bishop.",
+        "The knight made the booking. Can anyone cancel it?"
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "hobble",
+          "mood": "happy",
+          "text": "A fork is a promise, pet. The payment comes one move later, after the king has run off."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Three parts: fork, wait, collect. I am excellent at the middle one."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Fork the king and queen, then collect your prize.",
+      "board": {
+        "fen": "6k1/3q1p1p/8/3N4/8/8/8/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 9
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nf6+",
+          "uci": "d5f6",
+          "say": "The king has to deal with this first. The queen has to wait."
+        },
+        {
+          "by": "opponent",
+          "san": "Kg7",
+          "uci": "g8g7"
+        },
+        {
+          "by": "player",
+          "san": "Nxd7",
+          "uci": "f6d7",
+          "ask": "The king has moved. Go and collect what he left behind.",
+          "say": "Nine points, collected in person."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d5e7",
+          "san": "Ne7+",
+          "text": "Check, yes. But the queen on d7 is right beside e7 and simply takes him."
+        },
+        {
+          "uci": "d5b6",
+          "san": "Nb6",
+          "text": "It pokes the queen but not the king, so she is free to leave. And she does."
+        },
+        {
+          "uci": "d5c7",
+          "san": "Nc7",
+          "text": "The queen on d7 takes him. Never book a meeting next door to a queen."
+        }
+      ],
+      "hints": [
+        "Two checks on offer. I picked the one beside her. Briefly.",
+        "You want a check the queen cannot punish. Try the f-file.",
+        "Play Nf6+, then take on d7."
+      ],
+      "success": "Fork, king moves, queen falls. That is the whole appointment book.",
+      "oops": [
+        "The knight must reach the king and queen together, from somewhere safe.",
+        "Check where each square is. Is the queen close enough to bite?"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "Black to move. Fork, let the king choose, then help yourself.",
+      "board": {
+        "fen": "6k1/8/8/8/4n3/8/1PP5/1K3R2 b - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 5
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nd2+",
+          "uci": "e4d2",
+          "say": "One hoof on each. The king on b1 cannot ignore that."
+        },
+        {
+          "by": "opponent",
+          "san": "Ka1",
+          "uci": "b1a1"
+        },
+        {
+          "by": "player",
+          "san": "Nxf1",
+          "uci": "d2f1",
+          "ask": "He chose himself. Who did he leave behind?",
+          "say": "He saved the king and posted you a rook."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e4c3",
+          "san": "Nc3+",
+          "text": "The pawn on b2 takes him. A check is no use if the messenger does not survive it."
+        },
+        {
+          "uci": "e4g3",
+          "san": "Ng3",
+          "text": "No check, so the rook slides to g1 and pins your knight to your own king. Awkward."
+        },
+        {
+          "uci": "e4d6",
+          "san": "Nd6",
+          "text": "A very safe retreat from a party you were about to win. The rook slips away."
+        }
+      ],
+      "hints": [
+        "A pawn was watching c3. Wish somebody had told me.",
+        "Find a check on b1 that also hits f1, on a square no pawn attacks.",
+        "Play Nd2+, then take the rook on f1."
+      ],
+      "success": "Check first, rook second. The king never had a say in the second part.",
+      "oops": [
+        "Two targets on the first rank. One hop finds both.",
+        "Make sure the pawns cannot reach your knight when he lands."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Lord Eitheror",
+    "title": "Cannot Save Both",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "wax",
+      "hat": "eyepatch"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "I have two doors and may only open one. I have been standing here since the clock stopped."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "Challenge me, then. Or do not. Which would you rather? No, do not tell me. Both are dreadful."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "He once lost a rook deciding between soups. Fork him. He enjoys it, in a way."
+      }
+    ],
+    "taunts": [
+      "Which shall I punish first? Oh, I cannot. Ask me again.",
+      "You chose wrongly. I know, I have never chosen at all.",
+      "Delightful. Only one thing went wrong, so I can cope.",
+      "Would you like to lose slowly or quickly? Wait. Do I choose?",
+      "Try again. Or don't. Ask me again."
+    ],
+    "ouches": [
+      "Both? You want me to save BOTH?",
+      "Which one do I love more? Give me a week!",
+      "My king or my rook... could you repeat the question?",
+      "I had a prior engagement with that piece!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Black to move. Fork the king and the rook on a1.",
+        "board": {
+          "fen": "6k1/8/8/8/1n6/8/5PPP/R3KB2 b - - 0 1"
+        },
+        "goal": {
+          "kind": "fork",
+          "targets": [
+            "a1",
+            "e1"
+          ]
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nc2+",
+            "uci": "b4c2",
+            "say": "King or rook. He will want a moment. He cannot have one."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "b4d3",
+            "san": "Nd3+",
+            "text": "The bishop on f1 takes him. That square was already spoken for."
+          },
+          {
+            "uci": "b4a2",
+            "san": "Na2",
+            "text": "The rook on a1 takes him. You walked up to one appointment and fell in."
+          },
+          {
+            "uci": "b4c6",
+            "san": "Nc6",
+            "text": "Safe, tidy and pointless. White moves the rook out of the corner at its leisure."
+          }
+        ],
+        "hints": [
+          "Two checks here. One of them has a bishop in it. Not that one.",
+          "Which check on e1 also reaches a1, away from the bishop?",
+          "Jump from b4 to c2."
+        ],
+        "success": "Nc2 with check. The corner rook waits for a rescue that has another engagement.",
+        "oops": [
+          "Look at what f1 is guarding before you hop.",
+          "You need e1 and a1 both. Think second rank."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Fork in the corner, then collect.",
+        "board": {
+          "fen": "3r3k/6pp/8/4N3/8/8/6PP/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 5
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nf7+",
+            "uci": "e5f7",
+            "say": "King in the corner, rook on d8. Both booked."
+          },
+          {
+            "by": "opponent",
+            "san": "Kg8",
+            "uci": "h8g8"
+          },
+          {
+            "by": "player",
+            "san": "Nxd8",
+            "uci": "f7d8",
+            "ask": "The king shuffled over. Finish your business.",
+            "say": "The rook is yours. His Lordship may weep."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e5g6",
+            "san": "Ng6+",
+            "text": "The pawn on h7 takes him. Check is not a force field."
+          },
+          {
+            "uci": "e5c6",
+            "san": "Nc6",
+            "text": "It attacks the rook alone, so the rook simply leaves for e8."
+          },
+          {
+            "uci": "e5d7",
+            "san": "Nd7",
+            "text": "The rook on d8 takes him. You delivered the knight by hand."
+          }
+        ],
+        "hints": [
+          "The g6 square looked nice. Had a pawn on the guest list.",
+          "Check the king on h8 from a square that also touches d8.",
+          "Play Nf7+, then take on d8."
+        ],
+        "success": "Nf7, the king steps out, the rook stays in. Somebody had to.",
+        "oops": [
+          "Corners are cramped. A knight can exploit that.",
+          "One square checks h8 and hits d8 at once."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Black to move. Win the queen, and mind which check you choose.",
+        "board": {
+          "fen": "6k1/8/8/8/4n3/3Q4/6PP/7K b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 9
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nf2+",
+            "uci": "e4f2",
+            "say": "Cannot save both. Say it with him."
+          },
+          {
+            "by": "opponent",
+            "san": "Kg1",
+            "uci": "h1g1"
+          },
+          {
+            "by": "player",
+            "san": "Nxd3",
+            "uci": "f2d3",
+            "ask": "He attacked your knight. Your knight has somewhere better to be.",
+            "say": "Queen collected. Nobody wrote back."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e4g3",
+            "san": "Ng3+",
+            "text": "The pawn on h2 takes him. A splendid check, lasting roughly one second."
+          },
+          {
+            "uci": "e4c5",
+            "san": "Nc5",
+            "text": "It pokes the queen but not the king. She checks you from c4 and your knight ends up paying."
+          },
+          {
+            "uci": "e4d2",
+            "san": "Nd2",
+            "text": "The queen takes him. She was looking straight down the d-file."
+          }
+        ],
+        "hints": [
+          "One check feeds the h-pawn. Ask the knight who tried it.",
+          "You need a check on h1 that also touches d3, out of the pawns' reach.",
+          "Play Nf2+, then take the queen on d3."
+        ],
+        "success": "Check the king, take the queen. Leaving the king's side was never an option for him.",
+        "oops": [
+          "Two checks, one trap. Which one can a pawn answer?",
+          "The queen on d3 and the king on h1 share one knight's hop."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "Two appointments, one of me. I shall attend neither and lie down."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "One hoof, two problems. You did that. I mostly stood nearby looking official."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "You may retreat, or you may retry. Choose. Ha! See how you like it."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "We retry. See, that was easy. Check the fork square is safe, then jump."
+      }
+    ]
+  },
+  "recap": [
+    "A fork is one piece attacking two things at once. Only one of them can be saved.",
+    "A knight fork with check is strongest: the king has to be dealt with first.",
+    "Before you jump, make sure nothing can simply take the knight.",
+    "Fork, let the king move, then collect the other piece."
+  ]
+}

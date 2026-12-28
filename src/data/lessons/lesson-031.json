@@ -1,0 +1,594 @@
+{
+  "schema": 1,
+  "id": "lesson-031",
+  "number": 31,
+  "world": "tactical-arena",
+  "title": "Nailed to the King",
+  "subtitle": "Some call it manners. The rules call it a pin.",
+  "objectives": [
+    "Spot a piece that is pinned to its king",
+    "Pin with a bishop, a rook or a queen",
+    "Know why a piece pinned to the king may not move"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Meet a knight who has not moved in ages. He says it would be rude to leave while the king is behind him."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "It is not manners. Step aside and the bishop would be looking straight at his king. That is a pin."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Pinned to the king, he may not move at all. Not should not. May not. It is the rules."
+        }
+      ],
+      "board": {
+        "fen": "7k/8/5n2/8/3B4/8/8/6K1 b - - 0 1",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "d4",
+            "to": "f6",
+            "color": "gold"
+          },
+          {
+            "from": "f6",
+            "to": "h8",
+            "color": "red"
+          }
+        ],
+        "marks": [
+          {
+            "square": "f6",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap the black piece that is pinned to its king.",
+      "board": {
+        "fen": "4k3/p6p/8/4n3/8/8/7P/4R1K1 b - - 0 1"
+      },
+      "rule": {
+        "kind": "pinned-pieces",
+        "color": "b"
+      },
+      "answer": [
+        "e5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e8",
+          "text": "That is the king. He is the reason for the pin, not the one stuck in it."
+        },
+        {
+          "square": "a7",
+          "text": "That pawn has nothing behind it but the edge of the world. It may leave whenever it likes."
+        }
+      ],
+      "hints": [
+        "Stood behind a horse all winter. The rook would not stop staring.",
+        "Follow the white rook straight up its file.",
+        "It is the knight on e5, with the king right behind it."
+      ],
+      "success": "The knight on e5. If it left, the rook would be staring at the king, so it stays.",
+      "oops": [
+        "Look for something standing between the rook and the king.",
+        "A pin needs three in a row: attacker, victim, king."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Pin the black knight to its king.",
+      "board": {
+        "fen": "4k3/5ppp/2n5/8/8/8/5PPP/5BK1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "pin",
+        "pinned": "c6",
+        "behind": "e8"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bb5",
+          "uci": "f1b5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f1c4",
+          "san": "Bc4",
+          "text": "From c4 the bishop eyes the pawn on f7. The knight on c6 is free to wander off."
+        },
+        {
+          "uci": "f1d3",
+          "san": "Bd3",
+          "text": "That diagonal ends at the pawn on h7. The knight never even noticed you."
+        },
+        {
+          "uci": "f1a6",
+          "san": "Ba6",
+          "text": "Close, and pointing the wrong way. The knight is not on that bishop's lines and may trot away."
+        }
+      ],
+      "hints": [
+        "The bishop's road to the king goes through a horse. Took me ages.",
+        "Find a diagonal that has both the knight and the king on it.",
+        "Put the bishop on b5."
+      ],
+      "success": "Pinned. The knight on c6 now has excellent posture and no options.",
+      "oops": [
+        "Bishop, knight, king. All three on one slanted line.",
+        "He is still free to leave. We cannot have that."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "Black to move. May the knight on c6 jump to d4?",
+      "board": {
+        "fen": "4k3/5ppp/2n5/1B6/8/8/5PPP/6K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "No. It would leave the king in check",
+          "correct": true,
+          "reply": "Right. Jumping would uncover the bishop, and no move may leave your own king in check."
+        },
+        {
+          "text": "Yes. Knights can jump over anything",
+          "correct": false,
+          "reply": "Over pieces, yes. Over the rules, no. Leaving would expose the king on e8."
+        },
+        {
+          "text": "Yes, but he loses the knight",
+          "correct": false,
+          "reply": "It is worse than costly. The move is not allowed at all."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "c6d4",
+        "is": false
+      },
+      "hints": [
+        "He tried to hop. The Arbiter coughed. He stayed.",
+        "Imagine the knight gone. What does the bishop on b5 see?"
+      ],
+      "success": "Pinned to the king means frozen. The knight may only stand there and look loyal.",
+      "oops": [
+        "Lift the knight off the board in your head, then look at the king.",
+        "A king may never be left in check, not even by a very athletic horse."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "Bishops, rooks and queens may pin, along a clear line. A piece may not expose its own king."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Knights cannot pin. Neither can kings or pawns. You need a long stare, and they have short ones."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are Black. Pin the white knight with your rook.",
+      "board": {
+        "fen": "r5k1/5ppp/8/8/8/4N3/5PPP/4K3 b - - 0 1"
+      },
+      "goal": {
+        "kind": "pin",
+        "pinned": "e3",
+        "behind": "e1"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Re8",
+          "uci": "a8e8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a8a1",
+          "san": "Ra1+",
+          "text": "A check, not a pin. The king steps off and the knight keeps all its freedom."
+        },
+        {
+          "uci": "a8a3",
+          "san": "Ra3",
+          "text": "The rook attacks e3 sideways, but no king is behind the knight that way. A pawn guards it too."
+        },
+        {
+          "uci": "a8d8",
+          "san": "Rd8",
+          "text": "That file runs past the king without touching him or the knight. A very private rook."
+        }
+      ],
+      "hints": [
+        "Rooks pin in straight lines. I kept checking the diagonals.",
+        "The white king and knight already share a file. Who is missing from it?",
+        "Bring your rook to e8."
+      ],
+      "success": "The knight is nailed to e3. Your rook managed it from five squares away.",
+      "oops": [
+        "Attacking the knight is nice. Attacking him with his king behind is better.",
+        "Rooks see up, down and sideways. Choose the line with the king on it."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Pin the black rook to its king with your queen.",
+      "board": {
+        "fen": "7k/7p/5r2/8/8/8/1P3PPP/3Q2K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "pin",
+        "pinned": "f6",
+        "behind": "h8"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qd4",
+          "uci": "d1d4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d1f3",
+          "san": "Qf3",
+          "text": "The rook takes her on f3. You get the rook back, which is poor comfort for a queen."
+        },
+        {
+          "uci": "d1h5",
+          "san": "Qh5",
+          "text": "That pins the pawn on h7. Sweet, but the rook on f6 is still free and was the job."
+        },
+        {
+          "uci": "d1d8",
+          "san": "Qd8+",
+          "text": "A check from the back row. The king steps to g7 and nothing is stuck."
+        }
+      ],
+      "hints": [
+        "Black's king hides in a corner. Corners have very long diagonals.",
+        "Which square puts your queen on one line with the rook and the king?",
+        "Put the queen on d4."
+      ],
+      "success": "Pinned on the long diagonal. The rook may not budge, and the queen looks unbearably pleased.",
+      "oops": [
+        "She can pin like a bishop too. Look slantwise.",
+        "The rook still has places to be. Take them all away."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 2,
+      "prompt": "Tap every white piece that is pinned to the white king.",
+      "board": {
+        "fen": "4r1k1/5ppp/8/8/1b2N3/2N5/4PP1P/r1B1K2R w - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "pinned-pieces",
+        "color": "w"
+      },
+      "answer": [
+        "c1",
+        "c3"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e4",
+          "text": "The pawn on e2 also stands between the rook and the king. The knight may leave."
+        },
+        {
+          "square": "e2",
+          "text": "The knight on e4 is in front of it. With two on the line, neither one is pinned."
+        },
+        {
+          "square": "h1",
+          "text": "The rook on a1 cannot see h1. The bishop and the king are in the way."
+        }
+      ],
+      "hints": [
+        "Two on one line kept each other company. Neither was stuck.",
+        "Check the lines from the king: one runs sideways, one slants.",
+        "Look on c1 and c3."
+      ],
+      "success": "Both found. And the pair on the e-file are free, because either one still shields the king.",
+      "oops": [
+        "A pinned piece is the only thing between its king and an attacker.",
+        "Start at the king and walk outward along each line."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Pin the black bishop. Rooks can pin sideways too.",
+      "board": {
+        "fen": "8/8/8/k2b4/8/8/8/6KR w - - 0 1"
+      },
+      "goal": {
+        "kind": "pin",
+        "pinned": "d5",
+        "behind": "a5"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rh5",
+          "uci": "h1h5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g1f2",
+          "san": "Kf2",
+          "text": "You walked off and left your rook. The bishop on d5 slides to h1 and takes it."
+        },
+        {
+          "uci": "h1h8",
+          "san": "Rh8",
+          "text": "The top row is lovely and empty. The bishop walks away whenever he pleases."
+        },
+        {
+          "uci": "h1h4",
+          "san": "Rh4",
+          "text": "One row short. The bishop and the king are both on the fifth."
+        }
+      ],
+      "hints": [
+        "Mind your own rook. The bishop had eyes on mine.",
+        "The bishop and the king are standing on the same row.",
+        "Slide the rook to h5."
+      ],
+      "success": "Pinned along the row. Every move he has leaves that row, so he has no moves.",
+      "oops": [
+        "Look sideways. The king and bishop are queuing.",
+        "Your rook has one very good square up that file."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Stiff Courtier",
+    "title": "Has Not Moved Since the Coronation",
+    "tier": "mini",
+    "look": {
+      "piece": "b",
+      "skin": "stone",
+      "hat": "laurel"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "I have stood on this spot since the coronation. Not one step. Such loyalty is rarely seen."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "Is there a rook behind you, by any chance? With the king behind you?"
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "I never look behind me. It would require moving."
+      }
+    ],
+    "taunts": [
+      "You moved! How very disloyal of you.",
+      "A true courtier stays exactly where he is put.",
+      "I have not flinched since the trumpets stopped.",
+      "Wandering about. In front of His Majesty.",
+      "My knees locked years ago. Out of devotion."
+    ],
+    "ouches": [
+      "I could step aside. I simply choose not to!",
+      "That is not stuck. That is ceremony.",
+      "Stop pointing things at me and the king.",
+      "My loyalty has gone quite stiff."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. Pin the white rook to its king.",
+        "board": {
+          "fen": "5bk1/5ppp/8/8/8/2R5/5PPP/4K3 b - - 0 1"
+        },
+        "goal": {
+          "kind": "pin",
+          "pinned": "c3",
+          "behind": "e1"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bb4",
+            "uci": "f8b4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f8a3",
+            "san": "Ba3",
+            "text": "The rook on c3 slides along its row and takes the bishop. It was not stuck at all."
+          },
+          {
+            "uci": "f8c5",
+            "san": "Bc5",
+            "text": "Face to face with the rook. It takes you, and there is no king on that line to stop it."
+          },
+          {
+            "uci": "f8e7",
+            "san": "Be7",
+            "text": "A quiet bow. The bishop on e7 does not even look at the rook."
+          }
+        ],
+        "hints": [
+          "Bishops can trap a rook. The rook never believes it.",
+          "Draw a slant from the white king through the rook. Where does it lead?",
+          "Put the bishop on b4."
+        ],
+        "success": "The rook cannot leave that diagonal, and it cannot move diagonally. A very expensive statue.",
+        "oops": [
+          "He needs the king behind him. Line them up.",
+          "A rook cannot fight back along a diagonal. Use one."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Tap every black piece that is pinned to the black king.",
+        "board": {
+          "fen": "4k3/4qp1p/2n3p1/1B5Q/8/8/5PPP/4R1K1 b - - 0 1"
+        },
+        "rule": {
+          "kind": "pinned-pieces",
+          "color": "b"
+        },
+        "answer": [
+          "c6",
+          "e7"
+        ],
+        "wrongSquares": [
+          {
+            "square": "f7",
+            "text": "The pawn on g6 stands on that line too. Take one away and the other still blocks."
+          },
+          {
+            "square": "g6",
+            "text": "The pawn on f7 is behind it, guarding the king's view. So g6 is free."
+          },
+          {
+            "square": "h7",
+            "text": "The queen on h5 attacks it, but the king is not behind it. Attacked is not pinned."
+          }
+        ],
+        "hints": [
+          "Even queens get stuck. I saw it and did not tell her.",
+          "Three white pieces are staring. Check what each one sees behind its target.",
+          "Look at c6 and e7."
+        ],
+        "success": "The knight and the queen. She may slide along the file, but she may never leave it.",
+        "oops": [
+          "Count what stands between each attacker and the king. Exactly one means pinned.",
+          "Some of these only look nervous. Which would expose the king?"
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Pin the knight to its king with your queen, and keep her alive.",
+        "board": {
+          "fen": "6k1/1p4pp/2p5/1p1n4/8/8/5PPP/3Q2K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "pin",
+          "pinned": "d5",
+          "behind": "g8"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qb3",
+            "uci": "d1b3"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d1d5",
+            "san": "Qxd5+",
+            "text": "The pawn on c6 takes your queen. A queen for a knight is a very loyal way to lose."
+          },
+          {
+            "uci": "d1g4",
+            "san": "Qg4",
+            "text": "That pins the pawn on g7. The knight on d5 strolls about as it pleases."
+          },
+          {
+            "uci": "d1c2",
+            "san": "Qc2",
+            "text": "From c2 the queen never looks at the knight. It hops away, to the Courtier's horror."
+          }
+        ],
+        "hints": [
+          "A window stands open by the black king. Peer through it.",
+          "A long slant runs from g8 down through d5. Where can your queen join it?",
+          "Put the queen on b3."
+        ],
+        "success": "Queen on b3, knight frozen, king behind. Nobody is leaving, and only one of them calls it manners.",
+        "oops": [
+          "Grabbing is not pinning. Stand back and stare.",
+          "Find the diagonal through the knight that ends at the king."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "It was never loyalty. It was a pin. All those years."
+      },
+      {
+        "speaker": "coach",
+        "mood": "happy",
+        "text": "You stood very well. Truly. Some of the best standing I have seen."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "You may withdraw. Backwards, bowing. I would show you how, but, well."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He has one move: none. We have plenty. Once more."
+      }
+    ]
+  },
+  "recap": [
+    "A piece is pinned when moving it would expose something behind it.",
+    "A piece may never leave the line of a pin if that would put its own king in check.",
+    "Bishops, rooks and queens pin, along a clear line. Kings, knights and pawns cannot."
+  ]
+}

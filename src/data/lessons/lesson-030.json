@@ -1,0 +1,753 @@
+{
+  "schema": 1,
+  "id": "lesson-030",
+  "number": 30,
+  "world": "tactical-arena",
+  "title": "Everybody Can Fork",
+  "subtitle": "Rooks, bishops and kings raid the cutlery drawer",
+  "objectives": [
+    "Fork with a rook along a rank or a file",
+    "Fork with a bishop along its diagonals",
+    "Walk your king between two loose pieces"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "Somebody has thrown the entire cutlery drawer down the arena stairs."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Forks are not just for pawns, knights and queens. Look. That rook is holding two pieces at once."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "One move, two targets. They can only rescue one. Everybody can fork. Even the furniture."
+        }
+      ],
+      "board": {
+        "fen": "4k3/8/8/1n1R2b1/8/8/8/6K1 b - - 0 1",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "d5",
+            "to": "b5",
+            "color": "gold"
+          },
+          {
+            "from": "d5",
+            "to": "g5",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Two loose pieces on one rank. Put your rook between them.",
+      "board": {
+        "fen": "6k1/8/8/b6n/8/8/5P2/3R2K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "a5",
+          "h5"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rd5",
+          "uci": "d1d5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d1a1",
+          "san": "Ra1",
+          "text": "That bothers the bishop on a5 and nobody else. It slips to b6 and your rook has a lovely view."
+        },
+        {
+          "uci": "d1d4",
+          "san": "Rd4",
+          "text": "The rook on d4 is pointing at empty floor both ways. The bishop strolls to b6, unbothered."
+        }
+      ],
+      "hints": [
+        "Rooks go sideways too. I remembered this from the floor.",
+        "Look along the fifth rank. A bishop at one end, a knight at the other.",
+        "Slide the rook from d1 up to d5."
+      ],
+      "success": "Left hand takes the bishop, right hand takes the knight. They may only save one.",
+      "oops": [
+        "A rook move with no second target is just a rook out for a walk.",
+        "Find the one square that looks at both of them."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Forks love unguarded pieces. Tap the black pieces that nobody guards.",
+      "board": {
+        "fen": "8/2b2pk1/6pp/8/4R3/7P/2n2PP1/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "loose-pieces",
+        "color": "b"
+      },
+      "answer": [
+        "c2",
+        "c7"
+      ],
+      "wrongSquares": [
+        {
+          "square": "f7",
+          "text": "The king on g7 is babysitting that pawn. Guarded."
+        },
+        {
+          "square": "g6",
+          "text": "The pawn on f7 guards g6, and so does the king. Very well looked after."
+        },
+        {
+          "square": "h6",
+          "text": "The king on g7 keeps an arm round h6. Not loose."
+        }
+      ],
+      "hints": [
+        "Check who is alone. I was. Nobody came.",
+        "One jumps and one slides. Neither has a friend watching its square."
+      ],
+      "success": "Knight on c2, bishop on c7. Both alone, both on the c-file. Somebody fetch the cutlery.",
+      "oops": [
+        "A piece is loose when nothing of its own colour could take back there.",
+        "Count the guards, not the glares."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Now fork those two loose pieces. Think up and down.",
+      "board": {
+        "fen": "8/2b2pk1/6pp/8/4R3/7P/2n2PP1/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "c7",
+          "c2"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rc4",
+          "uci": "e4c4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e4e7",
+          "san": "Re7",
+          "text": "That attacks the bishop on c7 and forgets the knight. The bishop just leaves for b8."
+        },
+        {
+          "uci": "e4e2",
+          "san": "Re2",
+          "text": "You poke the knight on c2 and nothing else. It hops to b4 and the moment is gone."
+        },
+        {
+          "uci": "e4a4",
+          "san": "Ra4",
+          "text": "The rook on a4 attacks nobody. The knight on c2 leaves while you admire the wall."
+        }
+      ],
+      "hints": [
+        "Stairs go down. So do files. Wish I had noticed.",
+        "Both loose pieces stand on the c-file. Get your rook onto it, between them.",
+        "Play the rook to c4."
+      ],
+      "success": "Same fork, stood on end. Up hits the bishop, down hits the knight.",
+      "oops": [
+        "Both targets share a file. Your rook would like to join them.",
+        "Lovely move for a different puzzle."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Bishops own fish forks. Two prongs on two slanting lines, very fancy, never used correctly."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "A bishop looks down two diagonals. Give it a target on each and someone is leaving in a napkin."
+        }
+      ],
+      "board": {
+        "fen": "1r6/8/5k2/4B3/3P4/8/8/6K1 b - - 0 1",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "e5",
+            "to": "f6",
+            "color": "gold"
+          },
+          {
+            "from": "e5",
+            "to": "b8",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "One diagonal, both directions. Give check and hit the rook too.",
+      "board": {
+        "fen": "8/1k6/8/8/8/8/1KB5/7r w - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "b7",
+          "h1"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Be4+",
+          "uci": "c2e4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c2b3",
+          "san": "Bb3",
+          "text": "No check, no rook. The rook on h1 wanders to g1 and nothing has been eaten."
+        },
+        {
+          "uci": "c2d1",
+          "san": "Bd1",
+          "text": "The rook on h1 slides over and eats the bishop. You served yourself."
+        },
+        {
+          "uci": "c2a4",
+          "san": "Ba4",
+          "text": "The bishop on a4 touches neither of them. The rook is free to leave for g1."
+        }
+      ],
+      "hints": [
+        "King in one corner, rook in the other. One long line. Hm.",
+        "Trace the long diagonal from b7 to h1. Where can your bishop step onto it?",
+        "Put the bishop on e4, with check."
+      ],
+      "success": "Check one way, rook the other. The king must move, and the rook on h1 stays on the plate.",
+      "oops": [
+        "The long diagonal from corner to corner is begging for a bishop.",
+        "Check him first. Kings cannot ignore that, however busy."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s3",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "And the big one. The serving fork. The KING."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Late in the game he walks between two loose pieces. Both get poked. Only one escapes."
+        },
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "He cannot step where he would be attacked. So check that the square between is safe."
+        }
+      ],
+      "board": {
+        "fen": "8/7k/8/2r1r3/3K4/8/8/8 b - - 0 1",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "d4",
+            "to": "c5",
+            "color": "gold"
+          },
+          {
+            "from": "d4",
+            "to": "e5",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Walk your king between the two loose pieces.",
+      "board": {
+        "fen": "7k/6p1/7p/2n5/2b2P2/4K1P1/7P/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "c5",
+          "c4"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kd4",
+          "uci": "e3d4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e3d2",
+          "san": "Kd2",
+          "text": "Your king backed away from dinner. The bishop retires to b5 and the knight stays fed."
+        },
+        {
+          "uci": "e3f3",
+          "san": "Kf3",
+          "text": "That is the wrong way. The bishop on c4 slips to b5 and everyone lives happily."
+        },
+        {
+          "uci": "h2h3",
+          "san": "h3",
+          "text": "A tiny pawn move while two pieces stand unguarded. The bishop leaves for b5."
+        }
+      ],
+      "hints": [
+        "My king stayed home. Very safe. Very hungry.",
+        "Which square touches both the knight on c5 and the bishop on c4, and neither attacks?",
+        "Step the king to d4."
+      ],
+      "success": "The king with a fork in each fist. One of those two is not coming back.",
+      "oops": [
+        "Kings are slow cutlery, but they are cutlery.",
+        "Get closer. He can only poke what he stands next to."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 3,
+      "prompt": "Your king is in check. Get out of it with a fork.",
+      "board": {
+        "fen": "7k/6p1/7p/2r1K3/8/3b2P1/7P/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "c5",
+          "d3"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kd4",
+          "uci": "e5d4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e5f4",
+          "san": "Kf4",
+          "text": "Safe, and polite. The bishop on d3 drifts to c4, the rook guards it, and dinner is cancelled."
+        },
+        {
+          "uci": "e5d6",
+          "san": "Kd6",
+          "text": "You poke the rook, but not the bishop. The rook swings over to f5 and escapes."
+        },
+        {
+          "uci": "e5e6",
+          "san": "Ke6",
+          "text": "The bishop answers with check from c4. Your king is now the one being served."
+        }
+      ],
+      "hints": [
+        "Do not just run. Run somewhere rude.",
+        "Of all your escape squares, one touches both the rook and the bishop.",
+        "Move the king to d4."
+      ],
+      "success": "Out of check and straight into two pieces. The rudest possible way to flee.",
+      "oops": [
+        "Escaping is good. Escaping with a fork in your hand is better.",
+        "Look for the square between the rook on c5 and the bishop on d3."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Tine and Tyne",
+    "title": "Two Heads, One Appetite",
+    "tier": "elite",
+    "look": {
+      "piece": "b",
+      "skin": "ember",
+      "hat": "horns"
+    },
+    "trait": "mends",
+    "windup": 42,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "excited",
+        "text": "We are Tine, and we are Tyne, and we are here to eat you! I mean GREET you. No. Eat."
+      },
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "I eat first. No, I eat first, because I was born... second. Quiet."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "Two heads, one mitre, one spoon between them. Luckily for us, nobody brought a spoon."
+      }
+    ],
+    "taunts": [
+      "Delicious! I mean I. He means me.",
+      "You left that out for us? How... crunchy. No, kind.",
+      "I call the left half! You had left yesterday!",
+      "Our compliments to the chef. Who is also you.",
+      "Mmm, a mistake. My favourite. Our second favourite."
+    ],
+    "ouches": [
+      "Ow! My half! No, that was MY half!",
+      "Who put a fork in the... us?",
+      "You said guard it! I said lard it!",
+      "That was the good prong!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. Rook fork: catch both white pieces on one rank.",
+        "board": {
+          "fen": "3r2k1/5ppp/8/8/B6N/8/5PPP/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "fork",
+          "targets": [
+            "a4",
+            "h4"
+          ]
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rd4",
+            "uci": "d8d4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d8a8",
+            "san": "Ra8",
+            "text": "Only the bishop on a4 feels that. It hops to b5 and the knight never looks up."
+          },
+          {
+            "uci": "d8d1",
+            "san": "Rd1+",
+            "text": "A bold check. The bishop on a4 takes your rook. Bold is over."
+          },
+          {
+            "uci": "d8d5",
+            "san": "Rd5",
+            "text": "The fifth rank is empty on both sides. You are forking air."
+          }
+        ],
+        "hints": [
+          "Upside down now. The drawer does not care which way.",
+          "A bishop on a4 and a knight on h4. What do they share?",
+          "Drop the rook to d4."
+        ],
+        "success": "Fourth rank, both ends. The twins are arguing about which piece they miss more.",
+        "oops": [
+          "Both white pieces stand on the same rank. Use it.",
+          "Your rook needs to see left and right at once."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Black again. Walk your king between the bishop and the knight.",
+        "board": {
+          "fen": "8/6pp/3k4/5B2/5N2/1P6/P7/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "fork",
+          "targets": [
+            "f5",
+            "f4"
+          ]
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ke5",
+            "uci": "d6e5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d6c5",
+            "san": "Kc5",
+            "text": "Your king left the dinner party. The bishop on f5 helps itself to the pawn on h7."
+          },
+          {
+            "uci": "d6e7",
+            "san": "Ke7",
+            "text": "No fork there, and the bishop on f5 takes the pawn on h7."
+          },
+          {
+            "uci": "g7g6",
+            "san": "g6",
+            "text": "You tickle the bishop only. It leaves for c8 and takes the fork idea with it."
+          }
+        ],
+        "hints": [
+          "Your king has legs. Two forks and legs.",
+          "Find the square touching both f5 and f4 that neither of them attacks.",
+          "Step to e5."
+        ],
+        "success": "One king, two prongs. The bishop and the knight cannot both leave.",
+        "oops": [
+          "The king forks by standing next to both.",
+          "It is on the fifth rank, right beside the bishop."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 2,
+        "prompt": "Line of three: fork with check, let him move, then eat.",
+        "board": {
+          "fen": "8/b5kp/8/8/8/6P1/5P1P/3R2K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 3
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rd7+",
+            "uci": "d1d7",
+            "say": "Check on the left, poke on the right."
+          },
+          {
+            "by": "opponent",
+            "san": "Kf6",
+            "uci": "g7f6"
+          },
+          {
+            "by": "player",
+            "san": "Rxa7",
+            "uci": "d7a7",
+            "ask": "The king has left the table. Collect what he could not."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d1a1",
+            "san": "Ra1",
+            "text": "The bishop on a7 is only bothered, not forked. It backs off to b8."
+          },
+          {
+            "uci": "d1e1",
+            "san": "Re1",
+            "text": "The rook now stares at an empty file. The bishop slips away to b8."
+          },
+          {
+            "uci": "d1d8",
+            "san": "Rd8",
+            "text": "Up there the rook touches nobody. The bishop moves to b6 and hums."
+          }
+        ],
+        "hints": [
+          "Seventh shelf of the drawer. That is where mine was.",
+          "The king and bishop both stand on the seventh rank. Land between them with check.",
+          "Start with the rook to d7."
+        ],
+        "success": "Check, shuffle, swallow. Three courses, one rook.",
+        "oops": [
+          "He has to answer a check. Use that to keep the bishop waiting.",
+          "Look along the seventh rank."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-4",
+        "difficulty": 3,
+        "prompt": "You are in check. Capture the knight and fork with the same bite.",
+        "board": {
+          "fen": "r5k1/5ppp/8/7n/8/5n2/5PBP/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "fork",
+          "targets": [
+            "a8",
+            "h5"
+          ]
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bxf3",
+            "uci": "g2f3"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g1h1",
+            "san": "Kh1",
+            "text": "You stepped aside for the knight on f3. Eat it instead, and from there you see two more."
+          },
+          {
+            "uci": "g1f1",
+            "san": "Kf1",
+            "text": "Running leaves the knight alive. The bishop could take it and jab two pieces at once."
+          }
+        ],
+        "hints": [
+          "The thing checking me was also lunch. Missed it.",
+          "Your bishop can take the checker. Then see what both diagonals hit from there.",
+          "Capture on f3 with the bishop."
+        ],
+        "success": "Gulp. Now one diagonal holds the rook on a8 and the other the knight on h5.",
+        "oops": [
+          "Do not move the king before you check what can be eaten.",
+          "The bishop on g2 is closer to that knight than you think."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 3,
+        "prompt": "Lots of ways to make noise. Find the move that truly forks.",
+        "board": {
+          "fen": "3k4/2p3pp/8/R7/8/8/3n1BPP/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "fork",
+          "targets": [
+            "d8",
+            "d2"
+          ]
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rd5+",
+            "uci": "a5d5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f2h4",
+            "san": "Bh4+",
+            "text": "A check with one prong. The king steps to c8 and the knight on d2 is untouched."
+          },
+          {
+            "uci": "a5g5",
+            "san": "Rg5",
+            "text": "The pawn on g7 is a crumb. The knight hops to c4 while you chew it."
+          },
+          {
+            "uci": "a5h5",
+            "san": "Rh5",
+            "text": "You go after the pawn on h7 and let the knight hop off to c4."
+          }
+        ],
+        "hints": [
+          "Loud is not forked. I shouted a lot.",
+          "The king and the knight stand on the same file. Which piece forks along files?",
+          "Send the rook to d5 with check."
+        ],
+        "success": "Up to the king, down to the knight. The twins are now one course short.",
+        "oops": [
+          "A check is not a fork unless something else gets poked.",
+          "Look up and down the d-file."
+        ]
+      }
+    ],
+    "secondPhase": {
+      "title": "Two Heads, No Agreement",
+      "lines": [
+        {
+          "speaker": "boss",
+          "mood": "shocked",
+          "text": "I am attacking! No, I am attacking! You are retreating! I am retreating attackingly!"
+        },
+        {
+          "speaker": "boss",
+          "mood": "determined",
+          "text": "Fine. We each fight alone, together, at the same time, separately."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Look at that. A fork that argues with itself. Keep eating."
+        }
+      ]
+    },
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "We lost. You lost. No, we... oh. We actually agree."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Rook, bishop, king, all armed. You may pick up the drawer now. All of it."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Dinner is served! You are the... napkin. Is it napkin? It's napkin."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "They ate that round. We have more cutlery. Find two loose things and go again."
+      }
+    ]
+  },
+  "recap": [
+    "Rooks fork along a rank or a file, often by stepping between two targets.",
+    "Bishops fork along diagonals. A check on one side wins the piece on the other.",
+    "In endgames the king forks too: step next to two loose pieces on a safe square."
+  ]
+}

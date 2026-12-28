@@ -1,0 +1,636 @@
+{
+  "schema": 1,
+  "id": "lesson-044",
+  "number": 44,
+  "world": "tactical-arena",
+  "title": "Look Over There",
+  "subtitle": "Make them an offer. Then take what they left.",
+  "objectives": [
+    "Force a guard away from its job with a deflection",
+    "Lure a king or a piece onto a bad square with a decoy",
+    "Check what happens if the offer is refused"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "I must teach you something beneath a knight. It is called looking over there."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "That black queen has one guard. You do not fight the guard. You give him somewhere else to be."
+        },
+        {
+          "speaker": "coach",
+          "mood": "sad",
+          "text": "It works. It keeps working. I have tried to be ashamed quietly."
+        }
+      ],
+      "board": {
+        "fen": "4k3/3qp3/6p1/8/8/8/6PP/3Q1RK1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "e8",
+            "to": "d7",
+            "color": "blue"
+          }
+        ],
+        "marks": [
+          {
+            "square": "d7",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap the black piece that guards the queen on d7.",
+      "board": {
+        "fen": "4k3/3qp3/6p1/8/8/8/6PP/3Q1RK1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "defenders-of",
+        "square": "d7"
+      },
+      "answer": [
+        "e8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e7",
+          "text": "Black pawns guard diagonally downward. The pawn on e7 is beside the queen, which is only company."
+        },
+        {
+          "square": "g6",
+          "text": "The pawn on g6 is minding f5 and h5. He has never met the queen."
+        }
+      ],
+      "hints": [
+        "He wore a crown. He was very busy. Remember that.",
+        "Which black piece could take back if something captured on d7?",
+        "It is the king on e8."
+      ],
+      "success": "One guard, and it is the king. Kings have to answer every check. How convenient.",
+      "oops": [
+        "Nice piece. Not guarding anything. Look next door to the queen.",
+        "Ask who would take back if the queen were captured."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Make the king look elsewhere, then take the queen.",
+      "board": {
+        "fen": "4k3/3qp3/6p1/8/8/8/6PP/3Q1RK1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 4
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rf8+",
+          "uci": "f1f8",
+          "say": "Free rook. Look, a free rook. Over there."
+        },
+        {
+          "by": "opponent",
+          "san": "Kxf8",
+          "uci": "e8f8"
+        },
+        {
+          "by": "player",
+          "san": "Qxd7",
+          "uci": "d1d7",
+          "ask": "The king has left his post. Help yourself."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d1d7",
+          "san": "Qxd7+",
+          "text": "The king takes back. Queen for queen, and nobody is any richer. Move the guard first."
+        },
+        {
+          "uci": "f1f7",
+          "san": "Rf7",
+          "text": "No check, so he is not obliged to look. Black's queen takes yours on d1."
+        },
+        {
+          "uci": "d1a4",
+          "san": "Qa4",
+          "text": "The queen on d7 sees all the way to a4. She accepts your queen without a word."
+        }
+      ],
+      "hints": [
+        "Shout at the king first. Take things afterwards.",
+        "A rook can check from f8, right next to him. He will have to deal with it.",
+        "Rook to f8 with check, then capture on d7."
+      ],
+      "success": "That was a deflection: a guard forced away from his job. You paid a rook and collected a queen.",
+      "oops": [
+        "He is still standing next to his queen. He needs a reason to leave.",
+        "Legal, sensible, and nobody looked anywhere."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "You played the rook to f8. Why can't the king refuse and slip to f7?",
+      "board": {
+        "fen": "4kR2/3qp3/6p1/8/8/8/6PP/3Q2K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "The rook on f8 also covers f7",
+          "correct": true,
+          "reply": "Yes. He cannot walk away, so he has to accept the present."
+        },
+        {
+          "text": "Kings may not move when in check",
+          "correct": false,
+          "reply": "They may, and often should. They just cannot move into another attack."
+        },
+        {
+          "text": "The pawn on g6 is in the way",
+          "correct": false,
+          "reply": "The pawn is on g6. The square is f7. Close, in the way that counts for nothing."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "e8f7",
+        "is": false
+      },
+      "hints": [
+        "Always read the small print on an offer. Both directions.",
+        "Look straight down from f8. What square is right underneath?"
+      ],
+      "success": "Always check what happens if they say no. Here, they cannot.",
+      "oops": [
+        "A king may never step onto an attacked square. Find the attacker.",
+        "Look at what the new rook can see."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "swindle",
+          "mood": "smug",
+          "text": "Darling, I do this for a living. Sometimes you do not drag a guard off. You invite the victim in."
+        },
+        {
+          "speaker": "swindle",
+          "mood": "happy",
+          "text": "Put something shiny on a terrible square. He walks over to collect it. Then you collect him. Free advice, today only."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are Black. Lure the king into the corner, then fork him.",
+      "board": {
+        "fen": "6kr/pp3pp1/8/8/6n1/8/PP3PP1/3Q2K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 5
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rh1+",
+          "uci": "h8h1",
+          "say": "Special delivery, to the corner."
+        },
+        {
+          "by": "opponent",
+          "san": "Kxh1",
+          "uci": "g1h1"
+        },
+        {
+          "by": "player",
+          "san": "Nxf2+",
+          "uci": "g4f2",
+          "ask": "He has moved into the corner. Find the knight's fork."
+        },
+        {
+          "by": "opponent",
+          "san": "Kg1",
+          "uci": "h1g1"
+        },
+        {
+          "by": "player",
+          "san": "Nxd1",
+          "uci": "f2d1",
+          "ask": "He stepped out of check. Collect."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g4f2",
+          "san": "Nxf2",
+          "text": "Too soon. The king on g1 simply takes your knight. He has to be in the corner first."
+        },
+        {
+          "uci": "g4f6",
+          "san": "Nf6",
+          "text": "A dignified retreat from a winning position. The white queen thanks you for the breathing room."
+        },
+        {
+          "uci": "h8h2",
+          "san": "Rh2",
+          "text": "No check, so the king stays home. The queen on d1 just takes your knight on g4."
+        }
+      ],
+      "hints": [
+        "The fork was there all along. The king was not.",
+        "From f2 your knight would hit the queen and h1. Who could you put on h1?",
+        "Check with the rook on h1, then capture on f2 with the knight."
+      ],
+      "success": "That was a decoy: the king lured onto the one square where a fork was waiting.",
+      "oops": [
+        "The king is one square from disaster. Help him travel.",
+        "Look where your knight could jump if the king stood somewhere worse."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Invite the king onto the open file. Mate in two.",
+      "board": {
+        "fen": "kr6/pp6/1n6/R7/8/8/3Q1PPP/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rxa7+",
+          "uci": "a5a7",
+          "say": "A gift. He has no choice about accepting it."
+        },
+        {
+          "by": "opponent",
+          "san": "Kxa7",
+          "uci": "a8a7"
+        },
+        {
+          "by": "player",
+          "san": "Qa5#",
+          "uci": "d2a5",
+          "ask": "The king stands exactly where you wanted him. Which square hits the whole file?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d2d7",
+          "san": "Qd7",
+          "text": "She never gets there. The knight on b6 takes her, and the king stays cosy behind his pawn."
+        },
+        {
+          "uci": "d2b4",
+          "san": "Qb4",
+          "text": "A fine view, and no threat he must answer. The knight steps to c8 and the moment has passed."
+        }
+      ],
+      "hints": [
+        "He came to the door himself. I would have sent someone.",
+        "The pawn on a7 is all that stands between your rook and the king. Make him take back.",
+        "Rook takes a7, check. When he captures, the queen slides to a5."
+      ],
+      "success": "A decoy. He did not want to stand on a7. You made it the only polite thing to do.",
+      "oops": [
+        "Nice move. He is still at home. Decoys start with something he has to take.",
+        "Look at the pawn on a7. It is the whole door."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "Black to move. The white queen is guarding g2. Send her away: mate in two.",
+      "board": {
+        "fen": "3r2k1/1b3p1p/8/6q1/8/8/2Q3PP/7K b - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rd1+",
+          "uci": "d8d1",
+          "say": "Look over there. Oh, she is looking."
+        },
+        {
+          "by": "opponent",
+          "san": "Qxd1",
+          "uci": "c2d1"
+        },
+        {
+          "by": "player",
+          "san": "Qxg2#",
+          "uci": "g5g2",
+          "ask": "She has stopped watching g2. You know what to do."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g5g2",
+          "san": "Qxg2+",
+          "text": "The white queen on c2 is still on duty. She takes back and your attack goes home in pieces."
+        },
+        {
+          "uci": "b7g2",
+          "san": "Bxg2+",
+          "text": "The king just steps to g1. No mate, and the queen on c2 is still watching that rank."
+        },
+        {
+          "uci": "g5c1",
+          "san": "Qc1+",
+          "text": "You offered your queen instead. She accepts from c2, and that was your mating piece."
+        }
+      ],
+      "hints": [
+        "Her eyes were on g2. I should have moved her eyes.",
+        "Which black piece can give a check that only the white queen can answer?",
+        "Play the rook to d1 with check, then capture on g2."
+      ],
+      "success": "Deflection again. She had one job, and you handed her a second one.",
+      "oops": [
+        "The queen on c2 is looking along the rank at g2. Move her gaze.",
+        "Your queen and bishop both aim at g2. One thing stands in the way."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Gullible Rook",
+    "title": "Falls for It Every Time",
+    "tier": "mini",
+    "look": {
+      "piece": "r",
+      "skin": "wax",
+      "hat": "jester-cap"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Welcome. I have been tricked here since before the clock stopped. Thank you in advance."
+      },
+      {
+        "speaker": "coach",
+        "mood": "sad",
+        "text": "He believes everything. I feel terrible. Let us begin."
+      }
+    ],
+    "taunts": [
+      "You did not trick me. I was so looking forward to it.",
+      "Was that the trick? Tell me that was not the trick.",
+      "I waved at the wrong thing and it was still fine.",
+      "Please try harder to fool me. I have cleared my evening."
+    ],
+    "ouches": [
+      "Oh! Got me. Thank you so much for pointing it out.",
+      "Something over there? Where? Oh. Over here. Lovely.",
+      "Fooled again. A personal best.",
+      "I took it. I always take it. Why do I always take it?"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. Drag the white king off guard duty and win the queen.",
+        "board": {
+          "fen": "3q2k1/ppp2ppp/8/2b5/8/2P3P1/PP2PP1P/3QK3 b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 7
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bxf2+",
+            "uci": "c5f2",
+            "say": "A bishop, gift wrapped."
+          },
+          {
+            "by": "opponent",
+            "san": "Kxf2",
+            "uci": "e1f2"
+          },
+          {
+            "by": "player",
+            "san": "Qxd1",
+            "uci": "d8d1",
+            "ask": "The guard has wandered. Take what he left."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d8d1",
+            "san": "Qxd1+",
+            "text": "The king takes back. A queen for a queen. He was standing right there."
+          },
+          {
+            "uci": "d8d2",
+            "san": "Qd2+",
+            "text": "The white queen takes you, and so could the king. That is a donation with a receipt."
+          },
+          {
+            "uci": "c5d6",
+            "san": "Bd6",
+            "text": "You tidied your bishop. The white queen remains guarded and unbothered."
+          }
+        ],
+        "hints": [
+          "One king, one queen, one guard. Count the guard again.",
+          "Your bishop can give a check right beside the white king.",
+          "Capture on f2 with the bishop, then take the queen on d1."
+        ],
+        "success": "Deflection. The king went after a bishop and left his queen alone in a dark corridor.",
+        "oops": [
+          "The king on e1 is all that protects that queen. Get him moving.",
+          "Your queen already sees hers. Only the king objects."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Lure the king to where the knight can fork him. Win material.",
+        "board": {
+          "fen": "1k2q3/1pp5/8/3N4/8/8/5PPP/R5K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 5
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ra8+",
+            "uci": "a1a8",
+            "say": "Please collect your parcel from a8."
+          },
+          {
+            "by": "opponent",
+            "san": "Kxa8",
+            "uci": "b8a8"
+          },
+          {
+            "by": "player",
+            "san": "Nxc7+",
+            "uci": "d5c7",
+            "ask": "He is in the corner. Where does your knight hit two things?"
+          },
+          {
+            "by": "opponent",
+            "san": "Kb8",
+            "uci": "a8b8"
+          },
+          {
+            "by": "player",
+            "san": "Nxe8",
+            "uci": "c7e8",
+            "ask": "Collect the other prize."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d5c7",
+            "san": "Nxc7",
+            "text": "The king takes your knight. From b8 he can reach c7. From the corner he cannot."
+          },
+          {
+            "uci": "d5b6",
+            "san": "Nb6",
+            "text": "The pawn on c7 takes the knight. A short visit."
+          },
+          {
+            "uci": "a1e1",
+            "san": "Re1",
+            "text": "The queen on e8 takes it, and it is mate. You were the gullible one."
+          }
+        ],
+        "hints": [
+          "Corners are small. Kings forget that.",
+          "A knight on c7 would hit e8 and a8. Only one of those has a tenant.",
+          "Check with the rook on a8, then capture on c7."
+        ],
+        "success": "A decoy. He came all the way to the corner for one rook. The queen paid the fare.",
+        "oops": [
+          "Picture the king one square further left.",
+          "The rook is allowed to be the bait."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Leave the bishop out for the king, then close the door. Mate in two.",
+        "board": {
+          "fen": "6k1/3N1pBp/Q5p1/8/8/8/PP4Pq/1K6 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qc8+",
+            "uci": "a6c8",
+            "say": "The bishop is right there, Your Majesty. Do help yourself."
+          },
+          {
+            "by": "opponent",
+            "san": "Kxg7",
+            "uci": "g8g7"
+          },
+          {
+            "by": "player",
+            "san": "Qf8#",
+            "uci": "c8f8",
+            "ask": "He took the bait. The knight on d7 is guarding one very useful square."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "a6a8",
+            "san": "Qa8+",
+            "text": "That wins too, but slowly: the black queen drops back to b8 and blocks first. You were asked for two moves."
+          },
+          {
+            "uci": "d7f6",
+            "san": "Nf6+",
+            "text": "The king simply takes the bishop, and your knight has left the square it was guarding for you."
+          }
+        ],
+        "hints": [
+          "Somebody left a bishop on the doorstep. I ate it. Here I am.",
+          "Check him from the back row. Only one square is left to him. What is standing on it?",
+          "Queen to c8. He must take on g7, and then she lands on f8."
+        ],
+        "success": "A decoy with a crown on it. He had to take the bishop, and g7 was the trap.",
+        "oops": [
+          "He takes anything that is free. Put him where you want him first.",
+          "Start with a check. A king with time to think is a king who might not fall for it."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Splendid. Three tricks, and I believed all of them. Come back and do it again."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "You offered, they accepted, you checked the small print. I am only slightly ashamed."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "You did not fool me. Nobody has ever been so rude."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Find the guard. Then find him somewhere else to be. Again."
+      }
+    ]
+  },
+  "recap": [
+    "Deflection: force a guard to leave the thing it is protecting.",
+    "Decoy: lure a king or piece onto the square where your blow lands.",
+    "An offer works best with check. Always ask what happens if it is refused."
+  ]
+}

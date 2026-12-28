@@ -1,0 +1,634 @@
+{
+  "schema": 1,
+  "id": "lesson-048",
+  "number": 48,
+  "world": "tactical-arena",
+  "title": "Smothered by Friends",
+  "subtitle": "Everyone adores him. Nobody can move.",
+  "objectives": [
+    "Spot a king boxed in by his own pieces",
+    "Mate him with a knight that nothing can capture",
+    "Sacrifice a queen to fill the last escape square"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Meet the most loved king in the arena. His friends stand so close he can see their pores."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "A king with no empty square cannot run. All you need is one check that nobody can block."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "The knight jumps. There is no blocking a jump. Friends make no difference to him at all."
+        }
+      ],
+      "board": {
+        "fen": "4k3/8/8/8/8/8/PPPPPPPP/1N2K3 w - - 0 1",
+        "arrows": [
+          {
+            "from": "b1",
+            "to": "a3",
+            "color": "gold"
+          },
+          {
+            "from": "b1",
+            "to": "c3",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The white king is being hugged. Tap all five friends pressed against him.",
+      "board": {
+        "fen": "4k3/8/8/8/8/8/5PPP/5RKB w - - 0 1"
+      },
+      "rule": {
+        "kind": "attacked-by",
+        "square": "g1"
+      },
+      "answer": [
+        "f1",
+        "h1",
+        "f2",
+        "g2",
+        "h2"
+      ],
+      "wrongSquares": [
+        {
+          "square": "g1",
+          "text": "That is the man being hugged. He cannot hug himself. I have tried."
+        },
+        {
+          "square": "e8",
+          "text": "That king is far away with plenty of room. Nobody likes him. Lucky him."
+        }
+      ],
+      "hints": [
+        "So much love in this corner. I could not find the door.",
+        "Look at every square touching the white king on g1.",
+        "Tap the rook, the bishop and all three pawns around him."
+      ],
+      "success": "Five friends, no empty square. He is adored, and he is completely stuck.",
+      "oops": [
+        "A friend has to be touching him. Waving from across the board does not count.",
+        "Count the squares around g1. Every one of them is taken."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "His own rook and pawns have him wedged in. Mate in one.",
+      "board": {
+        "fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nf7#",
+          "uci": "g5f7"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g5h7",
+          "san": "Nxh7",
+          "text": "The king takes your knight. You freed up a little room and paid for it yourself."
+        },
+        {
+          "uci": "g5e6",
+          "san": "Ne6",
+          "text": "No check. Black can push g6, and suddenly His Majesty has somewhere to put his elbows."
+        }
+      ],
+      "hints": [
+        "Everybody loved him. That was the problem. Should have said.",
+        "He cannot move. Which knight jump would check him on h8?",
+        "Send the knight to f7."
+      ],
+      "success": "Smothered mate. The rook cannot reach f7, the pawns cannot, and the king has nowhere to go.",
+      "oops": [
+        "He has no room at all. You only need to say check.",
+        "The knight on g5 is one jump from making this very awkward."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 1,
+      "prompt": "You are Black. The white king is tucked into the far corner. Mate in one.",
+      "board": {
+        "fen": "6k1/8/8/8/1n6/8/PP6/KR6 b - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nc2#",
+          "uci": "b4c2"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b4a2",
+          "san": "Nxa2",
+          "text": "It is check, but the king simply takes the knight. A pawn down on friends, he finally has room."
+        },
+        {
+          "uci": "b4d3",
+          "san": "Nd3",
+          "text": "No check. The rook gets to leave b1, and the hug is over."
+        }
+      ],
+      "hints": [
+        "Other corner, same cuddle. I was facing the wrong way.",
+        "Which square lets your knight attack a1 without being taken?",
+        "Jump from b4 to c2."
+      ],
+      "success": "Rook on b1, pawns on a2 and b2. Three dear friends, zero exits.",
+      "oops": [
+        "He is stuck fast. Find the knight jump that says check.",
+        "The rook on b1 cannot reach your square if you pick the right one."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "The knight has landed on f7 with check. Is this smothered mate?",
+      "board": {
+        "fen": "6rk/5Npp/4b3/8/8/8/8/6K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "No, the check can be met by taking the knight",
+          "correct": true,
+          "reply": "The bishop on e6 takes on f7. Some friends hug. This one bites."
+        },
+        {
+          "text": "Yes, he has no square to run to",
+          "correct": false,
+          "reply": "No square, true. But the bishop on e6 can capture the knight, so he need not run."
+        },
+        {
+          "text": "No, the rook can block the check",
+          "correct": false,
+          "reply": "Nothing blocks a knight. It jumps over whatever you put in the way."
+        }
+      ],
+      "claim": {
+        "kind": "status",
+        "is": "check"
+      },
+      "hints": [
+        "He was boxed in. I cheered. I had not seen the bishop.",
+        "A knight check can never be blocked. Can the knight be taken?",
+        "Follow the bishop on e6 up to f7."
+      ],
+      "success": "Right. Before you celebrate, check that nothing can capture your knight.",
+      "oops": [
+        "Check all three ways out: run, block, capture.",
+        "Somebody in Black's crowd can reach f7."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Two knight checks, one of them a disaster. Mate in one.",
+      "board": {
+        "fen": "kr6/ppp5/8/3N4/8/8/5PPP/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nxc7#",
+          "uci": "d5c7"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d5b6",
+          "san": "Nb6+",
+          "text": "The pawn on a7 takes your knight. So does the one on c7. It was very popular, briefly."
+        },
+        {
+          "uci": "d5e7",
+          "san": "Ne7",
+          "text": "Not even check. The rook comes to e8 and now your knight is the one with a problem."
+        }
+      ],
+      "hints": [
+        "Picked the wrong jump. Was eaten by two pawns at once.",
+        "Both b6 and c7 check him. Which one can nobody capture?",
+        "Take the pawn on c7 with your knight."
+      ],
+      "success": "The king has the rook beside him and pawns in front. c7 was the one square nobody guarded.",
+      "oops": [
+        "Before you jump, ask who can eat you when you land.",
+        "The king on a8 has no room. Pick the check that survives."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "hobble",
+          "mood": "happy",
+          "text": "I have jumped moats, walls and one bishop. Sometimes, dear, the room needs filling first."
+        },
+        {
+          "speaker": "hobble",
+          "mood": "determined",
+          "text": "Give your queen right beside the king. If only a rook can take her, the rook becomes one more friend."
+        },
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "Give away the QUEEN? Dame Hobble, I have only just learned to hold her."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Make a friend move in closer. Mate in two, starting with a gift.",
+      "board": {
+        "fen": "5r1k/6pp/7N/8/2Q5/8/8/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qg8+",
+          "uci": "c4g8",
+          "say": "You gave her away. I need to sit down."
+        },
+        {
+          "by": "opponent",
+          "san": "Rxg8",
+          "uci": "f8g8"
+        },
+        {
+          "by": "player",
+          "san": "Nf7#",
+          "uci": "h6f7",
+          "ask": "The rook has squeezed in beside him. Finish it."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "h6f7",
+          "san": "Nf7+",
+          "text": "He steps to g8 while there is still room. Fill that square first."
+        },
+        {
+          "uci": "c4f7",
+          "san": "Qf7",
+          "text": "The rook takes her and your knight takes back. No mate, and you paid a queen for a rook."
+        },
+        {
+          "uci": "c4c3",
+          "san": "Qc3",
+          "text": "No check. The rook can shuffle to e8 and the whole party breathes out."
+        }
+      ],
+      "hints": [
+        "Gave the queen. Felt ill. Won anyway.",
+        "The king cannot take on g8, because your knight guards it. Who can?",
+        "Put the queen on g8, then jump the knight to f7."
+      ],
+      "success": "Queen to g8, rook forced to take, knight to f7. The classic. He was hugged to death of options.",
+      "oops": [
+        "Look at g8. Your knight on h6 is holding that door.",
+        "Quiet moves give him air. Start with a check."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 3,
+      "prompt": "Check twice at once, then fill the room. Mate in three.",
+      "board": {
+        "fen": "5rk1/5Npp/8/8/2Q5/8/8/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 3
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nh6+",
+          "uci": "f7h6",
+          "say": "Two checks in one move. Greedy. I approve."
+        },
+        {
+          "by": "opponent",
+          "san": "Kh8",
+          "uci": "g8h8"
+        },
+        {
+          "by": "player",
+          "san": "Qg8+",
+          "uci": "c4g8",
+          "ask": "He is in the corner again. You know what to give him."
+        },
+        {
+          "by": "opponent",
+          "san": "Rxg8",
+          "uci": "f8g8"
+        },
+        {
+          "by": "player",
+          "san": "Nf7#",
+          "uci": "h6f7",
+          "ask": "Now he is thoroughly loved. One jump."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f7d6",
+          "san": "Nd6+",
+          "text": "A discovered check only. He slides into h8 and you have no mate in three."
+        },
+        {
+          "uci": "f7g5",
+          "san": "Ng5+",
+          "text": "The queen checks from behind, but the knight does not. He strolls to h8 and escapes the plan."
+        },
+        {
+          "uci": "f7e5",
+          "san": "Ne5+",
+          "text": "Check from the queen only. He goes to h8 and the moment is gone."
+        }
+      ],
+      "hints": [
+        "Both at once. He could not swat two. Nobody can.",
+        "Move the knight so it checks too, while the queen's line opens.",
+        "Jump to h6, then give the queen on g8, then knight to f7."
+      ],
+      "success": "Double check, so he must move. Queen sacrifice, so he cannot move again. Lovely.",
+      "oops": [
+        "The queen is already aimed at g8. The knight is standing in her way.",
+        "One check is polite. You want two."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Well-Loved King",
+    "title": "Please, a Little Room",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "moonlit",
+      "hat": "laurel"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Welcome. I would get up, but I am being adored. Could you all shift? Just a little. Please."
+      },
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "I am the most popular king in this arena. There is a rook on my foot to prove it."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "Do not worry, Majesty. I brought a knight. He will not be taking up any of your room."
+      }
+    ],
+    "taunts": [
+      "Still crowded. You have changed nothing.",
+      "My fans remain. All of them. On my cloak.",
+      "Was that meant to squeeze in too?",
+      "I could almost stretch my legs. Almost.",
+      "Somebody is breathing on my laurel."
+    ],
+    "ouches": [
+      "Not that close! Nobody come that close!",
+      "A horse? In here? There is no room for a horse!",
+      "Friends, move! Why will you not move?",
+      "My laurel! Someone is sitting on it!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You have Black. Mate in one, and mind which check you pick.",
+        "board": {
+          "fen": "6k1/8/8/8/4n3/8/6PP/6RK b - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nf2#",
+            "uci": "e4f2"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e4g3",
+            "san": "Ng3+",
+            "text": "The pawn on h2 takes your knight. He gets your knight and, better yet, some elbow room on h2."
+          },
+          {
+            "uci": "e4g5",
+            "san": "Ng5",
+            "text": "No check. The rook gets to move, and suddenly the king has a whole spare square."
+          }
+        ],
+        "hints": [
+          "His friends are by his side. All of them. Tired.",
+          "Two jumps give check. Can a pawn capture you on either square?",
+          "Jump from e4 to f2."
+        ],
+        "success": "Rook on g1, pawns on g2 and h2. He asked for a little room. You declined.",
+        "oops": [
+          "The pawns guard some squares, not all of them.",
+          "He cannot shift an inch. Choose the safe check."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 3,
+        "prompt": "You have Black. Make his rook join the hug. Mate in two.",
+        "board": {
+          "fen": "6k1/8/8/5q2/8/n7/PP6/K2R4 b - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qb1+",
+            "uci": "f5b1",
+            "say": "Delivered to his door. He cannot refuse a gift."
+          },
+          {
+            "by": "opponent",
+            "san": "Rxb1",
+            "uci": "d1b1"
+          },
+          {
+            "by": "player",
+            "san": "Nc2#",
+            "uci": "a3c2",
+            "ask": "The rook has moved in. Now jump."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "a3c2",
+            "san": "Nc2+",
+            "text": "He slips to b1 while the square is still empty. Fill it first."
+          },
+          {
+            "uci": "f5f1",
+            "san": "Qf1",
+            "text": "The rook takes her and you get nothing back. Generous, but to the wrong square."
+          },
+          {
+            "uci": "f5c2",
+            "san": "Qc2",
+            "text": "No check, so White gets a turn, and his rook swings to g1 with check."
+          }
+        ],
+        "hints": [
+          "Same gift, upside down. Still felt ill.",
+          "Which square next to the white king does your knight guard?",
+          "Queen to b1, then knight to c2."
+        ],
+        "success": "The rook had to take, and in taking it sealed the last exit.",
+        "oops": [
+          "Your knight on a3 is guarding b1. Use that.",
+          "The queen on f5 has a clear diagonal to somewhere cosy."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "His whole court is around him. Mate in one, and count who can really capture.",
+        "board": {
+          "fen": "3qkb2/3npp2/8/8/4N3/8/4QPPP/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nd6#",
+            "uci": "e4d6"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e4f6",
+            "san": "Nf6+",
+            "text": "The knight on d7 takes yours. One friend of his was not as stuck as you hoped."
+          },
+          {
+            "uci": "e4c5",
+            "san": "Nc5",
+            "text": "No check, and the knight on d7 takes yours. Room for everyone but you."
+          },
+          {
+            "uci": "e4g5",
+            "san": "Ng5",
+            "text": "No check. He gets a turn, and a king with a turn finds somewhere to breathe."
+          }
+        ],
+        "hints": [
+          "The pawn wanted to help. Could not leave the queue.",
+          "The pawn on e7 seems to guard d6. Look what stands behind it on the e-file.",
+          "Jump to d6. The e7 pawn is pinned."
+        ],
+        "success": "The e7 pawn cannot take, or your queen would hit the king. Pinned friends only hug.",
+        "oops": [
+          "Six of them packed into one little patch of court. One of them cannot move at all.",
+          "Look down the e-file from your queen before you believe a guard."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "They loved me so very much. I could not get one foot free."
+      },
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Oh. Is that space? Real space, all around me? How lovely."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Knights jump, crowds do not. Keep that. And give the poor man a yard."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Beaten by a man who cannot lift his arms. My friends send their love."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He has no room and no plan. Find the jump and we go again."
+      }
+    ]
+  },
+  "recap": [
+    "A king boxed in by his own pieces can be mated by a knight, because knights jump.",
+    "A knight check cannot be blocked, so make sure the knight cannot be captured.",
+    "The classic: queen beside the corner king, rook must take, knight mates.",
+    "A pinned piece cannot capture your knight."
+  ]
+}

@@ -1,0 +1,569 @@
+{
+  "schema": 1,
+  "id": "lesson-038",
+  "number": 38,
+  "world": "tactical-arena",
+  "title": "The Curtain Opens",
+  "subtitle": "Move one piece, unleash the one behind it",
+  "objectives": [
+    "Spot your own pieces standing in each other's way",
+    "Uncover an attack on a queen or a rook",
+    "Give the moving piece a threat of its own"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Welcome backstage. Touch nothing. Last week I touched a rope and a bishop fell out."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "See your rook? It wants that queen. Your own knight is standing in front of it like a curtain."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Move the knight and the rook sees everything. That is a discovered attack."
+        }
+      ],
+      "board": {
+        "fen": "3q2k1/8/8/8/8/3N4/8/3R2K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "d1",
+            "to": "d3",
+            "color": "blue"
+          },
+          {
+            "from": "d3",
+            "to": "d8",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "d8",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Your rook on d1 wants to see the queen on d8. Tap the knight that is in the way.",
+      "board": {
+        "fen": "3q2k1/8/8/8/8/3N4/8/3R2K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "pieces",
+        "color": "w",
+        "piece": "n"
+      },
+      "answer": [
+        "d3"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d1",
+          "text": "That is the rook. He is not in his own way. Rooks are rarely that talented."
+        },
+        {
+          "square": "d8",
+          "text": "She is the audience. We want the thing blocking the view of her."
+        }
+      ],
+      "hints": [
+        "Stood right in front of my own rook all afternoon. Nobody said a word.",
+        "Trace the d-file upward from your rook.",
+        "It is the knight on d3."
+      ],
+      "success": "The knight. Every time it moves, something behind it gets to look.",
+      "oops": [
+        "Follow the d-file from d1. The first thing you bump into.",
+        "That is not the curtain. That is just furniture."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Open the curtain on the queen, and let the knight grab something on the way out.",
+      "board": {
+        "fen": "1k6/8/5q2/8/3N4/1b6/1B6/1K6 w - - 0 1"
+      },
+      "goal": {
+        "kind": "discovered-attack",
+        "attacker": "b2",
+        "target": "f6"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nxb3",
+          "uci": "d4b3"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d4b5",
+          "san": "Nb5",
+          "text": "The curtain opens, the queen strolls off with a check, and your knight has collected nothing."
+        },
+        {
+          "uci": "d4e6",
+          "san": "Ne6",
+          "text": "A fine reveal with an empty-handed knight. The queen leaves with check and keeps her bishop friend."
+        },
+        {
+          "uci": "d4f5",
+          "san": "Nf5",
+          "text": "You walked the knight straight up to her. She takes it on f5, with check."
+        }
+      ],
+      "hints": [
+        "My knight left the stage with empty pockets. Regrets.",
+        "The bishop on b2 is waiting behind your knight. What can the knight take?",
+        "Take the bishop on b3 with the knight."
+      ],
+      "success": "Bishop pocketed, queen suddenly on show. One move, two jobs.",
+      "oops": [
+        "The knight is the curtain. Pull it, and make it useful.",
+        "The bishop on b2 is still staring at the back of a horse."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "The piece that steps aside gets a free turn. The one behind does the scaring."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "So give it a job. A knight that just wanders offstage is only exercise."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Uncover your bishop on the rook, and make the knight threaten something else.",
+      "board": {
+        "fen": "8/5n2/r7/8/2N5/3B4/k1K5/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "discovered-attack",
+        "attacker": "d3",
+        "target": "a6"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ne5",
+          "uci": "c4e5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c4b6",
+          "san": "Nb6",
+          "text": "The rook takes your knight on b6. You opened the curtain and pushed the horse through it."
+        },
+        {
+          "uci": "c4e3",
+          "san": "Ne3",
+          "text": "The knight threatens nothing from e3, so the rook gets a free move and leaves with a check."
+        },
+        {
+          "uci": "c4a5",
+          "san": "Na5",
+          "text": "The rook eats the knight on a5. It did not even have to stand up."
+        }
+      ],
+      "hints": [
+        "The rook ran. I should have given it a second problem.",
+        "The black knight on f7 is unguarded. Which square lets your knight attack it?",
+        "Play the knight to e5."
+      ],
+      "success": "Rook and knight both under threat, and Black can only fix one. Even taking on e5 costs the rook.",
+      "oops": [
+        "A curtain call with one threat. The audience wants two.",
+        "Look at both loose black pieces, a6 and f7."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "Backstage exam. Why should the piece that moves away threaten something too?",
+      "options": [
+        {
+          "text": "So your opponent has two problems and one move",
+          "correct": true,
+          "reply": "Exactly. One move cannot usually put out two fires."
+        },
+        {
+          "text": "Because a piece may only step aside if it attacks",
+          "correct": false,
+          "reply": "No rule says that. You may wander off politely. It just wastes the trick."
+        },
+        {
+          "text": "So the piece behind is allowed to capture",
+          "correct": false,
+          "reply": "The piece behind needs a clear line, not a permission slip."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "A discovered attack with a second threat gives the opponent two threats to answer with one move."
+      },
+      "hints": [
+        "Two fires, one bucket. Worked on me.",
+        "How many moves does your opponent get before you move again?",
+        "They get one move. Give them two threats."
+      ],
+      "success": "Two threats, one reply. That is where the winnings come from.",
+      "oops": [
+        "Think about what Black can manage in a single move.",
+        "Sir Pawnsalot's curtain exam has a resit. This is it."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "You have Black. Open a curtain so that two white pieces are in trouble.",
+      "board": {
+        "fen": "8/1b4pk/7p/3n4/8/8/4QPRP/7K b - - 0 1",
+        "orientation": "b"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nf4",
+          "uci": "d5f4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d5f6",
+          "san": "Nf6",
+          "text": "The bishop sees the rook now, but the knight threatens nothing. White just blocks or moves."
+        },
+        {
+          "uci": "d5e3",
+          "san": "Ne3",
+          "text": "The pawn on f2 takes your knight. You swap some pieces and end up a point down."
+        },
+        {
+          "uci": "d5b4",
+          "san": "Nb4",
+          "text": "White plugs the diagonal with the f-pawn. Your reveal lasted about one second."
+        }
+      ],
+      "hints": [
+        "Pulled the wrong rope. The queen saw none of it.",
+        "Your bishop on b7 is hiding behind the knight. Where can the knight hit the queen?",
+        "Jump the knight to f4."
+      ],
+      "success": "The knight hits the queen, and knight and bishop both bite the rook. White has one pair of hands.",
+      "oops": [
+        "A knight step that upsets nobody. Find one that upsets two.",
+        "The long diagonal from b7 ends at a rook. Use it."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "A new curtain: your rook is behind your bishop. Win material.",
+      "board": {
+        "fen": "6rk/2q3pp/8/8/2B5/6PP/2R4K/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bb3",
+          "uci": "c4b3",
+          "say": "Curtain up on the queen. And the bishop is eyeing that rook."
+        },
+        {
+          "by": "opponent",
+          "san": "Qb8",
+          "uci": "c7b8"
+        },
+        {
+          "by": "player",
+          "san": "Bxg8",
+          "uci": "b3g8",
+          "ask": "The queen has left the stage. What did your bishop have its eye on?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c4g8",
+          "san": "Bxg8",
+          "text": "The queen takes your rook on c2 with check first. Grabbing early costs you points."
+        },
+        {
+          "uci": "c4d5",
+          "san": "Bd5",
+          "text": "The queen takes your rook on c2 with check. Your bishop, aimed at g8, has to wait. Badly."
+        },
+        {
+          "uci": "c4d3",
+          "san": "Bd3",
+          "text": "The queen steps to b8 and your bishop has nothing worth taking. A curtain with one trick."
+        }
+      ],
+      "hints": [
+        "Opened it, forgot to aim the bishop. Very quiet night.",
+        "Move the bishop off the c-file, but keep it looking at the rook on g8.",
+        "Step the bishop back to b3."
+      ],
+      "success": "Rook for bishop. You made her run, then collected what she left behind.",
+      "oops": [
+        "The queen on c7 is one bishop away from being looked at.",
+        "Keep one eye on g8 while you clear the c-file."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Stagehand",
+    "title": "Forgot to Close the Curtain",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "ink",
+      "hat": "hood"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "excited",
+        "text": "Places, everyone! Curtain in five, four... oh. I already pulled it."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "Every night he opens it early. Every night, gasps. He thinks they are for him."
+      }
+    ],
+    "taunts": [
+      "Curtain! Too soon! Perfect!",
+      "Hear that gasp? I did that.",
+      "You were still in your slippers when I pulled the rope.",
+      "I rehearsed that reveal. Once. Wrongly.",
+      "Nobody was ready. Nobody ever is."
+    ],
+    "ouches": [
+      "That was MY curtain!",
+      "You opened it on cue? How dare you.",
+      "Not the rope! I love the rope.",
+      "The gasp was for you. I heard it."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You have Black. Open the curtain between your rook and the white queen.",
+        "board": {
+          "fen": "4rk2/5ppp/8/4n3/2B5/8/4QPPP/6K1 b - - 0 1",
+          "orientation": "b"
+        },
+        "goal": {
+          "kind": "discovered-attack",
+          "attacker": "e8",
+          "target": "e2"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nxc4",
+            "uci": "e5c4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e5g6",
+            "san": "Ng6",
+            "text": "The rook now sees the queen, and she just steps aside. Your knight brought nothing home."
+          },
+          {
+            "uci": "e5g4",
+            "san": "Ng4",
+            "text": "The queen takes your knight on g4. She had that diagonal all along."
+          },
+          {
+            "uci": "e5f3",
+            "san": "Nf3+",
+            "text": "A noisy exit, and the queen takes the knight on f3."
+          }
+        ],
+        "hints": [
+          "He pulled it. I just stood there holding a sandwich.",
+          "The rook on e8 waits behind your knight. What can the knight take on the way?",
+          "Capture the bishop on c4."
+        ],
+        "success": "The curtain opens on cue, and the knight leaves with something in its pocket.",
+        "oops": [
+          "The e-file is one knight away from a scene.",
+          "Move the knight, and make the move pay."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The curtain flew open on you. Tap both White pieces Black can now win.",
+        "board": {
+          "fen": "6k1/5pp1/8/q6B/5n2/3R4/5PP1/6K1 w - - 0 1",
+          "arrows": [
+            {
+              "from": "d5",
+              "to": "f4",
+              "color": "blue"
+            }
+          ]
+        },
+        "rule": {
+          "kind": "hanging-pieces",
+          "color": "w"
+        },
+        "answer": [
+          "d3",
+          "h5"
+        ],
+        "wrongSquares": [
+          {
+            "square": "f2",
+            "text": "The king guards the pawn on f2. It is nervous, not lost."
+          },
+          {
+            "square": "g2",
+            "text": "The king has g2 covered. Look further out."
+          }
+        ],
+        "hints": [
+          "The horse left and I never checked who was behind it.",
+          "Look along the row from the queen, then at what the knight attacks.",
+          "The bishop on h5 and the rook on d3."
+        ],
+        "success": "One for the queen, one for the knight. Now you know what it feels like from the seats.",
+        "oops": [
+          "Follow row five from a5 all the way across.",
+          "The knight on f4 has its own target."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Your rook is waiting behind your bishop. Give Black two problems and collect.",
+        "board": {
+          "fen": "6k1/5ppp/7q/8/5r1B/8/5PP1/6KR w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bg3",
+            "uci": "h4g3",
+            "say": "Queen exposed, rook attacked. He hates a well timed cue."
+          },
+          {
+            "by": "opponent",
+            "san": "Qg5",
+            "uci": "h6g5"
+          },
+          {
+            "by": "player",
+            "san": "Bxf4",
+            "uci": "g3f4",
+            "ask": "She fled. Take what your bishop was pointing at."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "h4g5",
+            "san": "Bg5",
+            "text": "The queen takes the bishop on g5. Lovely reveal, terrible place to stand."
+          },
+          {
+            "uci": "h4f6",
+            "san": "Bf6",
+            "text": "The queen takes the bishop on f6. The rook behind it cannot save it."
+          },
+          {
+            "uci": "f2f3",
+            "san": "f3",
+            "text": "The rook on f4 takes your bishop. You were fiddling with a rope nobody needed."
+          }
+        ],
+        "hints": [
+          "Aimed at both. Eventually. Too late for me.",
+          "Which bishop square clears the h-file and still attacks the rook on f4?",
+          "Step the bishop to g3."
+        ],
+        "success": "She could not save herself and her rook. You pulled that rope at exactly the right moment.",
+        "oops": [
+          "The h-file is closed by one bishop. Open it with purpose.",
+          "Two targets are on stage: h6 and f4."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "You waited for the right moment. I have never once met it."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "One move, two threats. Very professional. Almost as professional as me."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "Gasps! Real gasps! Same time tomorrow?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Check what stands behind what. Then we pull the rope ourselves."
+      }
+    ]
+  },
+  "recap": [
+    "A discovered attack: move one piece and open a line for the one behind it.",
+    "The moving piece gets a free turn. Make it capture or threaten something.",
+    "Look for your own pieces in each other's way. That is a loaded spring."
+  ]
+}

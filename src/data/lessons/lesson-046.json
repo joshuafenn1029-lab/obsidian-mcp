@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "id": "lesson-046",
+  "number": 46,
+  "world": "tactical-arena",
+  "title": "Wait, One Thing First",
+  "subtitle": "Before you take back, look for something louder",
+  "objectives": [
+    "Stop and look for a stronger move before taking back",
+    "Slip in a check, then make the capture you postponed",
+    "Spot when your opponent can interrupt you"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "shocked", "text": "His bishop just ate your knight and is sitting on f3. Your g2 pawn is already leaning in to eat him back." },
+        { "speaker": "coach", "mood": "determined", "text": "Hold on. One thing first. I have never let anyone finish anything, and today it is a virtue." },
+        { "speaker": "coach", "mood": "thinking", "text": "That bishop is not running anywhere this second. So ask: is there something louder to do before taking it?" }
+      ],
+      "board": {
+        "fen": "3r2k1/5pp1/7p/8/8/5b2/5PPP/3R2K1 w - - 0 1",
+        "marks": [{ "square": "f3", "color": "red" }],
+        "arrows": [{ "from": "g2", "to": "f3", "color": "blue" }]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap both black pieces you could capture right now.",
+      "board": { "fen": "3r2k1/5pp1/7p/8/8/5b2/5PPP/3R2K1 w - - 0 1" },
+      "rule": { "kind": "hanging-pieces", "color": "b" },
+      "answer": ["d8", "f3"],
+      "wrongSquares": [
+        { "square": "h6", "text": "The pawn on h6 is out of everyone's reach. It is having a lovely, private evening." },
+        { "square": "g8", "text": "That is the king. We do not capture him. We merely ruin his plans." }
+      ],
+      "hints": [
+        "Two things on the menu. I saw one. The other one saw me.",
+        "One is the bishop that just ate. The other is at the far end of your rook's file.",
+        "Tap the bishop on f3 and the rook on d8."
+      ],
+      "success": "Two things to take, one move. The order you take them in is the whole lesson.",
+      "oops": [
+        "Look at what your g2 pawn can reach, then what your rook can reach.",
+        "There is one snack close by and one very far up the board."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Don't take back yet. Win the rook with check, then collect the bishop.",
+      "board": { "fen": "3r2k1/5pp1/7p/8/8/5b2/5PPP/3R2K1 w - - 0 1" },
+      "goal": { "kind": "win-material", "atLeast": 8 },
+      "line": [
+        { "by": "player", "san": "Rxd8+", "uci": "d1d8", "say": "Sorry, bishop. Be right with you." },
+        { "by": "opponent", "san": "Kh7", "uci": "g8h7" },
+        { "by": "player", "san": "gxf3", "uci": "g2f3", "ask": "He dealt with the check. The bishop is still waiting. Now take back." }
+      ],
+      "wrongMoves": [
+        { "uci": "g2f3", "san": "gxf3", "text": "Too polite. His rook now takes yours on d1 with check. You got a bishop and paid a rook." },
+        { "uci": "d1e1", "san": "Re1", "text": "You left a free rook sitting on d8. It will not stay free out of gratitude." }
+      ],
+      "hints": [
+        "Took back straight away. Very brave. Very short career.",
+        "Look up the d-file. A check must be answered before he does anything else.",
+        "Rook takes on d8 with check. The bishop can wait."
+      ],
+      "success": "A check, then the take back. A rook and a bishop, where you were going to settle for a bishop.",
+      "oops": [
+        "The bishop on f3 can wait one move. The rook on d8 will not.",
+        "Quiet moves let him choose what happens next. Checks do not."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "coach", "mood": "proud", "text": "A move squeezed in before the obvious one. Scholars call it an in-between move. I call it butting in." },
+        { "speaker": "coach", "mood": "thinking", "text": "A check is the best way to butt in. He has to answer it. Your capture sits there, waiting nicely." },
+        { "speaker": "coach", "mood": "smug", "text": "Also check what the obvious capture forgets about. Obvious moves are terribly forgetful." }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "His knight just took yours on c6. Your b7 pawn can take back. Should it, yet?",
+      "board": { "fen": "7k/1p4qp/2N5/6R1/8/8/PPP5/2K5 b - - 0 1" },
+      "goal": { "kind": "win-material", "atLeast": 8 },
+      "line": [
+        { "by": "player", "san": "Qxg5+", "uci": "g7g5", "say": "A rook, with a check attached. Manners can wait." },
+        { "by": "opponent", "san": "Kd1", "uci": "c1d1" },
+        { "by": "player", "san": "bxc6", "uci": "b7c6", "ask": "He has stepped aside. Finish what you postponed." }
+      ],
+      "wrongMoves": [
+        { "uci": "b7c6", "san": "bxc6", "text": "His rook on g5 takes your queen on g7. It was staring up that file the whole time." },
+        { "uci": "g7b2", "san": "Qxb2+", "text": "Yes, it is a check. The king on c1 simply takes her. Not every interruption is a good one." }
+      ],
+      "hints": [
+        "My queen had a view too. I was busy being polite.",
+        "What does your queen see down the g-file? And is that square a check to anyone?",
+        "Queen takes the rook on g5. It checks the king along the diagonal."
+      ],
+      "success": "Rook first with check, knight second. He barely got a word in.",
+      "oops": [
+        "Before you touch that knight, ask what else is attacking what.",
+        "Your queen on g7 has an opinion. Hear it first."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "You took back at once with gxf3. What can Black do before anything else?",
+      "board": { "fen": "3r2k1/5pp1/7p/8/8/5P2/5P1P/3R2K1 b - - 0 1", "orientation": "w" },
+      "options": [
+        { "text": "Take your rook on d1, with check", "correct": true, "reply": "Yes. The interruption you skipped now belongs to him." },
+        { "text": "Take back on f3", "correct": false, "reply": "Nothing of his reaches f3. That bishop is gone for good." },
+        { "text": "Nothing. He just has to sulk", "correct": false, "reply": "His rook on d8 looks straight down an open file at yours. He is not sulking." }
+      ],
+      "claim": { "kind": "legal", "uci": "d8d1", "is": true },
+      "hints": [
+        "Never saw the rook coming. It was there the whole time.",
+        "Follow the d-file from his rook downwards.",
+        "His rook can capture on d1, and your king is on that rank."
+      ],
+      "success": "Right. In-between moves work for both sides. Rude, but legal.",
+      "oops": [
+        "Look at it from his chair for a moment.",
+        "What is still standing on the d-file?"
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 2,
+      "prompt": "Your bishop took a knight. He checked you instead of taking back. Tap your king's escapes.",
+      "board": { "fen": "6k1/5p1p/6p1/8/1p6/2B3PP/5P2/3r2K1 w - - 0 1" },
+      "rule": { "kind": "king-escapes" },
+      "answer": ["g2", "h2"],
+      "wrongSquares": [
+        { "square": "f1", "text": "The rook on d1 looks along the whole bottom row. f1 is still in check." },
+        { "square": "h1", "text": "h1 is on the same row as that rook. Moving there is moving nowhere." }
+      ],
+      "hints": [
+        "He did not take back. He knocked. Loudly.",
+        "A check must be answered now. The rook rules the bottom row.",
+        "Both escapes are one row up, on the right."
+      ],
+      "success": "Answer the check first. After that his b4 pawn can still take on c3. That is his whole plan.",
+      "oops": [
+        "Rooks look sideways as well as up.",
+        "Your own pawns are in the way of some squares. They mean well."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "His bishop on c3 just took your knight. Something bigger is on offer first.",
+      "board": { "fen": "2bqkb2/4np2/8/8/2B5/2b5/PPP2PPP/3Q2K1 w - - 0 1" },
+      "goal": { "kind": "win-material", "atLeast": 6 },
+      "line": [
+        { "by": "player", "san": "Bxf7+", "uci": "c4f7", "say": "Excuse me, Your Majesty. Just a small thing." },
+        { "by": "opponent", "san": "Kxf7", "uci": "e8f7" },
+        { "by": "player", "san": "Qxd8", "uci": "d1d8", "ask": "The king left to eat a bishop. Who is now all alone?" }
+      ],
+      "wrongMoves": [
+        { "uci": "b2c3", "san": "bxc3", "text": "The queens stare down an open file. After bxc3, his takes yours on d1, with check." },
+        { "uci": "d1d8", "san": "Qxd8+", "text": "Trading queens then taking the bishop wins three points. One cheeky check first wins far more." }
+      ],
+      "hints": [
+        "Her Majesty had one bodyguard. He was easily distracted.",
+        "His queen is guarded by the king. Can a check drag him away?",
+        "Bishop takes f7 with check. The king must capture it and leave the queen."
+      ],
+      "success": "You paid a bishop and collected a pawn and a queen. The king would like that sentence back.",
+      "oops": [
+        "The knight is gone. Grieve later. Look at the d-file.",
+        "A check that gives something away can still be a bargain."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Interrupter",
+    "title": "Sorry, Just Quickly",
+    "tier": "mini",
+    "look": { "piece": "b", "skin": "ember", "hat": "moustache" },
+    "windup": 45,
+    "intro": [
+      { "speaker": "boss", "mood": "happy", "text": "Sorry, just quickly. Welcome. Sorry. Before the welcome, one thing. Sorry, before the thing." },
+      { "speaker": "coach", "mood": "smug", "text": "Hold on. One thing first." },
+      { "speaker": "boss", "mood": "shocked", "text": "Sorry, was that an interruption? Of ME? Sorry, just quickly, how dare you." }
+    ],
+    "taunts": [
+      "Sorry, just quickly: that was dreadful. Sorry. Continue. No, wait.",
+      "Sorry to jump in. I jumped in before you made it. Still bad.",
+      "Just quickly, you took back at once. How restful for me.",
+      "Sorry, I was talking over myself. I agree with me, though.",
+      "One tiny thing. You lost. Sorry, that was two things."
+    ],
+    "ouches": [
+      "Sorry, you cannot interrupt the... sorry... the Interrupter!",
+      "Just quickly: ow. Sorry. Longer version: OW.",
+      "I had not finished my... I had not finished!",
+      "Sorry, a check? During my sentence?"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "A white knight just arrived on g6. You can take it back. Find something first.",
+        "board": { "fen": "6k1/5p1p/6Nb/8/8/4R3/PP4PP/6K1 b - - 0 1" },
+        "goal": { "kind": "win-material", "atLeast": 8 },
+        "line": [
+          { "by": "player", "san": "Bxe3+", "uci": "h6e3" },
+          { "by": "opponent", "san": "Kf1", "uci": "g1f1" },
+          { "by": "player", "san": "hxg6", "uci": "h7g6", "ask": "Check answered. The knight has not moved. Collect it." }
+        ],
+        "wrongMoves": [
+          { "uci": "h7g6", "san": "hxg6", "text": "You get the knight, but his rook slips away to safety. It was free a moment ago." },
+          { "uci": "h6g5", "san": "Bg5", "text": "No check, so he does as he likes. His rook moves and the free rook dinner is over." }
+        ],
+        "hints": [
+          "Ate the knight first. The rook sent a postcard from safety.",
+          "Your bishop on h6 sees something that nobody is guarding.",
+          "Bishop takes the rook on e3, with check. Then take the knight."
+        ],
+        "success": "Rook with check, then knight. Sorry, was he saying something?",
+        "oops": [
+          "The knight on g6 is going nowhere this second. Look elsewhere.",
+          "Your bishop has a long diagonal and a short temper."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 3,
+        "prompt": "His knight just took yours on c3. Take back later. Win something huge first.",
+        "board": { "fen": "6k1/3q1p1p/6p1/8/4N3/2n5/PP3PPP/6K1 w - - 0 1" },
+        "goal": { "kind": "win-material", "atLeast": 8 },
+        "line": [
+          { "by": "player", "san": "Nf6+", "uci": "e4f6" },
+          { "by": "opponent", "san": "Kg7", "uci": "g8g7" },
+          { "by": "player", "san": "Nxd7", "uci": "f6d7", "ask": "He moved the king. He could not move both." }
+        ],
+        "wrongMoves": [
+          { "uci": "b2c3", "san": "bxc3", "text": "Your pawn leaves to take back, and the queen slides to d1. That is checkmate. Sorry." },
+          { "uci": "e4c3", "san": "Nxc3", "text": "A knight for a knight, then the queen goes pawn shopping on b2. That queen could have been yours." }
+        ],
+        "hints": [
+          "Took back the knight. Forgot the knight could jump elsewhere first.",
+          "Is there one square where your knight hits the king and the queen together?",
+          "Jump to f6 with check, then take the queen on d7."
+        ],
+        "success": "A fork in the middle of his sentence. The queen is yours and he is still apologising.",
+        "oops": [
+          "Your knight on e4 has somewhere much ruder to be.",
+          "Checks first. Then queens. Then, maybe, knights."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "His bishop on f3 just took your knight. Do not finish that thought. Win more.",
+        "board": { "fen": "3q2k1/5ppp/8/8/8/3B1b2/5PPP/3R2K1 w - - 0 1" },
+        "goal": { "kind": "win-material", "atLeast": 7 },
+        "line": [
+          { "by": "player", "san": "Bxh7+", "uci": "d3h7" },
+          { "by": "opponent", "san": "Kxh7", "uci": "g8h7" },
+          { "by": "player", "san": "Rxd8", "uci": "d1d8", "ask": "Your bishop stepped off the file. What can the rook see now?" }
+        ],
+        "wrongMoves": [
+          { "uci": "g2f3", "san": "gxf3", "text": "A bishop back, three points. Meanwhile his queen was one bishop move from being yours." },
+          { "uci": "d3b5", "san": "Bb5", "text": "The file is open now, so his queen takes your rook on d1 first, with check." }
+        ],
+        "hints": [
+          "My own bishop was blocking the view. Awkward for all of us.",
+          "Move the bishop off the d-file with check, and your rook sees the queen.",
+          "Bishop takes h7 with check, then the rook takes the queen on d8."
+        ],
+        "success": "The bishop butts in, the rook collects a queen. Flawless manners, by his standards.",
+        "oops": [
+          "Who is standing between your rook and his queen?",
+          "Move that piece with a noise the king cannot ignore."
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "sad", "text": "Sorry, just quickly... no. You go. I have never said that before. You go." },
+      { "speaker": "coach", "mood": "proud", "text": "Thank you. As I was saying, well done. There. A whole sentence." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "smug", "text": "Sorry, just quickly, I win. Sorry. Quickly again: I WIN." },
+      { "speaker": "coach", "mood": "determined", "text": "Hold on. Before you sulk, one thing. Look for checks before you take back. Again." }
+    ]
+  },
+  "recap": [
+    "Before you take back, stop. Is there a check or a bigger capture to do first?",
+    "A check must be answered, and then you can often still take back.",
+    "The obvious recapture can forget a threat against your own pieces.",
+    "Your opponent can interrupt you too. Look for their checks before you recapture."
+  ]
+}

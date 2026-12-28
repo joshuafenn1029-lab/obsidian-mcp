@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "id": "lesson-041",
+  "number": 41,
+  "world": "tactical-arena",
+  "title": "Trouble on the Back Row",
+  "subtitle": "Three loyal pawns, one very shut door",
+  "objectives": [
+    "Spot a king trapped by his own pawns",
+    "Mate on the back rank with a rook or a queen",
+    "Give your own king a window in good time"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "happy", "text": "Behold the cosiest room in the arena. Three pawns for walls, one king in slippers." },
+        { "speaker": "coach", "mood": "thinking", "text": "No windows. Remember that. It is going to come up." },
+        { "speaker": "coach", "mood": "smug", "text": "A rook or queen that lands safely on his row is mate. His own walls hold him still for you." }
+      ],
+      "board": {
+        "fen": "6k1/5ppp/8/8/8/8/5PPP/1R4K1 w - - 0 1",
+        "arrows": [{ "from": "b1", "to": "b8", "color": "gold" }],
+        "marks": [
+          { "square": "f8", "color": "red" },
+          { "square": "g8", "color": "red" },
+          { "square": "h8", "color": "red" }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap the three black pawns that wall in their own king.",
+      "board": { "fen": "6k1/5ppp/8/8/8/8/5PPP/1R4K1 w - - 0 1" },
+      "rule": { "kind": "pieces", "color": "b", "piece": "p" },
+      "answer": ["f7", "g7", "h7"],
+      "wrongSquares": [
+        { "square": "g8", "text": "That is the tenant. We want the walls." },
+        { "square": "g2", "text": "That wall is yours. Lovely, and we will worry about it later." }
+      ],
+      "hints": [
+        "He built it for safety. I heard him say so. Twice.",
+        "Look directly in front of the black king, and to each side of that.",
+        "Tap f7, g7 and h7."
+      ],
+      "success": "Three walls. He cannot step forward, so anything checking along the back row is serious.",
+      "oops": [
+        "Walls are the small ones standing in a line.",
+        "Look for the black pawns. They are very proud of their work."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "The back row is empty. Mate in one.",
+      "board": { "fen": "6k1/5ppp/8/8/8/8/5PPP/1R4K1 w - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 1 },
+      "line": [{ "by": "player", "san": "Rb8#", "uci": "b1b8" }],
+      "wrongMoves": [
+        { "uci": "b1b7", "san": "Rb7", "text": "So close. From b7 there is no check, and Black has time to push a pawn and open a window." },
+        { "uci": "b1f1", "san": "Rf1", "text": "The rook has gone to tidy the house. The mate was at the far end of the b-file." },
+        { "uci": "g1f1", "san": "Kf1", "text": "Your king takes a stroll. Theirs thanks you and keeps breathing." }
+      ],
+      "hints": [
+        "Knock at the top. Nobody can get out to answer.",
+        "Your rook has a clear road up the b-file. Where does it end?",
+        "Send the rook to b8."
+      ],
+      "success": "Checkmate. Nothing blocks, nothing captures, and the walls are doing your work.",
+      "oops": [
+        "He is still in there, warming his feet. Look at the far row.",
+        "A rook checks along rows too. Get it onto his."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 1,
+      "prompt": "You are Black now, and the queen is yours. Mate in one.",
+      "board": { "fen": "6k1/5ppp/8/4q3/8/8/PPP3R1/2K5 b - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 1 },
+      "line": [{ "by": "player", "san": "Qe1#", "uci": "e5e1" }],
+      "wrongMoves": [
+        { "uci": "e5f4", "san": "Qf4+", "text": "A check, but the rook steps to d2 and blocks. Wrong door." },
+        { "uci": "e5b2", "san": "Qxb2+", "text": "The king takes her. You traded a queen for one brick of his wall." },
+        { "uci": "h7h6", "san": "h6", "text": "A fine window for your own king. But theirs had no window, and you let him off." }
+      ],
+      "hints": [
+        "Other end of the arena, same draughtless room. I checked.",
+        "The white king sits behind a2, b2 and c2. Which row is he on?",
+        "Drop the queen to e1."
+      ],
+      "success": "Checkmate at the bottom of the board. Cosy kings come in both colours.",
+      "oops": [
+        "His whole bottom row is open to visitors.",
+        "The queen can reach his row in one move. Find the square."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "coach", "mood": "thinking", "text": "Sometimes a guard watches the back row. The obvious landing square is then a trap." },
+        { "speaker": "coach", "mood": "determined", "text": "Do not sulk. A back row has many squares. Find one the guard cannot see." }
+      ],
+      "board": {
+        "fen": "6k1/5ppp/8/b7/8/8/4RPPP/3R2K1 w - - 0 1",
+        "arrows": [{ "from": "a5", "to": "d8", "color": "red" }]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "A bishop guards one door. Mate in one through another.",
+      "board": { "fen": "6k1/5ppp/8/b7/8/8/4RPPP/3R2K1 w - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 1 },
+      "line": [{ "by": "player", "san": "Re8#", "uci": "e2e8" }],
+      "wrongMoves": [
+        { "uci": "d1d8", "san": "Rd8+", "text": "The bishop on a5 takes it. That was the one door with somebody standing behind it." },
+        { "uci": "e2e7", "san": "Re7", "text": "Busy, but not on his row. He now has time to open a window." },
+        { "uci": "g2g3", "san": "g3", "text": "Thoughtful. You aired your own room while his stayed sealed and waiting." }
+      ],
+      "hints": [
+        "Went to d8. Met a bishop. Do not do what I did.",
+        "Two rooks, two roads. The bishop on a5 watches d8, not e8.",
+        "Take the rook on e2 all the way to e8."
+      ],
+      "success": "The bishop can only watch and fret. Nothing of his reaches e8.",
+      "oops": [
+        "Check which back-row square the bishop on a5 can actually see.",
+        "You have a second rook. It has been very patient."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "Black's rook eyes d1. Which small pawn move gives your king air?",
+      "board": { "fen": "3r2k1/5ppp/8/8/8/8/PP3PPP/6K1 w - - 0 1" },
+      "options": [
+        { "text": "h3", "correct": true, "reply": "A window. If the rook checks on d1, your king steps to h2 and yawns." },
+        { "text": "a3", "correct": false, "reply": "Fresh air for the far corner. The rook drops to d1 and it is mate." },
+        { "text": "b4", "correct": false, "reply": "A bold march, nowhere near your king. The rook comes to d1: mate." }
+      ],
+      "claim": { "kind": "legal", "uci": "h2h3", "is": true },
+      "hints": [
+        "Open a window. Any window near the bed. Not across the hall.",
+        "Which pawn is standing right beside your king?",
+        "Push the h-pawn one step."
+      ],
+      "success": "One quiet step, made early, and the back-row trick stops working on you.",
+      "oops": [
+        "A window only helps if it is in the king's own room.",
+        "After your move, where would the king go if checked on d1?"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Black to move. A white rook hangs about, but you want mate in one.",
+      "board": { "fen": "6k1/5ppp/q7/8/8/8/3R2PP/7K b - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 1 },
+      "line": [{ "by": "player", "san": "Qf1#", "uci": "a6f1" }],
+      "wrongMoves": [
+        { "uci": "a6a1", "san": "Qa1+", "text": "The rook blocks on d1. You can still mate by taking it, but one move was enough." },
+        { "uci": "a6e2", "san": "Qe2", "text": "You left your own room. The rook runs to d8 and mates you instead. No windows, remember." },
+        { "uci": "h7h6", "san": "h6", "text": "Very airy. White's king now steps to g1 and your chance drifts out with the breeze." }
+      ],
+      "hints": [
+        "Corner rooms are the snuggest. That was his mistake.",
+        "Your queen has a long diagonal from a6. Follow it down.",
+        "Slide the queen to f1."
+      ],
+      "success": "From across the whole board. The rook on d2 could only watch it go by.",
+      "oops": [
+        "The white king on h1 is walled by g2 and h2. Get to his row.",
+        "Look along the diagonal that starts at your queen and heads downhill."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Cosy King",
+    "title": "Never Opens a Window",
+    "tier": "mini",
+    "look": { "piece": "k", "skin": "wax", "hat": "candles" },
+    "windup": 48,
+    "intro": [
+      { "speaker": "boss", "mood": "happy", "text": "Come in, shut the door. I have three pawns, one blanket and no draughts whatsoever." },
+      { "speaker": "coach", "mood": "smug", "text": "He has not opened a window in a thousand years. You can smell the candles." },
+      { "speaker": "boss", "mood": "smug", "text": "Why would I? Nothing bad ever came from being snug." }
+    ],
+    "taunts": [
+      "Shut that door, you're letting the cold in.",
+      "Snug. Very snug. Snugger than you.",
+      "My blanket is unimpressed.",
+      "A window? In MY wall? Never.",
+      "Three pawns, and not one of them has ever moved. Loyalty!"
+    ],
+    "ouches": [
+      "There is a draught! Who let in a draught?",
+      "My blanket! It offers no protection!",
+      "The walls... are on the wrong side of me.",
+      "I was so comfortable."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You have Black. The door has a guard. Mate in one.",
+        "board": { "fen": "3r2k1/5ppp/4q3/8/8/8/5PPP/3R2K1 b - - 0 1" },
+        "goal": { "kind": "checkmate", "in": 1 },
+        "line": [{ "by": "player", "san": "Rxd1#", "uci": "d8d1" }],
+        "wrongMoves": [
+          { "uci": "e6e1", "san": "Qe1+", "text": "The rook on d1 takes her. A queen is a large price for ringing the bell." },
+          { "uci": "e6e2", "san": "Qe2", "text": "The rook on d1 takes your rook with check, and your own back row becomes the problem." },
+          { "uci": "h7h6", "san": "h6", "text": "You opened your window while the rook on d1 took yours on d8. Poor timing." }
+        ],
+        "hints": [
+          "The guard is the only thing on their floor. Remove him and stay.",
+          "Your rook and his rook share a file. What happens if yours takes first?",
+          "Capture on d1 with the rook."
+        ],
+        "success": "You took the guard and the room in one move. Nothing of White's can answer.",
+        "oops": [
+          "Landing on his row also works when you capture something there.",
+          "Look straight down the d-file."
+        ]
+      },
+      {
+        "type": "quiz",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The rook has checked a king whose h-pawn has stepped forward. What is this?",
+        "board": { "fen": "3R2k1/5pp1/7p/8/8/8/5PPP/6K1 b - - 0 1", "orientation": "w" },
+        "options": [
+          { "text": "Check, and he can step to h7", "correct": true, "reply": "That one pawn step left him a way out. Fresh air saves lives." },
+          { "text": "Checkmate", "correct": false, "reply": "Look at h7. The pawn has left it, and nothing of White's covers it." },
+          { "text": "Stalemate", "correct": false, "reply": "Stalemate needs no check. That rook is very much checking him." }
+        ],
+        "claim": { "kind": "status", "is": "check" },
+        "hints": [
+          "Saw a king with a window once. He lived. Very annoying.",
+          "Count every square next to the black king, including the one the h-pawn left.",
+          "The pawn moved from h7 to h6. Who is using h7 now?"
+        ],
+        "success": "Correct. One small pawn move turns a mate into a mere interruption.",
+        "oops": [
+          "Is there any square left for him? Check the h-file side.",
+          "Look where the h-pawn used to be."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Black to move. Find the mate the white bishop cannot stop.",
+        "board": { "fen": "3r2k1/4qp1p/5pp1/8/7B/8/PPP5/1K6 b - - 0 1" },
+        "goal": { "kind": "checkmate", "in": 1 },
+        "line": [{ "by": "player", "san": "Rd1#", "uci": "d8d1" }],
+        "wrongMoves": [
+          { "uci": "e7e1", "san": "Qe1+", "text": "The bishop on h4 takes her. You can still mate with the rook afterwards, a queen poorer." },
+          { "uci": "e7e4", "san": "Qe4", "text": "A grand central pose. White can push b3 and give his king somewhere to go." },
+          { "uci": "g8g7", "san": "Kg7", "text": "Your king tucks himself in. White uses the time to open a window with b3." }
+        ],
+        "hints": [
+          "The bishop watched the queen's door. Nobody watched the other one.",
+          "White's bishop can reach e1. Can it reach d1?",
+          "Send the rook from d8 to d1."
+        ],
+        "success": "The bishop guards e1 and can only stare at d1. The queen never had to move.",
+        "oops": [
+          "Two of your pieces can reach his row. Only one arrives safely and mates.",
+          "Trace the bishop's diagonals, then pick a square it cannot touch."
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "sad", "text": "All that snugness... and nowhere to go. Perhaps one small window." },
+      { "speaker": "coach", "mood": "proud", "text": "You found the door he forgot. Now go and open a window of your own." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "happy", "text": "Off you go. Close the door behind you. All of it." },
+      { "speaker": "coach", "mood": "determined", "text": "He is comfy, not clever. Look at his back row and we go again." }
+    ]
+  },
+  "recap": [
+    "A king behind three unmoved pawns can be mated along the back rank.",
+    "A rook or queen that lands safely on that rank, with no block or escape, is mate.",
+    "If the obvious square is guarded, look for another one the guard cannot reach.",
+    "Give your own king a window early: one pawn, one step."
+  ]
+}

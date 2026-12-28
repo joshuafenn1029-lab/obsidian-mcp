@@ -1,0 +1,625 @@
+{
+  "schema": 1,
+  "id": "lesson-034",
+  "number": 34,
+  "world": "tactical-arena",
+  "title": "The Guard Who Can't",
+  "subtitle": "A pinned defender is mostly furniture",
+  "objectives": [
+    "Spot a guard that is pinned to its king",
+    "Take pieces that only look protected",
+    "Deliver mate when the only defender cannot move"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "Behold a guard. Splendid posture. Fine horse's head. Ask him to do anything."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "The knight on c6 is pinned. If he steps aside, my bishop is looking straight at his king."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "So he may not move. Not to run, not to take back. He looks magnificent. He is a coat stand."
+        }
+      ],
+      "board": {
+        "fen": "4k3/8/2n5/1B6/8/8/8/6K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "b5",
+            "to": "e8",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "c6",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "The knight on g7 is guarding the bishop on f5. Or is he? Take it.",
+      "board": {
+        "fen": "7k/6n1/8/5b2/8/8/1B6/5RK1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "f5"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rxf5",
+          "uci": "f1f5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b2g7",
+          "san": "Bxg7+",
+          "text": "The king takes your bishop. You still get the one on f5, but you paid for a free thing."
+        },
+        {
+          "uci": "f1e1",
+          "san": "Re1",
+          "text": "The rook strolls off to the e-file and the free bishop on f5 stays exactly where it was."
+        },
+        {
+          "uci": "f1f4",
+          "san": "Rf4",
+          "text": "So close. One more square. The bishop on f5 can now stroll away with its life."
+        }
+      ],
+      "hints": [
+        "Saw a guard. Ran away. Should have checked him.",
+        "Follow the bishop on b2 up the long diagonal. Who is stuck in front of the king?",
+        "Take the bishop on f5 with your rook. The knight may not take back."
+      ],
+      "success": "Free. The knight watched it happen with tremendous dignity.",
+      "oops": [
+        "The guard is decorative. Help yourself.",
+        "Look for the thing he is supposedly protecting."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "Your rook sits on f5. Black's turn. Can the knight on g7 take it?",
+      "board": {
+        "fen": "7k/6n1/8/5R2/8/8/1B6/6K1 b - - 0 1",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "b2",
+            "to": "h8",
+            "color": "gold"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "No. Moving would expose his king",
+          "correct": true,
+          "reply": "Correct. A move that leaves your own king in check is not a move."
+        },
+        {
+          "text": "Yes. Knights jump over everything",
+          "correct": false,
+          "reply": "He can jump. He may not. Jumping away opens the diagonal onto his own king."
+        },
+        {
+          "text": "Yes, because he was guarding it first",
+          "correct": false,
+          "reply": "Seniority counts for nothing. The bishop on b2 has him nailed."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "g7f5",
+        "is": false
+      },
+      "hints": [
+        "Watched the horse try. Nothing happened. Took all night.",
+        "Imagine the knight gone. What is the bishop on b2 looking at?"
+      ],
+      "success": "A nailed guard cannot take back. That is the whole secret.",
+      "oops": [
+        "Lift the knight off the board in your head. Now check on his king.",
+        "Remember the coat stand."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap every black piece that is pinned to its king.",
+      "board": {
+        "fen": "4k3/4b3/2n3n1/1B6/8/8/8/4R1K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "pinned-pieces",
+        "color": "b"
+      },
+      "answer": [
+        "c6",
+        "e7"
+      ],
+      "wrongSquares": [
+        {
+          "square": "g6",
+          "text": "The knight on g6 is free as a bird. A horse-shaped bird."
+        },
+        {
+          "square": "e8",
+          "text": "That is the king. He is not pinned. He is the reason the others are."
+        }
+      ],
+      "hints": [
+        "Two statues today. I counted on my fingers. I have no fingers.",
+        "Draw a line from your bishop to his king, then from your rook to his king."
+      ],
+      "success": "Two statues. Anything they claim to guard deserves a second look.",
+      "oops": [
+        "A pin needs three in a row: your piece, his piece, his king.",
+        "Check the diagonal and the file that end on e8."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 1,
+      "prompt": "The bishop on e7 looks after the knight on d6. Test him.",
+      "board": {
+        "fen": "4k3/4b3/3n4/8/8/8/3Q4/4R1K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "d6"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qxd6",
+          "uci": "d2d6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e1e7",
+          "san": "Rxe7+",
+          "text": "The king takes your rook. You attacked the statue instead of robbing what it guards."
+        },
+        {
+          "uci": "d2g5",
+          "san": "Qg5",
+          "text": "You stare at the bishop on e7 while the knight on d6 quietly walks off."
+        }
+      ],
+      "hints": [
+        "The bishop swore an oath. He cannot keep it.",
+        "Your rook and his king share a file. What is standing between them?",
+        "Capture the knight on d6 with your queen."
+      ],
+      "success": "Queen takes knight, bishop takes nothing. A very polite robbery.",
+      "oops": [
+        "The bishop on e7 is stuck on that file. Use that.",
+        "Something on d6 is all alone and does not know it."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Pawns can be statues too. Win the knight on f6.",
+      "board": {
+        "fen": "6k1/6p1/5n2/8/3B4/8/8/6RK w - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "f6"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxf6",
+          "uci": "d4f6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g1g7",
+          "san": "Rxg7+",
+          "text": "The king takes your rook. You only get a knight back. Leave the statue standing."
+        },
+        {
+          "uci": "d4e5",
+          "san": "Be5",
+          "text": "The knight hops away. You had him for free and gave him a head start."
+        }
+      ],
+      "hints": [
+        "The pawn looked brave from where I stood. I stood far away.",
+        "Your rook on g1 stares at g7. Who is behind that pawn?",
+        "Take on f6 with the bishop. The g7 pawn may not leave its file."
+      ],
+      "success": "The pawn could only recapture by leaving the g-file. It may not. Lovely.",
+      "oops": [
+        "Pawns capture sideways-ish. Sideways is exactly what a pin forbids.",
+        "The knight on f6 thinks he is safe. Introduce yourself."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "You are Black now. One white knight only thinks it is guarded.",
+      "board": {
+        "fen": "1r5k/8/5b2/8/8/2N5/1P6/1K6 b - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "c3"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxc3",
+          "uci": "f6c3"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b8b2",
+          "san": "Rxb2+",
+          "text": "The king takes your rook, then your bishop takes the knight. You paid a rook for a pawn and a horse."
+        },
+        {
+          "uci": "f6e5",
+          "san": "Be5",
+          "text": "You only peeked. After the king steps aside, the pawn on b2 wakes up and can take back."
+        }
+      ],
+      "hints": [
+        "My side of the board. Same nonsense.",
+        "Your rook on b8 looks down the b-file at a king. What does that do to the b2 pawn?",
+        "Capture the knight on c3 with your bishop."
+      ],
+      "success": "The pawn on b2 had one job and a rook had other plans.",
+      "oops": [
+        "Upside down, same rule. Find the nailed pawn.",
+        "The knight on c3 has exactly one guard. Check on it."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "A pinned piece may not expose its king. It may still move along the line of the pin."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "And kings still fear a statue. It stops your king stepping next to it. It just cannot take back."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Which matters enormously when you are about to checkmate somebody."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "Mate in one. Somebody thinks he can take your rook.",
+      "board": {
+        "fen": "6k1/5bpp/8/8/8/1B6/8/4R1K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Re8#",
+          "uci": "e1e8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b3f7",
+          "san": "Bxf7+",
+          "text": "The king takes your bishop. You swapped your best nail for a splinter."
+        },
+        {
+          "uci": "e1e7",
+          "san": "Re7",
+          "text": "Nobody is mated, and the bishop on f7 takes your bishop on b3. The pin goes with it."
+        }
+      ],
+      "hints": [
+        "Bring the rook. The bodyguard is all talk. Trust me, late.",
+        "Which black piece is pinned by your bishop on b3? Pick a square it seems to guard.",
+        "Put the rook on e8. The bishop on f7 cannot take it."
+      ],
+      "success": "Mate. The bishop on f7 could reach e8 in a heartbeat, if it were allowed to have one.",
+      "oops": [
+        "Check the back rank. One defender there is purely ornamental.",
+        "Look at what the bishop on f7 pretends to cover."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p6",
+      "difficulty": 3,
+      "prompt": "Two knights, two guards, only one guard is nailed. Win a knight.",
+      "board": {
+        "fen": "3k4/p1p5/1n1b4/8/5n2/8/5Q2/3R2K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 3
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qxf4",
+          "uci": "f2f4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f2b6",
+          "san": "Qxb6",
+          "text": "The a7 pawn is nobody's statue. It takes your queen with real enthusiasm."
+        },
+        {
+          "uci": "d1d6",
+          "san": "Rxd6+",
+          "text": "The c7 pawn takes your rook. You end up one point ahead, when a whole knight was on offer."
+        }
+      ],
+      "hints": [
+        "I picked the wrong knight. Ask the other pawns. There are none.",
+        "For each black knight, find its guard. Can that guard actually leave its square?",
+        "Take the knight on f4. Its guard, the bishop on d6, is pinned."
+      ],
+      "success": "You checked the guard before the loot. That is how grown-up thieves work.",
+      "oops": [
+        "One guard is real and one is scenery. Sort them out.",
+        "Look along the d-file from your rook."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Decorative Guard",
+    "title": "Strictly Ornamental",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "verdigris",
+      "hat": "bucket-helm"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "Halt! Admire me. Polished on the hour. Note the shine on the helmet."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "I guard things. I have never once had to do it, which shows how well I guard."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "He has stood pinned to that spot since the clock stopped. He calls it discipline."
+      }
+    ],
+    "taunts": [
+      "Look how I gleamed while you did that.",
+      "Deterred! By my sheer finish.",
+      "I did not move a muscle. I never do.",
+      "You may admire. You may not touch.",
+      "Polished hourly. Unbeaten by the careless."
+    ],
+    "ouches": [
+      "But I was standing right there!",
+      "You scratched the finish!",
+      "Nobody was supposed to check!",
+      "I was only for display..."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. A white guard is stuck. Win as much as you can.",
+        "board": {
+          "fen": "1r4k1/8/8/2b5/8/8/1B3R2/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 8
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rxb2",
+            "uci": "b8b2"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c5f2",
+            "san": "Bxf2+",
+            "text": "The king takes your bishop. You still collect the other one, but you overpaid."
+          },
+          {
+            "uci": "c5e3",
+            "san": "Be3",
+            "text": "The bishop on b2 slips to a3. You win less than was lying there."
+          }
+        ],
+        "hints": [
+          "Saluted my friend goodbye. Could not do more. Stuck.",
+          "The rook on f2 guards b2. Where is your bishop on c5 looking?",
+          "Take the bishop on b2 with your rook."
+        ],
+        "success": "The rook on f2 stood very still and lost his friend.",
+        "oops": [
+          "Find the white piece that is pinned, then rob whatever it guards.",
+          "The diagonal from c5 ends at a king."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Mate in one. The knight on f6 claims to guard h7.",
+        "board": {
+          "fen": "6rk/7p/5n2/6N1/8/3Q4/1B6/7K w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qxh7#",
+            "uci": "d3h7"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "b2f6",
+            "san": "Bxf6+",
+            "text": "The rook drops to g7 to block. You removed the statue and let in a real guard."
+          },
+          {
+            "uci": "d3f5",
+            "san": "Qf5",
+            "text": "The rook takes your knight on g5 and starts a fight. Mate was on offer right now."
+          }
+        ],
+        "hints": [
+          "The horse was watching h7. Only watching.",
+          "Your bishop on b2 sees through to h8 if that knight moves. So can it move?",
+          "Queen takes h7. Your knight on g5 protects her."
+        ],
+        "success": "Mate. A guard who cannot guard, and a king who has noticed.",
+        "oops": [
+          "One pawn, two friends of yours aimed at it, one fake guard.",
+          "The knight on f6 is for display only."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Two pieces cover e8. Do they? Mate in two.",
+        "board": {
+          "fen": "2r4k/6np/8/8/8/8/1B2R3/4R1K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Re8+",
+            "uci": "e2e8",
+            "say": "Into the doorway. Only one of those guards is real."
+          },
+          {
+            "by": "opponent",
+            "san": "Rxe8",
+            "uci": "c8e8"
+          },
+          {
+            "by": "player",
+            "san": "Rxe8#",
+            "uci": "e1e8",
+            "ask": "The real guard has come forward. Who is behind your first rook?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "b2g7",
+            "san": "Bxg7+",
+            "text": "The king takes your bishop. The statue was more use to you standing up."
+          },
+          {
+            "uci": "e2e7",
+            "san": "Re7",
+            "text": "No check. Black gets a free turn and pushes the h-pawn to make room for the king."
+          }
+        ],
+        "hints": [
+          "Counted two guards. Should have asked if both could move.",
+          "The knight on g7 cannot leave the diagonal. So how many pieces can really take on e8?",
+          "Check on e8, let the rook take, then take again with your other rook."
+        ],
+        "success": "Two guards on paper, one in practice. Two rooks beat one.",
+        "oops": [
+          "Count only the guards who are allowed to move.",
+          "The e-file is yours. Knock twice."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "A thousand years of polish, and somebody finally asked me to do something."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "You looked past the shine. Always ask a guard whether he can actually move."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Stopped! I have stopped somebody! Quick, somebody write it down."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Do not let it go to his helmet. Find the nailed one and try again."
+      }
+    ]
+  },
+  "recap": [
+    "A piece pinned to its king cannot take back off the pin line, so what it guards may be free.",
+    "Before trusting a guard, ask whether it can legally make the capture.",
+    "Mates work too: a pinned piece cannot block or capture if that would expose its king.",
+    "A pinned piece still stops the enemy king from stepping onto a square it attacks."
+  ]
+}

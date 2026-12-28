@@ -1,0 +1,609 @@
+{
+  "schema": 1,
+  "id": "lesson-028",
+  "number": 28,
+  "world": "tactical-arena",
+  "title": "The Smallest Fork",
+  "subtitle": "Very small cutlery. Very poor manners.",
+  "objectives": [
+    "Attack two pieces at once with one pawn push",
+    "Check that the forking pawn is safe or guarded",
+    "Lure a piece onto the forking square with a trade"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Behold the smallest weapon in chess. A pawn. Two prongs, no table manners."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "It bites diagonally forward, both ways at once. Push it between two pieces and they have a problem."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "That is a fork. A very small, very rude piece of cutlery."
+        }
+      ],
+      "board": {
+        "fen": "6k1/8/2n1n3/3P4/8/8/8/6K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "d5",
+            "to": "c6",
+            "color": "gold"
+          },
+          {
+            "from": "d5",
+            "to": "e6",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap both squares the white pawn on e4 attacks.",
+      "board": {
+        "fen": "6k1/8/8/3n1r2/4P3/8/8/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "attacked-by",
+        "square": "e4"
+      },
+      "answer": [
+        "d5",
+        "f5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e5",
+          "text": "Straight ahead is for walking. A pawn never bites what is directly in front of it."
+        },
+        {
+          "square": "d3",
+          "text": "That is behind him. A pawn does not look back. It is a whole philosophy."
+        }
+      ],
+      "hints": [
+        "The prongs point forward. I learned this facing the wrong way.",
+        "Look one step up and one step sideways from e4.",
+        "Tap the knight on d5 and the rook on f5."
+      ],
+      "success": "Both prongs found. One knight, one rook, one extremely pleased pawn.",
+      "oops": [
+        "A pawn attacks only the two diagonal squares just ahead of it.",
+        "Smaller than that. One step, slanted."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Push between the rook and the knight.",
+      "board": {
+        "fen": "6k1/8/2r1n3/8/3P4/8/8/4K3 w - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "c6",
+          "e6"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d5",
+          "uci": "d4d5",
+          "say": "Two diners, one fork. Somebody is going hungry."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e1d2",
+          "san": "Kd2",
+          "text": "The knight on e6 takes your pawn on d4. You saved nothing and lost the cutlery."
+        },
+        {
+          "uci": "e1e2",
+          "san": "Ke2",
+          "text": "The knight on e6 grabs d4 with check. The pawn was meant to be doing the grabbing."
+        }
+      ],
+      "hints": [
+        "Stand between them, little one. I stood beside them. Useless.",
+        "One step ahead, the pawn can see both black pieces.",
+        "Push the pawn from d4 to d5."
+      ],
+      "success": "Rook on c6, knight on e6, both bitten. Black can only rescue one.",
+      "oops": [
+        "The king can wait. The pawn has a dinner reservation.",
+        "Look at d5. It is exactly between your two victims."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 1,
+      "prompt": "Fork the knight and the rook. Mind your stride.",
+      "board": {
+        "fen": "7k/8/8/8/2n1r3/8/3P1K2/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "c4",
+          "e4"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d3",
+          "uci": "d2d3",
+          "say": "One square. Restraint. I am told it is a virtue."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d2d4",
+          "san": "d4",
+          "text": "One square too far. The rook on e4 slides across and takes your pawn. Fork cancelled."
+        },
+        {
+          "uci": "f2f3",
+          "san": "Kf3",
+          "text": "The knight takes your pawn on d2. You brought the king to watch it happen."
+        }
+      ],
+      "hints": [
+        "Long legs are not always a gift. I leapt. I regret it.",
+        "A pawn on its first square may go one or two. Which one bites both?",
+        "Move the pawn from d2 to d3, one square only."
+      ],
+      "success": "Both prongs in. Whatever runs away, the pawn eats the other one.",
+      "oops": [
+        "The pawn needs to end up diagonally below both pieces.",
+        "Count the squares. The knight and rook are sitting on the fourth rank."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Black to move. Fork the knight and bishop, with backup.",
+      "board": {
+        "fen": "6k1/8/8/2pp4/8/2N1B3/8/6K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "c3",
+          "e3"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d4",
+          "uci": "d5d4",
+          "say": "Downhill cutlery. The c5 pawn holds his coat."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c5c4",
+          "san": "c4",
+          "text": "The knight on c3 takes your pawn on d5. You left your friend at the table with the bill."
+        },
+        {
+          "uci": "g8f7",
+          "san": "Kf7",
+          "text": "The knight on c3 eats the pawn on d5. A stately walk, a missed meal."
+        }
+      ],
+      "hints": [
+        "The bishop bites back. Bring a friend. I came alone.",
+        "Black pawns go down the board. Which square touches c3 and e3 at once?",
+        "Push the d5 pawn to d4. The pawn on c5 guards it."
+      ],
+      "success": "If the bishop takes on d4, the c5 pawn takes the bishop. A pawn for a piece is pure profit.",
+      "oops": [
+        "For Black, forward is down. Aim between the knight and the bishop.",
+        "A fork is only good if the fork survives. Check who guards it."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "White just pushed to d5, hitting knight and bishop. Is this a good fork?",
+      "board": {
+        "fen": "6k1/8/2n1b3/3P4/8/8/8/6K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "No. The bishop just takes the pawn",
+          "correct": true,
+          "reply": "Yes. Nothing guards d5, so the bishop eats the cutlery and goes home."
+        },
+        {
+          "text": "Yes. Forks always win something",
+          "correct": false,
+          "reply": "Tell that to the bishop on e6. It is chewing your pawn as we speak."
+        },
+        {
+          "text": "Yes. The pawn is guarded",
+          "correct": false,
+          "reply": "By whom? Look behind it on c4 and e4. Empty. Just a draught."
+        }
+      ],
+      "claim": {
+        "kind": "defended",
+        "square": "d5",
+        "is": false
+      },
+      "hints": [
+        "Who has my back? Nobody had mine.",
+        "Can either black piece reach d5? Can White answer if it does?",
+        "The bishop on e6 can capture d5, and no white piece guards it."
+      ],
+      "success": "Good eye. Before the fork, ask who can take it, and who takes back.",
+      "oops": [
+        "Follow the bishop one square diagonally.",
+        "A fork with no bodyguard is just a snack."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Queen and rook at one table. Serve them.",
+      "board": {
+        "fen": "6k1/3q1r2/8/3PP3/8/7P/5PP1/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "d7",
+          "f7"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e6",
+          "uci": "e5e6",
+          "say": "A queen AND a rook. With one pawn. I need to sit down."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d5d6",
+          "san": "d6",
+          "text": "That bites two empty squares. The queen slides to c8 and your chance slides with her."
+        },
+        {
+          "uci": "f2f4",
+          "san": "f4",
+          "text": "The rook on f7 takes on f4. You fed him a pawn before asking for a fork."
+        },
+        {
+          "uci": "g1h2",
+          "san": "Kh2",
+          "text": "The rook takes on f2. You moved the king and missed the whole meal."
+        }
+      ],
+      "hints": [
+        "Big guests, small fork. I was too polite to try.",
+        "One black square sits diagonally below both the queen and the rook.",
+        "Push the e5 pawn to e6. The d5 pawn guards it."
+      ],
+      "success": "If the queen takes on e6, the d5 pawn takes her. If she eats d5 instead, the pawn takes the rook.",
+      "oops": [
+        "Look at e6. It touches d7 and f7 at the same time.",
+        "One of your pawns is the fork. The other is the bodyguard."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "Sometimes they are not standing where you need them, dear. So you invite one over."
+        },
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "Nona. There were only eight pawns."
+        },
+        {
+          "speaker": "nona",
+          "mood": "happy",
+          "text": "Yes. Trade something on that square. Whoever takes back has to sit down there."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 3,
+      "prompt": "Set the table first, then fork. Find the trade.",
+      "board": {
+        "fen": "2r3k1/5ppp/2b1n3/1B6/3P4/4P2P/5PPK/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxc6",
+          "uci": "b5c6",
+          "say": "An even swap. Or so he thinks."
+        },
+        {
+          "by": "opponent",
+          "san": "Rxc6",
+          "uci": "c8c6",
+          "say": "The rook has taken his seat."
+        },
+        {
+          "by": "player",
+          "san": "d5",
+          "uci": "d4d5",
+          "ask": "The rook is on c6 now. Which small thing bites it and the knight?",
+          "say": "Served. Nona was right, which is upsetting."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d4d5",
+          "san": "d5",
+          "text": "Too soon. The bishop on c6 takes your bishop on b5, and the dinner party goes wrong."
+        },
+        {
+          "uci": "b5a4",
+          "san": "Ba4",
+          "text": "The bishop on c6 simply takes it. Polite of you to deliver."
+        },
+        {
+          "uci": "e3e4",
+          "san": "e4",
+          "text": "The bishop on c6 takes yours on b5. Your pawn went for a walk and left him unattended."
+        }
+      ],
+      "hints": [
+        "Move the guest first. I forked an empty chair.",
+        "A pawn on d5 wants two targets. Which trade leaves a rook on c6?",
+        "Capture on c6 with the bishop, then push d4 to d5."
+      ],
+      "success": "A trade dragged the rook onto the forking square. Knight or rook, something falls.",
+      "oops": [
+        "The knight on e6 is half a fork. Bring it a partner on c6.",
+        "Look for a swap on c6 before you push."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Cutlery Thief",
+    "title": "Has Every Fork but One",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "verdigris",
+      "hat": "jester-cap"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Nine hundred forks in my sack. Silver ones, fish ones, one for snails. All mine."
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "All but yours. I can hear it. I have not slept. Hand it over."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "It is attached to a pawn, and the pawn is attached to me. Come and get it."
+      }
+    ],
+    "taunts": [
+      "Put the fork down. Slowly. Into my sack.",
+      "You are holding it wrong. Give it here.",
+      "A dropped fork! It counts as mine!",
+      "I polish nine hundred forks and dream of one.",
+      "Clumsy. My forks would never."
+    ],
+    "ouches": [
+      "Both prongs! In MY arena!",
+      "It is even shinier up close. Ow.",
+      "Not two at once, I feel faint.",
+      "That was a lovely fork. I hate you for it."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. Fork the queen and the rook.",
+        "board": {
+          "fen": "1r4k1/5ppp/8/8/1p6/8/R1Q5/1K6 b - - 0 1"
+        },
+        "goal": {
+          "kind": "fork",
+          "targets": [
+            "a2",
+            "c2"
+          ]
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "b3",
+            "uci": "b4b3"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "b8d8",
+            "san": "Rd8",
+            "text": "The rook on a2 steps to b2 and blocks your pawn's road. No dinner."
+          },
+          {
+            "uci": "g8f8",
+            "san": "Kf8",
+            "text": "The queen takes on h7. You walked away from the table mid-meal."
+          }
+        ],
+        "hints": [
+          "The rook behind holds the fork. I forgot to look behind.",
+          "One square sits diagonally in front of both a2 and c2.",
+          "Push the b4 pawn to b3. The rook on b8 guards it."
+        ],
+        "success": "Queen and rook, both on the menu. Whoever takes on b3 meets your rook.",
+        "oops": [
+          "Black pawns eat downward. Aim between the two white pieces.",
+          "The b4 pawn is holding the only fork in this room."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Fork the knight and rook. Do not overreach.",
+        "board": {
+          "fen": "8/4p1k1/8/3N1R2/8/8/8/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "fork",
+          "targets": [
+            "d5",
+            "f5"
+          ]
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "e6",
+            "uci": "e7e6"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e7e5",
+            "san": "e5",
+            "text": "One square too far. The rook on f5 takes your pawn sideways and keeps the change."
+          },
+          {
+            "uci": "g7g6",
+            "san": "Kg6",
+            "text": "The knight takes your pawn on e7 with check. The fork left with it."
+          }
+        ],
+        "hints": [
+          "Short step, big bite. I took the big step.",
+          "The pawn must land diagonally above both white pieces.",
+          "Move the e7 pawn one square, to e6."
+        ],
+        "success": "Knight and rook, neither able to take on e6. Cheapest robbery in the arena.",
+        "oops": [
+          "Count the squares. Both white pieces sit on the fifth rank.",
+          "The pawn can go one or two. Only one of those bites."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Three pawns, several ideas. Find the fork with a bodyguard.",
+        "board": {
+          "fen": "6k1/8/b1nn1b2/8/1P1PP3/8/8/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "fork",
+          "targets": [
+            "d6",
+            "f6"
+          ]
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "e5",
+            "uci": "e4e5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "b4b5",
+            "san": "b5",
+            "text": "One bishop takes on d4 with check, the other collects b5. Two pawns gone."
+          },
+          {
+            "uci": "d4d5",
+            "san": "d5",
+            "text": "That bites only the knight on c6, and he hops off to eat your pawn on b4."
+          }
+        ],
+        "hints": [
+          "Two forks looked tasty. Only one had friends. I guessed.",
+          "Check each push: what takes it, and what of yours takes back?",
+          "Push e4 to e5. The d4 pawn stands guard."
+        ],
+        "success": "Knight and bishop on one fork, with d4 watching its back. You come out ahead.",
+        "oops": [
+          "A fork without a guard is a donation.",
+          "Three pawns can move. Ask which one has a friend behind it."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "Keep it. Keep your one little fork. I have nine hundred. They are all very cold."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "One pawn, two prongs. Also he has nothing to eat with that, so do not feel bad."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Into the sack it goes. Now I have all of them. I feel... exactly the same."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He took a fork. You still have eight pawns. Check the bodyguard and go again."
+      }
+    ]
+  },
+  "recap": [
+    "A pawn attacks two diagonal squares at once. Push it between two pieces to fork them.",
+    "The pawn is the cheapest piece, so winning a knight, bishop, rook or queen for it is profit.",
+    "Before you fork, check what can take the pawn and whether something of yours takes back.",
+    "If the targets are not lined up, a trade can pull one onto the right square."
+  ]
+}

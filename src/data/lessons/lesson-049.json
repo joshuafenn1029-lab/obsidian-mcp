@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "id": "lesson-049",
+  "number": 49,
+  "world": "tactical-arena",
+  "title": "An Expensive Gift",
+  "subtitle": "Give it all away, but only if it ends the game",
+  "objectives": [
+    "Look at every check, even the ones that cost a fortune",
+    "Follow a sacrifice to mate before you play it",
+    "Open a line by making the king or a pawn take your gift"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "excited", "text": "Today we give presents. Very expensive ones. Wrapped badly, so he opens them at once." },
+        { "speaker": "coach", "mood": "thinking", "text": "A queen, a rook, a knight. None of it matters if the game ends before he can enjoy it." },
+        { "speaker": "coach", "mood": "smug", "text": "Once I gave away a button. The crowd wept. I was the crowd." }
+      ],
+      "board": {
+        "fen": "5r1k/4Nppp/8/8/8/R2Q4/5PPP/6K1 w - - 0 1",
+        "arrows": [{ "from": "d3", "to": "h7", "color": "gold" }],
+        "marks": [{ "square": "h7", "color": "red" }]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "If the queen lands on h7, who can open the present? Tap that black piece.",
+      "board": { "fen": "5r1k/4Nppp/8/8/8/R2Q4/5PPP/6K1 w - - 0 1" },
+      "rule": { "kind": "attackers-of", "square": "h7", "by": "b" },
+      "answer": ["h8"],
+      "wrongSquares": [
+        { "square": "f8", "text": "The rook on f8 moves in straight lines. h7 is not on any of them." },
+        { "square": "g7", "text": "That pawn marches down the board. It cannot capture sideways onto h7." }
+      ],
+      "hints": [
+        "Only one guest was invited. He wears a crown.",
+        "Look for a black piece standing right next to h7.",
+        "Tap the king on h8."
+      ],
+      "success": "Only the king. So we know exactly who gets the present, and where he will be standing.",
+      "oops": [
+        "That one cannot reach h7. It will have to admire the gift from afar.",
+        "Who is close enough to h7 to sign for the parcel?"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Make the most expensive delivery you own. Mate in two.",
+      "board": { "fen": "5r1k/4Nppp/8/8/8/R2Q4/5PPP/6K1 w - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 2 },
+      "line": [
+        { "by": "player", "san": "Qxh7+", "uci": "d3h7", "say": "Nine points, no receipt. Magnificent." },
+        { "by": "opponent", "san": "Kxh7", "uci": "h8h7" },
+        { "by": "player", "san": "Rh3#", "uci": "a3h3", "ask": "He took it. Your queen left the third rank clear. Who can use it?" }
+      ],
+      "wrongMoves": [
+        { "uci": "a3b3", "san": "Rb3", "text": "A quiet rook move. He gets a free turn, and your lovely delivery never leaves the shop." },
+        { "uci": "e7g6", "san": "Ng6+", "text": "Wrong present first. The pawn on f7 takes the knight, and your knight no longer guards g8." },
+        { "uci": "d3g6", "san": "Qg6", "text": "The pawn on f7 takes her and nothing follows. That is not a gift. That is littering." }
+      ],
+      "hints": [
+        "I looked at every check but the silly one. It was the good one.",
+        "The knight on e7 already guards g8 and g6. Picture the king standing on h7.",
+        "Take h7 with the queen, then swing the rook from a3 to the h-file."
+      ],
+      "success": "Queen for a pawn, and the best deal ever made. The knight held the door, the rook walked in.",
+      "oops": [
+        "Sensible, thrifty, and he is still alive. Look at your checks.",
+        "You are saving the queen for a special occasion. This is it."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "coach", "mood": "thinking", "text": "Look at every check. Even the daft ones. Then follow it to the very end." },
+        { "speaker": "coach", "mood": "determined", "text": "What must he take? Where does he stand afterwards? What do you do then?" }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "This time the parcel is a rook. Mate in two.",
+      "board": { "fen": "5r1k/6pp/8/4p3/8/1B5R/5PPP/3Q2K1 w - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 2 },
+      "line": [
+        { "by": "player", "san": "Rxh7+", "uci": "h3h7", "say": "A whole rook, wrapped in a pawn." },
+        { "by": "opponent", "san": "Kxh7", "uci": "h8h7" },
+        { "by": "player", "san": "Qh5#", "uci": "d1h5", "ask": "The bishop on b3 watches g8. Where does the queen finish it?" }
+      ],
+      "wrongMoves": [
+        { "uci": "d1h5", "san": "Qh5", "text": "Right square, too early. Black plays h6, and the pawn holds the door shut." },
+        { "uci": "d1g4", "san": "Qg4", "text": "No check, so he gets a turn. He plays h6 and your surprise is not one." },
+        { "uci": "h3h6", "san": "Rh6", "text": "The pawn on g7 simply takes the rook. You gave a present with no card and no plan." }
+      ],
+      "hints": [
+        "Knock first. With the rook. I knocked with the queen and got a pawn.",
+        "The bishop on b3 covers g8. Pull the king out onto the h-file.",
+        "Take on h7 with the rook, then bring the queen to h5."
+      ],
+      "success": "The rook dragged him out, the bishop shut g8, the queen did the rest.",
+      "oops": [
+        "That gives him time to tidy up. Presents should arrive with check.",
+        "Your bishop on b3 has been staring at g8 all day. Use it."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Even a knight makes a fine present, if it opens the right file. Mate in two.",
+      "board": { "fen": "6rk/6pp/8/8/5N2/3R4/5PP1/6K1 w - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 2 },
+      "line": [
+        { "by": "player", "san": "Ng6+", "uci": "f4g6", "say": "Socks. But what socks." },
+        { "by": "opponent", "san": "hxg6", "uci": "h7g6" },
+        { "by": "player", "san": "Rh3#", "uci": "d3h3", "ask": "The pawn left the h-file to fetch his gift. What now?" }
+      ],
+      "wrongMoves": [
+        { "uci": "d3h3", "san": "Rh3", "text": "Rook first, gift second is backwards. Black plays g6, and h7 still stands in the way." },
+        { "uci": "f4h5", "san": "Nh5", "text": "A polite knight. No check, so Black plays g6 and shoos it along." },
+        { "uci": "f4e6", "san": "Ne6", "text": "Attacking g7 is nice. He plays g6 and you have given him nothing but time." }
+      ],
+      "hints": [
+        "The pawn on h7 was the wall. I asked it to move. It wanted paying.",
+        "Which check forces the h7 pawn to leave its file?",
+        "Put the knight on g6. After the pawn takes it, the rook goes to h3."
+      ],
+      "success": "One knight bought one open file. He has a rook and a pawn for neighbours and nowhere to go.",
+      "oops": [
+        "The file is closed by one pawn. Bribe it.",
+        "Your knight has a check. It looks ridiculous. Look anyway."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "White has just given the queen on h7. A black knight is on f6. What is this?",
+      "board": { "fen": "5r1k/5ppQ/5n2/8/8/R7/5PPP/6K1 b - - 0 1", "orientation": "w" },
+      "options": [
+        { "text": "Just check. The queen can be taken", "correct": true, "reply": "The knight on f6 or the king takes her, and no mate follows. An expensive hello." },
+        { "text": "Checkmate", "correct": false, "reply": "The knight on f6 takes h7. So can the king. He is delighted." },
+        { "text": "Stalemate", "correct": false, "reply": "Stalemate needs no check. He is in check, and has two ways to unwrap it." }
+      ],
+      "claim": { "kind": "status", "is": "check" },
+      "hints": [
+        "I gave mine before counting his horses. He had one.",
+        "Look at every black piece that reaches h7, not only the king.",
+        "The knight on f6 can capture on h7."
+      ],
+      "success": "Right. If you cannot see the mate, keep your queen. Generosity is not a tactic.",
+      "oops": [
+        "Count who can reach h7 before you celebrate.",
+        "Something black and horse-shaped is very close to that queen."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "A longer parcel with more string. Mate in three.",
+      "board": { "fen": "5rk1/5pp1/6P1/4p3/8/8/4QPP1/6KR w - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 3 },
+      "line": [
+        { "by": "player", "san": "Rh8+", "uci": "h1h8", "say": "You threw a rook at him. I am so proud." },
+        { "by": "opponent", "san": "Kxh8", "uci": "g8h8" },
+        { "by": "player", "san": "Qh5+", "uci": "e2h5", "ask": "The h-file is empty now. Bring the next guest, with check." },
+        { "by": "opponent", "san": "Kg8", "uci": "h8g8" },
+        { "by": "player", "san": "Qh7#", "uci": "h5h7", "ask": "The pawn on g6 is waiting. Finish it." }
+      ],
+      "wrongMoves": [
+        { "uci": "e2h5", "san": "Qh5", "text": "Queen before rook. The pawn on f7 takes g6, and the whole parcel falls apart." },
+        { "uci": "g6f7", "san": "gxf7+", "text": "You unwrapped it yourself. The king takes f7 and strolls off into the open air." },
+        { "uci": "e2g4", "san": "Qg4", "text": "No check. The pawn on f7 takes g6, and your best helper is gone." }
+      ],
+      "hints": [
+        "My rook was in the queen's parking space. Gave it to him.",
+        "The queen wants h5, then h7. What is in her way on the h-file?",
+        "Start with the rook to h8. Then the queen checks from h5, then h7."
+      ],
+      "success": "Three moves, one rook, no regrets. The g6 pawn is the unsung hero of gift wrapping.",
+      "oops": [
+        "Your rook is blocking the h-file. Give it away loudly.",
+        "Check, check, mate. Start with the check that costs the most."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Miser",
+    "title": "Never Gave Anything Away",
+    "tier": "mini",
+    "look": { "piece": "q", "skin": "rust", "hat": "hood" },
+    "windup": 50,
+    "intro": [
+      { "speaker": "boss", "mood": "smug", "text": "In a thousand years I have not given away so much as a crumb. I still have the crumb." },
+      { "speaker": "coach", "mood": "happy", "text": "Wonderful. We brought you a present. Several. You are going to hate them." },
+      { "speaker": "boss", "mood": "shocked", "text": "A present? What does it cost? Why would anybody DO that?" }
+    ],
+    "taunts": [
+      "Kept yours, did you? Very wise. Very like me.",
+      "Mine! That is mine now. Everything is mine now.",
+      "You could have held on to it. I would have.",
+      "I shall put that in a box with the others."
+    ],
+    "ouches": [
+      "You GAVE it to me? On purpose?",
+      "Take it back! I never asked for it!",
+      "Is there a return window? Is there?",
+      "Nobody has ever given me anything. Now I see why."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "The queen is the gift. Two bishops do the thanking. Mate in two.",
+        "board": { "fen": "2kr4/pp1n3p/2p5/8/5B2/2Q5/4BPPP/6K1 w - - 0 1" },
+        "goal": { "kind": "checkmate", "in": 2 },
+        "line": [
+          { "by": "player", "san": "Qxc6+", "uci": "c3c6", "say": "She goes in. He cannot help himself." },
+          { "by": "opponent", "san": "bxc6", "uci": "b7c6" },
+          { "by": "player", "san": "Ba6#", "uci": "e2a6", "ask": "His b-pawn left home to take her. Which bishop visits?" }
+        ],
+        "wrongMoves": [
+          { "uci": "e2a6", "san": "Ba6", "text": "Bishop before queen. The knight hops to b8 and shuts the door. Nobody is mated." },
+          { "uci": "c3a5", "san": "Qa5", "text": "Clinging to the queen. The knight comes to b6 and his king stays snug." }
+        ],
+        "hints": [
+          "Two bishops, crossing. I only brought one and a tight fist.",
+          "The bishop on f4 already covers b8. What would move the pawn off b7?",
+          "Take on c6 with the queen, then slide the bishop to a6."
+        ],
+        "success": "Two bishops crossing like ribbon on a parcel. The queen paid for the paper.",
+        "oops": [
+          "Too cheap. Cheap is his department.",
+          "Look at every check. One of them costs a queen."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "You are Black now. Open his hoard from the side. Mate in two.",
+        "board": { "fen": "6k1/5ppp/4r3/2n5/8/8/PP3PPP/KR6 b - - 0 1" },
+        "goal": { "kind": "checkmate", "in": 2 },
+        "line": [
+          { "by": "player", "san": "Nb3+", "uci": "c5b3", "say": "A knight, delivered to his door." },
+          { "by": "opponent", "san": "axb3", "uci": "a2b3" },
+          { "by": "player", "san": "Ra6#", "uci": "e6a6", "ask": "He grabbed it and left a file open. Use it." }
+        ],
+        "wrongMoves": [
+          { "uci": "e6a6", "san": "Ra6", "text": "Rook too soon. White's rook steps to d1, and his king gets room on b1." },
+          { "uci": "c5a4", "san": "Na4", "text": "No check, no hurry. The rook on b1 steps to c1 and the king has air again." }
+        ],
+        "hints": [
+          "He never passes up anything free. That is the whole trick.",
+          "Which knight check makes the a2 pawn leave its file?",
+          "Put the knight on b3, then bring the rook to a6."
+        ],
+        "success": "He took it because it was there. He always takes it. That was the mistake.",
+        "oops": [
+          "You held on to everything. He is touched. Also alive.",
+          "His a-file is locked by one greedy pawn. Feed it."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "The grandest gift of all. Mate in three.",
+        "board": { "fen": "1nb1kb2/pp3ppp/2p5/4q3/8/3Q4/PPPB1PPP/2KR4 w - - 0 1" },
+        "goal": { "kind": "checkmate", "in": 3 },
+        "line": [
+          { "by": "player", "san": "Qd8+", "uci": "d3d8", "say": "Unwrapped. Un-boxed. Unbelievable." },
+          { "by": "opponent", "san": "Kxd8", "uci": "e8d8" },
+          { "by": "player", "san": "Bg5+", "uci": "d2g5", "ask": "Move the bishop so two pieces check at once." },
+          { "by": "opponent", "san": "Kc7", "uci": "d8c7" },
+          { "by": "player", "san": "Bd8#", "uci": "g5d8", "ask": "The rook on d1 will guard your bishop. Where does it go?" }
+        ],
+        "wrongMoves": [
+          { "uci": "d2g5", "san": "Bg5", "text": "Bishop first is the wrong order. His queen takes it on g5 with check. No thank-you note." },
+          { "uci": "d3d7", "san": "Qd7+", "text": "The knight on b8 takes her and the king stays home. Right idea, wrong doorstep." }
+        ],
+        "hints": [
+          "Invite him to d8. Then pull the curtain. I forgot the curtain.",
+          "Get the king onto the d-file, where your rook and bishop can both check him.",
+          "Queen to d8, then bishop to g5 for double check, then bishop back to d8."
+        ],
+        "success": "Queen given, double check, mate with a bishop. The finest present in the arena.",
+        "oops": [
+          "Modest. He approves. The arena does not.",
+          "Your rook on d1 is behind that bishop for a reason."
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "sad", "text": "All that, just handed over... Nobody ever handed me anything. I never let them." },
+      { "speaker": "coach", "mood": "happy", "text": "Here. A button. No mate attached. You may keep it." },
+      { "speaker": "boss", "mood": "shocked", "text": "...What do I say? Is there a word?" }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "smug", "text": "I keep the queen, the rook, the knight AND the wrapping." },
+      { "speaker": "coach", "mood": "determined", "text": "Let him hoard. Next time, check where his king ends up before you give." }
+    ]
+  },
+  "recap": [
+    "Material does not matter if the game ends.",
+    "Look at every check, even the silly ones, and follow each to the end.",
+    "Order matters: the sacrifice usually comes first, the quieter piece after.",
+    "If you cannot see the mate, do not give the queen."
+  ]
+}

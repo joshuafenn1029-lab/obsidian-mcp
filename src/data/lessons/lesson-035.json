@@ -1,0 +1,744 @@
+{
+  "schema": 1,
+  "id": "lesson-035",
+  "number": 35,
+  "world": "tactical-arena",
+  "title": "Pulling Out the Nail",
+  "subtitle": "Four ways out, and one very stuck Duke",
+  "objectives": [
+    "Break a pin by capturing the pinner or blocking the line",
+    "Move the piece behind, or chase the pinner into a trap",
+    "Break out of a pin when your threat is bigger"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "A pinned piece stands in front of something precious, and dares not step aside. See the rook on e3."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Four ways out. Capture the pinner. Block the line. Move what stands behind. Or chase the pinner off."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Today we pull out nails. If a nail tells you it is decorative, pull harder."
+        }
+      ],
+      "board": {
+        "fen": "6k1/5ppp/1b6/3N4/8/4R3/6PP/6K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "b6",
+            "to": "g1",
+            "color": "red"
+          }
+        ],
+        "marks": [
+          {
+            "square": "e3",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "The bishop on b6 pins your rook to your king. Way one: capture the pinner.",
+      "board": {
+        "fen": "6k1/5ppp/1b6/3N4/8/4R3/6PP/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "rescue",
+        "piece": "e3",
+        "how": "capture"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nxb6",
+          "uci": "d5b6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d5f6",
+          "san": "Nf6+",
+          "text": "A check, then gxf6 takes your knight. The bishop on b6 is still there, still eyeing your rook."
+        },
+        {
+          "uci": "g1f2",
+          "san": "Kf2",
+          "text": "Your king guards the rook, but the bishop takes it anyway. A rook for a bishop is a bad swap."
+        },
+        {
+          "uci": "h2h3",
+          "san": "h3",
+          "text": "The h-pawn had a lovely stroll. Meanwhile the bishop on b6 takes your rook."
+        }
+      ],
+      "hints": [
+        "Pulled mine out with a horse. The horse wants credit.",
+        "Look for a white piece that can reach b6.",
+        "The knight on d5 can take the bishop on b6."
+      ],
+      "success": "Way one, capture the pinner. No bishop, no pin. The rook may now scratch its nose.",
+      "oops": [
+        "The nail is still in. Who can reach the bishop on b6?",
+        "You polished everything except the problem. The problem lives on b6."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 1,
+      "prompt": "You are Black. The bishop on g5 pins your queen to your king. Way two: block the line.",
+      "board": {
+        "fen": "3k4/pp2qp1p/8/6B1/7P/8/PP3PP1/2R3K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "rescue",
+        "piece": "e7",
+        "how": "block"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "f6",
+          "uci": "f7f6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e7g5",
+          "san": "Qxg5",
+          "text": "The h4 pawn guards that bishop. You traded a queen for a bishop and a short feeling of triumph."
+        },
+        {
+          "uci": "d8e8",
+          "san": "Ke8",
+          "text": "The king stepped out of the way of nothing useful. The bishop takes your queen."
+        },
+        {
+          "uci": "a7a6",
+          "san": "a6",
+          "text": "A calm little move. The bishop on g5 takes your queen, also calmly."
+        }
+      ],
+      "hints": [
+        "Something small stood in the gap. It was me. I was thrilled.",
+        "Which square lies between the bishop and your queen, and can a pawn reach it?",
+        "Push the f-pawn to f6."
+      ],
+      "success": "Way two, block. The queen guards f6, so if the bishop takes the pawn, she takes the bishop.",
+      "oops": [
+        "The line from g5 to e7 is still wide open. Put something in it.",
+        "Do not argue with the bishop. Stand something small in front of it."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "The bishop on g7 pins your knight to your rook. Way three: move what stands behind, to guard.",
+      "board": {
+        "fen": "6k1/5pbp/p5p1/8/1P1N4/8/5PPP/R5K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "rescue",
+        "piece": "d4",
+        "how": "defend"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rd1",
+          "uci": "a1d1"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d4b3",
+          "san": "Nb3",
+          "text": "The knight escapes and the rook behind it does not. The bishop takes it in the corner."
+        },
+        {
+          "uci": "a1a4",
+          "san": "Ra4",
+          "text": "The b4 pawn blocks the rook's view along the rank. The knight on d4 is still unguarded and falls."
+        },
+        {
+          "uci": "a1a6",
+          "san": "Rxa6",
+          "text": "A free pawn, and the price is a knight. The bishop on g7 thanks you for shopping."
+        }
+      ],
+      "hints": [
+        "Moved the one at the back. The one at the front wept with relief.",
+        "The rook can leave the diagonal and still watch over the knight. Which file is d4 on?",
+        "Put the rook on d1, right under the knight."
+      ],
+      "success": "Way three. The rook left the line and guards d4 from below. If the bishop takes, the rook takes back.",
+      "oops": [
+        "The knight on d4 has no friend yet. The rook behind it could be one.",
+        "Find a square where the rook leaves the diagonal and still sees d4."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Way four is my favourite. A little pawn walks up to the pinner and asks, politely, where will you go?"
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Sometimes the answer is nowhere. Then you keep the bishop. I keep mine in a sock."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "You are Black. The bishop on a4 pins your knight. Chase it, then trap it.",
+      "board": {
+        "fen": "4k3/1p1n1ppp/p2p4/2p5/B3P3/8/PPP2PPP/4K3 b - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "b5",
+          "uci": "b7b5",
+          "say": "The pawn blocks the line and pokes the bishop. Two jobs, one tiny fellow."
+        },
+        {
+          "by": "opponent",
+          "san": "Bb3",
+          "uci": "a4b3"
+        },
+        {
+          "by": "player",
+          "san": "c4",
+          "uci": "c5c4",
+          "ask": "It retreated to b3. Now ask it one more question."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c5c4",
+          "san": "c4",
+          "text": "Too early. The bishop still pins, so it takes on d7 and your king takes back. Just a trade."
+        },
+        {
+          "uci": "f7f6",
+          "san": "f6",
+          "text": "Very tidy. The bishop takes your knight, you take back, and the chance to win a bishop is gone."
+        },
+        {
+          "uci": "e8e7",
+          "san": "Ke7",
+          "text": "The king unpins the knight, but the bishop simply trades itself for it. Aim higher."
+        }
+      ],
+      "hints": [
+        "Chased one off a wall once. He had nowhere to go. Kept his hat.",
+        "Start with a pawn that attacks the bishop on a4. Then count its squares.",
+        "Play b5, and after Bb3 push c4."
+      ],
+      "success": "Way four, chase. Every square the bishop wanted was blocked or guarded. It is yours now.",
+      "oops": [
+        "The bishop is comfortable. Make it less comfortable, with a pawn.",
+        "A pawn on b7 has been waiting a thousand years for this."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "The bishop on a5 pins your knight to your queen. May the knight move?",
+      "board": {
+        "fen": "6k1/8/8/b7/8/2N5/8/4Q1K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "a5",
+            "to": "e1",
+            "color": "red"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "Yes, it is legal, though it may be costly",
+          "correct": true,
+          "reply": "Right. Only a pin against your king is law. Against a queen it is merely strong advice."
+        },
+        {
+          "text": "No, a pinned piece can never move",
+          "correct": false,
+          "reply": "That is true when the king is behind. Here it is only a queen, and queens do not make rules."
+        },
+        {
+          "text": "Only if it captures the bishop",
+          "correct": false,
+          "reply": "It could not reach a5 if it tried. It is still allowed to leave, at the queen's risk."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "c3d5",
+        "is": true
+      },
+      "hints": [
+        "It was only a queen back there. I left anyway. Loudly.",
+        "Look at what stands behind the knight. Is it the king?",
+        "The piece behind is a queen, so the move is legal."
+      ],
+      "success": "Legal. So if the knight can leave with a bigger threat than the one behind it, let it leave.",
+      "oops": [
+        "Check who stands behind the knight. No crown of the kingly sort.",
+        "The rules only nail a piece down for the king."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "The bishop on g4 pins your knight to your queen. Break out with something bigger.",
+      "board": {
+        "fen": "8/5kpp/4p2p/8/6b1/5N2/6PP/3Q2K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 3
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ne5+",
+          "uci": "f3e5",
+          "say": "The knight leaves, and checks on the way out. Rude. Perfect."
+        },
+        {
+          "by": "opponent",
+          "san": "Ke7",
+          "uci": "f7e7"
+        },
+        {
+          "by": "player",
+          "san": "Nxg4",
+          "uci": "e5g4",
+          "ask": "The king has moved. Collect what you came for."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f3d4",
+          "san": "Nd4",
+          "text": "You left the pin without a threat. The bishop takes your queen, and it did not even hurry."
+        },
+        {
+          "uci": "h2h3",
+          "san": "h3",
+          "text": "The bishop takes the knight and your g-pawn takes back. A trade, when a bishop was free."
+        },
+        {
+          "uci": "d1d4",
+          "san": "Qd4",
+          "text": "She steps off the line, the bishop trades for your knight, and nothing is won."
+        }
+      ],
+      "hints": [
+        "Jumped with a shout. Nobody takes a queen while his king is shouted at.",
+        "Can the knight leave with check? Then there is no time to take your queen.",
+        "Ne5 checks the king and attacks the bishop on g4."
+      ],
+      "success": "The bigger threat. A check must be answered first, so your queen waits safely while you take the bishop.",
+      "oops": [
+        "The knight may move. It just has to move with something louder than the pin.",
+        "Find a knight jump the king cannot ignore."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Pinned Duke",
+    "title": "Held Up by One Long Nail",
+    "tier": "elite",
+    "look": {
+      "piece": "k",
+      "skin": "rust",
+      "hat": "crown"
+    },
+    "trait": "hastens",
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "I am not nailed to this wall. I am standing here on purpose. The nail is decorative."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "It goes through your cape, your Grace, and then about a foot into the masonry."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "A brooch! A very long brooch. Kindly do not pull it."
+      }
+    ],
+    "taunts": [
+      "See? Perfectly still. By choice.",
+      "The nail holds nothing. I hold the nail.",
+      "I could walk off any time. I simply decline.",
+      "Stuck? You are stuck. I am posing.",
+      "Do not look at the nail. Look at my posture."
+    ],
+    "ouches": [
+      "Stop tugging my brooch!",
+      "That wobble was deliberate.",
+      "I felt nothing move. Nothing.",
+      "My cape! My decorative cape!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. The rook on e1 pins your queen. Capture the pinner, with the right piece.",
+        "board": {
+          "fen": "4k3/5ppp/4q3/b7/8/6P1/2N2P1P/4R1K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "rescue",
+          "piece": "e6",
+          "how": "capture"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bxe1",
+            "uci": "a5e1"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e6e1",
+            "san": "Qxe1+",
+            "text": "The knight on c2 takes her back. A queen for a rook and a knight leaves you short."
+          },
+          {
+            "uci": "e8d7",
+            "san": "Kd7",
+            "text": "The king steps aside and the rook takes your queen. You may take the rook. Small comfort."
+          },
+          {
+            "uci": "a5b4",
+            "san": "Bb4",
+            "text": "The bishop wandered off the job. The rook takes your queen with check."
+          }
+        ],
+        "hints": [
+          "Somebody far away can reach that rook. I never looked far away.",
+          "Follow the bishop on a5 down its diagonal.",
+          "Take the rook with the bishop: Bxe1."
+        ],
+        "success": "Way one, capture the pinner, and with the cheaper piece. The queen never had to get her hands dirty.",
+        "oops": [
+          "The queen can reach the rook. That does not mean she should.",
+          "A bishop on a5 has a very long nose. Follow it."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The rook on e8 pins your queen to your king. Block the line.",
+        "board": {
+          "fen": "4rk2/5ppp/8/8/8/4QN2/5PPP/4K3 w - - 0 1"
+        },
+        "goal": {
+          "kind": "rescue",
+          "piece": "e3",
+          "how": "block"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ne5",
+            "uci": "f3e5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e3e8",
+            "san": "Qxe8+",
+            "text": "The king on f8 takes her back. A queen for a rook, and the Duke applauds."
+          },
+          {
+            "uci": "e1d2",
+            "san": "Kd2",
+            "text": "The king steps away and the rook takes your queen. Getting the rook back is not enough."
+          },
+          {
+            "uci": "e1f1",
+            "san": "Kf1",
+            "text": "Same pin, new king square. The rook takes your queen."
+          }
+        ],
+        "hints": [
+          "Put something in the way. Anything with a friend. I had none.",
+          "Which piece can step onto the e-file, somewhere your queen can guard it?",
+          "Jump the knight to e5."
+        ],
+        "success": "Way two, block. If the rook takes the knight, the queen takes the rook.",
+        "oops": [
+          "The e-file is wide open. Park something in it.",
+          "Taking the rook at once costs a queen. Stand in its way instead."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "The rook on d8 pins your bishop to your queen. Break out with something bigger.",
+        "board": {
+          "fen": "3r2k1/5ppp/8/8/8/3B4/5PPP/3Q2K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 3
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bxh7+",
+            "uci": "d3h7",
+            "say": "The bishop leaves with a shout, and your queen is staring at his rook."
+          },
+          {
+            "by": "opponent",
+            "san": "Kxh7",
+            "uci": "g8h7"
+          },
+          {
+            "by": "player",
+            "san": "Qxd8",
+            "uci": "d1d8",
+            "ask": "The king ate the bishop. What is left undefended on the d-file?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d3e2",
+            "san": "Be2",
+            "text": "Still on the queen's side of the story. The rook takes your queen and you only get the rook."
+          },
+          {
+            "uci": "d3f5",
+            "san": "Bf5",
+            "text": "The bishop left without a threat. The rook takes on d1 and that is checkmate."
+          },
+          {
+            "uci": "d1c2",
+            "san": "Qc2",
+            "text": "The queen leaves, the pin ends, everyone survives. You had a rook on offer and took nothing."
+          }
+        ],
+        "hints": [
+          "Gave the bishop away with a bang. Got a whole tower back.",
+          "If the bishop moves with check, your queen gets to take on d8 next.",
+          "Sacrifice on h7 with check, then take the rook."
+        ],
+        "success": "The bigger threat. The check came first, so the rook never got its turn. A rook and pawn for a bishop.",
+        "oops": [
+          "The bishop may leave. It just has to leave loudly.",
+          "Look at what your queen sees once the bishop is gone."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-4",
+        "difficulty": 3,
+        "prompt": "The bishop on h5 pins your knight to your king. Chase it until it has no home.",
+        "board": {
+          "fen": "3k4/1p3p1p/8/7b/5P2/4P2P/4N1P1/3K4 w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "g4",
+            "uci": "g2g4",
+            "say": "Blocked and poked in one go."
+          },
+          {
+            "by": "opponent",
+            "san": "Bg6",
+            "uci": "h5g6"
+          },
+          {
+            "by": "player",
+            "san": "f5",
+            "uci": "f4f5",
+            "ask": "It has slipped back to g6. Close the door."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f4f5",
+            "san": "f5",
+            "text": "Too soon. The bishop takes your knight and your king takes back. The trap never shuts."
+          },
+          {
+            "uci": "d1d2",
+            "san": "Kd2",
+            "text": "The knight is free of worry, and so is the bishop, which trades itself for it."
+          },
+          {
+            "uci": "g2g3",
+            "san": "g3",
+            "text": "Too timid. The bishop still swaps itself for your knight and nobody is trapped."
+          }
+        ],
+        "hints": [
+          "Two pawns, one bishop, no exit. I watched from a safe square.",
+          "Attack the bishop with the g-pawn first, then look at what is left of its squares.",
+          "Play g4, and after Bg6 push f5."
+        ],
+        "success": "Way four, chase. His own pawns on f7 and h7 closed the back door for you.",
+        "oops": [
+          "The bishop on h5 would like a question. Ask it with a pawn.",
+          "Pawns cannot walk backwards. Bishops with no squares cannot either."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 3,
+        "prompt": "The bishop on g4 nails your rook to your queen. Walk out anyway: mate in two.",
+        "board": {
+          "fen": "r5k1/5ppp/2n5/8/6b1/8/4RPPP/3QR1K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Re8+",
+            "uci": "e2e8",
+            "say": "The bishop would love your queen. Sadly, his king is in check."
+          },
+          {
+            "by": "opponent",
+            "san": "Rxe8",
+            "uci": "a8e8"
+          },
+          {
+            "by": "player",
+            "san": "Rxe8#",
+            "uci": "e1e8",
+            "ask": "He had to take. Who else has been waiting on the e-file?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "h2h3",
+            "san": "h3",
+            "text": "Polite, and expensive. The bishop takes your rook on e2, you take back, and the nail has cost you two points."
+          },
+          {
+            "uci": "d1d8",
+            "san": "Qd8+",
+            "text": "That mates too, one move later and for the price of a queen. You can have it cheaper."
+          },
+          {
+            "uci": "e2e4",
+            "san": "Re4",
+            "text": "Out of the pin and out of ideas. The bishop drops back to e6 and his king breathes again."
+          }
+        ],
+        "hints": [
+          "Left the queen standing there. Nobody had time to take her.",
+          "He may only answer the check. How much air does his king have on that back row?",
+          "Rook to e8, check. He takes, and the other rook takes back."
+        ],
+        "success": "Mate. A nail through your queen means nothing once his king is in trouble.",
+        "oops": [
+          "Stop guarding the queen. Look at his back row.",
+          "There is one kind of move he is forced to answer. Start with that."
+        ]
+      }
+    ],
+    "secondPhase": {
+      "title": "Unnailed and Alarmed",
+      "lines": [
+        {
+          "speaker": "boss",
+          "mood": "shocked",
+          "text": "The nail... it has come out. I am... walking? Nobody is more surprised than I."
+        },
+        {
+          "speaker": "boss",
+          "mood": "excited",
+          "text": "A thousand years of stretching! Stand back. No, stand still, and let me do the pinning."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "He is loose and he is quick. Same four ways out, just with less time to admire them."
+        }
+      ]
+    },
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Put it back. The wall was warm, and it asked nothing of me."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Capture, block, move the back one, or chase. Or leap out louder. You did all of it."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "You see? Standing here, on purpose, undefeated."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He is held up by a nail. We are held up by nothing. Again."
+      }
+    ]
+  },
+  "recap": [
+    "Four ways out of a pin: capture the pinner, block the line, move what stands behind, or chase it.",
+    "A small pawn move can ask the pinner a question. If it has no safe square, you win it.",
+    "A pin against anything but your king can be broken by moving, if your threat is bigger."
+  ]
+}

@@ -1,0 +1,594 @@
+{
+  "schema": 1,
+  "id": "lesson-033",
+  "number": 33,
+  "world": "tactical-arena",
+  "title": "Kick It While It's Stuck",
+  "subtitle": "A pinned piece cannot leave. How convenient.",
+  "objectives": [
+    "Spot a pinned piece and attack it again",
+    "Hit a pinned piece with a pawn to win it",
+    "Count attackers and guards, then add one more"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "The bishop has pinned that knight to its king. If the knight moves, the king is in check. So it stays."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "A knight of honour would wait until his foe could move again."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "I knighted myself, so I wrote the honour rules. We kick it now."
+        }
+      ],
+      "board": {
+        "fen": "4k3/1p6/2n5/1B6/3P4/8/8/4K3 w - - 0 1",
+        "arrows": [
+          {
+            "from": "b5",
+            "to": "e8",
+            "color": "blue"
+          }
+        ],
+        "marks": [
+          {
+            "square": "c6",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap both black pieces that are pinned to their king.",
+      "board": {
+        "fen": "4k3/4b3/2n2n2/1B6/8/8/5PPP/4R1K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "pinned-pieces",
+        "color": "b"
+      },
+      "answer": [
+        "c6",
+        "e7"
+      ],
+      "wrongSquares": [
+        {
+          "square": "f6",
+          "text": "The knight on f6 is free to go. No white line runs through it to the king."
+        },
+        {
+          "square": "e8",
+          "text": "That is the king. He is what the others are pinned to. Very needy."
+        }
+      ],
+      "hints": [
+        "Some of them could not leave. I stared for an hour. Neither did they.",
+        "Follow the bishop and the rook towards the black king. Who is standing in the way?",
+        "One is on c6 and one is on e7."
+      ],
+      "success": "Two prisoners. One held by the bishop, one by the rook. Neither one is going anywhere.",
+      "oops": [
+        "That one can still leave. We only pick on the ones that cannot. It is our code.",
+        "Look for a white piece, then a black piece, then the black king, all on one line."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "The knight on c6 is stuck. Kick it with something cheap.",
+      "board": {
+        "fen": "4k3/1p6/2n5/1B6/3P4/8/8/4K3 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d5",
+          "uci": "d4d5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b5c6",
+          "san": "Bxc6+",
+          "text": "The pawn takes back on c6. Bishop for knight is only a swap. The pawn would have got it cheaper."
+        },
+        {
+          "uci": "e1e2",
+          "san": "Ke2",
+          "text": "Too slow. The king steps to f7, the knight is unpinned, and your prisoner has a day out."
+        },
+        {
+          "uci": "b5a4",
+          "san": "Ba4",
+          "text": "You kept the pin and attacked nothing new. The king walks to f7 and the knight is free."
+        }
+      ],
+      "hints": [
+        "It could not run. I gave it time anyway. Do not give it time.",
+        "Which of your pieces is worth the least and can reach that knight?",
+        "Push the d-pawn one square so it attacks c6."
+      ],
+      "success": "The knight cannot move and the pawn is coming. It is not fair. I checked. It is allowed.",
+      "oops": [
+        "The knight thanks you for the extra time.",
+        "You have a pawn standing right there, looking extremely available."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "A pawn is best. It costs one point, so whatever it catches is a bargain."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "No pawn handy? Then count. Your attackers against their guards."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "When it is even, bring one more. A fair fight is just a fight you have not finished organising."
+        }
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 2,
+      "prompt": "Count the gang. Tap every white piece attacking the knight on d7.",
+      "board": {
+        "fen": "4k3/3n1ppp/8/1B2N3/8/8/3R1PPP/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "attackers-of",
+        "square": "d7",
+        "by": "w"
+      },
+      "answer": [
+        "b5",
+        "d2",
+        "e5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "f2",
+          "text": "A pawn on f2 attacks e3 and g3. It is cheering from a long way off."
+        }
+      ],
+      "hints": [
+        "Three of us, one of him guarding. We felt bad. Briefly.",
+        "Check the diagonal, the file, and the knight jumps into d7.",
+        "The bishop on b5, the rook on d2 and one knight."
+      ],
+      "success": "Three attackers. The only guard is the king. I almost feel sorry. There, it passed.",
+      "oops": [
+        "Only pieces that could capture on d7 count. Moral support does not.",
+        "Trace each white piece to d7. Some arrive, some merely wave."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "One attacker, one guard. Bring a friend to the knight on d7.",
+      "board": {
+        "fen": "4k3/3n1ppp/8/1B6/8/5N2/5PPP/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 3
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ne5",
+          "uci": "f3e5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b5d7",
+          "san": "Bxd7+",
+          "text": "The king takes back. Your bishop for his knight is a trade. One more attacker first wins it outright."
+        },
+        {
+          "uci": "b5c4",
+          "san": "Bc4",
+          "text": "You let go of the pin. The knight can move again and has already started packing."
+        },
+        {
+          "uci": "f3d4",
+          "san": "Nd4",
+          "text": "The knight on d4 does not touch d7. Nothing new is attacking the prisoner."
+        }
+      ],
+      "hints": [
+        "Do not swap yet. I swapped. Then I had nothing and so did he.",
+        "Your knight on f3 has nothing to do. Which jump lets it attack d7?",
+        "Jump the knight to e5."
+      ],
+      "success": "Two attackers, one guard, and the defendant cannot leave the room. Splendid.",
+      "oops": [
+        "Count again. One against one is a swap, not a robbery.",
+        "Your spare knight is loitering. Give it a job."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "You are Black now. Win the bishop that cannot leave.",
+      "board": {
+        "fen": "4r1k1/6pp/5p2/8/4B3/3P4/5PPP/4K3 b - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "f5",
+          "uci": "f6f5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e8e4",
+          "san": "Rxe4+",
+          "text": "The pawn on d3 takes your rook. You paid five points for a three point bishop."
+        },
+        {
+          "uci": "g8f7",
+          "san": "Kf7",
+          "text": "The white king steps off the e-file and the bishop is free. You gave it a head start."
+        },
+        {
+          "uci": "g7g5",
+          "san": "g5",
+          "text": "That pawn does not attack e4. White moves the king, and the bishop is free to leave."
+        }
+      ],
+      "hints": [
+        "The rook held it still. I forgot the rest of me could help. Sad day.",
+        "The bishop on e4 is pinned by your rook. Which black pawn can step up and attack it?",
+        "Push the f-pawn from f6 to f5."
+      ],
+      "success": "Stuck on e4 with a pawn in its face. The rook only had to stand there and look tall.",
+      "oops": [
+        "The rook has done the holding. Somebody else should do the hitting.",
+        "Black pawns walk down the board. One of them has a date with e4."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "A pawn has just hit the knight on f7. Can the knight run to e5?",
+      "board": {
+        "fen": "6k1/5n2/6P1/8/8/1B6/5PPP/6K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "No, that would leave its king in check",
+          "correct": true,
+          "reply": "Right. The bishop on b3 is looking straight through f7 at the king."
+        },
+        {
+          "text": "Yes, knights can jump out of anything",
+          "correct": false,
+          "reply": "They jump over pieces, not over rules. The king would be in check."
+        },
+        {
+          "text": "No, the pawn on g6 guards e5",
+          "correct": false,
+          "reply": "The pawn on g6 attacks f7 and h7. It has no opinion about e5."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "f7e5",
+        "is": false
+      },
+      "hints": [
+        "Lovely legs. Not allowed to use them.",
+        "Trace the bishop's line from b3. Where does it end once the knight has left?"
+      ],
+      "success": "Exactly. All those fancy jumps, and it has to sit and watch a pawn arrive.",
+      "oops": [
+        "Follow that diagonal all the way. Somebody with a crown is standing at the end of it.",
+        "The answer is on the long diagonal from b3."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "The knight on e4 has two pawn guards. Win it anyway.",
+      "board": {
+        "fen": "4k3/6pp/8/3p1p2/4n3/8/5PPP/4R1K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "f3",
+          "uci": "f2f3"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e1e4",
+          "san": "Rxe4+",
+          "text": "A pawn takes your rook. Two guards against one attacker, and you sent the expensive one."
+        },
+        {
+          "uci": "g2g3",
+          "san": "g3",
+          "text": "That does not touch e4. The king steps off the e-file and the knight is free."
+        },
+        {
+          "uci": "e1d1",
+          "san": "Rd1",
+          "text": "You took the rook off the e-file. No more pin, and the knight trots away."
+        }
+      ],
+      "hints": [
+        "Two guards. I gave up and went home. A pawn does not care how many.",
+        "Guards only matter in a swap. Which of your pawns can attack e4 right now?",
+        "Push the f-pawn to f3."
+      ],
+      "success": "He brought two bodyguards. You brought one pawn. The knight still has to leave the hard way.",
+      "oops": [
+        "The guards can only avenge it. Choose an attacker worth less than a knight.",
+        "Count less. Look for a pawn."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Moth Baron",
+    "title": "Collects Things That Can't Move",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "ink",
+      "hat": "candles"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Hush. You will wake my collection. It cannot wake, but I like to be careful."
+      },
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "Every one pinned, labelled, and under glass. I visit them in the evenings."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He pins them and then only looks. Amateur. We pin them and then we help ourselves."
+      }
+    ],
+    "taunts": [
+      "Hold still. No, truly. Hold still forever.",
+      "I have a glass case exactly your size.",
+      "You moved. I do so dislike it when they move.",
+      "My exhibits never make mistakes. They never make anything.",
+      "I shall write your label in my best ink."
+    ],
+    "ouches": [
+      "Not the exhibits! I had only just dusted!",
+      "You are not supposed to TOUCH them!",
+      "That was my favourite one. They were all my favourite.",
+      "My evenings are ruined."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Black to move. One of his exhibits is White. Win the knight on c3.",
+        "board": {
+          "fen": "4k3/5ppp/8/3p4/1b6/2N5/1P3PPP/4K3 b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "d4",
+            "uci": "d5d4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "b4c3",
+            "san": "Bxc3+",
+            "text": "The pawn on b2 takes back. Bishop for knight is a swap, and a pawn could have had it."
+          },
+          {
+            "uci": "b4a5",
+            "san": "Ba5",
+            "text": "Still pinned, but not attacked again. The king slips to f1 and the knight is free."
+          }
+        ],
+        "hints": [
+          "The pinned one was guarded. I traded. The Baron laughed for a week.",
+          "Your bishop holds it still. Which black piece is cheaper than a bishop and close to c3?",
+          "Push the d-pawn to d4."
+        ],
+        "success": "Pinned by the bishop, kicked by the pawn. The label on the case will need changing.",
+        "oops": [
+          "The knight cannot move. Send it something it will regret meeting.",
+          "A pawn is one step from a bargain."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The bishop on e7 has one guard. Bring a second attacker.",
+        "board": {
+          "fen": "4k3/4bppp/8/8/8/2N5/5PPP/4R1K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 3
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nd5",
+            "uci": "c3d5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e1e7",
+            "san": "Rxe7+",
+            "text": "The king takes your rook. Five points spent on a three point bishop."
+          },
+          {
+            "uci": "c3e4",
+            "san": "Ne4",
+            "text": "The knight on e4 does not attack e7. Black gets a free move while your prisoner waits."
+          },
+          {
+            "uci": "c3b5",
+            "san": "Nb5",
+            "text": "Nothing on b5 reaches e7. A scenic trip that wins nothing."
+          }
+        ],
+        "hints": [
+          "I hit it with the rook at once. It was guarded. I was surprised.",
+          "One rook, one guard. Where can your knight stand to attack e7 as well?",
+          "Jump the knight to d5."
+        ],
+        "success": "Two against one. His only guard is the king, and that is not enough.",
+        "oops": [
+          "The rook is already watching. The knight is the one with nothing to do.",
+          "Look for a knight jump that ends with e7 in reach."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "His prize knight on d5 has two guards. Win it, then collect.",
+        "board": {
+          "fen": "3r2k1/pp4pp/2p5/3n4/8/1B2P3/PP3PPP/3R2K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 3
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "e4",
+            "uci": "e3e4",
+            "say": "Two guards, two attackers, and one very rude little pawn."
+          },
+          {
+            "by": "opponent",
+            "san": "Kf8",
+            "uci": "g8f8"
+          },
+          {
+            "by": "player",
+            "san": "exd5",
+            "uci": "e4d5",
+            "ask": "The king has left the line, too late. What was the pawn waiting for?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "b3d5",
+            "san": "Bxd5+",
+            "text": "The pawn takes back on d5. Bishop for knight is a swap, and the Baron keeps smiling."
+          },
+          {
+            "uci": "d1d5",
+            "san": "Rxd5",
+            "text": "The pawn on c6 takes your rook. Five for three. He will frame that one."
+          }
+        ],
+        "hints": [
+          "Two attackers, two guards. I counted all night. The answer was not a capture.",
+          "Do not take on d5 yet. Which pawn can attack it?",
+          "Push the e-pawn to e4, then capture on d5."
+        ],
+        "success": "Kicked, then collected. You did not even need to win the counting.",
+        "oops": [
+          "Swapping pieces evens it out. Hit the knight with something that costs one.",
+          "It is still stuck. Look for the cheapest boot."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "You took them out of their places. Some of my cases are just glass now."
+      },
+      {
+        "speaker": "boss",
+        "mood": "thinking",
+        "text": "I suppose I could collect something that moves. It would visit back. How frightening."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Pin it, then pile on. Not a fair fight, and I have never slept better."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Stay just like that. Perfect. I will fetch the candles."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He wants you still. Disappoint him. Count the guards and go again."
+      }
+    ]
+  },
+  "recap": [
+    "A pinned piece is a sitting target: attack it again before it gets free.",
+    "Hit it with a pawn if you can. It cannot run, and it costs far more than the pawn.",
+    "No pawn? Count attackers and guards, then add one more attacker before you take."
+  ]
+}

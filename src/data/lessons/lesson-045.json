@@ -1,0 +1,738 @@
+{
+  "schema": 1,
+  "id": "lesson-045",
+  "number": 45,
+  "world": "tactical-arena",
+  "title": "Too Many Jobs",
+  "subtitle": "One guard, two duties, and no assistant.",
+  "objectives": [
+    "Spot a piece that is guarding two things at once",
+    "Take one target so the recapture abandons the other",
+    "Pull a guard off a mating square"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Staff meeting. See the black rook on d8? It guards the bishop on d5 and the knight on b8."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Two jobs, one rook. In this arena we call that an overloaded piece. In the kitchens, a Tuesday."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "It can only take back once. Make it clock in for one job, and the other is left unattended."
+        }
+      ],
+      "board": {
+        "fen": "1n1r2k1/5ppp/8/3b4/8/3P4/5PBP/1R4K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "d8",
+            "to": "d5",
+            "color": "blue"
+          },
+          {
+            "from": "d8",
+            "to": "b8",
+            "color": "blue"
+          }
+        ],
+        "marks": [
+          {
+            "square": "d8",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Job one. Tap the black piece that guards the bishop on d5.",
+      "board": {
+        "fen": "1n1r2k1/5ppp/8/3b4/8/3P4/5PBP/1R4K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "defenders-of",
+        "square": "d5"
+      },
+      "answer": [
+        "d8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "b8",
+          "text": "The knight on b8 can hop to a6, c6 or d7. It cannot help the bishop at all."
+        },
+        {
+          "square": "g8",
+          "text": "The king on g8 is three files from that bishop. He sends thoughts."
+        }
+      ],
+      "hints": [
+        "Look down, not sideways. Signed, a pawn who looked sideways.",
+        "Something shares a file with the bishop, with nothing in between.",
+        "The rook on d8, straight down the d-file."
+      ],
+      "success": "The rook on d8. Job one, noted on the rota.",
+      "oops": [
+        "Guarding means being able to take back on d5.",
+        "Read the d-file from the bishop upwards."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "Job two. Tap the black piece that guards the knight on b8.",
+      "board": {
+        "fen": "1n1r2k1/5ppp/8/3b4/8/3P4/5PBP/1R4K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "defenders-of",
+        "square": "b8"
+      },
+      "answer": [
+        "d8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d5",
+          "text": "The bishop on d5 looks along diagonals, and b8 is not on one of them."
+        },
+        {
+          "square": "g8",
+          "text": "The king on g8 is far too far from b8. He is on a break."
+        }
+      ],
+      "hints": [
+        "We checked the rank. We should have checked it sooner.",
+        "Slide along the back rank from the knight.",
+        "The same rook, the one on d8."
+      ],
+      "success": "The same rook again. Somebody is doing double shifts.",
+      "oops": [
+        "Who could move to b8 if something landed there?",
+        "Walk east from b8. The first piece you meet has the job."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "The rook has two jobs. Take one thing, then collect the other.",
+      "board": {
+        "fen": "1n1r2k1/5ppp/8/3b4/8/3P4/5PBP/1R4K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 3
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxd5",
+          "uci": "g2d5",
+          "say": "Your rook is wanted in the bishop department."
+        },
+        {
+          "by": "opponent",
+          "san": "Rxd5",
+          "uci": "d8d5"
+        },
+        {
+          "by": "player",
+          "san": "Rxb8+",
+          "uci": "b1b8",
+          "ask": "The rook has left the back rank. What is unattended?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b1b8",
+          "san": "Rxb8",
+          "text": "The rook on d8 takes back, and you only get the bishop on d5 afterwards. One point, not three."
+        },
+        {
+          "uci": "b1e1",
+          "san": "Re1",
+          "text": "The bishop on d5 takes your bishop on g2 first. All you get is a trade."
+        }
+      ],
+      "hints": [
+        "He cannot be in two places. I tested this on him.",
+        "Begin with the job your bishop on g2 can reach.",
+        "Take the bishop on d5. When the rook takes back, grab the knight on b8."
+      ],
+      "success": "He answered one bell and missed the other. A whole knight, unattended.",
+      "oops": [
+        "Two jobs are listed. Ring one of the bells.",
+        "Your bishop on g2 and rook on b1 each point at a job."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "The rook answered the call on d5. Is the knight on b8 still guarded?",
+      "board": {
+        "fen": "1n4k1/5ppp/8/3r4/8/3P4/5P1P/1R4K1 w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "No, its guard has left the back rank",
+          "correct": true,
+          "reply": "Correct. The post is vacant. Applications are closed."
+        },
+        {
+          "text": "Yes, the rook can still see it",
+          "correct": false,
+          "reply": "From d5 the rook sees the d-file and the fifth rank. b8 is on neither."
+        },
+        {
+          "text": "Yes, the king covers it",
+          "correct": false,
+          "reply": "The king is on g8. b8 is five files away. He does not do deliveries."
+        }
+      ],
+      "claim": {
+        "kind": "defended",
+        "square": "b8",
+        "is": false
+      },
+      "hints": [
+        "Once he walked off, I never saw him walk back.",
+        "Draw the rook's two lines from d5."
+      ],
+      "success": "Unguarded. That is what one recapture costs an overworked piece.",
+      "oops": [
+        "Check where the rook stands now, not where it used to work.",
+        "Look for any black piece that can reach b8."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "My method. Pick a guard. Write down its jobs. Two jobs, and somebody is about to be let down."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "I once held four jobs myself: knight, herald, witness and applause. The ceremony suffered."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Black to move. The white queen is doing two jobs. Win material.",
+      "board": {
+        "fen": "1r4k1/5p1p/4n1p1/6B1/1N6/8/3Q1PPP/6K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 3
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nxg5",
+          "uci": "e6g5",
+          "say": "A complaint has been filed at the bishop desk."
+        },
+        {
+          "by": "opponent",
+          "san": "Qxg5",
+          "uci": "d2g5"
+        },
+        {
+          "by": "player",
+          "san": "Rxb4",
+          "uci": "b8b4",
+          "ask": "The queen has gone to g5. What did she stop watching?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b8b4",
+          "san": "Rxb4",
+          "text": "The queen takes your rook. You can still win the bishop after, but that is one point, not three."
+        },
+        {
+          "uci": "e6d4",
+          "san": "Nd4",
+          "text": "The queen on d2 takes the knight, and nothing takes back. You have hired her for a third job."
+        }
+      ],
+      "hints": [
+        "Even royalty gets double-booked. Learned that on my last day.",
+        "The queen guards the bishop on g5 and the knight on b4. Which should you take first?",
+        "Take the bishop on g5 with your knight, then the knight on b4 with your rook."
+      ],
+      "success": "Even a queen has only one pair of hands, and no sleeves to roll up.",
+      "oops": [
+        "List the white queen's jobs. There are two on this board.",
+        "Start with the cheaper attacker. Let her do the walking."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Find the black piece with two jobs, then make it choose.",
+      "board": {
+        "fen": "6k1/5p1p/1b3bp1/3n4/8/8/1B4PP/1R5K w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 3
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxf6",
+          "uci": "b2f6",
+          "say": "And you have cleared your rook's commute."
+        },
+        {
+          "by": "opponent",
+          "san": "Nxf6",
+          "uci": "d5f6"
+        },
+        {
+          "by": "player",
+          "san": "Rxb6",
+          "uci": "b1b6",
+          "ask": "The knight clocked in on f6. Who is left without cover?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b1d1",
+          "san": "Rd1",
+          "text": "The bishop on f6 takes yours on b2 before you take the knight. An even swap, and no bargain."
+        },
+        {
+          "uci": "b2e5",
+          "san": "Be5",
+          "text": "The bishop on f6 takes it, and you never get enough back. Lovely walk, though."
+        }
+      ],
+      "hints": [
+        "The horse was minding two bishops. He is not good with bishops.",
+        "The knight on d5 guards both b6 and f6. One of those you can hit right now.",
+        "Take on f6 with the bishop. When the knight takes back, your rook takes on b6."
+      ],
+      "success": "One knight, two bishops to mind, and now it minds only one.",
+      "oops": [
+        "Which black piece is protecting two others? Start there.",
+        "Your bishop on b2 is standing in your rook's way. Give it work."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "The black knight holds two posts. Mate in two.",
+      "board": {
+        "fen": "7k/6pp/5n2/8/8/3Q4/2B2PPP/4R1K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Re8+",
+          "uci": "e1e8",
+          "say": "Urgent delivery. Somebody has to sign for it."
+        },
+        {
+          "by": "opponent",
+          "san": "Nxe8",
+          "uci": "f6e8"
+        },
+        {
+          "by": "player",
+          "san": "Qxh7#",
+          "uci": "d3h7",
+          "ask": "The knight signed for it on e8. What is it no longer guarding?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d3h7",
+          "san": "Qxh7+",
+          "text": "The knight on f6 is still on duty and takes your queen. That was not mate in two."
+        },
+        {
+          "uci": "e1e2",
+          "san": "Re2",
+          "text": "Very patient. Black gets a free turn to tidy up, and your mate in two is gone."
+        }
+      ],
+      "hints": [
+        "Do not knock on h7 while the porter is home. Knock somewhere else first.",
+        "The knight on f6 guards h7. Give it a second job that cannot wait.",
+        "Check on e8 with the rook. After the knight takes it, your queen goes to h7."
+      ],
+      "success": "Checkmate. It signed for the parcel and left h7 to the bishop and queen.",
+      "oops": [
+        "The knight is guarding your target. Send it an errand it cannot refuse.",
+        "Look for a check on the back rank."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Overworked Steward",
+    "title": "Seven Jobs, Two Hands",
+    "tier": "elite",
+    "look": {
+      "piece": "r",
+      "skin": "bone",
+      "hat": "candles"
+    },
+    "trait": "hastens",
+    "windup": 40,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "Welcome. I am steward, porter, cook, gatekeeper, treasurer, gardener and lookout. Be brief."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "Seven jobs. Two hands. And I am fairly sure the candles on his head are job eight."
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "The candles are not a job. The candles are a cry for help."
+      }
+    ],
+    "taunts": [
+      "I did that with one hand! The other was stirring soup.",
+      "Ha! Added to my list: gloating. Thursdays.",
+      "Too slow! I have a gate to open and a marrow to water.",
+      "You see? Nobody else could do all seven. Nobody else applied.",
+      "A mistake! Lovely. Someone else's, for once."
+    ],
+    "ouches": [
+      "Not that one, I was minding it!",
+      "I only stepped away to do the other thing!",
+      "Who is watching the soup? I am watching the soup!",
+      "Put it on the list. No. The other list."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "His gardener is a single pawn with two beds to mind. Win material.",
+        "board": {
+          "fen": "6k1/6pp/4p3/3n1b2/8/8/6BP/5R1K w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 3
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bxd5",
+            "uci": "g2d5"
+          },
+          {
+            "by": "opponent",
+            "san": "exd5",
+            "uci": "e6d5"
+          },
+          {
+            "by": "player",
+            "san": "Rxf5",
+            "uci": "f1f5",
+            "ask": "The pawn has stepped to d5. What has it left behind?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f1f5",
+            "san": "Rxf5",
+            "text": "The pawn on e6 takes your rook. You win the knight back, but only end one point up."
+          },
+          {
+            "uci": "g2h3",
+            "san": "Bh3",
+            "text": "The bishop on f5 simply takes it. You have donated to the garden."
+          }
+        ],
+        "hints": [
+          "Even a pawn can be overworked. Ask me how I know.",
+          "The pawn on e6 guards the knight on d5 and the bishop on f5.",
+          "Take the knight with your bishop first, then the bishop with your rook."
+        ],
+        "success": "The pawn tended one bed and lost the other.",
+        "oops": [
+          "One small pawn, two things to guard. Start with the right one.",
+          "Order matters. Send the cheaper piece in first."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "His lookout is the queen. Tap both black pieces that only she is guarding.",
+        "board": {
+          "fen": "6k1/2q2ppp/4p3/n2n4/5b2/8/5PPP/6K1 w - - 0 1"
+        },
+        "rule": {
+          "kind": "squares"
+        },
+        "answer": [
+          "a5",
+          "f4"
+        ],
+        "wrongSquares": [
+          {
+            "square": "d5",
+            "text": "The knight on d5 has the pawn on e6 behind it. It is properly staffed."
+          },
+          {
+            "square": "e6",
+            "text": "The pawn on e6 is guarded by the pawn on f7, not only the queen."
+          }
+        ],
+        "hints": [
+          "Her list was short. Two names. Both forgot to thank her.",
+          "Follow her diagonals from c7, in both directions.",
+          "The knight on a5 and the bishop on f4."
+        ],
+        "success": "Two dependants, one queen. That is her job list, and your shopping list.",
+        "oops": [
+          "Check who else protects it. A pawn counts.",
+          "Trace the queen's lines and see where each one ends."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 2,
+        "prompt": "You are Black. His treasurer, the knight on d2, keeps two accounts.",
+        "board": {
+          "fen": "2r3k1/5ppp/8/8/2N3b1/5BP1/3N1P1P/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 3
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bxf3",
+            "uci": "g4f3"
+          },
+          {
+            "by": "opponent",
+            "san": "Nxf3",
+            "uci": "d2f3"
+          },
+          {
+            "by": "player",
+            "san": "Rxc4",
+            "uci": "c8c4",
+            "ask": "The treasurer is at f3. Which account is open?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c8c4",
+            "san": "Rxc4",
+            "text": "The knight on d2 takes your rook. You grab the bishop after, but you gain only a point."
+          },
+          {
+            "uci": "c8d8",
+            "san": "Rd8",
+            "text": "The bishop on f3 takes your bishop on g4. The audit went badly."
+          }
+        ],
+        "hints": [
+          "Count the money twice. I counted once. Never again.",
+          "The knight on d2 guards both f3 and c4. Which one can your bishop call on?",
+          "Take on f3 with the bishop, then take the knight on c4 with your rook."
+        ],
+        "success": "Books balanced, in your favour.",
+        "oops": [
+          "His knight cannot sit at two desks. Draw it away with a capture.",
+          "Spend the bishop first. Save the rook for the unguarded prize."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-4",
+        "difficulty": 3,
+        "prompt": "Cook, porter, now this. His queen minds two bishops. Win material.",
+        "board": {
+          "fen": "6k1/4qppp/8/2b5/4b3/6NP/6P1/2R4K w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 3
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nxe4",
+            "uci": "g3e4"
+          },
+          {
+            "by": "opponent",
+            "san": "Qxe4",
+            "uci": "e7e4"
+          },
+          {
+            "by": "player",
+            "san": "Rxc5",
+            "uci": "c1c5",
+            "ask": "The queen is busy on e4. What did she abandon?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c1c5",
+            "san": "Rxc5",
+            "text": "A bishop ducks in to take g2 with check, and then the queen collects your rook."
+          },
+          {
+            "uci": "c1e1",
+            "san": "Re1",
+            "text": "The bishop takes g2 with check, and after that the queen helps herself to your rook."
+          }
+        ],
+        "hints": [
+          "She answers whichever bell rings first. Ring the right one.",
+          "The queen guards both bishops. Your knight can reach one of them.",
+          "Knight takes e4. When the queen takes back, your rook takes c5."
+        ],
+        "success": "She left the pantry to answer the gate. You emptied the pantry.",
+        "oops": [
+          "Do not send the rook first. Make her walk.",
+          "Two bishops, one minder. Which can the knight take?"
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 3,
+        "prompt": "You are Black. His last bishop guards two doors. Mate in two.",
+        "board": {
+          "fen": "1k1r4/ppp5/4q3/8/1n2N3/1B6/1P6/K7 b - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rd1+",
+            "uci": "d8d1"
+          },
+          {
+            "by": "opponent",
+            "san": "Bxd1",
+            "uci": "b3d1"
+          },
+          {
+            "by": "player",
+            "san": "Qa2#",
+            "uci": "e6a2",
+            "ask": "The bishop has gone to d1. Which door is open?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e6b3",
+            "san": "Qxb3",
+            "text": "You took the doorman yourself. White still has moves to stall with, so it is not mate in two."
+          },
+          {
+            "uci": "e6e4",
+            "san": "Qxe4",
+            "text": "A free knight, and a free turn for White. That is not mate in two."
+          }
+        ],
+        "hints": [
+          "He locked one door by standing in it. Get him to move.",
+          "The bishop on b3 guards a2. Give it something urgent to do on the back rank.",
+          "Check on d1 with the rook. When the bishop takes it, the queen goes to a2."
+        ],
+        "success": "Checkmate. He went to answer the door and the knight covered for your queen.",
+        "oops": [
+          "a2 is the square you want. Who is watching it?",
+          "Start with a check he must answer."
+        ]
+      }
+    ],
+    "secondPhase": {
+      "title": "Everything At Once",
+      "lines": [
+        {
+          "speaker": "boss",
+          "mood": "shocked",
+          "text": "The soup! The gate! The ledger! I have dropped all of them!"
+        },
+        {
+          "speaker": "boss",
+          "mood": "determined",
+          "text": "Then I shall pick up all of them. At once. With the same two hands. Observe."
+        }
+      ]
+    },
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "I never once had a day off. Is this what one is like?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "It is. Sit down, Steward. You found out who minds the soup: nobody. It is fine."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Another task done! Only six hundred left today."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He juggles well for a tired man. List his jobs again, then ring the right bell."
+      }
+    ]
+  },
+  "recap": [
+    "A piece guarding two things is overloaded: it cannot take back in both places.",
+    "List each guard's jobs. Two jobs means trouble.",
+    "Take one thing it guards. When it takes back, collect the other or deliver mate.",
+    "Order matters. Start with the capture that drags the guard away."
+  ]
+}

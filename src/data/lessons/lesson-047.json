@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "id": "lesson-047",
+  "number": 47,
+  "world": "tactical-arena",
+  "title": "Nowhere to Go",
+  "subtitle": "It only went in for one little pawn.",
+  "objectives": [
+    "Count the exits of a bishop, knight or queen",
+    "Close the last door with a pawn before you attack",
+    "Attack a trapped piece and collect it"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "thinking", "text": "See that white bishop on h2? It popped in for one little pawn. Just the one." },
+        { "speaker": "coach", "mood": "smug", "text": "Now it has no safe square. A piece like that is already lost. It just has not been told." },
+        { "speaker": "coach", "mood": "happy", "text": "Two jobs: count the exits, then knock on the door. The knocking is the fun part." }
+      ],
+      "board": {
+        "fen": "8/8/8/8/5p2/6p1/5k1B/2K5 w - - 0 1",
+        "marks": [{ "square": "h2", "color": "red" }]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap both squares the white bishop on h2 can move to.",
+      "board": { "fen": "8/8/8/8/5p2/6p1/5k1B/2K5 w - - 0 1" },
+      "rule": { "kind": "moves-from", "square": "h2" },
+      "answer": ["g1", "g3"],
+      "wrongSquares": [
+        { "square": "f4", "text": "The pawn on g3 is in the way. Bishops do not climb." },
+        { "square": "h1", "text": "Bishops move on diagonals. h1 is straight down, and straight is for rooks." }
+      ],
+      "hints": [
+        "I went in for a snack. I counted the doors afterwards. Two. Both bad.",
+        "Look one diagonal step from h2, up and down. A capture counts as a move."
+      ],
+      "success": "Two doors. The king guards g1, the pawn on f4 guards g3. That bishop is finished.",
+      "oops": [
+        "That is not an exit. That is wishful thinking with a mitre on.",
+        "Follow the diagonals out from h2 and stop at the first piece."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "You are Black. The bishop on b3 is boxed in. Attack it with a pawn.",
+      "board": { "fen": "5k2/8/p7/1pp5/8/1B6/P1P5/6K1 b - - 0 1" },
+      "goal": { "kind": "trap", "target": "b3" },
+      "line": [{ "by": "player", "san": "c4", "uci": "c5c4" }],
+      "wrongMoves": [
+        { "uci": "b5b4", "san": "b4", "text": "That pawn was guarding a4 and c4. You have opened two doors and held them politely." },
+        { "uci": "a6a5", "san": "a5", "text": "No attack yet. White can push a2 to a3, and the bishop gets a brand new bolt-hole on a2." },
+        { "uci": "f8e7", "san": "Ke7", "text": "The king strolls, White plays a3, and suddenly the bishop has a back door on a2." }
+      ],
+      "hints": [
+        "The bishop had friends on both sides. Friends who do not move. I saw it too late.",
+        "Which of your pawns can step up and poke the bishop on b3?",
+        "Push the c5 pawn one square. The pawn on b5 will look after it."
+      ],
+      "success": "If it takes on c4, the b5 pawn takes back. a4 is guarded too. One little pawn did that.",
+      "oops": [
+        "The bishop thanks you for the extra time and starts looking for exits.",
+        "It cannot leave on its own. It only needs somebody to poke it."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "Knights on the edge run short of room. Tap every square the a5 knight can move to.",
+      "board": { "fen": "6k1/1p6/2p5/n7/8/8/PP1P1PPP/6K1 b - - 0 1" },
+      "rule": { "kind": "moves-from", "square": "a5" },
+      "answer": ["b3", "c4"],
+      "wrongSquares": [
+        { "square": "b7", "text": "Your own pawn is standing on b7. Knights jump over pieces, not onto friends." },
+        { "square": "c6", "text": "c6 is taken by your own pawn. It will not budge out of sympathy." }
+      ],
+      "hints": [
+        "Half my jumps fell off the board. Should have stayed in the middle.",
+        "A knight jumps in an L. From a5 there are four landing spots, and two are occupied."
+      ],
+      "success": "Only two, b3 and c4. A knight in the middle has eight. The rim is a very cheap hotel.",
+      "oops": [
+        "That square is not an L away. The knight checked.",
+        "Count an L from a5: two one way, one the other. Then skip your own pieces."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "The black knight has wandered to h5. Attack it so it cannot escape.",
+      "board": { "fen": "6k1/5pp1/8/4P2n/8/4P3/5PPP/6K1 w - - 0 1" },
+      "goal": { "kind": "trap", "target": "h5" },
+      "line": [{ "by": "player", "san": "g4", "uci": "g2g4" }],
+      "wrongMoves": [
+        { "uci": "g2g3", "san": "g3", "text": "Very cautious. Nothing is attacking the knight yet, so it is still enjoying the view." },
+        { "uci": "e3e4", "san": "e4", "text": "That pawn was watching f4. Now the knight hops to f4 and waves." },
+        { "uci": "e5e6", "san": "e6", "text": "The pawn on f7 simply takes it. You donated a pawn to the wrong conversation." }
+      ],
+      "hints": [
+        "Every landing spot was watched. Nobody told me until somebody pushed.",
+        "Check f4, f6 and g3: your pawns already watch them. So who attacks h5?",
+        "Push the g2 pawn two squares."
+      ],
+      "success": "Four jumps: g7 is his own pawn, f4, f6 and g3 are all covered. Stuck on the rim.",
+      "oops": [
+        "The knight is on the edge. Do not give it time to think about its life.",
+        "Look for a pawn that can reach out and touch h5."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "swindle", "mood": "smug", "text": "I once attacked a bishop too early. It left through a door I had forgotten to shut. Cost me a spoon." },
+        { "speaker": "coach", "mood": "determined", "text": "So: door first, attack second. The bishop will wait. It has nowhere else to be." }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "The black bishop on a2 ate a pawn. Shut its door first, then attack it.",
+      "board": { "fen": "6k1/p7/8/8/8/8/bPP3K1/7R w - - 0 1" },
+      "goal": { "kind": "trap", "target": "a2" },
+      "line": [
+        { "by": "player", "san": "b3", "uci": "b2b3", "say": "Door shut. Listen to that lovely click." },
+        { "by": "opponent", "san": "a5", "uci": "a7a5" },
+        { "by": "player", "san": "Ra1", "uci": "h1a1", "ask": "It cannot run. Now send something to attack it." }
+      ],
+      "wrongMoves": [
+        { "uci": "h1a1", "san": "Ra1", "text": "Too early. The bishop slips through b3 to c4 and is gone, humming." },
+        { "uci": "c2c3", "san": "c3", "text": "The b3 square is still open. The bishop scuttles out to d5 with check." },
+        { "uci": "c2c4", "san": "c4", "text": "The bishop eats that one too. You are now feeding it." }
+      ],
+      "hints": [
+        "I rushed at it. It left by the square I was not looking at.",
+        "The bishop can still slip through b3. Close it with a pawn before you attack.",
+        "Push b2 to b3, then bring the rook to a1."
+      ],
+      "success": "Pawn first, rook second. Run to b1 or grab b3, it gets taken. Trapped properly.",
+      "oops": [
+        "The door is still open and there is a draught.",
+        "Find the one square the bishop could use to get out. Put something there."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "The black queen on a2 went in for one pawn. Make sure she never comes out.",
+      "board": { "fen": "6k1/5ppp/8/8/8/1PB1N3/q1P2PPP/5RK1 w - - 0 1" },
+      "goal": { "kind": "trap", "target": "a2" },
+      "line": [{ "by": "player", "san": "Ra1", "uci": "f1a1" }],
+      "wrongMoves": [
+        { "uci": "f1b1", "san": "Rb1", "text": "She takes the rook with check. She is trapped, not asleep." },
+        { "uci": "f1c1", "san": "Rc1", "text": "The rook is not attacking her. She strolls up to a3 and resumes being a problem." },
+        { "uci": "e3c4", "san": "Nc4", "text": "The knight was guarding c2. Now she eats that pawn and sneaks out sideways." }
+      ],
+      "hints": [
+        "She had the most moves of anyone. Had. I wrote this underneath her.",
+        "Her squares are covered. One rook move attacks her from below. Where is it safe?",
+        "Put the rook on a1. The bishop on c3 guards it."
+      ],
+      "success": "Every square is covered, and taking the rook loses her to the bishop. All for one pawn.",
+      "oops": [
+        "A queen with one spare move is a queen who gets away.",
+        "Attack her with something that another piece is guarding."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Greedy Bishop",
+    "title": "Ate a Pawn, Regrets It",
+    "tier": "mini",
+    "look": { "piece": "b", "skin": "verdigris", "hat": "crown" },
+    "windup": 45,
+    "intro": [
+      { "speaker": "boss", "mood": "sad", "text": "I came into this corner for one pawn. That was a long, long time ago." },
+      { "speaker": "boss", "mood": "determined", "text": "I cannot get out. I regret everything. Is that another pawn?" },
+      { "speaker": "coach", "mood": "smug", "text": "He has learned nothing. Excellent. Shut the doors and knock." }
+    ],
+    "taunts": [
+      "A door! You left me a door! I might even use it!",
+      "Is that a spare pawn? Purely for comfort.",
+      "Too soon! I slip away, full and sorry.",
+      "I have regrets. You are about to have some too.",
+      "One more bite. Then I will reform."
+    ],
+    "ouches": [
+      "Not the corner! I live here now!",
+      "It was one pawn. One. Small one.",
+      "Every square? Even the little one?",
+      "I should have had the soup instead."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. The bishop on a7 grabbed a pawn and cannot get back. Attack it.",
+        "board": { "fen": "4r1k1/B1p2ppp/1p6/8/8/7P/5PP1/6K1 b - - 0 1" },
+        "goal": { "kind": "trap", "target": "a7" },
+        "line": [{ "by": "player", "san": "Ra8", "uci": "e8a8" }],
+        "wrongMoves": [
+          { "uci": "c7c5", "san": "c5", "text": "You stopped guarding b6. He eats that too, and leaves with a full stomach." },
+          { "uci": "e8b8", "san": "Rb8", "text": "He takes your rook. He is greedy about rooks as well." },
+          { "uci": "e8e7", "san": "Re7", "text": "Your pawn on c7 stands between the rook and the bishop. Nothing is attacking him." }
+        ],
+        "hints": [
+          "He could not get back. All he needed was a visitor on his own file.",
+          "The pawns on b6 and c7 hold him in. Which black piece can get onto the a-file?",
+          "Slide the rook from e8 to a8."
+        ],
+        "success": "b8 is covered by the rook, b6 by the pawn on c7. He is stuck with his supper.",
+        "oops": [
+          "He is still there, chewing. Somebody has to attack him.",
+          "The door is already shut. Now knock."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "His knight friend copied him and jumped into a1. Attack it.",
+        "board": { "fen": "6k1/5ppp/8/8/8/8/P4PPP/n1BK4 w - - 0 1" },
+        "goal": { "kind": "trap", "target": "a1" },
+        "line": [{ "by": "player", "san": "Bb2", "uci": "c1b2" }],
+        "wrongMoves": [
+          { "uci": "a2a3", "san": "a3", "text": "That pawn was guarding b3. The knight hops there and leaves the corner behind." },
+          { "uci": "d1e2", "san": "Ke2", "text": "The king was watching c2. You walked him away and the knight has a way out." }
+        ],
+        "hints": [
+          "A knight in a corner has two jumps. I used to have two. Used to.",
+          "The pawn guards b3 and the king guards c2. Now find something to attack a1.",
+          "Put the bishop on b2."
+        ],
+        "success": "Two jumps, both covered, and a bishop breathing on it. That is a whole knight.",
+        "oops": [
+          "Corner knights are the easiest to catch. Please catch this one.",
+          "Look along the diagonal that ends at a1."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "You are Black. The bishop on h7 ate your pawn. Close the door, then attack him.",
+        "board": { "fen": "5k2/5ppB/8/8/8/8/5PPP/6K1 b - - 0 1" },
+        "goal": { "kind": "trap", "target": "h7" },
+        "line": [
+          { "by": "player", "san": "g6", "uci": "g7g6", "say": "Click. He heard that." },
+          { "by": "opponent", "san": "h4", "uci": "h2h4" },
+          { "by": "player", "san": "Kg7", "uci": "f8g7", "ask": "He is boxed in. Who walks over to collect him?" }
+        ],
+        "wrongMoves": [
+          { "uci": "f7f6", "san": "f6", "text": "The diagonal through g6 is still open. He can slide out past it, licking his fingers." },
+          { "uci": "g7g5", "san": "g5", "text": "You pushed right past the door. g6 is empty, and he has a road to f5 and beyond." },
+          { "uci": "f8e7", "san": "Ke7", "text": "The king wandered off and the diagonal is wide open. He is practically home." }
+        ],
+        "hints": [
+          "First shut it, then stroll over. I did those the other way round.",
+          "He can still escape down the diagonal through g6. Put a pawn there.",
+          "Play the g-pawn to g6, then walk your king to g7."
+        ],
+        "success": "Pawn on g6, king on g7. He cannot leave, and your king is coming for seconds.",
+        "oops": [
+          "His diagonal is still open. Regret is not a wall.",
+          "Block the way out first. The attack can wait one move."
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "sad", "text": "Taken at last. It is a relief, really. Was that last pawn yours? It was lovely." },
+      { "speaker": "coach", "mood": "proud", "text": "You counted the exits and shut them. He counted pawns. Guess who is still on the board." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "excited", "text": "I got out! Freedom! Oh look, a pawn in another corner." },
+      { "speaker": "coach", "mood": "determined", "text": "He will be stuck again by teatime. Shut the door before you knock." }
+    ]
+  },
+  "recap": [
+    "A piece with no safe square is already lost. It only needs to be attacked.",
+    "Bishops get boxed in by pawns, knights get stuck on the edge, and queens can wander too far.",
+    "Close the last exit first, then attack. Attack too early and it slips out."
+  ]
+}

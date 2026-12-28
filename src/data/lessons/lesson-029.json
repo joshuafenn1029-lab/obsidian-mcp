@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "id": "lesson-029",
+  "number": 29,
+  "world": "tactical-arena",
+  "title": "Her Majesty Multitasks",
+  "subtitle": "Two meetings, one queen, no apologies",
+  "objectives": [
+    "Spot the pieces nobody is guarding",
+    "Fork a king and a loose piece with your queen",
+    "Turn down forks on pieces that are guarded"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "excited", "text": "Her Majesty has two meetings at once. She intends to win both." },
+        { "speaker": "coach", "mood": "thinking", "text": "A queen looks in eight directions. One move, two targets. We call that a fork." },
+        { "speaker": "coach", "mood": "smug", "text": "She is costly, so pick a king or a loose piece. Loose means nobody guards it. I am loose. Bravely." }
+      ],
+      "board": {
+        "fen": "4k3/8/8/8/Q6b/8/8/6K1 b - - 0 1",
+        "orientation": "w",
+        "arrows": [
+          { "from": "a4", "to": "e8", "color": "gold" },
+          { "from": "a4", "to": "h4", "color": "gold" }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "First, the guest list. Tap the black piece that nobody is guarding.",
+      "board": { "fen": "4k3/4pp2/5n2/b7/8/8/5PPP/3Q2K1 w - - 0 1" },
+      "rule": { "kind": "loose-pieces", "color": "b" },
+      "answer": ["a5"],
+      "wrongSquares": [
+        { "square": "f6", "text": "The pawn on e7 is guarding that knight. It has a chaperone." },
+        { "square": "e7", "text": "His Majesty stands right beside that pawn. It is spoken for." },
+        { "square": "f7", "text": "The king on e8 guards this one. Grumpily, but he does." }
+      ],
+      "hints": [
+        "Someone out here came without a friend. I should know. It was me.",
+        "Look at the edge of the board, far from the king and his pawns.",
+        "The bishop on a5 has nobody watching it."
+      ],
+      "success": "The bishop on a5. No guard, no friends, no idea what is coming.",
+      "oops": [
+        "Somebody is watching that one. Find the piece with no one behind it.",
+        "Guarded. Her Majesty does not book meetings with bodyguards present."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Now use it. Check the king and attack the loose bishop at once.",
+      "board": { "fen": "4k3/4pp2/5n2/b7/8/8/5PPP/3Q2K1 w - - 0 1" },
+      "goal": { "kind": "fork", "targets": ["e8", "a5"] },
+      "line": [{ "by": "player", "san": "Qa4+", "uci": "d1a4", "say": "Two meetings, one chair. The king must answer first, so the bishop is yours." }],
+      "wrongMoves": [
+        { "uci": "d1d5", "san": "Qd5", "text": "She eyes the bishop, and the knight on f6 takes her. A very short meeting." },
+        { "uci": "d1b3", "san": "Qb3", "text": "No check, so the bishop simply strolls to c7. The king did not even look up." },
+        { "uci": "d1d7", "san": "Qd7+", "text": "Check, yes. Then the king eats her. He was not expecting lunch." }
+      ],
+      "hints": [
+        "Two doors, one corridor each. I only ever knocked on one.",
+        "Find a square that sees e8 along a diagonal and a5 along a file.",
+        "The queen goes to a4."
+      ],
+      "success": "Check first, bishop second. The king must answer, and the bishop just waits.",
+      "oops": [
+        "She visited one meeting and forgot the other. Very unlike her.",
+        "A lovely walk. No check, no bishop, no minutes taken."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "The rook in the corner is loose. Fork it with the king.",
+      "board": { "fen": "r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1" },
+      "goal": { "kind": "fork", "targets": ["g8", "a8"] },
+      "line": [{ "by": "player", "san": "Qd5+", "uci": "d1d5", "say": "Both diagonals booked. When the king moves, the rook is yours." }],
+      "wrongMoves": [
+        { "uci": "d1b3", "san": "Qb3+", "text": "Check, but she never looks at a8. The king steps to h8 and the rook naps on." },
+        { "uci": "d1a4", "san": "Qa4", "text": "A rook attacks straight down a file. It takes her on a4. Meet rooks diagonally." }
+      ],
+      "hints": [
+        "Come at a rook sideways and you go home. Come at it on a slant.",
+        "One diagonal runs to g8, another runs to a8. Where do they cross?",
+        "The queen goes to d5."
+      ],
+      "success": "Both on diagonals. The rook cannot hit back that way, and the king has to move.",
+      "oops": [
+        "The rook in the corner sends its thanks for not being invited.",
+        "Her Majesty wants a check and a rook. That was neither, or only one."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "coach", "mood": "thinking", "text": "Warning. Attacking two things is easy. Winning one of them is the job." },
+        { "speaker": "coach", "mood": "smug", "text": "A queen is worth nine. Spend her on a guarded knight and you have bought a very dear horse." }
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "The queen on e4 attacks the knight and the bishop. What does she win?",
+      "board": { "fen": "6k1/1p3ppp/2n1b3/8/4Q3/8/5PPP/6K1 b - - 0 1", "orientation": "w" },
+      "options": [
+        { "text": "Nothing, both are guarded", "correct": true, "reply": "Pawns on b7 and f7 are on duty. Either capture costs you the queen." },
+        { "text": "The knight on c6", "correct": false, "reply": "The pawn on b7 takes back. You paid a queen for a knight." },
+        { "text": "The bishop on e6", "correct": false, "reply": "The pawn on f7 takes back. A queen for a bishop is not a bargain." }
+      ],
+      "claim": { "kind": "defended", "square": "c6", "is": true },
+      "hints": [
+        "Count the little ones behind. I forgot we guard things. We do.",
+        "Look diagonally behind each target, from Black's side.",
+        "The b7 pawn guards c6 and the f7 pawn guards e6."
+      ],
+      "success": "Right. Two targets, two guards, zero profit. She cancels both meetings.",
+      "oops": [
+        "Check who takes back before you take anything.",
+        "Both of those pieces brought a pawn. Plan accordingly."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "You are Black now. Fork the king and the loose knight along a rank.",
+      "board": { "fen": "3qk3/5ppp/8/7N/8/8/5PPP/4K2R b - - 0 1" },
+      "goal": { "kind": "fork", "targets": ["e1", "h5"] },
+      "line": [{ "by": "player", "san": "Qa5+", "uci": "d8a5", "say": "From the far wall, straight to two meetings. She likes an entrance." }],
+      "wrongMoves": [
+        { "uci": "d8d5", "san": "Qd5", "text": "No check, so the knight hops to g3 and you get one pawn. A whole horse was on offer." },
+        { "uci": "d8e7", "san": "Qe7+", "text": "Check, but she cannot see h5. The king steps to f1 and the knight never hears of it." },
+        { "uci": "d8d2", "san": "Qd2+", "text": "The king on e1 takes her. She arrived far too early and far too close." }
+      ],
+      "hints": [
+        "The knight was far from home. So was I. Look sideways.",
+        "A square on the fifth rank also points down a diagonal at e1.",
+        "The queen goes to a5."
+      ],
+      "success": "Diagonal to the king, straight line to the knight. Eight directions, used two.",
+      "oops": [
+        "The knight on h5 is still alone, and you left it that way.",
+        "One target only. Her Majesty finds that beneath her."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "Several checks, one good one. Win the loose rook.",
+      "board": { "fen": "4k3/pp1n4/6p1/8/1r6/7P/5PP1/2Q3K1 w - - 0 1" },
+      "goal": { "kind": "fork", "targets": ["e8", "b4"] },
+      "line": [{ "by": "player", "san": "Qe1+", "uci": "c1e1", "say": "Backwards to the meeting. Very senior." }],
+      "wrongMoves": [
+        { "uci": "c1e3", "san": "Qe3+", "text": "Check, and it hits a7, but not the rook. You get a pawn while b4 sends postcards." },
+        { "uci": "c1c8", "san": "Qc8+", "text": "A loud check with nothing else in it. The king slips to e7 and the rook is fine." },
+        { "uci": "c1c4", "san": "Qc4", "text": "The rook on b4 takes her along the rank. Never meet a rook face to face." }
+      ],
+      "hints": [
+        "Forward is not the only way to work. I learned this too late. Pawn.",
+        "Check along the e-file, from a square with a diagonal to b4.",
+        "The queen drops back to e1."
+      ],
+      "success": "Check up the file, rook on the slant. The best fork was hiding on the back row.",
+      "oops": [
+        "Busy, but not profitable. Which check also touches b4?",
+        "That is one meeting. She does not get out of bed for one."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Duchess of Errands",
+    "title": "Everywhere but Here",
+    "tier": "mini",
+    "look": { "piece": "q", "skin": "verdigris", "hat": "laurel" },
+    "windup": 50,
+    "intro": [
+      { "speaker": "boss", "mood": "excited", "text": "I am so late! For this, for that, for a thing on b3. I cannot stay, so I shall fight you." },
+      { "speaker": "coach", "mood": "smug", "text": "She has been nearly arriving for a thousand years. Meet her twice at once and watch." }
+    ],
+    "taunts": [
+      "Must dash! You may keep your mistake.",
+      "I would gloat, but I am due somewhere.",
+      "I pencilled that blunder in for Tuesday.",
+      "Splendid! I missed it. I miss everything."
+    ],
+    "ouches": [
+      "Not now! I have a thing!",
+      "Two at once? That is MY trick!",
+      "I shall have to reschedule my dignity."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "A loose knight, a restless king. Fork them.",
+        "board": { "fen": "3k4/2p3pp/8/8/n7/P7/1PP5/1K2Q3 w - - 0 1" },
+        "goal": { "kind": "fork", "targets": ["d8", "a4"] },
+        "line": [{ "by": "player", "san": "Qh4+", "uci": "e1h4", "say": "She is double-booked. So is he, the poor king." }],
+        "wrongMoves": [
+          { "uci": "e1e8", "san": "Qe8+", "text": "The king on d8 takes her. She was in such a hurry she ran into him." },
+          { "uci": "e1d2", "san": "Qd2+", "text": "Check, but the knight on a4 is not on her list. The king walks off to c8." }
+        ],
+        "hints": [
+          "Ran to the far side to see both. Worth the walk.",
+          "One square checks on a diagonal and looks left along rank four.",
+          "The queen goes to h4."
+        ],
+        "success": "From h4 she sees the king on the slant and the knight along the rank.",
+        "oops": [
+          "The knight on a4 is still unattended. Like her other errands.",
+          "Find the check that also reaches the far side of the board."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "You are Black. Tap every white piece or pawn that nobody guards.",
+        "board": { "fen": "3qk3/5ppp/8/8/R7/6PP/5P2/2B3K1 b - - 0 1" },
+        "rule": { "kind": "loose-pieces", "color": "w" },
+        "answer": ["a4", "c1", "h3"],
+        "wrongSquares": [
+          { "square": "g3", "text": "The pawn on f2 guards g3. It is quietly very proud of this." },
+          { "square": "f2", "text": "The king on g1 stands beside f2. That pawn is covered." }
+        ],
+        "hints": [
+          "Three of us were left alone that night. Count to three.",
+          "Check the rook, the bishop and the pawn furthest from its friends.",
+          "The squares are a4, c1 and h3."
+        ],
+        "success": "Rook, bishop, pawn, all unattended. Somebody's afternoon is about to fill up.",
+        "oops": [
+          "Loose means no friend could take back there. Look again.",
+          "Count the guards, not the distance from the action."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Her diary is full. Book three appointments with one queen move.",
+        "board": { "fen": "3qk3/5ppp/8/8/R7/6PP/5P2/2B3K1 b - - 0 1" },
+        "goal": { "kind": "fork", "targets": ["g1", "a4", "c1"] },
+        "line": [{ "by": "player", "san": "Qd1+", "uci": "d8d1", "say": "Three meetings at once! Show off." }],
+        "wrongMoves": [
+          { "uci": "d8g5", "san": "Qg5", "text": "The bishop on c1 takes her. It was loose, not asleep." },
+          { "uci": "d8e7", "san": "Qe7", "text": "No check, so White moves first. The rook goes to a8 with check and you pay dearly." },
+          { "uci": "d8a5", "san": "Qa5", "text": "The rook on a4 takes her straight up the file. Rooks love a punctual guest." }
+        ],
+        "hints": [
+          "Went right to his door. Stayed just long enough to be rude.",
+          "A check on the first rank can also see c1 and, on a slant, a4.",
+          "The queen goes to d1."
+        ],
+        "success": "King, rook and bishop, all at once. The rook is the prize.",
+        "oops": [
+          "You pencilled in one target at most. She has room for three.",
+          "Start with a check. The loose pieces will not run while the king is busy."
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "sad", "text": "Cancelled. All of it. For the first time I have nowhere to be. How dreadful." },
+      { "speaker": "coach", "mood": "proud", "text": "Loose piece, king, one queen. You kept both appointments. She kept neither." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "smug", "text": "Victory! I would stay to enjoy it, but I am late for being somewhere else." },
+      { "speaker": "coach", "mood": "determined", "text": "She left before the ending. We have not. Again, and find what is loose first." }
+    ]
+  },
+  "recap": [
+    "A queen fork attacks two targets at once along files, ranks or diagonals.",
+    "Aim at a king or at loose pieces: taking a guarded piece can cost you the queen.",
+    "Look for checks that also hit something nobody guards.",
+    "Attack a rook on the diagonal, so it cannot capture your queen."
+  ]
+}

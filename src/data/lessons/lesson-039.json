@@ -1,0 +1,602 @@
+{
+  "schema": 1,
+  "id": "lesson-039",
+  "number": 39,
+  "world": "tactical-arena",
+  "title": "Surprise, It's a Check",
+  "subtitle": "Step aside and let the piece behind you shout.",
+  "objectives": [
+    "Spot a piece that is blocking a check",
+    "Uncover check while the front piece grabs loot",
+    "Pick the greediest square for the piece that moves"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Tonight we throw a surprise party. The guest of honour is the black king. He hates surprises."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Your rook on e1 is staring at him, but the bishop on e4 is in the way. That is the guest hiding."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "When the bishop jumps aside, the rook shouts. That is a discovered check: the hidden piece gives it."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "He must answer the shout first. So the bishop may do nearly anything meanwhile. Even steal."
+        }
+      ],
+      "board": {
+        "fen": "1r2k3/1q6/8/8/4B3/8/8/4R1K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "e1",
+            "to": "e8",
+            "color": "gold"
+          },
+          {
+            "from": "e4",
+            "to": "b7",
+            "color": "green"
+          }
+        ],
+        "marks": [
+          {
+            "square": "b7",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Jump the bishop out of the way so the rook gives check, and win the queen.",
+      "board": {
+        "fen": "1r2k3/1q6/8/8/4B3/8/8/4R1K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "discovered-attack",
+        "attacker": "e1",
+        "target": "e8"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxb7+",
+          "uci": "e4b7"
+        }
+      ],
+      "alsoGood": [
+        "e4d5",
+        "e4c6",
+        "e4f3",
+        "e4g2",
+        "e4h1"
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e4g6",
+          "san": "Bg6+",
+          "text": "Lovely shout. But the bishop turned its back on the queen, so the king steps aside and she lives."
+        },
+        {
+          "uci": "g1g2",
+          "san": "Kg2",
+          "text": "Your king tiptoed. The bishop is still sitting on the e-file, so nobody got surprised."
+        },
+        {
+          "uci": "e1e2",
+          "san": "Re2",
+          "text": "The rook shuffled and is still behind the bishop. No check. The bishop has to move."
+        }
+      ],
+      "hints": [
+        "The bishop was standing in front of the noise. I was standing in front of the bishop.",
+        "Which black piece could the bishop bother while the rook shouts?",
+        "The queen on b7 is on the bishop's diagonal. Take her."
+      ],
+      "success": "The rook shouted, the king had to deal with it, and his queen is yours. Her guard could only watch.",
+      "oops": [
+        "The party is at the end of the e-file, and your bishop is still blocking the door.",
+        "Quiet. Far too quiet. Move whatever stands between the rook and the king."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "The bishop took the queen. Can the black rook on b8 take the bishop right now?",
+      "board": {
+        "fen": "1r2k3/1B6/8/8/8/8/8/4R1K1 b - - 0 1",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "e1",
+            "to": "e8",
+            "color": "gold"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "No, the check must be answered first",
+          "correct": true,
+          "reply": "Right. Taking the bishop leaves the king on the rook's file, so it is not allowed."
+        },
+        {
+          "text": "Yes, the rook guards that square",
+          "correct": false,
+          "reply": "It guards it on a quiet day. Today the king is being shouted at."
+        },
+        {
+          "text": "Yes, but only with a polite warning",
+          "correct": false,
+          "reply": "No warnings. Black must get out of check, and grabbing the bishop does not do that."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "b8b7",
+        "is": false
+      },
+      "hints": [
+        "He reached for the cake. The king was still screaming. Nobody gets cake.",
+        "Look at the king on e8. What is pointing at him?",
+        "Black is in check from e1, and taking on b7 does not stop it."
+      ],
+      "success": "Exactly. While the king is in check, a guard that cannot help with it is just furniture.",
+      "oops": [
+        "Before any capture, ask if the black king is still in check afterwards.",
+        "The rook on e1 is still shouting. Deal with that first, says the law."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 2,
+      "prompt": "The knight will leave the c-file and give check. Tap every black piece it can take as it goes.",
+      "board": {
+        "fen": "2k5/p7/1q1p4/4r3/2N3b1/8/8/2R4K w - - 0 1"
+      },
+      "rule": {
+        "kind": "captures-from",
+        "square": "c4"
+      },
+      "answer": [
+        "b6",
+        "d6",
+        "e5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "g4",
+          "text": "The knight on c4 cannot jump that far. The bishop on g4 watches the party from the window."
+        },
+        {
+          "square": "c8",
+          "text": "The king is never captured. He is only the one being surprised."
+        },
+        {
+          "square": "a7",
+          "text": "The pawn on a7 is not a knight's jump from c4. It is very relieved."
+        }
+      ],
+      "hints": [
+        "I counted the presents before I jumped. Once. Then I jumped badly.",
+        "Trace each L-shaped jump from c4 and see what is standing at the end.",
+        "There are three: a queen, a rook and a pawn."
+      ],
+      "success": "A queen, a rook and a pawn, all on offer. Guards do not matter until the check is dealt with.",
+      "oops": [
+        "Only squares a knight can reach from c4 count. Two squares one way, one the other.",
+        "Some present is still unopened. Walk all eight jumps."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Any front piece that leaves the line gives the check. The question is where it goes."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "So ask: what is the greediest thing this piece could do? Then be slightly ashamed, and do it."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Every knight move gives check. Find the greediest one.",
+      "board": {
+        "fen": "4k3/1p5p/2q3r1/4N3/8/8/5PPP/4R1K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 9
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nxc6+",
+          "uci": "e5c6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e5g6",
+          "san": "Nxg6+",
+          "text": "A real check and a real rook. But the queen on c6 was on the table, and she is worth far more."
+        },
+        {
+          "uci": "e5d3",
+          "san": "Nd3+",
+          "text": "Check, and nothing else. The rook blocks on e6, you swap rooks, and the queen goes home happy."
+        },
+        {
+          "uci": "e1f1",
+          "san": "Rf1",
+          "text": "You cancelled the party. The queen lands on g2, backed by the rook on g6, and it is mate."
+        }
+      ],
+      "hints": [
+        "I took the first thing I saw. It was a rook. There was a queen. I still think about it.",
+        "The knight has two juicy captures. Compare what each one is worth.",
+        "Take the queen on c6. Her pawn cannot take back until the check is handled."
+      ],
+      "success": "The queen, not the rook. The pawn behind her may avenge a knight later. Nine for three is a fine party.",
+      "oops": [
+        "Lots of noise, very little loot. Check the biggest black piece.",
+        "The knight can reach something much better than fresh air."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Surprise the king on the long diagonal, then collect. Two moves.",
+      "board": {
+        "fen": "3q1r2/1p3pkp/8/4N3/8/8/1B3PPP/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 6
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nc6+",
+          "uci": "e5c6",
+          "say": "The pawn on b7 is furious and not allowed to do anything about it."
+        },
+        {
+          "by": "opponent",
+          "san": "Kg8",
+          "uci": "g7g8"
+        },
+        {
+          "by": "player",
+          "san": "Nxd8",
+          "uci": "c6d8",
+          "ask": "He dealt with the shout. What did your knight have its eye on?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e5f7",
+          "san": "Nxf7+",
+          "text": "A pawn, yes. Then the king takes the knight. He is surprised, not helpless."
+        },
+        {
+          "uci": "e5d7",
+          "san": "Nd7+",
+          "text": "Black blocks with the f-pawn. Your knight finds a rook at best, and the queen walks free."
+        },
+        {
+          "uci": "e5c4",
+          "san": "Nc4+",
+          "text": "Black blocks with the f-pawn and nothing of his is attacked. A shout into an empty hall."
+        }
+      ],
+      "hints": [
+        "Jumped somewhere guarded. Nobody was allowed to touch me. Strange, lovely feeling.",
+        "Find a knight jump that leaves the diagonal and also looks at the queen.",
+        "Go to c6. The pawn on b7 cannot take it while the king is in check."
+      ],
+      "success": "You landed right beside a guard and nothing happened. The check bought the move, the fork spent it.",
+      "oops": [
+        "The bishop on b2 is crouched behind your knight, holding a party horn.",
+        "Look for a jump that bothers the queen on the way out."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "You are Black. The rook on a2 is hiding behind your bishop. Pick the best present.",
+      "board": {
+        "fen": "6k1/5ppp/8/1Q6/6R1/7P/r3b2K/1R6 b - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 9
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxb5+",
+          "uci": "e2b5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e2g4",
+          "san": "Bxg4+",
+          "text": "Check and a rook. But the king steps off the row and then collects your bishop on g4."
+        },
+        {
+          "uci": "e2d3",
+          "san": "Bd3+",
+          "text": "The rook on b1 blocks on b2. You still reach the queen, but it costs you your own rook."
+        },
+        {
+          "uci": "a2a8",
+          "san": "Ra8",
+          "text": "You sent the hidden guest home. The queen checks on b8, and two moves later you are mated."
+        }
+      ],
+      "hints": [
+        "The surprise came sideways this time. I was looking up. Classic.",
+        "Your bishop can take two different things. Only one wears a crown.",
+        "Capture the queen on b5 and let the rook on a2 do the shouting."
+      ],
+      "success": "Sideways surprise. The rook on b1 guards her, and has to stand there watching.",
+      "oops": [
+        "A whole row is waiting to be uncovered. The bishop is the curtain.",
+        "Ask what the greediest diagonal is, then ask again."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Jumpy Herald",
+    "title": "Hates Surprises",
+    "tier": "mini",
+    "look": {
+      "piece": "n",
+      "skin": "wax",
+      "hat": "jester-cap"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "excited",
+        "text": "HEAR YE! I am about to announce... AH! Who said that? Oh. It was me."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "He is allergic to surprises and he announces everything. We brought a party."
+      },
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "A PARTY? Announcing: no parties. Announcing: AH! That announcement!"
+      }
+    ],
+    "taunts": [
+      "ANNOUNCING your mistake! AH! So loud!",
+      "Hear ye: that surprised nobody. Thank goodness.",
+      "I proclaim I am calm. AH! A proclamation!",
+      "Be it known, you have been quiet. I like quiet. BOO! AH!",
+      "Announcing my victory, very gently, so I do not jump."
+    ],
+    "ouches": [
+      "FROM BEHIND? Nobody announced that!",
+      "AH! There was a second one hiding!",
+      "Hear ye, I have dropped my trumpet!",
+      "Announcing: I did not see that coming. AH!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. Spring the knight and take the biggest present.",
+        "board": {
+          "fen": "6k1/5ppp/1b6/8/3n4/1Q3R2/P5PP/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 9
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nxb3+",
+            "uci": "d4b3"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d4f3",
+            "san": "Nxf3+",
+            "text": "Only a rook. The queen on b3 was sitting right there in her party hat."
+          },
+          {
+            "uci": "d4e6",
+            "san": "Ne6+",
+            "text": "Check from the bishop, and the queen on b3 runs up and takes it. Surprise, for you."
+          },
+          {
+            "uci": "d4e2",
+            "san": "Ne2+",
+            "text": "The king slides to h1 and the queen then takes your bishop. Noise, no loot."
+          }
+        ],
+        "hints": [
+          "Two presents. I opened the small one. Do not be me.",
+          "The bishop on b6 is waiting behind your knight. Where can the knight go to grab something?",
+          "The knight takes the queen on b3."
+        ],
+        "success": "The bishop yelled, the king flinched, and the queen left with your knight.",
+        "oops": [
+          "The bishop on b6 has been holding its breath. Let it out.",
+          "Move the knight, and move it somewhere rewarding."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The rook is in the bishop's way. Surprise him and win the most.",
+        "board": {
+          "fen": "1n6/3r2k1/8/1p6/q2R4/8/1B3PPP/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 9
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rxa4+",
+            "uci": "d4a4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d4d7",
+            "san": "Rxd7+",
+            "text": "A rook is nice. The queen on a4 is much nicer, and she was waving."
+          },
+          {
+            "uci": "d4e4",
+            "san": "Re4+",
+            "text": "Check, yes. But you walked away from two presents to stand in an empty room."
+          },
+          {
+            "uci": "d4d5",
+            "san": "Rd5+",
+            "text": "The king steps aside, the rooks get swapped off, and the queen survives the whole party."
+          }
+        ],
+        "hints": [
+          "The rook went up. The treasure was to the side. Heads turn, pawns.",
+          "Moving the rook anywhere uncovers the bishop. Look along the fourth row.",
+          "Take the queen on a4 with the rook."
+        ],
+        "success": "The pawn on b5 wanted to object. The king had more urgent news.",
+        "oops": [
+          "The long diagonal is loaded. The rook only has to leave it.",
+          "Two black pieces are in reach of that rook. Weigh them."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "You are Black. Open the g-file and aim at the queen. Two moves.",
+        "board": {
+          "fen": "1k4r1/8/8/6n1/8/2QP4/5P1P/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 9
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ne4+",
+            "uci": "g5e4",
+            "say": "Right next to an angry pawn, and it may not lift a finger."
+          },
+          {
+            "by": "opponent",
+            "san": "Kf1",
+            "uci": "g1f1"
+          },
+          {
+            "by": "player",
+            "san": "Nxc3",
+            "uci": "e4c3",
+            "ask": "The king has moved. Now open your present."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g5f3",
+            "san": "Nf3+",
+            "text": "Check, and a small pawn afterwards. The queen on c3 never gets a visit."
+          },
+          {
+            "uci": "g5h3",
+            "san": "Nh3+",
+            "text": "The rook gives check, but your knight went to the edge and the queen is perfectly fine."
+          },
+          {
+            "uci": "g5f7",
+            "san": "Nf7+",
+            "text": "Check from the rook, then nothing. The knight ran away from its own party."
+          }
+        ],
+        "hints": [
+          "Stood right beside a pawn. It glared. It could do nothing. Best day.",
+          "Find the knight jump that attacks the queen while the rook checks. Ignore who guards the square.",
+          "Jump to e4, then take on c3."
+        ],
+        "success": "A guarded square, a free visit, and a queen in the bag. That is the whole trick.",
+        "oops": [
+          "The knight is the only thing between the rook and the white king.",
+          "Which jump lets the knight stare at the queen on c3?"
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Hear ye... the party is over. I shall go and lie down quietly. Announcing: lying down. AH!"
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "One piece steps aside, the other one shouts. You throw a horrible, excellent party."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Announcing: no surprises today! AH! Good news is also startling."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He jumps at everything. Next time, we give him something worth jumping at."
+      }
+    ]
+  },
+  "recap": [
+    "A discovered check happens when one piece moves and uncovers a check from another.",
+    "The check must be answered first, so the moving piece can even take something guarded.",
+    "Before moving the front piece, ask what its greediest move would be."
+  ]
+}

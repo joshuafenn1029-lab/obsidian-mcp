@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "id": "lesson-036",
+  "number": 36,
+  "world": "tactical-arena",
+  "title": "Mind Your Back, King",
+  "subtitle": "Check the king. Collect whatever was behind him.",
+  "objectives": [
+    "Spot a king sharing a line with a loose piece",
+    "Skewer him with a rook, bishop or queen",
+    "Finish the job: check, let him move, take the prize"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "happy", "text": "Welcome to the arena kitchen. Everything here is served on a stick. Even the soup. Do not ask." },
+        { "speaker": "coach", "mood": "thinking", "text": "A skewer is a pin turned around. The big piece stands in front, and the snack hides behind." },
+        { "speaker": "coach", "mood": "excited", "text": "Check the king along a line. He must deal with it. When he steps aside, you eat what was behind him." }
+      ],
+      "board": {
+        "fen": "8/8/8/R2k3q/8/8/8/6K1 b - - 0 1",
+        "orientation": "w",
+        "arrows": [
+          { "from": "a5", "to": "d5", "color": "gold" },
+          { "from": "d5", "to": "h5", "color": "red" }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The rook checks the king. Tap the unguarded black piece on the same stick.",
+      "board": { "fen": "8/8/8/R2k3q/8/8/8/6K1 b - - 0 1", "orientation": "w" },
+      "rule": { "kind": "loose-pieces", "color": "b" },
+      "answer": ["h5"],
+      "wrongSquares": [
+        { "square": "d5", "text": "That is the king, the first thing on the stick. Look past him." },
+        { "square": "a5", "text": "That is the rook doing the cooking. Follow the row through the king and out the other side." }
+      ],
+      "hints": [
+        "He moved. She stayed. She should not have stayed.",
+        "Start at the rook on a5 and slide right, through the king.",
+        "The black queen on h5."
+      ],
+      "success": "The queen. The king has to leave the row, and she cannot go with him in time.",
+      "oops": [
+        "That square holds nothing but crumbs.",
+        "Follow the fifth row from the rook. Go all the way to the end."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "King and queen share a row. Skewer them with your rook.",
+      "board": { "fen": "8/2k4q/8/8/8/8/8/R5K1 w - - 0 1" },
+      "goal": { "kind": "skewer", "front": "c7", "behind": "h7" },
+      "line": [{ "by": "player", "san": "Ra7+", "uci": "a1a7" }],
+      "wrongMoves": [
+        { "uci": "a1c1", "san": "Rc1+", "text": "Check from below. Behind the king on that file is nothing at all. You skewered the air." },
+        { "uci": "a1a5", "san": "Ra5", "text": "No check, so nobody has to move. The black queen now gets to check you instead. Rude, but allowed." }
+      ],
+      "hints": [
+        "I checked from underneath. There was nothing on top. Nothing.",
+        "The king on c7 and the queen on h7 are on the seventh row. Get your rook onto it.",
+        "Slide the rook from a1 up to a7."
+      ],
+      "success": "Check along the row. He steps off, and the queen on h7 is yours. Nicely threaded.",
+      "oops": [
+        "The row, friend. The seventh row. It is practically labelled.",
+        "A fine move for some other dinner."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 1,
+      "prompt": "You have Black. Skewer the king and the rook with your bishop.",
+      "board": { "fen": "2b3k1/8/8/8/4K3/8/8/7R b - - 0 1" },
+      "goal": { "kind": "skewer", "front": "e4", "behind": "h1" },
+      "line": [{ "by": "player", "san": "Bb7+", "uci": "c8b7" }],
+      "wrongMoves": [
+        { "uci": "c8f5", "san": "Bf5+", "text": "Check, yes. But the king simply eats your bishop. You have served yourself." },
+        { "uci": "c8e6", "san": "Be6", "text": "The bishop strolls, the king is not in check, and the rook on h1 is free to leave." }
+      ],
+      "hints": [
+        "Slanted sticks count too. I learned that second.",
+        "Draw a diagonal from the rook on h1 through the king. Where does it lead?",
+        "Put the bishop on b7."
+      ],
+      "success": "Down the long diagonal. The king ducks, and the rook on h1 is left on the plate.",
+      "oops": [
+        "The king and that rook share a diagonal. Your bishop is very good at diagonals. Just saying.",
+        "Not that one. Look for a check with something juicy behind it."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "Chef's exam. In a skewer against the king, what goes in front?",
+      "options": [
+        { "text": "The king", "correct": true, "reply": "Yes. He is checked, he must answer, and the piece behind him pays the bill." },
+        { "text": "The loose piece", "correct": false, "reply": "That is a pin: small in front, king behind. A skewer is the same stick, loaded backwards." },
+        { "text": "Whoever is hungriest", "correct": false, "reply": "That is how I order lunch, not how you win a rook." }
+      ],
+      "claim": { "kind": "fact", "source": "A skewer against the king attacks the king first, and the piece behind him on the same line falls when he moves." },
+      "hints": [
+        "Big one first. Always big one first.",
+        "A pin has the king at the back. A skewer is that, turned around."
+      ],
+      "success": "King in front, snack behind. Say it back to me at the next meal.",
+      "oops": [
+        "Think who has to move. That one stands in front.",
+        "A skewer is a pin turned around."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Your queen is a very long stick. Skewer the king and the rook.",
+      "board": { "fen": "8/8/1r6/8/3k4/8/8/4Q1K1 w - - 0 1" },
+      "goal": { "kind": "skewer", "front": "d4", "behind": "b6" },
+      "line": [{ "by": "player", "san": "Qf2+", "uci": "e1f2" }],
+      "wrongMoves": [
+        { "uci": "e1d2", "san": "Qd2+", "text": "A check up the d-file, with nothing but empty seats behind him. The rook on b6 is untouched." },
+        { "uci": "e1a5", "san": "Qa5", "text": "No check, so Black is free to act. The rook on b6 can slip to c6, and dinner is cancelled." }
+      ],
+      "hints": [
+        "Right king. Wrong side of him. Ask me how I know.",
+        "The rook on b6 and the king sit on one diagonal. Check from the far end of it.",
+        "Move the queen to f2."
+      ],
+      "success": "From f2, straight through d4 to b6. A check from the correct end, which is the whole trick.",
+      "oops": [
+        "Many checks, one with a rook behind it. Find that one.",
+        "Line up three things: your queen, his king, his rook."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "coach", "mood": "determined", "text": "A skewer is only half eaten until you take the thing. Check, he steps aside, you collect." },
+        { "speaker": "coach", "mood": "smug", "text": "I once did the check, admired it, and wandered off. Doom the butter knife has not forgiven me." }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Win the queen. Skewer first, then clean your plate.",
+      "board": { "fen": "6q1/8/8/3k4/8/8/7P/3BK3 w - - 0 1" },
+      "goal": { "kind": "win-material", "atLeast": 9 },
+      "line": [
+        { "by": "player", "san": "Bb3+", "uci": "d1b3", "say": "Three on one stick. Chef's kiss, if I had lips." },
+        { "by": "opponent", "san": "Kc5", "uci": "d5c5" },
+        { "by": "player", "san": "Bxg8", "uci": "b3g8", "ask": "His Majesty has left the line. Who is still on it?" }
+      ],
+      "wrongMoves": [
+        { "uci": "d1g4", "san": "Bg4", "text": "The queen takes your bishop straight away. You have delivered the meal to the customer." },
+        { "uci": "e1f2", "san": "Kf2", "text": "A tidy king step. Black is not in check, so the king and queen simply stop sharing a plate." }
+      ],
+      "hints": [
+        "They stood in a row and I did not count the row.",
+        "The king on d5 and the queen on g8 share a diagonal. Check from the near end.",
+        "Bishop to b3, then take the queen."
+      ],
+      "success": "A bishop for your troubles, a queen for your plate. He still cannot believe the portions.",
+      "oops": [
+        "Follow the diagonal from g8 down past the king.",
+        "The bishop on d1 is one hop from the perfect seat."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 3,
+      "prompt": "Black to play. Your rook has two ways to check. Only one has a prize behind it.",
+      "board": { "fen": "7r/6k1/8/8/1Q2K3/8/8/8 b - - 0 1" },
+      "goal": { "kind": "win-material", "atLeast": 9 },
+      "line": [
+        { "by": "player", "san": "Rh4+", "uci": "h8h4", "say": "Sideways. Sneaky. I approve." },
+        { "by": "opponent", "san": "Kd5", "uci": "e4d5" },
+        { "by": "player", "san": "Rxb4", "uci": "h4b4", "ask": "The king has wandered off. Help yourself." }
+      ],
+      "wrongMoves": [
+        { "uci": "h8e8", "san": "Re8+", "text": "Check down the e-file, and behind the king there is only floor. The queen on b4 is fine." },
+        { "uci": "h8h5", "san": "Rh5", "text": "Not a check, so White is free to move first. The queen gets busy and your chance is gone." }
+      ],
+      "hints": [
+        "From the top there was no bottom. Try the side.",
+        "The king and queen share the fourth row. Bring the rook onto it from the far end.",
+        "Rook to h4, then take the queen on b4."
+      ],
+      "success": "A rook that wins a queen from across the hall. He will be talking about that row for years.",
+      "oops": [
+        "Look sideways. The king has company on his row.",
+        "Count what sits behind him before you choose a side to check from."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Old Spit-and-Turn",
+    "title": "The Arena Cook",
+    "tier": "mini",
+    "look": { "piece": "p", "skin": "ember", "hat": "candles" },
+    "windup": 45,
+    "intro": [
+      { "speaker": "boss", "mood": "happy", "text": "Guests! At last! Do come in. There is always room for one more on the skewer." },
+      { "speaker": "boss", "mood": "sad", "text": "A thousand years of cooking, and the crowd never came. I kept it warm." },
+      { "speaker": "coach", "mood": "smug", "text": "He has a ladle, three candles on his head and no customers. Let us give him a bad review." }
+    ],
+    "taunts": [
+      "Room for one more! Slide along.",
+      "Overcooked. Back on the spit with you.",
+      "I have a stick with your name on it. Well, a P.",
+      "Seconds? You have not finished firsts.",
+      "Turn, turn, turn. Lovely and even."
+    ],
+    "ouches": [
+      "My own recipe! Served to me!",
+      "You burnt my king. Both sides.",
+      "Nobody skewers the cook!",
+      "That was the good stick."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Black to play. Put the white king and rook on one stick with your queen.",
+        "board": { "fen": "7k/8/8/1q6/8/4K3/8/6R1 b - - 0 1" },
+        "goal": { "kind": "skewer", "front": "e3", "behind": "g1" },
+        "line": [{ "by": "player", "san": "Qb6+", "uci": "b5b6" }],
+        "alsoGood": ["b5c5"],
+        "wrongMoves": [
+          { "uci": "b5g5", "san": "Qg5+", "text": "The rook on g1 takes your queen. You served yourself as the starter." },
+          { "uci": "b5e5", "san": "Qe5+", "text": "Check up the e-file with nothing behind the king. The rook on g1 sits this one out." }
+        ],
+        "hints": [
+          "The cook's rook sat behind him. Diagonally. I looked straight.",
+          "Follow the diagonal from g1 through the king. Get your queen on the far side of him.",
+          "Queen to b6 checks the king with the rook behind."
+        ],
+        "success": "Straight through the king to the rook on g1. The cook is taking notes.",
+        "oops": [
+          "Plenty of checks on the menu. Only some come with a rook.",
+          "Find the line that holds both the king and the rook."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 3,
+        "prompt": "Win the rook with your bishop. Think about which end to check from.",
+        "board": { "fen": "3b4/p6k/8/8/3K4/8/8/6R1 b - - 0 1" },
+        "goal": { "kind": "win-material", "atLeast": 5 },
+        "line": [
+          { "by": "player", "san": "Bb6+", "uci": "d8b6", "say": "Right end of the stick." },
+          { "by": "opponent", "san": "Kc4", "uci": "d4c4" },
+          { "by": "player", "san": "Bxg1", "uci": "b6g1", "ask": "He stepped off. Collect the leftovers." }
+        ],
+        "wrongMoves": [
+          { "uci": "d8f6", "san": "Bf6+", "text": "A check from the other side. Behind him is an empty corner, and the rook on g1 just watches." },
+          { "uci": "d8g5", "san": "Bg5", "text": "The rook on g1 eats your bishop. No cooking required." }
+        ],
+        "hints": [
+          "The bishop knows two roads to him. One goes nowhere after.",
+          "The rook on g1 and the king are on one diagonal. Start your check beyond the king.",
+          "Bishop to b6, then take the rook."
+        ],
+        "success": "Bishop in from the back door, rook off the plate. Five points, piping hot.",
+        "oops": [
+          "Trace from g1 up through the king. Your bishop wants to be at the far end.",
+          "A quiet move lets his rook leave the kitchen."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "House special. Your pawn is stuck behind your rook. Set the trap, then skewer.",
+        "board": { "fen": "R7/P3k3/8/8/8/7P/6PK/r7 w - - 0 1" },
+        "goal": { "kind": "win-material", "atLeast": 4 },
+        "line": [
+          { "by": "player", "san": "Rh8", "uci": "a8h8", "say": "You are threatening a new queen. Hungry yet?" },
+          { "by": "opponent", "san": "Rxa7", "uci": "a1a7" },
+          { "by": "player", "san": "Rh7+", "uci": "h8h7", "ask": "He ate your pawn. Now his rook and king share a row." }
+        ],
+        "alsoGood": ["a8g8"],
+        "wrongMoves": [
+          { "uci": "a8b8", "san": "Rb8", "text": "The rook takes your pawn on a7 and nothing is waiting for it. No skewer, just a missing pawn." },
+          { "uci": "a8e8", "san": "Re8+", "text": "The king eats your rook. You may get a new queen, but his rook takes her. A short banquet." }
+        ],
+        "hints": [
+          "Let him eat the pawn. I fought for it. That was my mistake.",
+          "Move your rook far along the back row, so the pawn can become a queen next turn.",
+          "Rook to h8. When his rook takes on a7, check from h7."
+        ],
+        "success": "Bait on a7, then check along the row. The king moves and the rook is yours. The cook weeps with pride.",
+        "oops": [
+          "Your rook is blocking your own pawn. Move it somewhere with a future.",
+          "Clear the pawn's path and keep your rook ready to check along the seventh row."
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "shocked", "text": "Skewered. On my own spit. There was, it turns out, room for one more." },
+      { "speaker": "boss", "mood": "sad", "text": "Still. Somebody finally came to dinner." },
+      { "speaker": "coach", "mood": "proud", "text": "Check the king, he moves, you take what he left. Now wipe your chin." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "excited", "text": "Wonderful! You will go beautifully with the onions." },
+      { "speaker": "coach", "mood": "determined", "text": "Off the stick, friend. Look at what sits behind the king, then pick your end." }
+    ]
+  },
+  "recap": [
+    "A skewer is a pin turned around: the king is in front and must move.",
+    "Look for a king and a loose piece on the same rank, file or diagonal.",
+    "Check from the end where something is waiting behind him.",
+    "When the king steps aside, take what he left."
+  ]
+}

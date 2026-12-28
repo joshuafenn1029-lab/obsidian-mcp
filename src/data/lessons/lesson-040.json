@@ -1,0 +1,351 @@
+{
+  "schema": 1,
+  "id": "lesson-040",
+  "number": 40,
+  "world": "tactical-arena",
+  "title": "Two Knocks at Once",
+  "subtitle": "One king, two checks, only one pair of feet",
+  "objectives": [
+    "Give check with two pieces in a single move",
+    "Find where a double-checked king can still go",
+    "Spot the double check that is mate"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "happy", "text": "Knock, knock. That is check. A king answers it. He sighs, but he answers." },
+        { "speaker": "coach", "mood": "excited", "text": "Now knock on two doors at once. He has one crown, two hands and no idea where to look." },
+        { "speaker": "coach", "mood": "smug", "text": "Move the front piece out with a check. The piece behind it checks too. I call this manners." }
+      ],
+      "board": {
+        "fen": "8/1k6/8/8/4N3/8/6B1/6K1 w - - 0 1",
+        "arrows": [{ "from": "g2", "to": "b7", "color": "gold" }],
+        "marks": [{ "square": "e4", "color": "blue" }]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "The knight is standing in the bishop's doorway. Move it so both pieces give check.",
+      "board": { "fen": "8/1k6/8/8/4N3/8/6B1/6K1 w - - 0 1" },
+      "goal": { "kind": "double-check" },
+      "line": [{ "by": "player", "san": "Nd6+", "uci": "e4d6", "say": "Knock, knock. Knock, knock." }],
+      "alsoGood": ["e4c5"],
+      "wrongMoves": [
+        { "uci": "e4f6", "san": "Nf6+", "text": "Only the bishop is knocking. The knight on f6 is admiring a king it cannot reach." },
+        { "uci": "e4g5", "san": "Ng5+", "text": "The bishop checks, the knight wanders off. One knock. He can cope with one." }
+      ],
+      "hints": [
+        "Jump somewhere that bites. I jumped somewhere pretty.",
+        "The bishop is ready. Which knight squares also attack b7?",
+        "Put the knight on d6, or on c5."
+      ],
+      "success": "Two checks from one move. The knight knocked and the bishop knocked through the space it left.",
+      "oops": [
+        "Moving the knight wakes the bishop. Now make the knight useful too.",
+        "Count the knocks. You want two."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Rook and bishop both check him. Tap every square the black king can go to.",
+      "board": { "fen": "4k3/8/p7/1B6/7b/8/6PP/4R1K1 b - - 0 1", "orientation": "w" },
+      "rule": { "kind": "king-escapes" },
+      "answer": ["d8", "f8", "f7"],
+      "wrongSquares": [
+        { "square": "d7", "text": "The bishop on b5 looks straight at d7. That is one of the two knocks." },
+        { "square": "e7", "text": "Still on the rook's file. He would be stepping from one knock into the same knock." }
+      ],
+      "hints": [
+        "I stayed to argue with the bishop. There was also a rook.",
+        "He may not stay on the e-file, or on the bishop's diagonal.",
+        "Three squares are safe: one to his left and two to his right."
+      ],
+      "success": "Three squares, all of them walking. A pawn and a bishop could each take a checker, but not both.",
+      "oops": [
+        "Check the square against the rook, then again against the bishop.",
+        "A king steps one square. Both checkers get a vote on which."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "arbiter", "mood": "thinking", "text": "In double check, nothing may block and no other piece may capture. One move cannot answer two." },
+        { "speaker": "arbiter", "mood": "thinking", "text": "The king must move. He may capture as he moves, if the square is safe." },
+        { "speaker": "coach", "mood": "excited", "text": "So his whole army stands there watching. Very supportive. Completely useless." }
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "Black would love to slide the rook from a7 to e7, in front of the e-file. May he?",
+      "board": { "fen": "4k3/r7/3N4/8/8/8/8/4R1K1 b - - 0 1", "orientation": "w" },
+      "options": [
+        { "text": "No, the knight would still be giving check", "correct": true, "reply": "Right. A block can stop the rook. It does nothing at all about the knight on d6." },
+        { "text": "Yes, it blocks the check", "correct": false, "reply": "It blocks one check. The knight on d6 is still there, clearing its throat." },
+        { "text": "No, rooks cannot move sideways", "correct": false, "reply": "They very much can. Sideways is half of what a rook does." }
+      ],
+      "claim": { "kind": "legal", "uci": "a7e7", "is": false },
+      "hints": [
+        "I brought a shield. They brought two swords.",
+        "How many pieces are checking the king right now?"
+      ],
+      "success": "No blocking in double check. The king moves or the game is over.",
+      "oops": [
+        "Picture the rook moved to e7. Is every check gone?",
+        "Look at what the knight on d6 is attacking."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are Black. Make the rook and the bishop on a7 check together.",
+      "board": { "fen": "6k1/b7/8/8/3r4/8/6P1/6K1 b - - 0 1" },
+      "goal": { "kind": "double-check" },
+      "line": [{ "by": "player", "san": "Rd1+", "uci": "d4d1", "say": "One knock along the floor, one through the wall." }],
+      "wrongMoves": [
+        { "uci": "d4g4", "san": "Rg4+", "text": "The pawn on g2 stands between your rook and the king. Only the bishop is knocking." },
+        { "uci": "d4e4", "san": "Re4+", "text": "The bishop gives check and the rook on e4 gives nothing. He just walks away." },
+        { "uci": "d4d8", "san": "Rd8+", "text": "A check from the bishop and a long retreat from the rook. The king steps to h2." }
+      ],
+      "hints": [
+        "Stand where you can see him. I hid behind the scenery.",
+        "The rook must leave the diagonal and still aim at g1. Try its own file.",
+        "Drop the rook all the way down to d1."
+      ],
+      "success": "Rook along the first rank, bishop down the diagonal. He can only shuffle.",
+      "oops": [
+        "Leaving the diagonal is half the job. The rook must give check when it arrives.",
+        "One knock is just a visit. Find two."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Black can take your knight and your rook. Let him try. Mate in one.",
+      "board": { "fen": "3qkb2/5p2/8/b7/4N3/8/8/4R1K1 w - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 1 },
+      "line": [{ "by": "player", "san": "Nf6#", "uci": "e4f6", "say": "He may take either one. He may not take both. So he takes neither." }],
+      "wrongMoves": [
+        { "uci": "e4d6", "san": "Nd6+", "text": "Two knocks, but d7 is wide open and he strolls into it." },
+        { "uci": "e4c3", "san": "Nc3+", "text": "Only the rook is checking, so the bishop on f8 drops to e7 and blocks." },
+        { "uci": "e4g5", "san": "Ng5+", "text": "One check can be answered. The bishop on a5 answers by eating your rook." }
+      ],
+      "hints": [
+        "Both of mine were hanging. I panicked. No need, it turns out.",
+        "Find a knight check that also covers d7.",
+        "Jump to f6."
+      ],
+      "success": "Mate. Queen eyes the knight, bishop eyes the rook, and neither is allowed to do a thing.",
+      "oops": [
+        "Protecting your pieces is polite. Two knocks make it unnecessary.",
+        "Look for the knight move that checks, then count the king's squares."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "Knock twice, then finish him. Mate in two.",
+      "board": { "fen": "1nbk1b2/1p3p2/2p5/8/8/8/3B1PPP/3R2K1 w - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 2 },
+      "line": [
+        { "by": "player", "san": "Bg5+", "uci": "d2g5", "say": "Both doors. He has to leave in his slippers." },
+        { "by": "opponent", "san": "Ke8", "uci": "d8e8" },
+        { "by": "player", "san": "Rd8#", "uci": "d1d8", "ask": "He fled to e8. The bishop on g5 is still watching d8." }
+      ],
+      "wrongMoves": [
+        { "uci": "d2a5", "san": "Ba5+", "text": "A double check, but he slips to e7 and there is no mate waiting." },
+        { "uci": "d2b4", "san": "Bb4+", "text": "Only the rook is checking. The knight on b8 hops to d7 and blocks." },
+        { "uci": "d2h6", "san": "Bh6+", "text": "The bishop went sightseeing. One check, and the knight blocks it on d7." }
+      ],
+      "hints": [
+        "I knocked on the wrong side. Choose your door with care.",
+        "Move the bishop so it checks d8 and also covers e7.",
+        "Start with the bishop to g5."
+      ],
+      "success": "Two knocks, one step, curtain. He had a whole army and it was not allowed to help.",
+      "oops": [
+        "The rook is waiting behind that bishop. Make the bishop knock as it leaves.",
+        "He has two ways out. Make sure you can follow him through both."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Echo",
+    "title": "Who Strikes, Strikes Twice",
+    "tier": "elite",
+    "look": { "piece": "b", "skin": "moonlit", "hat": "none" },
+    "trait": "hastens",
+    "windup": 45,
+    "intro": [
+      { "speaker": "boss", "mood": "determined", "text": "Who goes there? Goes there? I strike twice. Twice." },
+      { "speaker": "coach", "mood": "smug", "text": "An echo with a mitre. Arguing with him takes exactly twice as long as it should." },
+      { "speaker": "boss", "mood": "sad", "text": "Sorry in advance. Sorry in advance." }
+    ],
+    "taunts": [
+      "One knock? One? Poor, poor thing.",
+      "I heard that mistake. Heard it again.",
+      "Twice wrong. I counted. Counted.",
+      "Slower than my echo. And my echo. Hurry, hurry.",
+      "Sorry. Sorry. That looked painful."
+    ],
+    "ouches": [
+      "Ow. Ow.",
+      "Both at once? That is my thing. My thing.",
+      "I felt that twice. Once would do.",
+      "Stop copying me. Copying me."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "The king hides in the corner. Mate in one.",
+        "board": { "fen": "3b2rk/8/8/8/3R4/8/1B6/5K2 w - - 0 1" },
+        "goal": { "kind": "checkmate", "in": 1 },
+        "line": [{ "by": "player", "san": "Rh4#", "uci": "d4h4" }],
+        "wrongMoves": [
+          { "uci": "d4d7", "san": "Rd7+", "text": "Only the bishop on b2 is checking. Black's bishop drops to f6 and blocks it." },
+          { "uci": "d4d8", "san": "Rxd8+", "text": "A nice snack, but it is one check. The king steps to h7." },
+          { "uci": "d4d6", "san": "Rd6+", "text": "The rook stepped aside without saying anything. The king walks to h7." }
+        ],
+        "hints": [
+          "Two walls make a corner. Two checks make it a cell.",
+          "Move the rook so it checks along the h-file.",
+          "Rook to h4."
+        ],
+        "success": "Mate. The bishop on d8 could take that rook, if the other bishop would only be quiet.",
+        "oops": [
+          "The rook is blocking your own bishop. Move it somewhere loud.",
+          "Which file leads to h8?"
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Knight and bishop strike together. Tap every square the black king can go to.",
+        "board": { "fen": "3b2k1/7p/5N2/8/r1B5/8/8/6K1 b - - 0 1", "orientation": "w" },
+        "rule": { "kind": "king-escapes" },
+        "answer": ["g7", "f8", "h8"],
+        "wrongSquares": [
+          { "square": "f7", "text": "The bishop on c4 is staring at f7. Staring at f7." }
+        ],
+        "hints": [
+          "Check both of them. Then check both of them again.",
+          "The knight covers h7 and g8, the bishop covers f7.",
+          "Try g7, then both squares beside him on the back row."
+        ],
+        "success": "Three ways out, all on foot. His rook and bishop can only watch.",
+        "oops": [
+          "Test each square against the knight, then against the bishop.",
+          "He is in two checks, but he is not mated. Find the doors."
+        ]
+      },
+      {
+        "type": "quiz",
+        "id": "boss-3",
+        "difficulty": 2,
+        "prompt": "Rook on f8 and bishop on b3 both check. Is it mate?",
+        "board": { "fen": "5Rk1/6pp/8/8/8/1B6/8/6K1 b - - 0 1", "orientation": "w" },
+        "options": [
+          { "text": "No, it is only check: the king takes f8", "correct": true, "reply": "Nothing guards f8, so the king moves there and helps himself." },
+          { "text": "Yes, double check is always mate", "correct": false, "reply": "It is loud, not magic. The rook on f8 has nobody watching it." },
+          { "text": "Yes, because he cannot capture in double check", "correct": false, "reply": "His other pieces cannot. The king can, if the square is safe." }
+        ],
+        "claim": { "kind": "status", "is": "check" },
+        "hints": [
+          "Somebody knocked from very close. Too close, really.",
+          "Is anything guarding the rook on f8?"
+        ],
+        "success": "Just check. A checker standing next to the king needs a friend watching it.",
+        "oops": [
+          "Look at every square beside the king, including the occupied ones.",
+          "Does the bishop on b3 see f8?"
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-4",
+        "difficulty": 2,
+        "prompt": "Now you answer as Black. Mate in one with two checks.",
+        "board": { "fen": "4R3/7k/8/8/8/8/5PPP/r3n1K1 b - - 0 1" },
+        "goal": { "kind": "checkmate", "in": 1 },
+        "line": [{ "by": "player", "san": "Nf3#", "uci": "e1f3" }],
+        "wrongMoves": [
+          { "uci": "e1d3", "san": "Nd3+", "text": "Only the rook is checking, so White's rook can drop to e1 and block." },
+          { "uci": "e1c2", "san": "Nc2+", "text": "One knock. The white rook comes down to e1 and stands in the way." }
+        ],
+        "hints": [
+          "The pawn glared at me. It was not allowed to do more.",
+          "Which knight jump checks g1 while opening the first rank?",
+          "Knight to f3. Ignore the pawn on g2."
+        ],
+        "success": "Mate. The g-pawn could take that knight on any other day. Not today.",
+        "oops": [
+          "The rook on a1 is waiting for the knight to step aside.",
+          "Make the knight attack g1 as it leaves."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 3,
+        "prompt": "Strike twice, then once more. Mate in two.",
+        "board": { "fen": "1kb4r/p7/8/8/1B6/8/8/1R4K1 w - - 0 1" },
+        "goal": { "kind": "checkmate", "in": 2 },
+        "line": [
+          { "by": "player", "san": "Bd6+", "uci": "b4d6", "say": "Both doors. He only has the window." },
+          { "by": "opponent", "san": "Ka8", "uci": "b8a8" },
+          { "by": "player", "san": "Rb8#", "uci": "b1b8", "ask": "He is in the corner. Which square does your bishop guard next to him?" }
+        ],
+        "wrongMoves": [
+          { "uci": "b4c3", "san": "Bc3+", "text": "Only the rook is checking. The king slips to c7 and the chase gets long." },
+          { "uci": "b4c5", "san": "Bc5+", "text": "The king steps to a8 and there is no mate. The bishop on c5 does not guard b8." },
+          { "uci": "b4a5", "san": "Ba5+", "text": "He goes to a8, and from a5 your bishop cannot help the rook get to b8." }
+        ],
+        "hints": [
+          "My second knock needed a friend. Arrange the friend first.",
+          "Give the bishop check on b8, from a square that keeps guarding it.",
+          "Bishop to d6, then the rook goes to b8."
+        ],
+        "success": "Bishop opens, rook closes. His own bishop on c8 sat there taking notes.",
+        "oops": [
+          "The bishop can check from several squares. Pick the one that stays useful.",
+          "Plan the second knock before you make the first."
+        ]
+      }
+    ],
+    "secondPhase": {
+      "title": "Who Answers Before You Ask",
+      "lines": [
+        { "speaker": "boss", "mood": "excited", "text": "No. No. Now the echo goes first." },
+        { "speaker": "coach", "mood": "shocked", "text": "He is replying before you have said anything. Rude. Think quickly and ignore him." }
+      ]
+    },
+    "victory": [
+      { "speaker": "boss", "mood": "sad", "text": "Sorry I struck twice. Sorry I struck twice." },
+      { "speaker": "coach", "mood": "proud", "text": "He apologised once, twice. You knocked properly. I taught you everything, roughly." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "smug", "text": "Down you go. You go. Sorry. Sorry." },
+      { "speaker": "coach", "mood": "determined", "text": "Again. He only knows one trick, and he keeps telling us what it is." }
+    ]
+  },
+  "recap": [
+    "Double check means two pieces attack the king at the same time.",
+    "You cannot block it, and only the king can capture. The king has to move.",
+    "If he has nowhere safe to go it is mate, even if both checkers could be taken.",
+    "Look for it when one of your pieces stands in front of another that aims at the king."
+  ]
+}

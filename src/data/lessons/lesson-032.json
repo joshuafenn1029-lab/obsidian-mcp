@@ -1,0 +1,598 @@
+{
+  "schema": 1,
+  "id": "lesson-032",
+  "number": 32,
+  "world": "tactical-arena",
+  "title": "Frozen by Good Manners",
+  "subtitle": "He may move. He really, really shouldn't.",
+  "objectives": [
+    "Pin a piece against the queen or a rook",
+    "Tell a forbidden pin from a merely foolish one",
+    "Chase away a pinner with your pawns"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Look at that knight on f6. Such manners. He will not step aside, because a lady is standing behind him."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "My bishop looks at him, and past him, at the queen on d8. That is a pin."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "He may leave. No law stops him. It is merely the worst idea he will ever have."
+        }
+      ],
+      "board": {
+        "fen": "3q2k1/5pp1/5n2/6B1/8/7P/5PP1/6K1 b - - 0 1",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "g5",
+            "to": "f6",
+            "color": "gold"
+          },
+          {
+            "from": "f6",
+            "to": "d8",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "Black to move. May the knight on f6 legally jump to e4?",
+      "board": {
+        "fen": "3q2k1/5pp1/5n2/6B1/8/7P/5PP1/6K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Yes, it is legal",
+          "correct": true,
+          "reply": "Legal, yes. Then Bxd8 takes the queen. Permission is not a recommendation."
+        },
+        {
+          "text": "No, a pinned piece is frozen",
+          "correct": false,
+          "reply": "Only if the king is behind it. Here it is the queen. He may go. He should not."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "f6e4",
+        "is": true
+      },
+      "hints": [
+        "I stayed put out of politeness. It was not the law.",
+        "What stands behind the knight: the king, or somebody else?"
+      ],
+      "success": "Correct. Against a queen, the pin is not a locked door. It is a very expensive one.",
+      "oops": [
+        "The rules let you do plenty of foolish things. This is one of them.",
+        "Look at d8. That is a queen, not a king. The law does not care about her."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Pin the knight on f6 to the queen.",
+      "board": {
+        "fen": "3q2k1/5pp1/5n2/8/8/7P/5PP1/2B3K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "pin",
+        "pinned": "f6",
+        "behind": "d8"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bg5",
+          "uci": "c1g5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c1h6",
+          "san": "Bh6",
+          "text": "The pawn on g7 takes him. He bowed to the wrong pawn."
+        },
+        {
+          "uci": "c1f4",
+          "san": "Bf4",
+          "text": "Safe, pleasant, and pointed at nobody. The knight and queen remain perfectly free."
+        },
+        {
+          "uci": "c1a3",
+          "san": "Ba3",
+          "text": "A lovely stroll to the edge. He is not looking through the knight at anyone."
+        }
+      ],
+      "hints": [
+        "Bishops bow diagonally. I learned that late.",
+        "Find the diagonal that runs through f6 and reaches the queen.",
+        "Put the bishop on g5."
+      ],
+      "success": "Pinned. If the knight steps away, you take the queen. He is far too well brought up to allow it.",
+      "oops": [
+        "The knight is still free to leave with a clear conscience.",
+        "You need one line: your bishop, then the knight, then the queen."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The knight on c6 is pinned to the queen. Tap every square it may legally jump to.",
+      "board": {
+        "fen": "6k1/3q1ppp/2n5/1B6/8/7P/5PP1/3R2K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "c6"
+      },
+      "answer": [
+        "a5",
+        "a7",
+        "b4",
+        "b8",
+        "d4",
+        "d8",
+        "e5",
+        "e7"
+      ],
+      "wrongSquares": [
+        {
+          "square": "b5",
+          "text": "Knights jump in an L. The bishop on b5 is one diagonal step away."
+        },
+        {
+          "square": "d7",
+          "text": "His own queen stands there. One does not sit on royalty."
+        }
+      ],
+      "hints": [
+        "All the doors were open. I checked. I regretted.",
+        "The king is not behind him, so jump as if nothing were wrong.",
+        "Every ordinary knight jump from c6 counts."
+      ],
+      "success": "Every single one is legal. Every single one hands over the queen. Manners have never cost so much.",
+      "oops": [
+        "May, not should. Count every L-shaped jump, however regrettable.",
+        "The pin forbids nothing here. It only sends the bill afterwards."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "Pinned to the king: the piece may not leave the line. Pinned to the queen: it may."
+        },
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "The rules say may. The rules have never once said should."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Rooks can pin too, along files and ranks. Very straight. Very formal."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are Black. Pin the white knight to the queen with your rook.",
+      "board": {
+        "fen": "r5k1/5ppp/8/8/3N4/7P/3Q1PP1/6K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "pin",
+        "pinned": "d4",
+        "behind": "d2"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rd8",
+          "uci": "a8d8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a8a1",
+          "san": "Ra1+",
+          "text": "A loud knock. The king steps to h2, and the knight is as free as before."
+        },
+        {
+          "uci": "a8c8",
+          "san": "Rc8",
+          "text": "Next door to the right file. The knight on d4 never notices you."
+        },
+        {
+          "uci": "f7f6",
+          "san": "f6",
+          "text": "A quiet little pawn move. White thanks you and walks the queen wherever she likes."
+        }
+      ],
+      "hints": [
+        "Wrong file, I stood there all afternoon.",
+        "Knight and queen already share a file. Who could join the queue?",
+        "Slide the rook to d8."
+      ],
+      "success": "Rook, knight, queen, all in a polite row. If the knight moves, the rook greets her majesty.",
+      "oops": [
+        "The rook on a8 has a whole back rank to glide along. Use it.",
+        "Look up the file from the white queen. What would you like at the top?"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Pin the rook to the queen, and make the pin pay.",
+      "board": {
+        "fen": "7q/7k/5r2/8/8/7P/5PP1/2B3K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bb2",
+          "uci": "c1b2",
+          "say": "Behind that rook, a queen. Behind the queen, nothing but regret."
+        },
+        {
+          "by": "opponent",
+          "san": "Kg8",
+          "uci": "h7g8"
+        },
+        {
+          "by": "player",
+          "san": "Bxf6",
+          "uci": "b2f6",
+          "ask": "The rook never got away. Collect him."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c1g5",
+          "san": "Bg5",
+          "text": "You attack the rook but nothing valuable hides behind it on that line. It slides to g6."
+        },
+        {
+          "uci": "c1f4",
+          "san": "Bf4",
+          "text": "The rook on f6 takes him straight down the file. A very short courtship."
+        },
+        {
+          "uci": "c1a3",
+          "san": "Ba3",
+          "text": "The rook strolls to a6, then takes him. That diagonal misses the queen entirely."
+        }
+      ],
+      "hints": [
+        "Longest diagonal in the house. I walked past it.",
+        "The queen sits in a corner. Which diagonal runs from there through the rook?",
+        "Bishop to b2, then take on f6."
+      ],
+      "success": "A rook for a bishop. She takes him back, and you still come out two points richer.",
+      "oops": [
+        "Look from h8 down towards a1. Something on your side belongs on that line.",
+        "The rook is worth more than your bishop. Trap him in front of his queen."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Your knight is pinned. Chase the bishop away: start with the h-pawn.",
+      "board": {
+        "fen": "3q1rk1/5ppp/5n2/6B1/8/7P/5PP1/5RK1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Chasing the pinner"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "h6",
+          "uci": "h7h6",
+          "say": "A small, firm cough from a small pawn."
+        },
+        {
+          "by": "opponent",
+          "san": "Bh4",
+          "uci": "g5h4"
+        },
+        {
+          "by": "player",
+          "san": "g5",
+          "uci": "g7g5",
+          "ask": "He stepped back and is still staring. Cough again, louder."
+        },
+        {
+          "by": "opponent",
+          "san": "Bg3",
+          "uci": "h4g3"
+        },
+        {
+          "by": "player",
+          "san": "Ne4",
+          "uci": "f6e4",
+          "ask": "The bishop has left the line. Now prove the knight is free: hop to e4."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f6e4",
+          "san": "Ne4",
+          "text": "Legal. Then Bxd8 takes your queen. You win a bishop back and still cry."
+        },
+        {
+          "uci": "f6d5",
+          "san": "Nd5",
+          "text": "The knight leaves, the bishop takes the queen. Very rude to her."
+        },
+        {
+          "uci": "f8e8",
+          "san": "Re8",
+          "text": "A polite developing shuffle. The bishop stays exactly where he is, still staring."
+        }
+      ],
+      "hints": [
+        "Do not move the knight. Poke the guest.",
+        "A pawn can attack the bishop and costs very little.",
+        "Push the h-pawn to h6, then the g-pawn to g5."
+      ],
+      "success": "Pin over. A pin is not forever: the piece doing the pinning can be shown out.",
+      "oops": [
+        "Leave the knight where he is. Deal with the bishop.",
+        "Somewhere a pawn near your king is waiting to be useful."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Polite Knight",
+    "title": "After You, Your Majesty",
+    "tier": "mini",
+    "look": {
+      "piece": "n",
+      "skin": "moonlit",
+      "hat": "top-hat"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Good evening. Do go first. No, I insist. I have been insisting for nine hundred years."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "He will not step out in front of a lady, even to save his own neck. Let us be terribly rude."
+      }
+    ],
+    "taunts": [
+      "After you. No, after you. Oh, you went wrong.",
+      "How kind of you to give me a turn!",
+      "I would dodge, but a lady is behind me.",
+      "Such haste. Has nobody taught you to queue?",
+      "Do sit. You look as if you need it."
+    ],
+    "ouches": [
+      "I could move! I simply could not!",
+      "Your majesty, please do not watch.",
+      "You pinned me in front of a LADY.",
+      "How dreadfully forward of you."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Pin my knight to the queen with your rook.",
+        "board": {
+          "fen": "3q2k1/5ppp/8/3n4/8/7P/5PP1/R5K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "pin",
+          "pinned": "d5",
+          "behind": "d8"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rd1",
+            "uci": "a1d1"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "a1a8",
+            "san": "Ra8",
+            "text": "The queen takes the rook. You bowed so low you fell over."
+          },
+          {
+            "uci": "a1a5",
+            "san": "Ra5",
+            "text": "The queen on d8 has a clear diagonal to a5 and accepts your gift."
+          },
+          {
+            "uci": "a1e1",
+            "san": "Re1",
+            "text": "One file too far. The knight has no lady behind him there, and hops to c7."
+          }
+        ],
+        "hints": [
+          "He and she share a file. I did not notice in time.",
+          "Put something long-legged at the bottom of that file.",
+          "Rook to d1."
+        ],
+        "success": "He could hop. He will not. She would be left standing there with your rook.",
+        "oops": [
+          "Find the file the knight and queen are sharing.",
+          "A rook pins in straight lines. Choose the line with a lady on it."
+        ]
+      },
+      {
+        "type": "quiz",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Black to move. My two knights are pinned. Which one may legally step aside?",
+        "board": {
+          "fen": "3qk3/5p2/2n2n2/1B4B1/8/8/5PPP/6K1 b - - 0 1",
+          "orientation": "w"
+        },
+        "options": [
+          {
+            "text": "The knight on f6",
+            "correct": true,
+            "reply": "Yes. His line ends at the queen, so he may leave. She will not thank him."
+          },
+          {
+            "text": "The knight on c6",
+            "correct": false,
+            "reply": "Behind him is the king on e8. That one really is forbidden."
+          },
+          {
+            "text": "Both of them",
+            "correct": false,
+            "reply": "Not c6. Moving it would leave the king in the bishop's sight."
+          },
+          {
+            "text": "Neither of them",
+            "correct": false,
+            "reply": "The knight on f6 has only a queen behind him. Staying is a choice, not a law."
+          }
+        ],
+        "claim": {
+          "kind": "legal",
+          "uci": "f6d5",
+          "is": true
+        },
+        "hints": [
+          "One was forbidden. One was only silly. I mixed them up.",
+          "Follow each bishop through its knight. Who stands at the far end?"
+        ],
+        "success": "King behind: forbidden. Queen behind: merely foolish. You have better manners than I do.",
+        "oops": [
+          "Trace both diagonals to the end. One finds a crown with a cross.",
+          "The law protects kings. Queens must rely on good behaviour."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "You are Black. Pin the rook to the queen, then collect.",
+        "board": {
+          "fen": "2b5/5pkp/5pp1/8/8/3R3P/5PP1/5QK1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ba6",
+            "uci": "c8a6",
+            "say": "All the way round to the side door."
+          },
+          {
+            "by": "opponent",
+            "san": "Qe2",
+            "uci": "f1e2"
+          },
+          {
+            "by": "player",
+            "san": "Bxd3",
+            "uci": "a6d3",
+            "ask": "She stepped closer to hold his hand. The rook is still yours for a bishop."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c8f5",
+            "san": "Bf5",
+            "text": "You attack the rook, but nobody precious stands behind it. It simply steps away."
+          },
+          {
+            "uci": "c8b7",
+            "san": "Bb7",
+            "text": "The rook checks on d7 and then takes your bishop. Very bad form."
+          },
+          {
+            "uci": "c8g4",
+            "san": "Bg4",
+            "text": "The pawn on h3 takes him. He never even reached the lady."
+          }
+        ],
+        "hints": [
+          "The other diagonal. Go the long way, I did not.",
+          "Draw a line from the white queen through the rook. Where does it come out?",
+          "Bishop to a6, then take on d3."
+        ],
+        "success": "He could have run. He stayed beside her. Two points to you for terribly rude play.",
+        "oops": [
+          "The queen is on f1 and the rook on d3. Carry that line further.",
+          "Your bishop needs a path to a6. There is one, round the corner."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Pinned, and too well bred to leave. My lady, I held the door as long as I could."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "He kept his manners and lost everything else. You kept your eyes open."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "You first next time. No, really. I shall wait right here."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Find the lady, then find the line. Then be extremely impolite."
+      }
+    ]
+  },
+  "recap": [
+    "Pinned to the king, a piece may not leave the line. Pinned to the queen, it may, but it costs.",
+    "Bishops, rooks and queens can pin. A bishop pinning a knight to the queen is the classic.",
+    "A pin is not forever. A pawn can often chase the pinner away."
+  ]
+}
