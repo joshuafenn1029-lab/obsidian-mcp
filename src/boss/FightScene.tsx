@@ -94,7 +94,7 @@ export function FightScene({ battle, world, timers, greeting, newcomer, start, o
 
   return (
     <View style={styles.root}>
-      <Screen world={world} boss padded={false}>
+      <Screen world={world} shade="fight" padded={false}>
         <Shaken impact={impact}>
           <View style={styles.page} onLayout={(event: LayoutChangeEvent) => setPage({ width: event.nativeEvent.layout.width, height: event.nativeEvent.layout.height })}>
             {page.height === 0 ? null : (

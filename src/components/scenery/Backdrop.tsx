@@ -29,8 +29,30 @@ interface Place {
   lights: number;
 }
 
+/**
+ * Where the scenery steps back so that words can be read on top of it: how dark, at which share of the height.
+ * Even the sun and the moon are dark enough for `boneDim` wherever a value is 0.72 or more.
+ */
+const SHADES = {
+  /** A name at the top, a fighter below it, then the prompt and the board. */
+  fight: [[0, 0.6], [0.09, 0.52], [0.2, 0.16], [0.4, 0.2], [0.5, 0.7], [1, 0.88]],
+  /** A title, something to look at, then the small print. */
+  door: [[0, 0.8], [0.2, 0.74], [0.32, 0.22], [0.66, 0.3], [0.78, 0.8], [1, 0.9]],
+  /** Something to look at, then words all the way down. */
+  scene: [[0, 0.3], [0.32, 0.3], [0.43, 0.76], [1, 0.9]],
+  /** Words everywhere. */
+  page: [[0, 0.76], [1, 0.88]],
+} as const;
+export type Shade = keyof typeof SHADES;
+
+export interface BackdropProps {
+  world: WorldId;
+  /** Which parts have to stay quiet. Left out: none of them. */
+  shade?: Shade;
+}
+
 /** Full-screen scenery for a world. Every place has its own light, landmark, ground and weather. Put it first in the screen. */
-export const Backdrop = memo(function Backdrop({ world, boss = false }: { world: WorldId; /** Darker and closer, for boss fights. */ boss?: boolean }) {
+export const Backdrop = memo(function Backdrop({ world, shade }: BackdropProps) {
   const { width: w, height: h } = useWindowDimensions();
   const lights = useProgress((s) => Object.values(s.lessons).filter(({ stars }) => stars > 0).length);
   const theme = WORLDS[world];
@@ -39,10 +61,16 @@ export const Backdrop = memo(function Backdrop({ world, boss = false }: { world:
     <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.cover}>
       <LinearGradient colors={theme.sky} locations={[0, 0.5, 1]} style={styles.cover} />
       {PLACES[world]({ w, h, unit, theme, lights })}
-      <Weather world={world} width={w} height={h} light={boss} />
-      {boss ? <LinearGradient colors={[veil(color.lampblack, 0.5), veil(color.lampblack, 0.16), veil(color.lampblack, 0.84)]} locations={[0, 0.36, 1]} style={styles.cover} /> : null}
+      <Weather world={world} width={w} height={h} light={shade !== undefined} />
+      {shade ? <LinearGradient {...veils(shade)} style={styles.cover} /> : null}
     </View>
   );
+});
+
+type Several<T> = readonly [T, T, ...T[]];
+const veils = (shade: Shade) => ({
+  colors: SHADES[shade].map(([, dark]) => veil(color.lampblack, dark)) as unknown as Several<string>,
+  locations: SHADES[shade].map(([at]) => at) as unknown as Several<number>,
 });
 
 const PLACES: Record<WorldId, (place: Place) => ReactElement> = {

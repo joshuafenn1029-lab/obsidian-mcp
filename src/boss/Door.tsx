@@ -101,7 +101,7 @@ export function Door({ battle, world, falls, carried, lying, timers, children, o
   if (!facts.length) facts.push({ icon: 'swords', text: `${battle.rounds.length} rounds. No hints in there`, tint: color.moon });
 
   return (
-    <Screen world={world} boss>
+    <Screen world={world} shade="door">
       <View style={styles.page}>
         <Animated.View style={[styles.title, words]}>
           <Txt variant="banner" center style={long ? (short ? styles.smaller : styles.small) : null}>{battle.name}</Txt>

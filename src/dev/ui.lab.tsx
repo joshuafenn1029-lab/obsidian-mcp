@@ -75,7 +75,7 @@ function Scene({ boss }: { boss?: boolean }) {
   const world = (query.get('world') ?? 'beginner-dungeon') as WorldId;
   return (
     <View style={{ height, margin: -16 }}>
-      <Backdrop world={world} boss={boss} />
+      <Backdrop world={world} shade={boss ? 'fight' : undefined} />
     </View>
   );
 }

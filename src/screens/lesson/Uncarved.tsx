@@ -8,7 +8,7 @@ import { Txt, color, space, worldOfLesson } from '../../theme';
 export function Uncarved({ number, onBack }: { number: number; onBack: () => void }) {
   const meta = lessonMeta(number);
   return (
-    <Screen world={worldOfLesson(Math.max(1, number))} boss>
+    <Screen world={worldOfLesson(Math.max(1, number))} shade="page">
       <View style={styles.page}>
         <View style={styles.words}>
           <Txt variant="title">{meta?.title ?? 'A blank square'}</Txt>

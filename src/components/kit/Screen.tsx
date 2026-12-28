@@ -3,11 +3,12 @@ import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MAX_WIDTH, color, space } from '../../theme';
 import type { WorldId } from '../../types/lesson';
-import { Backdrop } from '../scenery/Backdrop';
+import { Backdrop, type Shade } from '../scenery/Backdrop';
 
 export type ScreenProps = PropsWithChildren<{
   world?: WorldId;
-  boss?: boolean;
+  /** Which parts of the scenery step back for the words on top of it. */
+  shade?: Shade;
   /** Side margins. Default true. */
   padded?: boolean;
   /** Children may use the whole width, for pages that scroll. */
@@ -17,11 +18,11 @@ export type ScreenProps = PropsWithChildren<{
 }>;
 
 /** Safe-area column at most MAX_WIDTH wide, on top of a Backdrop. */
-export function Screen({ children, world, boss = false, padded = true, wide = false, bottomInset = true }: ScreenProps) {
+export function Screen({ children, world, shade, padded = true, wide = false, bottomInset = true }: ScreenProps) {
   const insets = useSafeAreaInsets();
   return (
     <View style={styles.screen}>
-      {world ? <Backdrop world={world} boss={boss} /> : null}
+      {world ? <Backdrop world={world} shade={shade} /> : null}
       <View
         style={[
           styles.column,

@@ -30,7 +30,7 @@ export function Exchange({ note, battle, bossName, room, next, onDone }: Exchang
   const brief = note.text === undefined;
 
   useEffect(() => {
-    AccessibilityInfo.announceForAccessibility([note.critical ? 'Critical hit' : note.good ? 'Hit' : `${bossName} strikes`, note.text ?? note.bark].join('. '));
+    AccessibilityInfo.announceForAccessibility([note.critical ? 'Critical hit' : note.good ? 'Hit' : `A blow from ${bossName}`, note.text ?? note.bark].join('. '));
     if (!brief) return;
     const timer = setTimeout(onDone, BRIEF);
     return () => clearTimeout(timer);

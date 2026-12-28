@@ -24,7 +24,7 @@ export function BossScreen({ route, navigation }: BossScreenProps) {
 /** There is a square here, but nobody has built what is behind its door. */
 function Bricked({ number, onLeave }: { number: number; onLeave: () => void }) {
   return (
-    <Screen world={worldOfLesson(Math.max(1, number))} boss>
+    <Screen world={worldOfLesson(Math.max(1, number))} shade="page">
       <View style={styles.bricked}>
         <Txt variant="title">This door is bricked up</Txt>
         <Txt variant="body" tint={color.boneDim}>Nobody has moved in behind it yet. Come back when there is something to fight.</Txt>

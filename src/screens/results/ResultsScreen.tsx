@@ -20,7 +20,7 @@ export function ResultsScreen({ navigation }: ResultsScreenProps) {
   const home = () => navigation.popTo('Tabs', { screen: 'Climb' });
   if (!result) {
     return (
-      <Screen world="beginner-dungeon" boss>
+      <Screen world="beginner-dungeon" shade="page">
         <View style={styles.empty}>
           <Txt variant="title">Nothing to count</Txt>
           <Txt variant="body" tint={color.boneDim}>
@@ -123,7 +123,7 @@ function Victory({ result, onNext }: { result: LessonResult; onNext: () => void 
 
   return (
     <View style={styles.root}>
-      <Screen world={world} boss wide>
+      <Screen world={world} shade="scene" wide>
         <Page style={styles.page}>
           <Pressable onPress={() => setShown(beats.length)} disabled={over} accessible={false} style={styles.scene}>
             <Stars count={result.stars} size={Math.min(76, height * 0.09)} />
@@ -135,8 +135,8 @@ function Victory({ result, onNext }: { result: LessonResult; onNext: () => void 
               {result.practice
                 ? 'Practised, and one heart back'
                 : result.falls > 0
-                  ? `${boss} is down, after ${result.falls} ${result.falls === 1 ? 'fall' : 'falls'}`
-                  : `${boss} is down, first try`}
+                  ? `${boss}, toppled after ${result.falls} ${result.falls === 1 ? 'fall' : 'falls'}`
+                  : `${boss}, toppled first try`}
             </Txt>
           </Pressable>
 

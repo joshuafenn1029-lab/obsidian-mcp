@@ -25,7 +25,7 @@ export function Lineup({ onPlay }: { onPlay: (bot: BotProfile, player: Color) =>
   const small = Math.min(72, Math.max(MIN_TOUCH, (column - space.s * (BOTS.length - 1)) / Math.max(1, BOTS.length)));
 
   return (
-    <Screen world="tactical-arena" boss wide bottomInset={false}>
+    <Screen world="tactical-arena" shade="page" wide bottomInset={false}>
       <Page style={styles.page}>
         <View>
           <Txt variant="title">Spar</Txt>

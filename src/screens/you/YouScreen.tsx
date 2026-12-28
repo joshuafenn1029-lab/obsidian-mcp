@@ -38,7 +38,7 @@ export function YouScreen({ navigation }: TabScreenProps<'You'>) {
   return (
     <View style={styles.root}>
       <Beneath covered={wiping}>
-        <Screen world={world} boss wide bottomInset={false}>
+        <Screen world={world} shade="page" wide bottomInset={false}>
           <Page style={styles.page}>
             <View style={styles.hero}>
               <View style={styles.figure}>

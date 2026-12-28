@@ -46,7 +46,7 @@ export function Fallen({ battle, bossName, world, secondPhase, toll, shown, onRe
   const figure = Math.min(300, Math.max(120, height * 0.26));
 
   return (
-    <Screen world={world} boss>
+    <Screen world={world} shade="fight">
       <Animated.View style={[styles.all, appearing]} pointerEvents={shown ? 'auto' : 'none'}>
         <ScrollView showsVerticalScrollIndicator={false} bounces={false} contentContainerStyle={styles.page}>
           <View style={styles.boss}>
