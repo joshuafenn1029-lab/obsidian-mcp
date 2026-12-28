@@ -106,7 +106,9 @@ switch (command) {
   }
   case 'find': {
     const chess = load(fen);
-    const kind = rest[0];
+    const kind = { mate: 'checkmate', castling: 'castle', promotion: 'promote', centre: 'center', discovered: 'discovered-attack' }[rest[0]] ?? rest[0];
+    const KINDS = ['checkmate', 'check', 'double-check', 'fork', 'pin', 'skewer', 'discovered-attack', 'trap', 'capture', 'castle', 'en-passant', 'promote', 'develop', 'center', 'opposition', 'passed-pawn', 'escape-check', 'stalemate'];
+    if (!KINDS.includes(kind)) { say(`"${rest[0] ?? ''}" is not something I can find. Try one of: ${KINDS.join(', ')}. For a square or a win of material, use "goal" or "best".`); process.exit(1); }
     const us = chess.turn();
     let count = 0;
     for (const m of chess.moves({ verbose: true })) {

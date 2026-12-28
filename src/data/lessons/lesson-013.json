@@ -1,0 +1,617 @@
+{
+  "schema": 1,
+  "id": "lesson-013",
+  "number": 13,
+  "world": "beginner-dungeon",
+  "title": "Stand Behind Me",
+  "subtitle": "A friend behind you is worth two excuses.",
+  "objectives": [
+    "Spot which pieces guard a friend",
+    "Guard an attacked piece that cannot run",
+    "Pick the cheapest bodyguard for the job"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "I have stood behind many great pieces. Mostly to hide. Today we call it strategy."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "A guarded piece has a friend who can take back. Grab it, and the friend grabs you."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "The pawn on c3 guards the knight on d4. The pawn is very brave about it, from back there."
+        }
+      ],
+      "board": {
+        "fen": "6k1/8/8/8/3N4/2P5/5PPP/6K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "c3",
+            "to": "d4",
+            "color": "green"
+          }
+        ],
+        "marks": [
+          {
+            "square": "d4",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The black bishop eyes your knight. Tap both white pieces guarding d4.",
+      "board": {
+        "fen": "6k1/6b1/8/8/3N4/2P5/5PPP/3R2K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "g7",
+            "to": "d4",
+            "color": "red"
+          }
+        ]
+      },
+      "rule": {
+        "kind": "defenders-of",
+        "square": "d4"
+      },
+      "answer": [
+        "d1",
+        "c3"
+      ],
+      "wrongSquares": [
+        {
+          "square": "g1",
+          "text": "The king is too far away. He sends his thoughts, which cannot take anything."
+        },
+        {
+          "square": "f2",
+          "text": "The pawn on f2 guards e3 and g3. The knight is not on its list."
+        }
+      ],
+      "hints": [
+        "Looked sideways for friends. Should have looked down the file too.",
+        "A friend guards d4 if it could take a black piece that landed there.",
+        "One is a pawn next door on c3. The other looks straight up from d1."
+      ],
+      "success": "A pawn and a rook. If the bishop takes that knight, somebody takes the bishop.",
+      "oops": [
+        "That one is here for moral support. Moral support cannot recapture.",
+        "Ask it one thing: if the bishop lands on d4, can you take it?"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "The rook attacks your d4 pawn, and the pawn is stuck. Give it a guard.",
+      "board": {
+        "fen": "6k1/8/8/3p4/r2P4/8/4P3/6K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "a4",
+            "to": "d4",
+            "color": "red"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "rescue",
+        "piece": "d4",
+        "how": "defend"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e3",
+          "uci": "e2e3",
+          "say": "Now the rook can have that pawn. The price is one rook."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e2e4",
+          "san": "e4",
+          "text": "Too eager. The pawn on d5 takes it, and your d4 pawn still has no guard."
+        },
+        {
+          "uci": "g1f2",
+          "san": "Kf2",
+          "text": "The king shuffles closer but not close enough. The rook takes d4 for free."
+        },
+        {
+          "uci": "g1g2",
+          "san": "Kg2",
+          "text": "A lovely walk in the wrong direction. The rook helps itself to d4."
+        }
+      ],
+      "hints": [
+        "It could not run. It did have a neighbour.",
+        "Pawns guard one square diagonally forward. Which pawn can get next to that line?",
+        "Push the e2 pawn one square, to e3."
+      ],
+      "success": "If the rook takes d4 now, the e3 pawn takes the rook. Five points for one. Lovely.",
+      "oops": [
+        "The d4 pawn is still alone. It is giving you a look.",
+        "That guards nothing. Find a move that lets you take back on d4."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "The black bishop attacks your knight. Is the knight on d5 guarded?",
+      "board": {
+        "fen": "6k1/1b3ppp/8/3N4/3P4/8/5PPP/6K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "b7",
+            "to": "d5",
+            "color": "red"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "No. The pawn under it cannot help",
+          "correct": true,
+          "reply": "Right. Pawns guard diagonally. Straight up is for walking, not for rescues."
+        },
+        {
+          "text": "Yes, the pawn on d4 has its back",
+          "correct": false,
+          "reply": "It has its back in view. It cannot take anything there. I have been that pawn."
+        },
+        {
+          "text": "Yes, the king is watching it",
+          "correct": false,
+          "reply": "From g1 the king can watch all he likes. He only guards the squares next to him."
+        }
+      ],
+      "claim": {
+        "kind": "defended",
+        "square": "d5",
+        "is": false
+      },
+      "hints": [
+        "Stood right behind a knight once. Helped nobody.",
+        "Guarding means being able to take back. Which squares does a white pawn capture on?",
+        "The d4 pawn captures on c5 and e5, never on d5."
+      ],
+      "success": "Standing close is not guarding. Only a piece that can take back counts.",
+      "oops": [
+        "Imagine the bishop has just captured on d5. Now name who can take it back.",
+        "Friendship is not a chess rule. Check who can actually capture on d5."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "When something of yours is attacked, you have choices. One is to send it a friend."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Send the cheapest friend who can do it. A queen is a poor bodyguard. Too expensive to lose."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "A pawn is a superb bodyguard. I say this with no interest in the matter whatsoever."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Your cornered knight has no safe way out. Guard it.",
+      "board": {
+        "fen": "8/5ppk/5b1p/8/p7/3p4/4RPPP/N5K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "f6",
+            "to": "a1",
+            "color": "red"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "rescue",
+        "piece": "a1",
+        "how": "defend"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Re1",
+          "uci": "e2e1",
+          "say": "The rook looks along the whole back row. The knight feels less alone."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e2d2",
+          "san": "Rd2",
+          "text": "The bishop takes the knight. From d2 your rook cannot reach a1 in one go."
+        },
+        {
+          "uci": "e2e3",
+          "san": "Re3",
+          "text": "Bold, but e3 has no line to a1. The bishop takes the knight."
+        },
+        {
+          "uci": "a1c2",
+          "san": "Nc2",
+          "text": "The d3 pawn was watching c2. It was also watching your rook, and takes that instead."
+        }
+      ],
+      "hints": [
+        "Horse in a corner. Do not ask him to jump. Send someone.",
+        "Rooks guard from far away. Find a line that runs straight to a1.",
+        "Drop the rook to e1. It guards along the bottom row."
+      ],
+      "success": "A guard from four squares away. If the bishop takes a1, the rook takes the bishop.",
+      "oops": [
+        "The knight is still on its own, facing the wall. Get something looking at a1.",
+        "Lovely move for some other afternoon. The bishop on f6 is still licking its lips."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q2",
+      "difficulty": 2,
+      "prompt": "Your knight on d4 is attacked. The pawn or the queen can guard it. Who goes?",
+      "board": {
+        "fen": "3r2k1/5ppp/8/8/3N4/8/2P2PPP/4Q1K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "d8",
+            "to": "d4",
+            "color": "red"
+          },
+          {
+            "from": "c2",
+            "to": "c3",
+            "color": "green"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "The pawn, by stepping to c3",
+          "correct": true,
+          "reply": "Yes. The cheap one does the job, and the queen stays free to be terrifying."
+        },
+        {
+          "text": "The queen, by stepping to e3",
+          "correct": false,
+          "reply": "It works today. But you have tied nine points to a chair when one point was volunteering."
+        },
+        {
+          "text": "The king, because he is free",
+          "correct": false,
+          "reply": "He cannot reach a square next to d4 in one move. He is free and also useless."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "A pawn guard leaves the queen free for other work; the queen is the costliest piece to tie down or lose."
+      },
+      "hints": [
+        "Hired a queen as a doorman. She noticed.",
+        "Both can reach the job. Which one would you miss less if things got rough?",
+        "One point of pawn beats nine points of queen for guard duty."
+      ],
+      "success": "Cheapest guard that can do the job. Everyone else gets on with the war.",
+      "oops": [
+        "Count the price of your bodyguard before you hire it.",
+        "Royalty does not stand at doors. Think smaller."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 3,
+      "prompt": "Your bishop on a7 is stuck and the rook is after it. Guard it safely.",
+      "board": {
+        "fen": "n3r1k1/B2r1ppp/1p6/8/P7/2N4P/5PP1/6K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "d7",
+            "to": "a7",
+            "color": "red"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "rescue",
+        "piece": "a7",
+        "how": "defend"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nb5",
+          "uci": "c3b5",
+          "say": "Pawn guards knight, knight guards bishop. A queue of courage."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a7b6",
+          "san": "Bxb6",
+          "text": "A snack, then regret. The knight on a8 takes your bishop back."
+        },
+        {
+          "uci": "a7b8",
+          "san": "Bb8",
+          "text": "The rook on e8 was waiting down that hallway. It takes the bishop."
+        },
+        {
+          "uci": "c3d5",
+          "san": "Nd5",
+          "text": "From d5 the knight does not guard a7, and the rook on d7 takes the knight."
+        },
+        {
+          "uci": "g1f1",
+          "san": "Kf1",
+          "text": "The rook takes a7. The king had a nice little step, at least."
+        }
+      ],
+      "hints": [
+        "My bishop tried to leave. Every door bit him.",
+        "Stay put, bishop. Which of your pieces can get to a square that sees a7?",
+        "Bring the knight to b5. The a4 pawn will look after the knight."
+      ],
+      "success": "A guarded guard. If the rook takes the bishop, your knight takes the rook.",
+      "oops": [
+        "The bishop has nowhere to go and you have left him nobody to lean on.",
+        "Find a square that guards a7 and has a friend of its own."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Sir Solo",
+    "title": "Needs No One, Apparently",
+    "tier": "mini",
+    "look": {
+      "piece": "n",
+      "skin": "rust",
+      "hat": "none"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "I am Sir Solo. No guard. No helper. I have never lost a friend, because I have never had one."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "He is very proud of that. He has been proud of it, by himself, for a thousand years."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "Your pieces hold each other up like wet cards. Disgraceful!"
+      }
+    ],
+    "taunts": [
+      "See? Friends only let you down.",
+      "I never leave anyone unguarded. There is no anyone.",
+      "Stand alone, like me! Fall alone, like you.",
+      "Nobody came to help? How wonderful for you.",
+      "I did that all by myself. I do everything by myself."
+    ],
+    "ouches": [
+      "Teamwork! In my own hall!",
+      "You brought a friend? That is cheating and also rude.",
+      "Nobody has ever backed me up. I mean that proudly.",
+      "Who told them to look after each other?"
+    ],
+    "rounds": [
+      {
+        "type": "tap",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Sir Solo claims your rook has no friends. Tap every piece that guards d4.",
+        "board": {
+          "fen": "6k1/8/8/8/3R4/2PP1N2/7K/6B1 w - - 0 1"
+        },
+        "rule": {
+          "kind": "defenders-of",
+          "square": "d4"
+        },
+        "answer": [
+          "g1",
+          "c3",
+          "f3"
+        ],
+        "wrongSquares": [
+          {
+            "square": "d3",
+            "text": "The pawn on d3 is right underneath. Pawns guard diagonally, so it just admires."
+          },
+          {
+            "square": "h2",
+            "text": "The king on h2 only guards the squares next to him. d4 is a long way off."
+          }
+        ],
+        "hints": [
+          "Counted two. Forgot the quiet one in the corner.",
+          "Check the pawns, the jumping piece, and any long diagonal ending at d4.",
+          "Three of them: a pawn on c3, a knight on f3 and a bishop on g1."
+        ],
+        "success": "Three friends. Sir Solo would not know what to do with even one.",
+        "oops": [
+          "For each piece ask if it could take something sitting on d4.",
+          "There are three. One of them is hiding in plain sight, being diagonal."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "You have the black pieces. Your h4 pawn cannot move. Guard it.",
+        "board": {
+          "fen": "6k1/5pp1/8/8/R6p/7P/5PP1/6K1 b - - 0 1",
+          "arrows": [
+            {
+              "from": "a4",
+              "to": "h4",
+              "color": "red"
+            }
+          ]
+        },
+        "goal": {
+          "kind": "rescue",
+          "piece": "h4",
+          "how": "defend"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "g5",
+            "uci": "g7g5",
+            "say": "Two squares at once. It heard its friend was in trouble."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g7g6",
+            "san": "g6",
+            "text": "One step short. From g6 the pawn guards f5 and h5, and the rook takes h4."
+          },
+          {
+            "uci": "f7f5",
+            "san": "f5",
+            "text": "A grand leap that guards e4 and g4. The rook takes h4 anyway."
+          },
+          {
+            "uci": "g8h7",
+            "san": "Kh7",
+            "text": "The king sets off to help. He will arrive just after the rook takes h4."
+          }
+        ],
+        "hints": [
+          "Upside down again. My friends were above me and still helpful.",
+          "Black pawns guard diagonally downward. From which square would one see h4?",
+          "Send the g7 pawn two squares, to g5."
+        ],
+        "success": "If the rook takes h4, the g5 pawn takes the rook. Sir Solo calls this meddling.",
+        "oops": [
+          "The h4 pawn is still by itself. Somebody has been taking lessons from your boss.",
+          "Find a pawn that can stand diagonally behind h4."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "The rook attacks your e4 pawn. Guard it without losing your guard.",
+        "board": {
+          "fen": "6k1/5pp1/7p/4p3/1r2Pn2/2b4P/5PP1/5QK1 w - - 0 1",
+          "arrows": [
+            {
+              "from": "b4",
+              "to": "e4",
+              "color": "red"
+            }
+          ]
+        },
+        "goal": {
+          "kind": "rescue",
+          "piece": "e4",
+          "how": "defend"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "f3",
+            "uci": "f2f3",
+            "say": "The humble choice. The queen is relieved and will never admit it."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f1d3",
+            "san": "Qd3",
+            "text": "It guards e4 for about a second. The knight on f4 takes your queen."
+          },
+          {
+            "uci": "f1e2",
+            "san": "Qe2",
+            "text": "The knight on f4 takes her, with check. That is a very expensive bodyguard."
+          },
+          {
+            "uci": "f1e1",
+            "san": "Qe1",
+            "text": "The bishop on c3 looks down that diagonal and takes your queen."
+          },
+          {
+            "uci": "f1d1",
+            "san": "Qd1",
+            "text": "From d1 she does not guard e4 at all. The rook takes the pawn."
+          }
+        ],
+        "hints": [
+          "Sent the queen. Wrote this afterwards, without her.",
+          "Check where the black knight and bishop can strike. Then think of someone smaller.",
+          "Move the f2 pawn up one square, to f3."
+        ],
+        "success": "The one point pawn did what nine points of queen could not do safely.",
+        "oops": [
+          "The pawn on e4 is still waiting for a friend it can rely on.",
+          "Big guard, big target. Look for a small one."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "They all came for each other. Is that... allowed?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "happy",
+        "text": "It is. You can stand behind me any time, Solo. I will be hiding behind someone else."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Victory, and nobody to share it with. Exactly as planned. Exactly."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Back we go. Before you move, ask who takes back. Even if it is only little me."
+      }
+    ]
+  },
+  "recap": [
+    "A guarded piece has a friend that can take back whatever captures it.",
+    "An attacked piece can be guarded. This works when the attacker is worth as much or more.",
+    "Guard with the cheapest piece that does the job. Queens make poor bodyguards."
+  ]
+}

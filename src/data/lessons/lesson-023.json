@@ -1,0 +1,653 @@
+{
+  "schema": 1,
+  "id": "lesson-023",
+  "number": 23,
+  "world": "beginner-dungeon",
+  "title": "The King Moves House",
+  "subtitle": "One king, one very large piece of furniture.",
+  "objectives": [
+    "Castle on either side, with either colour",
+    "Spot when castling is forbidden",
+    "Tell which squares matter to the king, not the rook"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Moving day. The king is leaving the middle, and he is taking one extremely large piece of furniture."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "He slides two squares towards a rook. The rook hops over him and lands right beside him, on the other side."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "It is called castling. The only move where two pieces go at once. I have volunteered to supervise."
+        }
+      ],
+      "board": {
+        "fen": "4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1",
+        "arrows": [
+          {
+            "from": "e1",
+            "to": "g1",
+            "color": "gold"
+          },
+          {
+            "from": "h1",
+            "to": "f1",
+            "color": "blue"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Move house. Castle: take your king two squares towards the rook.",
+      "board": {
+        "fen": "4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1",
+        "arrows": [
+          {
+            "from": "e1",
+            "to": "g1",
+            "color": "gold"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "castle",
+        "side": "king"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "O-O",
+          "uci": "e1g1"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e1f1",
+          "san": "Kf1",
+          "text": "One square is a stroll, not a move of house. And a king who has walked can never castle again."
+        },
+        {
+          "uci": "h1f1",
+          "san": "Rf1",
+          "text": "You sent the wardrobe on ahead. Once that rook has moved, the king cannot castle with it."
+        },
+        {
+          "uci": "e1d2",
+          "san": "Kd2",
+          "text": "Wrong direction, and he went on foot. The castling permit has just been torn up."
+        }
+      ],
+      "hints": [
+        "Carried the wardrobe in first. Was not allowed to follow it.",
+        "Touch the king, not the rook. He travels further than usual.",
+        "Slide the king from e1 to g1. The rook will follow by itself."
+      ],
+      "success": "Moved in. King on g1, rook on f1, nothing scratched.",
+      "oops": [
+        "The king is still standing in the hallway holding a lamp.",
+        "Lovely move. Not a removal. Send the king two squares."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 1,
+      "prompt": "You are Black now. Castle towards the rook on a8.",
+      "board": {
+        "fen": "r3k3/ppp5/8/8/8/8/8/4K3 b q - 0 1"
+      },
+      "goal": {
+        "kind": "castle",
+        "side": "queen"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "O-O-O",
+          "uci": "e8c8",
+          "say": "The long side. The rook hops all the way to d8 and pretends it was easy."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e8d7",
+          "san": "Kd7",
+          "text": "A single step. A king who steps out of e8 loses the right to castle for good."
+        },
+        {
+          "uci": "a8d8",
+          "san": "Rd8",
+          "text": "The rook walked there by itself, so the king cannot castle with it now. He is very hurt."
+        },
+        {
+          "uci": "e8d8",
+          "san": "Kd8",
+          "text": "He moved next door on foot. Castling takes him two squares, and the rook comes too."
+        }
+      ],
+      "hints": [
+        "Longer corridor on this side. Same rule. I measured it twice.",
+        "Still two squares for the king, even if the rook has further to go.",
+        "Move the black king from e8 to c8."
+      ],
+      "success": "King on c8, rook on d8. A longer haul for the furniture, the same two steps for him.",
+      "oops": [
+        "The king wants two squares towards that rook. Not one, not a tour.",
+        "The removal cart is waiting on the queen's side."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "Conditions. Neither king nor rook has moved. Nothing stands between them."
+        },
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "The king is not in check. He does not cross an attacked square, or land on one."
+        },
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "He read that without breathing. I am fairly sure he does not breathe."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "The rook on e4 is giving check. May White castle right now?",
+      "board": {
+        "fen": "4k3/8/8/8/4r3/8/8/4K2R w K - 0 1",
+        "arrows": [
+          {
+            "from": "e4",
+            "to": "e1",
+            "color": "red"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "No. A king in check cannot castle",
+          "correct": true,
+          "reply": "Correct. No moving house while someone is hammering on the door."
+        },
+        {
+          "text": "Yes. It is a fine way to escape",
+          "correct": false,
+          "reply": "It would be lovely. It is forbidden. Out of check means a step, a block or a capture."
+        },
+        {
+          "text": "Yes, because g1 is safe",
+          "correct": false,
+          "reply": "g1 is safe, but he is in check where he stands. That alone stops the move."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "e1g1",
+        "is": false
+      },
+      "hints": [
+        "Tried to pack while being shouted at. Did not work.",
+        "Look at where the king is now, not where he wants to be."
+      ],
+      "success": "Right. In check, no castling. He may still castle later if he gets out without moving.",
+      "oops": [
+        "Follow the e-file down from that rook.",
+        "Recall the Arbiter's list. He did not breathe for it."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q2",
+      "difficulty": 2,
+      "prompt": "No check this time. Can White castle past that bishop on c4?",
+      "board": {
+        "fen": "4k3/8/8/8/2b5/8/8/4K2R w K - 0 1"
+      },
+      "options": [
+        {
+          "text": "No. The bishop attacks f1",
+          "correct": true,
+          "reply": "Yes. The king would pass through f1, and he does not walk through arrows."
+        },
+        {
+          "text": "Yes. He ends on g1, which is safe",
+          "correct": false,
+          "reply": "g1 is safe, but he must cross f1 to reach it. The bishop on c4 watches f1."
+        },
+        {
+          "text": "Yes. He is not in check",
+          "correct": false,
+          "reply": "True, and not enough. The squares he crosses matter too."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "e1g1",
+        "is": false
+      },
+      "hints": [
+        "The landing was fine. The bit in the middle got me.",
+        "Trace the bishop's diagonal down towards your own back rank."
+      ],
+      "success": "Exactly. The king may not pass through an attacked square.",
+      "oops": [
+        "Walk him one square at a time and check each one.",
+        "That bishop sees further than it looks. Count d3, e2, then what?"
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 2,
+      "prompt": "Black to move. Tap every square the black king can go to, castling included.",
+      "board": {
+        "fen": "r3k2r/p6p/8/8/8/8/8/3RK3 b kq - 0 1"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "e8"
+      },
+      "answer": [
+        "g8",
+        "f8",
+        "e7",
+        "f7"
+      ],
+      "wrongSquares": [
+        {
+          "square": "c8",
+          "text": "To reach c8 he must cross d8, and the rook on d1 watches that square."
+        },
+        {
+          "square": "d8",
+          "text": "The rook on d1 looks straight up the d-file. d8 is taken, in the worst way."
+        },
+        {
+          "square": "d7",
+          "text": "Still on the d-file. The rook on d1 is not decorating."
+        }
+      ],
+      "hints": [
+        "One side of the house has a draught. Right down the d-file.",
+        "Check the ordinary steps first, then ask which way he can still castle.",
+        "Four squares: e7, f7, f8, and g8 by castling."
+      ],
+      "success": "Only one side is open. The rook on d1 has closed the long way entirely.",
+      "oops": [
+        "Watch the d-file. Somebody is leaning on it.",
+        "Do not forget the two-square trip, where it is allowed."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q3",
+      "difficulty": 2,
+      "prompt": "A knight is still on b1. Can White castle towards the a1 rook?",
+      "board": {
+        "fen": "4k3/8/8/8/8/8/8/RN2K3 w Q - 0 1",
+        "marks": [
+          {
+            "square": "b1",
+            "color": "gold"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "No. Something stands between them",
+          "correct": true,
+          "reply": "Correct. Every square between king and rook must be empty, b1 included."
+        },
+        {
+          "text": "Yes. The king never goes to b1",
+          "correct": false,
+          "reply": "He does not, but the rook has to get past. A knight in the doorway stops everyone."
+        },
+        {
+          "text": "Yes. The rook can jump over it",
+          "correct": false,
+          "reply": "Rooks do not jump. It only hops over the king, by special arrangement."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "e1c1",
+        "is": false
+      },
+      "hints": [
+        "Left a horse in the doorway. The wardrobe did not fit.",
+        "Count every square from the king to the rook. Are all of them empty?"
+      ],
+      "success": "Right. Clear the whole hallway first: here the knight must leave b1.",
+      "oops": [
+        "There is a whole horse in the corridor.",
+        "Look between the king and the rook, all the way along."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Both rooks are waiting. Only one side is allowed. Castle there.",
+      "board": {
+        "fen": "5rk1/6bb/8/8/8/8/8/R3K2R w KQ - 0 1"
+      },
+      "goal": {
+        "kind": "castle",
+        "side": "queen"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "O-O-O",
+          "uci": "e1c1",
+          "say": "The rook was attacked and b1 was too. The rules do not care. Only the king's squares count."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a1d1",
+          "san": "Rd1",
+          "text": "The rook fled alone. It could have castled while attacked. Now it never can."
+        },
+        {
+          "uci": "e1d2",
+          "san": "Kd2",
+          "text": "On foot, and the rook on a1 is left behind. The bishop on g7 takes it."
+        },
+        {
+          "uci": "h1f1",
+          "san": "Rf1",
+          "text": "The bishop on g7 helps itself to the rook on a1. You were tidying the other room."
+        },
+        {
+          "uci": "h1h7",
+          "san": "Rxh7",
+          "text": "A bishop for a rook: the king on g8 takes back. Also, nobody has moved house."
+        }
+      ],
+      "hints": [
+        "Short way was watched. Long way only looked scary.",
+        "Which squares does the king cross on each side? Which are attacked?",
+        "The rook on f8 watches f1. Castle the other way: king to c1."
+      ],
+      "success": "Long side. The king crosses d1 and lands on c1, both safe. The rook may be attacked, and so may b1.",
+      "oops": [
+        "Ask only about the squares the king touches.",
+        "One side of this house is under the eye of the rook on f8."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Stubborn Landlord",
+    "title": "No Moving Out Before Noon",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "rust",
+      "hat": "bandana"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "Landlord of the middle squares. No moving out before noon. No moving in after."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "The clock has been stopped for a thousand years. It is never going to be before noon."
+      },
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Exactly. Also you are not getting your deposit back."
+      }
+    ],
+    "taunts": [
+      "Read your lease!",
+      "That is coming out of your deposit.",
+      "Noon has not happened. Sit down.",
+      "No furniture on the stairs. No stairs.",
+      "My middle squares, my rules."
+    ],
+    "ouches": [
+      "You scuffed the floor on your way out!",
+      "That rook was not on the inventory!",
+      "Moving? At THIS hour? Which is no hour?",
+      "Who gave you a permit?"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. The bishop watches f8. Shut it out, then castle.",
+        "board": {
+          "fen": "4k2r/3p2pp/8/8/8/B7/8/4K3 b k - 0 1",
+          "arrows": [
+            {
+              "from": "a3",
+              "to": "f8",
+              "color": "red"
+            }
+          ]
+        },
+        "goal": {
+          "kind": "castle",
+          "side": "king"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "d6",
+            "uci": "d7d6",
+            "say": "A pawn in the window. The bishop can no longer see in."
+          },
+          {
+            "by": "opponent",
+            "san": "Kd2",
+            "uci": "e1d2"
+          },
+          {
+            "by": "player",
+            "san": "O-O",
+            "uci": "e8g8",
+            "ask": "The path is clear of prying eyes. Move him in."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "h8f8",
+            "san": "Rf8",
+            "text": "The bishop on a3 takes the rook on f8. Your furniture has been repossessed."
+          },
+          {
+            "uci": "e8f7",
+            "san": "Kf7",
+            "text": "He left on foot. Block the bishop and he could have travelled properly."
+          },
+          {
+            "uci": "d7d5",
+            "san": "d5",
+            "text": "One square too far. The bishop's diagonal runs through d6, and you stepped over it."
+          }
+        ],
+        "hints": [
+          "He was peeking. I should have hung a curtain.",
+          "Which pawn can step onto the line between a3 and f8?",
+          "Play d7 to d6, then castle."
+        ],
+        "success": "Blocked, then moved. An attacked path is only forbidden while it stays attacked.",
+        "oops": [
+          "The bishop on a3 is still looking through your window.",
+          "First the curtain, then the removal."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "White to move. Tap every square the white king can go to, castling included.",
+        "board": {
+          "fen": "1r2k3/8/b7/8/8/8/8/R3K2R w KQ - 0 1"
+        },
+        "rule": {
+          "kind": "moves-from",
+          "square": "e1"
+        },
+        "answer": [
+          "c1",
+          "d1",
+          "d2",
+          "f2"
+        ],
+        "wrongSquares": [
+          {
+            "square": "g1",
+            "text": "He would cross f1, and the bishop on a6 watches it. No short move today."
+          },
+          {
+            "square": "f1",
+            "text": "The bishop on a6 sees all the way down to f1."
+          },
+          {
+            "square": "e2",
+            "text": "That is on the bishop's diagonal. The Landlord would love it."
+          },
+          {
+            "square": "b1",
+            "text": "The king never goes to b1. On the long side he stops at c1."
+          }
+        ],
+        "hints": [
+          "A long stare from the far corner. It ruins one whole side.",
+          "Follow the bishop on a6 downwards. Then recheck the long side.",
+          "Four squares: d1, d2, f2, and c1 by castling."
+        ],
+        "success": "The short side is barred. The long side is fine: the rook on b8 only bothers b1.",
+        "oops": [
+          "One of those rules is about crossing. Check what he crosses.",
+          "The rook on b8 is loud, but does the king ever stand on b1?"
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Move house with a bang: find the check that also wins the rook on b2.",
+        "board": {
+          "fen": "8/3k4/8/8/8/8/1r6/R3K3 w Q - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 5
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "O-O-O+",
+            "uci": "e1c1",
+            "say": "Check from the rook on d1, and look who the king has moved in next to."
+          },
+          {
+            "by": "opponent",
+            "san": "Ke6",
+            "uci": "d7e6"
+          },
+          {
+            "by": "player",
+            "san": "Kxb2",
+            "uci": "c1b2",
+            "ask": "His king has fled. Collect what was left in your new garden."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "a1d1",
+            "san": "Rd1+",
+            "text": "A check, but your king stayed at home. The rook on b2 is perfectly safe."
+          },
+          {
+            "uci": "a1b1",
+            "san": "Rb1",
+            "text": "The rook on b2 takes it, with check. A generous housewarming present."
+          },
+          {
+            "uci": "a1a7",
+            "san": "Ra7+",
+            "text": "The black king just steps aside. Nothing is won. Two pieces can do more than one."
+          },
+          {
+            "uci": "e1d1",
+            "san": "Kd1",
+            "text": "One small step. The rook on b2 slides away, and castling is gone for good."
+          }
+        ],
+        "hints": [
+          "One move, two jobs. The rook knocks, the king unpacks.",
+          "Where would your king stand after castling long? What is next to that square?",
+          "Castle queenside: the rook checks from d1 and the king on c1 attacks b2."
+        ],
+        "success": "Castled, checked and attacked a rook in one move. The king moved in next to it.",
+        "oops": [
+          "Both pieces move at once. Use both.",
+          "It is allowed: the rook on b2 attacks b1, but the king never goes there."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "Gone... with the furniture... and it is not even noon."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "He moved out, you moved in, and nobody carried anything up a stair. Superb."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Denied. Unpack. Your deposit now belongs to the middle squares."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He cannot keep the rules from you, only the deposit. Check the king's path and go again."
+      }
+    ]
+  },
+  "recap": [
+    "Castling: the king goes two squares towards a rook, and the rook hops to his other side.",
+    "Neither may have moved, and every square between them must be empty.",
+    "No castling out of check, through an attacked square, or onto one.",
+    "The rook may be attacked, and on the long side so may the b-square."
+  ]
+}

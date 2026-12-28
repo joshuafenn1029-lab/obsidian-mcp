@@ -1,0 +1,682 @@
+{
+  "schema": 1,
+  "id": "lesson-010",
+  "number": 10,
+  "world": "beginner-dungeon",
+  "title": "Takers and Keepers",
+  "subtitle": "It was yours. Now it is mine. I have reasons.",
+  "objectives": [
+    "Capture with rooks, knights and pawns",
+    "Ask what else you could take before you grab",
+    "Check who could take you back"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Today we take things. Not steal. Take. Stealing is when somebody else does it."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Move onto an enemy's square. It leaves the board. You stand there, looking innocent."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "That knight has my rook's favourite square. My rook has wanted it for nearly a minute."
+        }
+      ],
+      "board": {
+        "fen": "4k3/8/8/3n4/8/8/8/3RK3 w - - 0 1",
+        "arrows": [
+          {
+            "from": "d1",
+            "to": "d5",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "d5",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Your rook on d4 wants things. Tap every black piece it can capture right now.",
+      "board": {
+        "fen": "6k1/3n1ppp/8/4q3/pP1R2b1/8/5PPP/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "captures-from",
+        "square": "d4"
+      },
+      "answer": [
+        "d7",
+        "g4"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e5",
+          "text": "The queen on e5 is diagonal to your rook. Rooks only take in straight lines, however much they want her."
+        },
+        {
+          "square": "a4",
+          "text": "Your own pawn on b4 is in the way. A rook does not jump, even for a good cause."
+        }
+      ],
+      "hints": [
+        "Went straight. Took something. Said I was only borrowing it.",
+        "Look up and down the d-file, then along the fourth rank."
+      ],
+      "success": "The knight and the bishop. Your rook says they were in his way. They were, once he looked.",
+      "oops": [
+        "The rook only takes what it can reach in a straight line with nothing between.",
+        "Wanting it is not enough. There has to be a clear road."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "Now your knight on d5 has plans. Tap every black piece it can capture.",
+      "board": {
+        "fen": "6k1/2r2ppp/3q1b2/3N4/1p6/4B3/5PPP/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "captures-from",
+        "square": "d5"
+      },
+      "answer": [
+        "b4",
+        "c7",
+        "f6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d6",
+          "text": "The queen is right next door. A knight never takes its neighbour. Manners, mostly."
+        },
+        {
+          "square": "e3",
+          "text": "That bishop is yours. The knight may admire it, but not eat it."
+        }
+      ],
+      "hints": [
+        "Jumped to get it. Told them it fell into my bag.",
+        "Two squares one way, then one to the side. Check every direction from d5."
+      ],
+      "success": "Rook, bishop and pawn are all a jump away. The knight says he is only tidying.",
+      "oops": [
+        "A knight takes where it lands, in its crooked little L.",
+        "Not there. Count the jump: two, then one."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t3",
+      "difficulty": 1,
+      "prompt": "A pawn takes differently. Tap every black piece your pawn on e4 can capture.",
+      "board": {
+        "fen": "8/6k1/8/3npb2/4P3/8/8/4K3 w - - 0 1"
+      },
+      "rule": {
+        "kind": "captures-from",
+        "square": "e4"
+      },
+      "answer": [
+        "d5",
+        "f5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e5",
+          "text": "Straight ahead is for walking. A pawn cannot take what is right in front of its nose."
+        }
+      ],
+      "hints": [
+        "Eyes front. Hands sideways. That is how we got lunch.",
+        "A pawn captures one step forward, diagonally."
+      ],
+      "success": "Left or right, never straight. We pawns take things while looking the other way.",
+      "oops": [
+        "A pawn walks straight and grabs diagonally. Ask any pawn. Ask me.",
+        "Look one step up and to the side."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 2,
+      "prompt": "Two things on offer. Take the one your queen can keep.",
+      "board": {
+        "fen": "6k1/5pp1/7p/1p5b/n7/8/5PPP/3Q2K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "h5"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qxh5",
+          "uci": "d1h5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d1a4",
+          "san": "Qxa4",
+          "text": "The pawn on b5 takes her back. A whole queen for one knight. The pawn has never been happier."
+        },
+        {
+          "uci": "d1g4",
+          "san": "Qg4",
+          "text": "The bishop on h5 takes her. You came to shop and left your queen on the counter."
+        }
+      ],
+      "hints": [
+        "I grabbed the guarded one. I had reasons. I had them briefly.",
+        "Before you take, ask who could take you back on that square.",
+        "The knight on a4 has a pawn friend. The bishop on h5 has nobody."
+      ],
+      "success": "Nobody could take you back. She says the bishop was lonely and she is giving it a home.",
+      "oops": [
+        "Two prizes are on the table. You found a third option: neither.",
+        "Look along both of the queen's diagonals."
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c1",
+      "difficulty": 2,
+      "prompt": "Your queen wants all three pawns: 3 moves. Land where a pawn guards and she is caught.",
+      "board": {
+        "fen": "6k1/3p4/2p5/3p4/8/7Q/8/6K1 w - - 0 1"
+      },
+      "piece": "h3",
+      "stars": [
+        "d7",
+        "c6",
+        "d5"
+      ],
+      "maxMoves": 3,
+      "route": [
+        "h3d7",
+        "d7c6",
+        "c6d5"
+      ],
+      "sneak": true,
+      "hints": [
+        "Ate the front one first. Do not ask what ate me.",
+        "Which pawn has no other pawn behind it, guarding it?",
+        "Start with the pawn on d7, then work down: c6, then d5."
+      ],
+      "success": "Guard first, then the guarded. Three pawns, and she insists each one practically offered.",
+      "oops": [
+        "Caught. A pawn guards the two squares diagonally in front of it.",
+        "One pawn has nobody minding it. Begin there."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "Capturing is permitted. It is not required."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "So before you grab, ask two things. What else could I take? And who could take me back?"
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "I ask a third: would it look good on my shelf. Ignore the third."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Your rook and your pawn both want that knight. Send the right one.",
+      "board": {
+        "fen": "6k1/5ppp/4p3/3n4/2P5/8/5PPP/3R2K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "d5"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "cxd5",
+          "uci": "c4d5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d1d5",
+          "san": "Rxd5",
+          "text": "The pawn on e6 takes your rook. You take back with your pawn, but a rook for knight and pawn is a bad swap."
+        },
+        {
+          "uci": "c4c5",
+          "san": "c5",
+          "text": "Your pawn strolled past a free meal. The knight on d5 was right there, diagonally."
+        }
+      ],
+      "hints": [
+        "Sent the big one. He had a lovely speech prepared. Got eaten halfway.",
+        "The knight is guarded. If someone takes you back, who would you rather lose?",
+        "Take on d5 with the pawn, not the rook."
+      ],
+      "success": "The little one goes first. If they take him back, your rook is waiting with a very good reason.",
+      "oops": [
+        "There is a knight going spare on d5, or nearly.",
+        "Two of yours can reach d5. Pick the cheaper volunteer."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "Your rook can capture the pawn on c5. Do you have to?",
+      "board": {
+        "fen": "4k3/8/3p4/2p5/8/8/6PP/2R3K1 w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "No. You may make any other legal move",
+          "correct": true,
+          "reply": "Right. The pawn on d6 guards c5, so your rook stays home and keeps being a rook."
+        },
+        {
+          "text": "Yes. If you can take, you must",
+          "correct": false,
+          "reply": "No such law. Pushing the h-pawn is perfectly legal, and your rook survives it."
+        },
+        {
+          "text": "No, but taking it is a good idea",
+          "correct": false,
+          "reply": "The pawn on d6 takes back. You would pay a rook for one pawn."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "h2h3",
+        "is": true
+      },
+      "hints": [
+        "It was there. I could. So I did. Learn from my small grave.",
+        "Is there any rule that forces a capture? And who guards c5?"
+      ],
+      "success": "Taking is a choice. A very wise pawn once chose not to. It was not me.",
+      "oops": [
+        "Being able to is not the same as having to.",
+        "Ask who takes back, then ask if anyone is making you."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "You are Black now. Your rook sees three targets. Only one is safe to take.",
+      "board": {
+        "fen": "6k1/5pp1/8/N2r3N/1P6/8/3B1PPP/3R2K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "h5"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rxh5",
+          "uci": "d5h5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d5a5",
+          "san": "Rxa5",
+          "text": "The pawn on b4 takes your rook. It was guarding that knight the whole time, very quietly."
+        },
+        {
+          "uci": "d5d2",
+          "san": "Rxd2",
+          "text": "The rook on d1 takes you back. A whole rook for one bishop."
+        }
+      ],
+      "hints": [
+        "Three dishes. Two were bait. I am writing this from inside the second.",
+        "Check each target in turn: which white piece could take you back there?",
+        "The knight on h5 has no guard. Slide along the rank and take it."
+      ],
+      "success": "Free knight. The rook says he is holding it for a friend.",
+      "oops": [
+        "One of those three has nobody watching it.",
+        "Look left, right and down. Then look for bodyguards."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Collector",
+    "title": "Everything Has a Shelf",
+    "tier": "elite",
+    "look": {
+      "piece": "q",
+      "skin": "bone",
+      "hat": "monocle"
+    },
+    "trait": "mends",
+    "windup": 42,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Welcome. I have cleared you a space. Between two bishops. You will like them, they are very quiet."
+      },
+      {
+        "speaker": "boss",
+        "mood": "thinking",
+        "text": "Hold still. Is it Pawn, Small, or Pawn, Talkative? The label matters."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He took all this from somebody. We are taking it back. For excellent reasons."
+      }
+    ],
+    "taunts": [
+      "I shall label that mistake and give it a shelf of its own.",
+      "Lovely. Filed under Things I Did Not Even Have To Ask For.",
+      "Your space is dusted. Between the bishops. Do come.",
+      "I do not steal. I curate.",
+      "Every piece belongs somewhere. Somewhere of mine."
+    ],
+    "ouches": [
+      "That was catalogued! It had a little card!",
+      "Put it back. It goes left of the thimble.",
+      "Now there is a gap. I cannot bear a gap.",
+      "You did not even ask for a receipt."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Two knights on his shelf. Take the one that comes without strings.",
+        "board": {
+          "fen": "6k1/6pp/1n3n2/8/3B4/8/5PPP/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "capture",
+          "target": "b6"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bxb6",
+            "uci": "d4b6"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d4f6",
+            "san": "Bxf6",
+            "text": "The pawn on g7 takes your bishop back. That is a swap, and the other knight was free."
+          },
+          {
+            "uci": "d4e5",
+            "san": "Be5",
+            "text": "Very thoughtful pose. Meanwhile the knight on b6 is still free to take."
+          }
+        ],
+        "hints": [
+          "Same face, same price. One had a friend. I met the friend.",
+          "Both knights are on your diagonals. Which one has a pawn behind it?",
+          "The pawn on g7 guards f6. Go the other way."
+        ],
+        "success": "A clean one. He had already written its label.",
+        "oops": [
+          "Your bishop sees two knights. Choose, and choose the lonely one.",
+          "That square is not on the shopping list."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "You are eyeing the bishop on d5. Tap every black piece that could take you back there.",
+        "board": {
+          "fen": "3r2k1/5ppp/2p2n2/3b4/6b1/8/5PPP/3Q2K1 w - - 0 1"
+        },
+        "rule": {
+          "kind": "attackers-of",
+          "square": "d5",
+          "by": "b"
+        },
+        "answer": [
+          "c6",
+          "f6",
+          "d8"
+        ],
+        "wrongSquares": [
+          {
+            "square": "g4",
+            "text": "That bishop is on light squares too, but none of its diagonals reach d5."
+          },
+          {
+            "square": "g8",
+            "text": "The king is three files from d5. He would need a very long arm."
+          }
+        ],
+        "hints": [
+          "Counted one guard. There were more. Count slower than me.",
+          "Check the d-file, the knight jumps and the pawn diagonals.",
+          "A pawn, a knight and a rook are all watching d5."
+        ],
+        "success": "Three guards. Taking with your queen would be a generous donation to his collection.",
+        "oops": [
+          "Ask of each black piece: if I landed on d5, could you reach me?",
+          "Not a guard of d5. Keep counting."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 2,
+        "prompt": "Your queen and knight both want the rook on e5. Choose the taker.",
+        "board": {
+          "fen": "6k1/5ppp/3p4/4r2Q/8/5N2/5PPP/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "capture",
+          "target": "e5"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nxe5",
+            "uci": "f3e5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "h5e5",
+            "san": "Qxe5",
+            "text": "The pawn on d6 takes your queen. You get the pawn back afterwards. She wanted more than a pawn."
+          },
+          {
+            "uci": "g2g3",
+            "san": "g3",
+            "text": "The rook on e5 takes your queen. She was standing in its line the whole time."
+          },
+          {
+            "uci": "h5g4",
+            "san": "Qg4",
+            "text": "Safe, but the rook slips away. Your knight on f3 could have had it."
+          }
+        ],
+        "hints": [
+          "Her Majesty insisted on going herself. Her Majesty is now a label.",
+          "A pawn guards e5. Which of your two takers is cheaper to lose?",
+          "Capture on e5 with the knight."
+        ],
+        "success": "A knight for a pawn, a rook for you. The knight claims it was a family heirloom.",
+        "oops": [
+          "The rook on e5 is looking at your queen. Deal with it, profitably.",
+          "Two candidates for e5. The small one has the better reason."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-4",
+        "difficulty": 3,
+        "prompt": "You are Black. Your queen is spoilt for choice. Find the one she can keep.",
+        "board": {
+          "fen": "6k1/5pp1/8/N2q3B/1P4P1/8/B2N4/4K3 b - - 0 1"
+        },
+        "goal": {
+          "kind": "capture",
+          "target": "a2"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qxa2",
+            "uci": "d5a2"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d5a5",
+            "san": "Qxa5",
+            "text": "The pawn on b4 takes your queen. She is now shelved under Q."
+          },
+          {
+            "uci": "d5h5",
+            "san": "Qxh5",
+            "text": "The pawn on g4 takes your queen. It was waiting all century for that."
+          },
+          {
+            "uci": "d5d2",
+            "san": "Qxd2+",
+            "text": "It is check, but the king simply takes her. He is right next to d2."
+          }
+        ],
+        "hints": [
+          "Four treats. Three had owners standing right there. Look for the fourth.",
+          "Try every line from d5, including the diagonals. Then check each target for a guard.",
+          "Go down the long slant towards a2."
+        ],
+        "success": "Nobody was minding the bishop. Your queen says she is returning it. Slowly.",
+        "oops": [
+          "Every shiny thing here has a minder but one.",
+          "Who takes you back? Ask it of each target before you move."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 3,
+        "prompt": "Your rook can reach two pieces. One guard is watching from very far away.",
+        "board": {
+          "fen": "2b3k1/2b2ppp/8/8/8/2R4n/1P6/1K6 w - - 0 1"
+        },
+        "goal": {
+          "kind": "capture",
+          "target": "c7"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rxc7",
+            "uci": "c3c7"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c3h3",
+            "san": "Rxh3",
+            "text": "The bishop on c8 takes your rook from across the whole board. It has excellent eyesight."
+          },
+          {
+            "uci": "c3c4",
+            "san": "Rc4",
+            "text": "A nice little walk. The bishop on c7 was free, three squares further on."
+          }
+        ],
+        "hints": [
+          "The knight looked alone. It was not. Its friend lives very far away.",
+          "Trace both bishops' diagonals all the way to the end.",
+          "The knight on h3 is guarded from c8. Go up the c-file."
+        ],
+        "success": "You checked the whole diagonal before grabbing. That is how things stay yours.",
+        "oops": [
+          "Guards need not stand close. Follow every line.",
+          "One of those two is a trap with a label on it."
+        ]
+      }
+    ],
+    "secondPhase": {
+      "title": "Everything Wants to Go Home",
+      "lines": [
+        {
+          "speaker": "boss",
+          "mood": "shocked",
+          "text": "The shelves are rattling. Sit still, all of you. You are labelled."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Hear that? A thousand years of borrowed things would like a word."
+        }
+      ]
+    },
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "I only wanted to keep them safe. Nobody was coming back for them."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "You took what was free and left what was bait. Your shelf space goes to someone else."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "There we are. Upright, dusted, between two bishops. Perfect."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Climb down off that shelf. Before you grab, ask who grabs back. Again."
+      }
+    ]
+  },
+  "recap": [
+    "To capture, move onto an enemy piece's square. It leaves the board and you stand there.",
+    "Pawns capture one step diagonally forward. They cannot take what is straight ahead.",
+    "Capturing is a choice, not a duty.",
+    "Before you take, ask what else you could take and who could take you back."
+  ]
+}

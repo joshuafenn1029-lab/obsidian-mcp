@@ -1,0 +1,556 @@
+{
+  "schema": 1,
+  "id": "lesson-008",
+  "number": 8,
+  "world": "beginner-dungeon",
+  "title": "The Long Way Round",
+  "subtitle": "Next door is three jumps away. Pack a lunch.",
+  "objectives": [
+    "Plan a knight route two, three and four jumps ahead",
+    "Work backwards from the target to find stepping stones",
+    "Spot when a nearby square is really far away"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Today we plan a knight's journey. I have packed Doom, my butter knife, and no sandwiches."
+        },
+        {
+          "speaker": "hobble",
+          "mood": "smug",
+          "text": "Creak. That red square is right next door to my cousin here. It will still take him three jumps."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Do not just drift closer. Ask which squares jump to the target, then work out how to reach one."
+        }
+      ],
+      "board": {
+        "fen": "1k6/8/8/8/8/6N1/8/1K6 w - - 0 1",
+        "marks": [
+          {
+            "square": "f3",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Warm up in the corner. Tap both squares the knight on h1 attacks.",
+      "board": {
+        "fen": "4k3/8/8/8/8/8/8/4K2N w - - 0 1"
+      },
+      "rule": {
+        "kind": "attacked-by",
+        "square": "h1"
+      },
+      "answer": [
+        "f2",
+        "g3"
+      ],
+      "wrongSquares": [
+        {
+          "square": "g2",
+          "text": "That is next door. Knights do not do next door. It is beneath them, and beside them."
+        },
+        {
+          "square": "f3",
+          "text": "Two up and two across is not a jump. It is a wish."
+        }
+      ],
+      "hints": [
+        "Stood in this corner all night. Only two ways out. Took neither.",
+        "Two squares one way, then one to the side. Stay on the board.",
+        "One is beside the king's home square, on f2. The other is g3."
+      ],
+      "success": "Two doors out of the corner. Every route starts by knowing your doors.",
+      "oops": [
+        "Count it out: two along, one across. No freestyle.",
+        "The knight looked at that square and politely declined."
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c1",
+      "difficulty": 1,
+      "prompt": "Take the knight to the star on e4. It can be done in two jumps.",
+      "board": {
+        "fen": "6k1/8/8/8/8/8/8/1N4K1 w - - 0 1"
+      },
+      "piece": "b1",
+      "stars": [
+        "e4"
+      ],
+      "maxMoves": 3,
+      "route": [
+        "b1c3",
+        "c3e4"
+      ],
+      "hints": [
+        "Went straight at it. Knights have no straight. Sat down.",
+        "Which squares can jump to e4? Your knight can already reach two of them.",
+        "Hop to c3 or d2, then on to e4."
+      ],
+      "success": "Two jumps, planned. Look at you, thinking before hopping.",
+      "oops": [
+        "Scenic. The star was hoping you would arrive this week.",
+        "Start at the star and look backwards. It is less rude than it sounds."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 2,
+      "prompt": "Work backwards. A second knight waits on g3. Tap every square it attacks.",
+      "board": {
+        "fen": "7k/8/8/8/8/2N3N1/8/6K1 w - - 0 1",
+        "marks": [
+          {
+            "square": "g3",
+            "color": "gold"
+          }
+        ]
+      },
+      "rule": {
+        "kind": "attacked-by",
+        "square": "g3"
+      },
+      "answer": [
+        "e2",
+        "e4",
+        "f1",
+        "f5",
+        "h1",
+        "h5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d5",
+          "text": "Your knight on c3 can reach d5, but the one on g3 cannot. Half a bridge is a diving board."
+        },
+        {
+          "square": "g5",
+          "text": "Straight up the file. Knights do not do straight. They barely do sensible."
+        }
+      ],
+      "hints": [
+        "Looked forward for an hour. Should have looked back from the far end.",
+        "Stand on g3 in your head. Two one way, one sideways, in every direction.",
+        "There are six: two on the e-file, two on the f-file, two on the h-file."
+      ],
+      "success": "Six squares reach g3. e2 and e4 are also one jump from c3: those are your stepping stones.",
+      "oops": [
+        "Jump from g3, not towards it with hope.",
+        "Two along, one across. Count it from the gold square."
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c2",
+      "difficulty": 2,
+      "prompt": "The star is right next door on f3. Get there in 3 jumps.",
+      "board": {
+        "fen": "1k6/8/8/8/8/6N1/8/1K6 w - - 0 1"
+      },
+      "piece": "g3",
+      "stars": [
+        "f3"
+      ],
+      "maxMoves": 3,
+      "route": [
+        "g3f5",
+        "f5h4",
+        "h4f3"
+      ],
+      "hints": [
+        "So close I could touch it. Touching is not how knights travel.",
+        "Work backwards: h4 jumps to f3. How does your knight get to h4?",
+        "Jump to f5, then h4, then f3."
+      ],
+      "success": "Three jumps to travel one square. The post office calls that express.",
+      "oops": [
+        "Still next door, still not there. The neighbours are starting to wave.",
+        "A square beside a knight is usually three jumps off. Plan all three before you leave."
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c3",
+      "difficulty": 2,
+      "prompt": "Corner to the star on b2, one step away diagonally. You have 4 jumps.",
+      "board": {
+        "fen": "6k1/8/8/8/8/8/8/N5K1 w - - 0 1"
+      },
+      "piece": "a1",
+      "stars": [
+        "b2"
+      ],
+      "maxMoves": 4,
+      "route": [
+        "a1b3",
+        "b3a5",
+        "a5c4",
+        "c4b2"
+      ],
+      "hints": [
+        "Four jumps. For that. I want a word with whoever drew this board.",
+        "Squares that jump to b2 are a4, c4, d3 and d1. Pick one and aim for it.",
+        "Try b3, a5, c4, and then b2."
+      ],
+      "success": "Four jumps, the worst commute on the board, and you planned every one.",
+      "oops": [
+        "You are circling b2 like it owes you money.",
+        "The corner is a knight's worst address. Aim for a square that jumps to b2."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "hobble",
+          "mood": "determined",
+          "text": "Shortcuts, dear? I took one once. A rook was living in it."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "If a stepping stone is watched, pick another route. Longer and alive beats short and eaten."
+        }
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c4",
+      "difficulty": 3,
+      "prompt": "Sneak to d5 in 5 jumps or fewer. Never land where Black can catch you.",
+      "board": {
+        "fen": "2r4k/8/8/5p2/8/8/8/1N4K1 w - - 0 1"
+      },
+      "piece": "b1",
+      "stars": [
+        "d5"
+      ],
+      "maxMoves": 5,
+      "route": [
+        "b1d2",
+        "d2f1",
+        "f1e3",
+        "e3d5"
+      ],
+      "sneak": true,
+      "hints": [
+        "The short way goes past the rook. I am writing this from his pocket.",
+        "The rook watches the c-file, so c3 is out. Which other squares jump to d5?",
+        "Aim for e3. Get there by way of d2 and f1."
+      ],
+      "success": "Round the rook and in by the side door. Dame Hobble creaked with approval.",
+      "oops": [
+        "The short way runs through c3, and the rook on c8 owns it.",
+        "Mind the whole c-file, and the pawn on f5 that guards e4 and g4."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 3,
+      "prompt": "The bishop on a8 is stuck behind its own pawn. Plan your route and take it.",
+      "board": {
+        "fen": "b6k/1p6/8/8/2N5/8/8/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "a8"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nb6",
+          "uci": "c4b6",
+          "say": "A perfect stepping stone. Nothing can touch you, and the bishop cannot leave."
+        },
+        {
+          "by": "opponent",
+          "san": "Kg7",
+          "uci": "h8g7"
+        },
+        {
+          "by": "player",
+          "san": "Nxa8",
+          "uci": "b6a8",
+          "ask": "The bishop waited. Collect it."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c4d6",
+          "san": "Nd6",
+          "text": "You poke the pawn, so it steps to b6. The b7 square opens and the bishop strolls out."
+        },
+        {
+          "uci": "c4a5",
+          "san": "Na5",
+          "text": "The pawn steps to b6, attacks your knight and lets the bishop out. Busy little pawn."
+        },
+        {
+          "uci": "c4e5",
+          "san": "Ne5",
+          "text": "No way from e5 to a8 next turn. Black pushes the b-pawn and the bishop has a door."
+        }
+      ],
+      "hints": [
+        "It cannot run. No rush. Well, one small rush: the pawn can move.",
+        "Which squares jump to a8? Your knight can reach one of them right now.",
+        "Jump to b6. It attacks a8, and then you take."
+      ],
+      "success": "Route first, capture second. The bishop never got a say.",
+      "oops": [
+        "The bishop on a8 is still sitting there, looking pleased.",
+        "Start at a8 and count one jump backwards."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Postmaster Detour",
+    "title": "Always Three Moves Late",
+    "tier": "mini",
+    "look": {
+      "piece": "n",
+      "skin": "verdigris",
+      "hat": "top-hat"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "Postmaster Detour. Your letter is next door, so I have sent it by way of everywhere."
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Only one envelope ever beat me. Never delivered it. I was still choosing a long enough route."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He takes the long way for fun. We take it only when we have to. Plan your jumps."
+      }
+    ],
+    "taunts": [
+      "Direct delivery? How vulgar.",
+      "I shall forward that mistake via three corners.",
+      "Your parcel is out for delivery. It has been since spring.",
+      "Why go in two jumps when nine will do?"
+    ],
+    "ouches": [
+      "You found the SHORT way!",
+      "That arrived on time. I feel ill.",
+      "Return to sender! Please!",
+      "My scenic route! Ruined!"
+    ],
+    "rounds": [
+      {
+        "type": "quiz",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You will take the bishop on e7. Which square is a safe last stop for your knight?",
+        "board": {
+          "fen": "8/1k2b2p/8/8/8/8/8/1N4K1 w - - 0 1"
+        },
+        "options": [
+          {
+            "text": "d5",
+            "correct": true,
+            "reply": "It attacks e7, nothing guards it, and your knight gets there by way of c3."
+          },
+          {
+            "text": "c6",
+            "correct": false,
+            "reply": "c6 does jump to e7, but the king on b7 is right there to eat the postman."
+          },
+          {
+            "text": "c8",
+            "correct": false,
+            "reply": "The king on b7 guards c8. Delivery refused."
+          },
+          {
+            "text": "g6",
+            "correct": false,
+            "reply": "The pawn on h7 guards g6. Even the small ones bite."
+          }
+        ],
+        "claim": {
+          "kind": "fact",
+          "source": "d5 is a knight jump from e7, is one jump from c3, and neither Kb7, Be7 nor the h7 pawn attacks it."
+        },
+        "hints": [
+          "Tried every doorstep. Only one had no teeth behind it.",
+          "Check each square against the king on b7 and the pawn on h7.",
+          "The king covers c6 and c8. The pawn covers g6."
+        ],
+        "success": "A safe doorstep. Now you know where the journey has to end.",
+        "oops": [
+          "A stepping stone with a guard on it is a dinner plate.",
+          "Read who is standing next to that square."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "You are Black. The bishop on h1 is shut in. Route your knight to it.",
+        "board": {
+          "fen": "4k3/8/8/8/4n3/8/6P1/4K2B b - - 0 1"
+        },
+        "goal": {
+          "kind": "capture",
+          "target": "h1"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ng3",
+            "uci": "e4g3",
+            "say": "The quiet door. It points at h1, and the king cannot take you there."
+          },
+          {
+            "by": "opponent",
+            "san": "Kd2",
+            "uci": "e1d2"
+          },
+          {
+            "by": "player",
+            "san": "Nxh1",
+            "uci": "g3h1",
+            "ask": "Deliver it."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e4f2",
+            "san": "Nf2",
+            "text": "f2 points at h1, but the king on e1 takes your knight first."
+          },
+          {
+            "uci": "e4f6",
+            "san": "Nf6",
+            "text": "From f6 you cannot reach h1 next turn, and the g-pawn is free to step away."
+          },
+          {
+            "uci": "e4d2",
+            "san": "Nd2",
+            "text": "The king on e1 takes the knight. It did not even have to get up."
+          }
+        ],
+        "hints": [
+          "Two doors into that corner. The king is leaning on one.",
+          "Both f2 and g3 jump to h1. Which of them can the king capture on?",
+          "Jump to g3, then take on h1."
+        ],
+        "success": "The guarded door stayed shut, so you used the other one.",
+        "oops": [
+          "The bishop on h1 sends its regards. It is not going anywhere without help.",
+          "Count backwards from h1, then check the king."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "The bishop on a5 can run. Find a stepping stone that gives it no time.",
+        "board": {
+          "fen": "8/4k3/8/b7/3N4/8/7P/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 3
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nc6+",
+            "uci": "d4c6",
+            "say": "Check, and a5 is in your sights. Black can only deal with one of those."
+          },
+          {
+            "by": "opponent",
+            "san": "Kd6",
+            "uci": "e7d6"
+          },
+          {
+            "by": "player",
+            "san": "Nxa5",
+            "uci": "c6a5",
+            "ask": "The king had to move. What did he leave behind?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d4b3",
+            "san": "Nb3",
+            "text": "b3 attacks the bishop, and he has a whole turn to leave. He takes it, with check."
+          },
+          {
+            "uci": "d4f5",
+            "san": "Nf5+",
+            "text": "A check with no plan behind it. f5 cannot reach a5 next turn, so the bishop escapes."
+          },
+          {
+            "uci": "d4c2",
+            "san": "Nc2",
+            "text": "c2 does not even point at a5. The bishop slides to b6 with check and waves."
+          }
+        ],
+        "hints": [
+          "Warned him politely. He left. Next time, give him something else to worry about.",
+          "Find a square that jumps to a5 and also checks the king on e7.",
+          "Jump to c6 with check, then take the bishop."
+        ],
+        "success": "The stepping stone hit the king too, so the bishop had to wait for you.",
+        "oops": [
+          "Given one free turn, that bishop will be in another county.",
+          "Look for the jump that makes the king move first."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "Delivered. Promptly. They will take my hat for this."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "You looked ahead and you got there. I knew you would. I mean, obviously. Ahem."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "We tried to deliver your victory. You were out. I left a card."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Start at the target and walk backwards. In your head. Try actual backwards and you will trip."
+      }
+    ]
+  },
+  "recap": [
+    "Plan knight routes by working backwards from the target square.",
+    "A stepping stone is one jump from where you are and one jump from where you want to be.",
+    "A square right beside a knight usually takes three jumps. If a stone is guarded, go round."
+  ]
+}

@@ -1,0 +1,595 @@
+{
+  "schema": 1,
+  "id": "lesson-018",
+  "number": 18,
+  "world": "beginner-dungeon",
+  "title": "No Door At All",
+  "subtitle": "Run, block, capture. Or else it is The End.",
+  "objectives": [
+    "Spot checkmate: check with no escape",
+    "Try all three ways out before you claim it",
+    "Deliver mate in one with rooks or a guarded queen"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Remove your helmet. We shall now discuss The End. I have heard so much about it."
+        },
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "Checkmate: the king is attacked and nothing can be done. I have personally never got that far."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Here is one I found earlier. The rook checks along the top. His own pawns hold the door shut."
+        }
+      ],
+      "board": {
+        "fen": "R5k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "a8",
+            "to": "g8",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "g8",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "One rook already holds the seventh rank. Mate in one with the other.",
+      "board": {
+        "fen": "6k1/R7/8/8/8/8/8/1R4K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rb8#",
+          "uci": "b1b8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a7a8",
+          "san": "Ra8+",
+          "text": "Check, but you moved the jailer. With the seventh rank open, the king strolls to h7."
+        },
+        {
+          "uci": "a7g7",
+          "san": "Rg7+",
+          "text": "The king simply eats that rook. It was standing right beside him with no friend."
+        },
+        {
+          "uci": "b1b7",
+          "san": "Rbb7",
+          "text": "Two rooks side by side, very handsome, and no check. Nobody can be mated without one."
+        }
+      ],
+      "hints": [
+        "Left one rook on guard. Forgot what the other was for. Lunch, I think.",
+        "The king cannot step down to rank seven. So attack him along rank eight.",
+        "Send the rook from b1 all the way up to b8."
+      ],
+      "success": "Checkmate. One rook attacks, the other bars the way down. I would weep, but my helmet rusts.",
+      "oops": [
+        "He is still breathing. Put a rook on the same rank as him.",
+        "A fine rook move. History will not record it."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "A king in check has three doors. Run away. Block the line. Capture the attacker."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "One door open, and it is only check. All three bricked up, and it is checkmate."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Before you announce it, try every handle yourself. I once bowed to a king who then walked off."
+        }
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Black is in check, but not mated. Tap the one square his king can run to.",
+      "board": {
+        "fen": "R3k3/3p1p2/8/8/8/8/8/6K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "king-escapes"
+      },
+      "answer": [
+        "e7"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d8",
+          "text": "The rook on a8 sweeps the whole top rank. d8 is right in its path."
+        },
+        {
+          "square": "f8",
+          "text": "The rook's gaze runs straight through e8. Stepping to f8 is still standing in it."
+        },
+        {
+          "square": "d7",
+          "text": "His own pawn lives there. Kings may not sit on their staff."
+        },
+        {
+          "square": "f7",
+          "text": "A black pawn is already on f7. It is not moving for him."
+        }
+      ],
+      "hints": [
+        "He got out. Small gap, between two of his own pawns.",
+        "Rule out the top rank and the squares with pawns. What is left?",
+        "Look directly below the king, on e7."
+      ],
+      "success": "e7. One little square, and the whole funeral is cancelled.",
+      "oops": [
+        "A king moves one square, and never into an attack.",
+        "That door is painted on. Try another."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "The rook checks, the pawns trap him. Is it over?",
+      "board": {
+        "fen": "R5k1/5ppp/8/2b5/8/8/5PPP/6K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Checkmate",
+          "correct": false,
+          "reply": "The bishop on c5 can drop back to f8 and stand in the way. Door two."
+        },
+        {
+          "text": "Only check: something can block",
+          "correct": true,
+          "reply": "The bishop goes to f8, between rook and king. Rude, but legal."
+        },
+        {
+          "text": "Stalemate",
+          "correct": false,
+          "reply": "Stalemate has no check in it. That rook is very much checking him."
+        }
+      ],
+      "claim": {
+        "kind": "status",
+        "is": "check"
+      },
+      "hints": [
+        "Drew the little flag too soon. There was a bishop.",
+        "He cannot run. Can anything step between a8 and g8?",
+        "Follow the bishop from c5 up to f8."
+      ],
+      "success": "Just check. A blocker counts as a way out, even a reluctant one.",
+      "oops": [
+        "Try all three doors: run, block, capture.",
+        "Look further than the king. Help can come from far away."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q2",
+      "difficulty": 2,
+      "prompt": "Same corner, different bishop. What is this?",
+      "board": {
+        "fen": "R5k1/5ppp/8/8/4b3/8/5PPP/6K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Checkmate",
+          "correct": false,
+          "reply": "The bishop on e4 sees all the way to a8 and can eat your rook. Door three."
+        },
+        {
+          "text": "Only check: the rook can be captured",
+          "correct": true,
+          "reply": "The bishop on e4 takes it from across the room. No manners at all."
+        },
+        {
+          "text": "Stalemate",
+          "correct": false,
+          "reply": "He is in check, so it cannot be stalemate. Something else is going on."
+        }
+      ],
+      "claim": {
+        "kind": "status",
+        "is": "check"
+      },
+      "hints": [
+        "Celebrated. Then heard something sliding up from a long way off.",
+        "Who, anywhere on the board, is looking at a8?",
+        "Trace the long diagonal from the bishop on e4."
+      ],
+      "success": "Right. The defender does not need to be near the king. It only needs to reach the attacker.",
+      "oops": [
+        "Nobody blocks and nobody runs. That leaves one door to check.",
+        "The answer is hiding in the middle of the board."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Queen beside the king, with a guard behind her. Mate in one.",
+      "board": {
+        "fen": "4k3/Q7/3P4/8/8/8/8/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qe7#",
+          "uci": "a7e7"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a7b8",
+          "san": "Qb8+",
+          "text": "Check from afar. The king slips out to d7 or f7 and waves."
+        },
+        {
+          "uci": "d6d7",
+          "san": "d7+",
+          "text": "The pawn gives check, but the king simply walks to f7. The door was wide open."
+        },
+        {
+          "uci": "a7g7",
+          "san": "Qg7",
+          "text": "No check. He is allowed to step to d8 and carry on with his evening."
+        }
+      ],
+      "hints": [
+        "Stood her close. Very close. Make sure someone small has her back.",
+        "Find a square next to the king that your pawn on d6 protects.",
+        "Slide the queen along the seventh rank to e7."
+      ],
+      "success": "He cannot take her, because the pawn guards e7. A tiny pawn ends a whole kingdom. Naturally.",
+      "oops": [
+        "He found a gap. The queen covers more when she stands right next to him.",
+        "Ask who would protect the queen there. Then ask where else he can go."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s3",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Final law of The End: it ends. At once. Nobody may finish a thought."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "The enemy may own two queens and a smug expression. If he is mated, you have won."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Black has two queens. You have one rook. It does not matter: mate in one.",
+      "board": {
+        "fen": "6k1/5ppp/8/8/8/8/qq3PPP/2R3K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rc8#",
+          "uci": "c1c8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c1c7",
+          "san": "Rc7",
+          "text": "No check, so it is their turn. A queen takes on f2, then on g2, and it is your End instead."
+        },
+        {
+          "uci": "c1f1",
+          "san": "Rf1",
+          "text": "Very cautious. Black still has two queens, and you have just declined to win."
+        }
+      ],
+      "hints": [
+        "Counted their queens. Got frightened. Did not look at their king.",
+        "Their king is stuck behind three pawns. Which rank is he on?",
+        "Take the rook from c1 up to c8."
+      ],
+      "success": "Checkmate. Both queens were on their way to do something dreadful. They are now retired.",
+      "oops": [
+        "Do not count their army. Count their king's exits.",
+        "Guarding your things can wait. The game can end right now."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q3",
+      "difficulty": 2,
+      "prompt": "Black has a queen and a rook to spare. What is this?",
+      "board": {
+        "fen": "3R2k1/5ppp/8/8/8/1q6/r4PPP/6K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Checkmate",
+          "correct": true,
+          "reply": "No run, no block, no capture. All that extra army may now go home."
+        },
+        {
+          "text": "Only check: the queen can save him",
+          "correct": false,
+          "reply": "Try her lines. From b3 she cannot reach d8, e8 or f8. So close."
+        },
+        {
+          "text": "Stalemate",
+          "correct": false,
+          "reply": "He is in check from the rook on d8, so this is not stalemate."
+        }
+      ],
+      "claim": {
+        "kind": "status",
+        "is": "checkmate"
+      },
+      "hints": [
+        "Checked the queen's every line. Twice. Then dared to smile.",
+        "Can the king run? Can anything reach d8, e8 or f8?",
+        "Neither black piece gets there. All three doors are shut."
+      ],
+      "success": "Checkmate. You tried every handle before saying it. I am moved, and slightly jealous.",
+      "oops": [
+        "Test each door with the pieces actually on the board.",
+        "Size of army is not a door."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Lord Loophole",
+    "title": "Insists There Is a Way Out",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "ink",
+      "hat": "monocle"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Lord Loophole, attorney and monarch. No king is ever mated. There is always a clause."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "There is not. There are three doors, and we are going to rattle every one."
+      }
+    ],
+    "taunts": [
+      "Objection! I found a little door.",
+      "Read the small print. Then read it smaller.",
+      "A technicality! My favourite relative.",
+      "Your mate is hereby dismissed.",
+      "I have never lost. I have merely appealed."
+    ],
+    "ouches": [
+      "No clause? There must be a clause!",
+      "I demand a recount of my squares!",
+      "That door was open a moment ago!",
+      "My monocle. My beautiful monocle."
+    ],
+    "rounds": [
+      {
+        "type": "quiz",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "His Lordship says he has a way out. Judge the position.",
+        "board": {
+          "fen": "5rk1/r5Qp/8/8/8/8/1B6/6K1 b - - 0 1",
+          "orientation": "w"
+        },
+        "options": [
+          {
+            "text": "Checkmate",
+            "correct": false,
+            "reply": "The rook on a7 slides along the seventh rank and takes your queen. Objection upheld."
+          },
+          {
+            "text": "Only check: the queen can be captured",
+            "correct": true,
+            "reply": "The king may not take her, thanks to your bishop. The rook on a7 can."
+          },
+          {
+            "text": "Stalemate",
+            "correct": false,
+            "reply": "The queen is giving check. Stalemate never comes with check."
+          }
+        ],
+        "claim": {
+          "kind": "status",
+          "is": "check"
+        },
+        "hints": [
+          "Looked at the king. Forgot the relative at the far end of the hall.",
+          "The king cannot touch her. Can any other black piece?",
+          "Look along the seventh rank from a7."
+        ],
+        "success": "Correct. A real loophole. Find it before he does, and you will know when there is none.",
+        "oops": [
+          "He has three doors. You have checked how many?",
+          "The bishop stops the king. It does not stop everyone."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "You have the black pieces. One check here has no loophole. Mate in one.",
+        "board": {
+          "fen": "1r4k1/7r/8/5N2/K7/8/8/8 b - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ra7#",
+            "uci": "h7a7"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "h7h4",
+            "san": "Rh4+",
+            "text": "The knight on f5 takes that rook. A loophole, shaped like a horse."
+          },
+          {
+            "uci": "b8a8",
+            "san": "Ra8+",
+            "text": "The b-file rook left its post, so the white king steps to b3 and files an appeal."
+          },
+          {
+            "uci": "b8b4",
+            "san": "Rb4+",
+            "text": "The king takes it. Nobody was guarding your rook."
+          }
+        ],
+        "hints": [
+          "Moved both rooks. Do not move both rooks. One was the fence.",
+          "The rook on b8 already stops him stepping sideways. Check him down the a-file.",
+          "Bring the rook from h7 across to a7."
+        ],
+        "success": "No run, no block, no capture. Even the knight has read the file and given up.",
+        "oops": [
+          "Keep one rook where it is. It is doing quiet, vital work.",
+          "Check him where the knight cannot reach."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "One queen move leaves him no door at all. Mate in one.",
+        "board": {
+          "fen": "6k1/5p1p/5B2/r7/2b5/8/8/3Q2K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qd8#",
+            "uci": "d1d8"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d1g4",
+            "san": "Qg4+",
+            "text": "Two doors left open: the rook can block on g5, and the king can run to f8."
+          },
+          {
+            "uci": "d1b3",
+            "san": "Qb3",
+            "text": "The bishop on c4 takes her. His Lordship did not even have to stand up."
+          },
+          {
+            "uci": "d1c2",
+            "san": "Qc2",
+            "text": "No check at all. You have served him no papers."
+          }
+        ],
+        "hints": [
+          "Tried the obvious check. He had two answers. Try the back way.",
+          "Your bishop guards e7 and g7. Attack him along the top rank.",
+          "Send the queen from d1 straight up to d8."
+        ],
+        "success": "Qd8 is mate. The bishop on f6 guards her, and nothing can block. Case closed.",
+        "oops": [
+          "He has found a clause. Not every check is the last one.",
+          "Count his doors after your move, not before."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "No run... no block... no capture... I have read it four times."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "No door at all. I have waited my whole life to see one. It is very quiet."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Another technicality. I shall have it framed."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He slipped out a door we did not try. Next time we try all three."
+      }
+    ]
+  },
+  "recap": [
+    "Checkmate is check with no way to run, block or capture.",
+    "It ends the game at once. Extra pieces cannot help the mated side.",
+    "Before you claim it, try all three doors yourself."
+  ]
+}

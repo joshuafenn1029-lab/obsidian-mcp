@@ -1,0 +1,705 @@
+{
+  "schema": 1,
+  "id": "lesson-002",
+  "number": 2,
+  "world": "beginner-dungeon",
+  "title": "One Small Step",
+  "subtitle": "An expedition of one square. Bring supplies.",
+  "objectives": [
+    "March a pawn one step, or two on its first move",
+    "Spot when a pawn is blocked",
+    "Move white pawns up the board and black pawns down"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Today, an expedition. We are going one square forward. I have packed cheese."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Pawns walk straight ahead, one square at a time. We never go back. It saves on maps."
+        },
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "But on his very first move, a pawn may march one square or two. Youth, you see."
+        }
+      ],
+      "board": {
+        "fen": "7k/8/8/8/8/8/4P3/K7 w - - 0 1",
+        "arrows": [
+          {
+            "from": "e2",
+            "to": "e3",
+            "color": "green"
+          },
+          {
+            "from": "e2",
+            "to": "e4",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "This pawn has never moved. Tap every square he can march to.",
+      "board": {
+        "fen": "7k/8/8/8/8/8/4P3/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "e2"
+      },
+      "answer": [
+        "e3",
+        "e4"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e5",
+          "text": "Three squares is not a march, it is an escape. Two is the most, and only once."
+        },
+        {
+          "square": "d3",
+          "text": "That is sideways and forward at once. A pawn's walk goes straight up his own file."
+        }
+      ],
+      "hints": [
+        "Took one step. Could have taken two. Think about it nightly.",
+        "Look straight ahead of the pawn on e2. He is fresh, so look twice as far.",
+        "Tap e3, then e4."
+      ],
+      "success": "Two choices on the first move. Pack light for one, bring a second sandwich for two.",
+      "oops": [
+        "The expedition goes forward. Straight forward. I have drawn this on my glove.",
+        "That square is not on our route. Our route is extremely short."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "This pawn has already marched. Tap where he can go now.",
+      "board": {
+        "fen": "6k1/8/8/8/2P5/8/8/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "c4"
+      },
+      "answer": [
+        "c5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "c6",
+          "text": "The double step was for his first move. That voucher has been spent."
+        },
+        {
+          "square": "c3",
+          "text": "Back? We told our families we were never coming back. Pawns cannot retreat."
+        }
+      ],
+      "hints": [
+        "Tried to go home for my scarf. Turns out pawns cannot.",
+        "The pawn on c4 has left home. He gets the ordinary step now.",
+        "One square straight ahead: c5."
+      ],
+      "success": "One square. We shall make camp there and tell stories about it.",
+      "oops": [
+        "He has moved before, so the big first stride is gone.",
+        "Straight ahead, one square. The whole itinerary fits on a button."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t3",
+      "difficulty": 1,
+      "prompt": "Black pawns march down the board. Tap where this one can go.",
+      "board": {
+        "fen": "6k1/5p2/8/8/8/8/8/K7 b - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "f7"
+      },
+      "answer": [
+        "f6",
+        "f5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "f8",
+          "text": "For a black pawn that is backwards. His whole expedition heads down the board."
+        },
+        {
+          "square": "f4",
+          "text": "Three squares. He would need a tent, a mule and a different rulebook."
+        }
+      ],
+      "hints": [
+        "Met a black pawn. He insisted down was forward. He was right.",
+        "The pawn on f7 is still at home, and his forward points to the bottom.",
+        "Tap f6 and f5."
+      ],
+      "success": "White climbs, black descends. Both of them are convinced they are going the right way.",
+      "oops": [
+        "Down is forward for him. Please do not tell him otherwise, he gets upset.",
+        "Same rules as ours, only pointing the other way."
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c1",
+      "difficulty": 1,
+      "prompt": "March up the b-file and collect both stars in 4 moves or fewer.",
+      "board": {
+        "fen": "7k/8/8/8/8/8/1P6/6K1 w - - 0 1"
+      },
+      "piece": "b2",
+      "stars": [
+        "b4",
+        "b6"
+      ],
+      "maxMoves": 4,
+      "route": [
+        "b2b4",
+        "b4b5",
+        "b5b6"
+      ],
+      "hints": [
+        "First star is two squares up. I walked it in two trips. Show-off me.",
+        "The pawn on b2 may stride two at the start. After that it is one at a time.",
+        "Go to b4, then b5, then b6."
+      ],
+      "success": "Both stars. The longest journey ever undertaken by someone of our height.",
+      "oops": [
+        "The expedition has run out of biscuits. Try again, straight up the b-file.",
+        "Every step is straight up. Count the squares to b6 before you set off."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "A warning. If anything stands directly in front of a pawn, he stops. Friend or foe."
+        },
+        {
+          "speaker": "coach",
+          "mood": "sad",
+          "text": "He cannot push, hop or ask nicely. I have tried all three."
+        },
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "The stuck ones are never alone. Look for the neighbour who can still walk."
+        }
+      ],
+      "board": {
+        "fen": "6k1/8/8/4p3/4P3/8/8/6K1 w - - 0 1",
+        "marks": [
+          {
+            "square": "e5",
+            "color": "red"
+          },
+          {
+            "square": "e4",
+            "color": "blue"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t4",
+      "difficulty": 2,
+      "prompt": "One white pawn is stuck. Tap where the other one can go.",
+      "board": {
+        "fen": "6k1/8/8/4p3/4P3/2P5/8/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "c3"
+      },
+      "answer": [
+        "c4"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e5",
+          "text": "A black pawn lives there. The pawn on e4 is nose to nose with him and going nowhere."
+        },
+        {
+          "square": "c5",
+          "text": "The pawn on c3 has already left home, so no double step for him."
+        }
+      ],
+      "hints": [
+        "Waited behind a stranger for ages. My friend just walked past.",
+        "The e4 pawn has somebody in the way. Check the pawn on c3.",
+        "c3 has moved before and the road is clear: one step, to c4."
+      ],
+      "success": "The stuck one waits, the free one walks. We shall send him a postcard.",
+      "oops": [
+        "Find the pawn with an empty square in front of him.",
+        "Staring at the blocked pawn will not move him. I have data."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "Your own knight stands on d4. May the pawn on d3 move forward?",
+      "board": {
+        "fen": "6k1/8/8/8/3N4/3P4/8/6K1 w - - 0 1",
+        "marks": [
+          {
+            "square": "d4",
+            "color": "red"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "No, the knight is in the way",
+          "correct": true,
+          "reply": "Friend or foe, a body is a body. The knight must move first."
+        },
+        {
+          "text": "Yes, he hops over to d5",
+          "correct": false,
+          "reply": "Pawns do not hop. He has moved before too, so two squares is off the menu."
+        },
+        {
+          "text": "Yes, he shares d4 with the knight",
+          "correct": false,
+          "reply": "One piece per square. There is barely room for the knight's opinions."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "d3d4",
+        "is": false
+      },
+      "hints": [
+        "Asked my own friend to shift. He is still thinking about it.",
+        "Look at the square directly in front of the pawn on d3.",
+        "d4 is occupied, and pawns cannot push or jump."
+      ],
+      "success": "Correct. Even your best friend is a wall if he stands on d4.",
+      "oops": [
+        "Check the square right in front of him. Is it empty?",
+        "A pawn needs an empty square ahead. No exceptions for friends."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Base camp is on c4. Get a pawn there in a single move.",
+      "board": {
+        "fen": "6k1/8/8/8/8/8/2P4P/6K1 w - - 0 1",
+        "marks": [
+          {
+            "square": "c4",
+            "color": "gold"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "reach",
+        "piece": "p",
+        "square": "c4"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "c4",
+          "uci": "c2c4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c2c3",
+          "san": "c3",
+          "text": "One cautious step to c3. Camp is on c4, and your pawn may only stride two from home."
+        },
+        {
+          "uci": "h2h4",
+          "san": "h4",
+          "text": "A lovely two-step, on the wrong side of the board. The h-file does not lead to c4."
+        },
+        {
+          "uci": "g1f2",
+          "san": "Kf2",
+          "text": "The king went for a stroll. Nobody has reached base camp."
+        }
+      ],
+      "hints": [
+        "Set off one square at a time. Arrived after supper.",
+        "A pawn still at home can cover two squares at once.",
+        "Push the pawn on c2 two squares, to c4."
+      ],
+      "success": "Two squares in one go. Historians will call it the Great Leap, if I ask them to.",
+      "oops": [
+        "Base camp is c4. It has a little flag and everything.",
+        "Which pawn is on the same file as the camp?"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are Black now. Get a pawn down to d5 in one move.",
+      "board": {
+        "fen": "8/3p2k1/6p1/8/8/8/8/1K6 b - - 0 1",
+        "orientation": "w",
+        "marks": [
+          {
+            "square": "d5",
+            "color": "gold"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "reach",
+        "piece": "p",
+        "square": "d5"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d5",
+          "uci": "d7d5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d7d6",
+          "san": "d6",
+          "text": "Only as far as d6. From home you were allowed the whole two squares."
+        },
+        {
+          "uci": "g6g5",
+          "san": "g5",
+          "text": "The g6 pawn marched, bravely, nowhere near d5."
+        },
+        {
+          "uci": "g7f6",
+          "san": "Kf6",
+          "text": "A king on an outing. The pawns are still waiting for their orders."
+        }
+      ],
+      "hints": [
+        "Went upward. Was a black pawn. Very awkward.",
+        "Down is forward. One of your pawns has not left home yet.",
+        "Move the pawn on d7 two squares, to d5."
+      ],
+      "success": "A downhill expedition. Easier on the knees, just as heroic.",
+      "oops": [
+        "The target is d5, straight below one of your pawns.",
+        "Black marches toward the bottom. Which pawn lines up with d5?"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Reach the summit on f5 in exactly two marches.",
+      "board": {
+        "fen": "1k6/8/8/8/8/8/P4P2/2K5 w - - 0 1",
+        "marks": [
+          {
+            "square": "f5",
+            "color": "gold"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "reach",
+        "piece": "p",
+        "square": "f5"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "f4",
+          "uci": "f2f4",
+          "say": "Halfway. Break out the cheese."
+        },
+        {
+          "by": "opponent",
+          "san": "Kc7",
+          "uci": "b8c7"
+        },
+        {
+          "by": "player",
+          "san": "f5",
+          "uci": "f4f5",
+          "ask": "One ordinary step remains. Plant the flag."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f2f3",
+          "san": "f3",
+          "text": "From f3 he only gets single steps, so your second march ends on f4. Short of the summit."
+        },
+        {
+          "uci": "a2a4",
+          "san": "a4",
+          "text": "A fine march up the a-file. The summit is over on f5."
+        },
+        {
+          "uci": "c1d2",
+          "san": "Kd2",
+          "text": "The king has volunteered to carry nothing. That was one march wasted."
+        }
+      ],
+      "hints": [
+        "Saved my big stride for later. There is no later.",
+        "Three squares, two moves. Use the big step while the f2 pawn still has it.",
+        "f2 to f4 first, then f4 to f5."
+      ],
+      "success": "Summit reached. The big stride first, because it expires the moment you move.",
+      "oops": [
+        "Do the sum. Three squares to climb, two moves to do it.",
+        "The double step is only good on a pawn's first move."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Corporal Shuffle",
+    "title": "Marches on the Spot",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "rust",
+      "hat": "bucket-helm"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "LEFT, right, left, right! Magnificent. Another nine miles without leaving the flagstone."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "He has drilled for a thousand years. His boots are worn out. His square is the same one."
+      },
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Forward is a rumour, recruit. Show me your so-called travelling."
+      }
+    ],
+    "taunts": [
+      "Back in line! My line. I have never left it.",
+      "Lovely. Now do it again on the spot, like a professional.",
+      "Where do you think you are going? Where does anyone?",
+      "Knees higher! Destination lower!",
+      "I could have gone there. I chose drill."
+    ],
+    "ouches": [
+      "You MOVED! That is against everything I practise!",
+      "A whole square? Without paperwork?",
+      "My boots! They are feeling ambitious!",
+      "Stop arriving at places!"
+    ],
+    "rounds": [
+      {
+        "type": "tap",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "A black knight is camped on d4. Tap where the pawn on d2 can go.",
+        "board": {
+          "fen": "6k1/8/8/8/3n4/8/3P4/6K1 w - - 0 1"
+        },
+        "rule": {
+          "kind": "moves-from",
+          "square": "d2"
+        },
+        "answer": [
+          "d3"
+        ],
+        "wrongSquares": [
+          {
+            "square": "d4",
+            "text": "The knight is sitting on it. Pawns cannot walk into something straight ahead."
+          }
+        ],
+        "hints": [
+          "He was two squares off. I thought that did not count. It counts.",
+          "The pawn on d2 is at home, but look at what is sitting on d4.",
+          "The two-step is blocked. Only d3 is left."
+        ],
+        "success": "One square is free, so one square it is. The double step needs both squares empty.",
+        "oops": [
+          "Home or not, he cannot step onto a piece in front of him.",
+          "Check both squares ahead of him, one at a time."
+        ]
+      },
+      {
+        "type": "quiz",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The Corporal claims the pawn on g3 may leap to g5. May he?",
+        "board": {
+          "fen": "1k6/8/8/8/8/6P1/8/2K5 w - - 0 1"
+        },
+        "options": [
+          {
+            "text": "No, he has already moved",
+            "correct": true,
+            "reply": "g3 is not his starting square. From here it is one step at a time."
+          },
+          {
+            "text": "Yes, both squares are empty",
+            "correct": false,
+            "reply": "Empty, yes. But the double step is only for a pawn that has never moved."
+          },
+          {
+            "text": "Yes, any pawn may, once per game",
+            "correct": false,
+            "reply": "Not saved up for later. It is the first move or never."
+          }
+        ],
+        "claim": {
+          "kind": "legal",
+          "uci": "g3g5",
+          "is": false
+        },
+        "hints": [
+          "Requested a second big stride on the road. Denied.",
+          "White pawns start on the second rank. Where is this one?",
+          "He stands on g3, so he has moved. No double step."
+        ],
+        "success": "Right. Once he leaves home, the long stride stays behind with his slippers.",
+        "oops": [
+          "Ask where he started, not just what is in front of him.",
+          "A white pawn's home is the second rank. This is the third."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Black to move. Only one pawn can reach a gold square in two moves. March it there.",
+        "board": {
+          "fen": "1k6/p1p2p2/2P5/P7/8/8/8/6K1 b - - 0 1",
+          "orientation": "w",
+          "marks": [
+            {
+              "square": "a4",
+              "color": "gold"
+            },
+            {
+              "square": "c4",
+              "color": "gold"
+            },
+            {
+              "square": "f4",
+              "color": "gold"
+            }
+          ]
+        },
+        "goal": {
+          "kind": "reach",
+          "piece": "p",
+          "square": "f4"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "f5",
+            "uci": "f7f5",
+            "say": "Look, Corporal. This is called going somewhere."
+          },
+          {
+            "by": "opponent",
+            "san": "Kg2",
+            "uci": "g1g2"
+          },
+          {
+            "by": "player",
+            "san": "f4",
+            "uci": "f5f4",
+            "ask": "One more march. Finish the journey."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f7f6",
+            "san": "f6",
+            "text": "Now he has spent his first move. One more step only gets him to f5, not f4."
+          },
+          {
+            "uci": "a7a6",
+            "san": "a6",
+            "text": "A white pawn sits on a5. After a6 that pawn is stuck, far short of a4."
+          },
+          {
+            "uci": "b8c8",
+            "san": "Kc8",
+            "text": "The king shuffled. The Corporal is delighted, and no pawn is any closer."
+          }
+        ],
+        "hints": [
+          "Two of them had company in front. Third one had a clear road.",
+          "Look straight down each file. White pawns sit on a5 and c6. One road is open.",
+          "Send the pawn on f7 two squares to f5, then one more to f4."
+        ],
+        "success": "Open road, big stride, small step. You have out-travelled a lifetime of drill.",
+        "oops": [
+          "A pawn with a piece directly in front is not going anywhere.",
+          "Count the squares: from home, two moves can cover three."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "I never did go anywhere. We will not be discussing it."
+      },
+      {
+        "speaker": "coach",
+        "mood": "happy",
+        "text": "Come on, Corporal. One square. I have spare cheese."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "Dismissed! I shall remain exactly here, victorious."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He cannot follow us, which is the good news. Once more, straight ahead."
+      }
+    ]
+  },
+  "recap": [
+    "Pawns move straight forward one square and never go back.",
+    "On its first move a pawn may go one square or two, if the squares are empty.",
+    "Any piece directly in front, friend or foe, stops a pawn.",
+    "White pawns move up the board. Black pawns move down."
+  ]
+}

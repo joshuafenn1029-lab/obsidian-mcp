@@ -1,0 +1,769 @@
+{
+  "schema": 1,
+  "id": "lesson-005",
+  "number": 5,
+  "world": "beginner-dungeon",
+  "title": "The Slanted Truth",
+  "subtitle": "One bishop, one colour, no second opinions.",
+  "objectives": [
+    "Move a bishop along its diagonals without jumping",
+    "Tell which squares a bishop can never reach",
+    "Capture from far away with the right bishop"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "Meet the bishop. He moves on the slant, as far as he likes, until something is in the way."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "This one started on a dark square. He will retire on a dark square. That is loyalty."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "I have never been that faithful to anything. Except my helmet, which is stuck."
+        }
+      ],
+      "board": {
+        "fen": "4k3/8/8/8/8/8/8/2B1K3 w - - 0 1",
+        "arrows": [
+          {
+            "from": "c1",
+            "to": "h6",
+            "color": "gold"
+          },
+          {
+            "from": "c1",
+            "to": "a3",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap every square the bishop in the corner can move to.",
+      "board": {
+        "fen": "8/4k3/8/8/8/8/4K3/B7 w - - 0 1"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "a1"
+      },
+      "answer": [
+        "b2",
+        "c3",
+        "d4",
+        "e5",
+        "f6",
+        "g7",
+        "h8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "a2",
+          "text": "That is straight up. Bishops find straight lines vulgar."
+        },
+        {
+          "square": "b1",
+          "text": "Sideways is for rooks and crabs. He goes corner to corner."
+        }
+      ],
+      "hints": [
+        "One road only, from down here. I took the other. There was no other.",
+        "Start at a1 and step up and right, one corner at a time.",
+        "b2, c3, d4 and so on, all the way to h8."
+      ],
+      "success": "Seven squares, all dark, one road. A corner bishop is a simple soul.",
+      "oops": [
+        "He only moves diagonally. It is his whole personality.",
+        "Follow the colour of the square under his feet."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "A bishop on the edge. Tap every square it can move to.",
+      "board": {
+        "fen": "4k3/8/2P5/8/B7/8/8/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "a4"
+      },
+      "answer": [
+        "b5",
+        "b3",
+        "c2",
+        "d1"
+      ],
+      "wrongSquares": [
+        {
+          "square": "c6",
+          "text": "Your own pawn lives there. Bishops do not evict family."
+        },
+        {
+          "square": "d7",
+          "text": "Behind the pawn. A bishop cannot jump. He has knees of pure stone."
+        },
+        {
+          "square": "a5",
+          "text": "Same edge, different colour. He would rather perish."
+        }
+      ],
+      "hints": [
+        "Mind your own pawn. I did not. He still brings it up.",
+        "He has two diagonals from a4: one going up, one going down.",
+        "Up there is only b5. Downward: b3, c2 and d1."
+      ],
+      "success": "Right. The pawn on c6 ends that road. Bishops slide, they never hop.",
+      "oops": [
+        "Nothing gets jumped. Not pawns, not friends, not feelings.",
+        "Check both diagonals from a4, and stop at the first body."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t3",
+      "difficulty": 2,
+      "prompt": "Now from the middle. Tap every square this bishop can move to.",
+      "board": {
+        "fen": "4k3/8/1p3P2/8/3B4/8/8/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "d4"
+      },
+      "answer": [
+        "c5",
+        "b6",
+        "e5",
+        "c3",
+        "b2",
+        "a1",
+        "e3",
+        "f2"
+      ],
+      "wrongSquares": [
+        {
+          "square": "a7",
+          "text": "The black pawn on b6 is in the way. He may take it, not pass through it."
+        },
+        {
+          "square": "f6",
+          "text": "That is your own pawn. He may admire it from e5."
+        },
+        {
+          "square": "g1",
+          "text": "Your king is standing there. One does not land on a king."
+        }
+      ],
+      "hints": [
+        "Four roads from the middle. I counted three and went home.",
+        "Walk each diagonal until you meet a piece. An enemy square counts, your own does not.",
+        "c5 and b6, e5, then c3, b2, a1, and e3 and f2."
+      ],
+      "success": "Eight squares. In the middle he has four roads, and not one changes colour.",
+      "oops": [
+        "Four diagonals. Try them one at a time, like doors.",
+        "Enemy piece: you may land on it. Your own piece: stop before it."
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c1",
+      "difficulty": 2,
+      "prompt": "Collect all three stars in 4 moves. Every one is on your bishop's colour.",
+      "board": {
+        "fen": "4k3/8/8/8/8/8/8/4KB2 w - - 0 1"
+      },
+      "piece": "f1",
+      "stars": [
+        "a6",
+        "c8",
+        "h3"
+      ],
+      "maxMoves": 4,
+      "route": [
+        "f1a6",
+        "a6c8",
+        "c8h3"
+      ],
+      "hints": [
+        "Long way round is the short way. Took me a week.",
+        "Look along each diagonal from f1. One of the stars is already on one.",
+        "Go to a6, then c8, then slide all the way to h3."
+      ],
+      "success": "Three stars, all light. He has never set foot on a dark square and brags about it.",
+      "oops": [
+        "Out of moves. He was loyal to the colour, less so to the plan.",
+        "Visit the stars in an order where each sees the next."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "You have all the time in the world. Which square can this bishop never reach?",
+      "board": {
+        "fen": "4k3/8/8/8/8/8/8/2B1K3 w - - 0 1",
+        "marks": [
+          {
+            "square": "c1",
+            "color": "gold"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "h6",
+          "correct": false,
+          "reply": "One clean slide up the diagonal. He could do it in his sleep."
+        },
+        {
+          "text": "e4",
+          "correct": true,
+          "reply": "e4 is light. He lives on dark. Not in one move, not in a million."
+        },
+        {
+          "text": "a3",
+          "correct": false,
+          "reply": "a3 is a dark square, two steps up and left. Easy."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "c1 is a dark square and e4 is a light one; a bishop only moves diagonally, so it never changes colour."
+      },
+      "hints": [
+        "Colour first, distance second. I had it backwards.",
+        "c1 is a dark square. Which choice is not?",
+        "e4 is a light square."
+      ],
+      "success": "Never. Half the board is simply not his business.",
+      "oops": [
+        "Look at the colour under him, then the colour under your answer.",
+        "Distance is no problem for him. Colour is."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "So you get two. One for light squares, one for dark. Side by side they cover everything."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "They never meet. Never swap. Loyal for a thousand years. Is that healthy?"
+        },
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "One bishop sees thirty-two squares. The other thirty-two are not its concern."
+        },
+        {
+          "speaker": "coach",
+          "mood": "sad",
+          "text": "I asked one to try a light square, just once. He cried. Then I cried."
+        }
+      ],
+      "board": {
+        "fen": "4k3/8/8/8/8/8/8/2B1KB2 w - - 0 1",
+        "arrows": [
+          {
+            "from": "c1",
+            "to": "h6",
+            "color": "blue"
+          },
+          {
+            "from": "f1",
+            "to": "a6",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Two black rooks, one dark-squared bishop. Take the rook you can.",
+      "board": {
+        "fen": "r1k4r/8/8/8/8/8/1B6/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "h8"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxh8",
+          "uci": "b2h8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b2a3",
+          "san": "Ba3",
+          "text": "The rook on a8 slides down and takes your bishop. He was aiming near a rook he could never capture."
+        },
+        {
+          "uci": "b2e5",
+          "san": "Be5",
+          "text": "The rook on h8 was right there, five points, free. You stopped to admire the view."
+        },
+        {
+          "uci": "b2f6",
+          "san": "Bf6",
+          "text": "On the right road, two squares short. Now the rook checks you from g8 and escapes."
+        }
+      ],
+      "hints": [
+        "The far corner is closer than it looks.",
+        "Check the colour of each rook's square. Then follow that diagonal.",
+        "Slide from b2 all the way to h8."
+      ],
+      "success": "Corner to corner. The rook on a8 lives on a light square and never felt a thing.",
+      "oops": [
+        "The rook on a8 sits on a light square. Your bishop does not believe in it.",
+        "There is a rook at the end of your longest diagonal."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are Black now. Your bishop stands on a light square. Win the queen.",
+      "board": {
+        "fen": "4k3/1b6/8/8/8/8/8/R3K2Q b - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "h1"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxh1",
+          "uci": "b7h1"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b7a6",
+          "san": "Ba6",
+          "text": "The rook on a1 runs up and takes him. The queen was the other way entirely."
+        },
+        {
+          "uci": "b7d5",
+          "san": "Bd5",
+          "text": "Halfway there, and the queen on h1 takes him. Loyalty without follow-through."
+        },
+        {
+          "uci": "b7c6",
+          "san": "Bc6",
+          "text": "The queen takes him on c6 with check. He was one square into a lovely journey."
+        }
+      ],
+      "hints": [
+        "She thought the far corner was safe. So did I.",
+        "From b7, follow the diagonal that runs down and to the right.",
+        "Bishop b7 takes on h1."
+      ],
+      "success": "Six squares in one slide. Her Majesty did not look at the diagonal. Nobody does.",
+      "oops": [
+        "The queen is on your colour. Somebody should tell her.",
+        "Trace the long road from b7 to the other corner."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "One bishop has a clear road to a rook. Find it and take the rook.",
+      "board": {
+        "fen": "3k4/7r/7n/8/5P2/8/6K1/1BB5 w - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "h7"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxh7",
+          "uci": "b1h7"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b1e4",
+          "san": "Be4",
+          "text": "The right road, stopping halfway. The rook slips to g7 with check and lives."
+        },
+        {
+          "uci": "c1e3",
+          "san": "Be3",
+          "text": "The dark bishop cannot reach a light square. The rook on h7 checks you from g7 and leaves."
+        },
+        {
+          "uci": "f4f5",
+          "san": "f5",
+          "text": "You opened a door for the other bishop, and gave Black a free move to slip away."
+        }
+      ],
+      "hints": [
+        "One brother is stuck behind a pawn. Ignore him. He is used to it.",
+        "The rook on h7 stands on a light square. Which bishop is yours for that?",
+        "Send the bishop from b1 to h7."
+      ],
+      "success": "The b1 bishop crosses the board while his brother stares at a pawn.",
+      "oops": [
+        "The pawn on f4 blocks one bishop. The other has no excuse.",
+        "Count along the diagonal from b1. Is anything in the way?"
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Sister Oblique",
+    "title": "Who Has Only Seen Dark Squares",
+    "tier": "elite",
+    "look": {
+      "piece": "b",
+      "skin": "ink",
+      "hat": "hood"
+    },
+    "trait": "dims",
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "Welcome to the board. All thirty-two squares of it."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "There are sixty-four."
+      },
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Light squares are a rumour, spread by the other bishop. Have you met her? Nor have I."
+      }
+    ],
+    "taunts": [
+      "You stepped on a rumour. Naturally you fell.",
+      "Stay on the dark ones. The others are not there.",
+      "My sister told you about light squares, didn't she?",
+      "Such a mistake. You must have been looking at nothing.",
+      "In thirty-two squares, I have never seen worse."
+    ],
+    "ouches": [
+      "That came from a square I do not recognise!",
+      "Dark square. That one I will allow.",
+      "Who moved the edge of my world?",
+      "Lies and slants!"
+    ],
+    "rounds": [
+      {
+        "type": "tap",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Her kind of square. Tap every move for your dark-squared bishop.",
+        "board": {
+          "fen": "6k1/8/1p6/6P1/8/4B3/8/K7 w - - 0 1"
+        },
+        "rule": {
+          "kind": "moves-from",
+          "square": "e3"
+        },
+        "answer": [
+          "c1",
+          "g1",
+          "d2",
+          "f2",
+          "d4",
+          "f4",
+          "c5",
+          "b6"
+        ],
+        "wrongSquares": [
+          {
+            "square": "a7",
+            "text": "The pawn on b6 stops the road. Take it if you like, but no further."
+          },
+          {
+            "square": "h6",
+            "text": "Your pawn on g5 is in the way. Bishops do not vault."
+          },
+          {
+            "square": "g5",
+            "text": "That is your own pawn. It has no wish to be landed on."
+          }
+        ],
+        "hints": [
+          "She counts her squares nightly. I only counted mine once.",
+          "Four diagonals from e3. Stop before your own pawn, on an enemy one.",
+          "d4, c5, b6, f4, d2, c1, f2 and g1."
+        ],
+        "success": "Every one dark. She nods, deeply satisfied, at a board half missing.",
+        "oops": [
+          "Four roads. She has walked all of them, muttering.",
+          "Straight up is not a diagonal, even in the dark."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Black to move. A queen has strayed onto the dark squares. Take her.",
+        "board": {
+          "fen": "6k1/6b1/8/8/R7/8/1Q6/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "capture",
+          "target": "b2"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bxb2",
+            "uci": "g7b2"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g7d4",
+            "san": "Bd4+",
+            "text": "Check, yes. Then the rook on a4 slides over and takes your bishop."
+          },
+          {
+            "uci": "g7h6",
+            "san": "Bh6",
+            "text": "The queen was yours for free. Now she checks you from g2 instead."
+          },
+          {
+            "uci": "g7e5",
+            "san": "Be5",
+            "text": "The queen on b2 takes him on e5. He walked up to her politely."
+          }
+        ],
+        "hints": [
+          "Read the long slant before you admire anything else.",
+          "Your bishop on g7 looks down and to the left. Who is there?",
+          "Bishop g7 takes on b2."
+        ],
+        "success": "Taken from five squares away. The rook on a4 is left to explain it.",
+        "oops": [
+          "The rook on a4 is on a light square. It is bait and rumour.",
+          "Look down the long diagonal from g7."
+        ]
+      },
+      {
+        "type": "quiz",
+        "id": "boss-3",
+        "difficulty": 2,
+        "prompt": "Can your bishop take the rook on h8 right now?",
+        "board": {
+          "fen": "4k2r/8/8/8/3P4/8/1B6/6K1 w - - 0 1"
+        },
+        "options": [
+          {
+            "text": "Yes, they share a diagonal",
+            "correct": false,
+            "reply": "They share it with a pawn. The pawn on d4 is standing in the middle of it."
+          },
+          {
+            "text": "No, the pawn on d4 is in the way",
+            "correct": true,
+            "reply": "Right. Bishops cannot jump, even over their own side."
+          },
+          {
+            "text": "No, the rook is on the wrong colour",
+            "correct": false,
+            "reply": "h8 is dark, the same as b2. The colour is fine. The road is not."
+          }
+        ],
+        "claim": {
+          "kind": "legal",
+          "uci": "b2h8",
+          "is": false
+        },
+        "hints": [
+          "Walk it square by square. I ran, and hit something.",
+          "The path goes b2, c3, d4. Is every square empty?",
+          "The white pawn on d4 blocks the diagonal."
+        ],
+        "success": "Blocked. Move that pawn some day and the rook will have a very bad morning.",
+        "oops": [
+          "Trace the whole road, not only the two ends.",
+          "Something on the way belongs to you."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-4",
+        "difficulty": 3,
+        "prompt": "Lights out. Your bishops see one colour each. Win the queen.",
+        "board": {
+          "fen": "q7/n4k2/8/8/8/8/1K6/6BB w - - 0 1"
+        },
+        "goal": {
+          "kind": "capture",
+          "target": "a8"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bxa8",
+            "uci": "h1a8"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g1a7",
+            "san": "Bxa7",
+            "text": "You took the knight, and the queen takes your other bishop on h1. A poor swap for a queen."
+          },
+          {
+            "uci": "h1d5",
+            "san": "Bd5+",
+            "text": "A check, and then the queen on a8 simply takes him. She is on that very diagonal."
+          },
+          {
+            "uci": "h1b7",
+            "san": "Bb7",
+            "text": "One square short. The queen takes him with check and writes it in her diary."
+          }
+        ],
+        "hints": [
+          "Two brothers, two colours. Ask the right one.",
+          "The queen on a8 stands on a light square. Find your light-squared bishop.",
+          "Bishop h1 takes on a8, the whole diagonal."
+        ],
+        "success": "The longest road on the board. She swears there is no such thing as that colour.",
+        "oops": [
+          "The dark bishop can reach the knight. The knight is not the prize.",
+          "Trace from h1 up to the far corner."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 3,
+        "prompt": "Two bishops, one cornered king. Mate in one.",
+        "board": {
+          "fen": "7k/8/6K1/8/2B5/8/8/2B5 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bb2#",
+            "uci": "c1b2"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c1h6",
+            "san": "Bh6",
+            "text": "Stalemate. No check, and the king has nowhere to go. A draw, and she calls it a victory."
+          },
+          {
+            "uci": "c1g5",
+            "san": "Bg5",
+            "text": "Stalemate. You locked him in and forgot to knock."
+          },
+          {
+            "uci": "c4g8",
+            "san": "Bg8",
+            "text": "The king takes the bishop. Half your eyesight, gone in one bite."
+          }
+        ],
+        "hints": [
+          "The light one already holds the door. Send the other to shout.",
+          "The bishop on c4 guards g8. Which diagonal leads to the king on h8?",
+          "Bishop c1 to b2, down the long dark diagonal."
+        ],
+        "success": "Mate. One bishop gives the check, the other shuts g8. Light and dark, together.",
+        "oops": [
+          "The king needs to be in check, not merely uncomfortable.",
+          "One of your bishops can aim at h8 from far away."
+        ]
+      }
+    ],
+    "secondPhase": {
+      "title": "Who Saw One, Once",
+      "lines": [
+        {
+          "speaker": "boss",
+          "mood": "shocked",
+          "text": "That square. It was... pale. It was just sitting there."
+        },
+        {
+          "speaker": "boss",
+          "mood": "determined",
+          "text": "No. No, no. If I put out the lamps, every square is a dark square."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "She is dimming the room. The colours have not moved. Trust where they are."
+        }
+      ]
+    },
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Sixty-four. Then my sister was real all along. And I never wrote."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "She is right across the board. You cannot visit. But you can wave along a rank."
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "I shall wave diagonally or not at all."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Gone. Probably wandered onto one of your imaginary squares."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "She only believes in half of everything. We have both halves. Again."
+      }
+    ]
+  },
+  "recap": [
+    "A bishop moves diagonally, as far as it likes, but it cannot jump over any piece.",
+    "A bishop stays on its starting colour for the whole game.",
+    "Each side has a light-squared and a dark-squared bishop. Together they can reach both colours."
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "id": "lesson-024",
+  "number": 24,
+  "world": "beginner-dungeon",
+  "title": "Strange Pawn Magic",
+  "subtitle": "Lean in. Pawns have secrets.",
+  "objectives": [
+    "Promote a pawn when it reaches the last rank",
+    "Capture en passant at the one moment it is allowed",
+    "Choose between pushing and capturing to promote"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "thinking", "text": "Closer. Closer than that. Pawns have secrets, and I have checked: nobody is listening." },
+        { "speaker": "coach", "mood": "excited", "text": "Secret one. A pawn that reaches the far end becomes a queen, rook, bishop or knight. Usually a queen." },
+        { "speaker": "nona", "mood": "happy", "text": "It is written all over his face, dear. He has been practising a queen's wave." },
+        { "speaker": "coach", "mood": "shocked", "text": "That is private." }
+      ],
+      "board": {
+        "fen": "8/6P1/8/8/1k6/8/8/6K1 w - - 0 1",
+        "arrows": [{ "from": "g7", "to": "g8", "color": "gold" }],
+        "marks": [{ "square": "g8", "color": "gold" }]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "One step left. Push the pawn and make it a queen.",
+      "board": { "fen": "8/6P1/8/8/1k6/8/8/6K1 w - - 0 1" },
+      "goal": { "kind": "promote", "to": "q" },
+      "line": [{ "by": "player", "san": "g8=Q", "uci": "g7g8q" }],
+      "wrongMoves": [
+        { "uci": "g7g8n", "san": "g8=N", "text": "A knight. There is a reason to want one, much later. Today a whole queen was on offer." },
+        { "uci": "g1f2", "san": "Kf2", "text": "The king takes a stroll while your pawn stands one step from glory, tapping its foot." }
+      ],
+      "hints": [
+        "So close. I stopped to tie my boot. I have no boots.",
+        "Your pawn on g7 has one square left to travel.",
+        "Move g7 to g8 and choose the queen."
+      ],
+      "success": "A new queen. She will never mention she used to be a pawn. We will.",
+      "oops": [
+        "The pawn on g7 is clearing its throat. Loudly.",
+        "Lovely move. Wrong century. Promote first, admire the dungeon later."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Push or capture? Make a queen that survives, and pocket what you can.",
+      "board": { "fen": "r7/1P6/8/5k2/8/8/6K1/8 w - - 0 1" },
+      "goal": { "kind": "win-material", "atLeast": 13 },
+      "line": [{ "by": "player", "san": "bxa8=Q", "uci": "b7a8q" }],
+      "wrongMoves": [
+        { "uci": "b7b8q", "san": "b8=Q", "text": "The rook on a8 takes your brand new queen. She reigned for almost a whole second." },
+        { "uci": "b7a8n", "san": "bxa8=N", "text": "You took the rook, then became a knight in a corner. A queen was available at the same price." },
+        { "uci": "g2f3", "san": "Kf3", "text": "The rook slides to b8, stares at your pawn, and then eats it." }
+      ],
+      "hints": [
+        "Straight ahead looked nice. Someone was watching straight ahead.",
+        "Pawns capture diagonally, even on their very last step. Look at a8.",
+        "Take the rook on a8 with your pawn and make a queen."
+      ],
+      "success": "Took the rook and got a queen in one move. That is not greed. That is housekeeping.",
+      "oops": [
+        "Ask who can reach your new queen before you crown her.",
+        "The rook on a8 is sitting right beside your pawn's next step. Diagonally."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "coach", "mood": "thinking", "text": "Secret two, very quietly. A black pawn jumps two squares and lands beside yours." },
+        { "speaker": "coach", "mood": "smug", "text": "You may take it as if it had only moved one. It is called en passant. It means in passing. I say it means got you." },
+        { "speaker": "nona", "mood": "thinking", "text": "Only pawns may do it, only on the very next move. Then it is gone, like me." }
+      ],
+      "board": {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2",
+        "arrows": [
+          { "from": "d7", "to": "d5", "color": "red" },
+          { "from": "e5", "to": "d6", "color": "gold" }
+        ],
+        "marks": [{ "square": "d6", "color": "gold" }]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Black just played d7 to d5. Tap both squares your e5 pawn can move to.",
+      "board": { "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2" },
+      "rule": { "kind": "moves-from", "square": "e5" },
+      "answer": ["e6", "d6"],
+      "wrongSquares": [
+        { "square": "d5", "text": "That is where he is standing. En passant lands behind him, on the square he skipped." },
+        { "square": "f6", "text": "Nobody to take over there. A pawn only goes diagonally when it is capturing." }
+      ],
+      "hints": [
+        "I only saw one of them. There were two. There are usually two.",
+        "One square is straight ahead. The other is the square the black pawn jumped over.",
+        "Tap e6, then d6."
+      ],
+      "success": "Forward to e6, or en passant to d6. Your pawn has options. Do not tell it, it will get ideas.",
+      "oops": [
+        "Think of where the black pawn would be if it had only stepped once.",
+        "One plain step, one sneaky one."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Black just played f7 to f5. Capture that pawn en passant.",
+      "board": { "fen": "6k1/8/8/3pPp2/8/8/8/6K1 w - f6 0 2" },
+      "goal": { "kind": "en-passant" },
+      "line": [{ "by": "player", "san": "exf6", "uci": "e5f6", "say": "Shh. Nobody saw that. Except him. He is very upset." }],
+      "wrongMoves": [
+        { "uci": "e5e6", "san": "e6", "text": "You marched past. Very dignified. The pawn on f5 keeps its life and its smug little face." },
+        { "uci": "g1g2", "san": "Kg2", "text": "While the king shuffles, the chance to take on f6 expires. It does not come back." }
+      ],
+      "hints": [
+        "Two black pawns. Only one of them just jumped. I asked the wrong one.",
+        "The pawn on f5 arrived this very turn. The one on d5 is old news.",
+        "Move your e5 pawn to f6."
+      ],
+      "success": "Your pawn lands on f6 and the pawn on f5 vanishes. Perfectly legal. Looks like theft.",
+      "oops": [
+        "Which black pawn has just moved? Start there.",
+        "The square behind the pawn on f5 is empty and waiting for you."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "A full turn has passed since c7 to c5. May your b5 pawn still take it by going to c6?",
+      "board": { "fen": "6k1/8/8/1Pp5/8/8/8/6K1 w - - 0 3" },
+      "options": [
+        { "text": "No, the moment has passed", "correct": true, "reply": "Right. En passant is now or never, and now has left the building." },
+        { "text": "Yes, the pawn is still beside mine", "correct": false, "reply": "Beside you, yes. But it did not just arrive, so c6 is closed to you." },
+        { "text": "Yes, if I whisper", "correct": false, "reply": "I whisper everything and it has never once changed a rule." }
+      ],
+      "claim": { "kind": "legal", "uci": "b5c6", "is": false },
+      "hints": [
+        "Came back for it later. Later was too late.",
+        "En passant has a time limit. How long is it?",
+        "You only get the very next move. This is a later one."
+      ],
+      "success": "Gone. The pawn on c5 is now just a pawn standing next to you, being smug.",
+      "oops": [
+        "Count the turns since that pawn jumped.",
+        "Secrets like this one go stale in a single move."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "You are Black. White just played c2 to c4. Use the secret to attack two knights.",
+      "board": { "fen": "6k1/8/8/8/2Pp4/8/1N1N4/6K1 b - c3 0 1" },
+      "goal": { "kind": "en-passant" },
+      "line": [{ "by": "player", "san": "dxc3", "uci": "d4c3", "say": "Two knights, one tiny pawn. I have never been so proud of a relative." }],
+      "wrongMoves": [
+        { "uci": "d4d3", "san": "d3", "text": "The knight on b2 simply takes you on d3. A brave walk to a short address." },
+        { "uci": "g8g7", "san": "Kg7", "text": "The pawn on c4 gets away with it. That offer lasts one move and you spent it on a king." }
+      ],
+      "hints": [
+        "He jumped right past me. I let him. Never again. Well, never.",
+        "Your d4 pawn can take on the square the white pawn skipped. Look what c3 attacks.",
+        "Capture from d4 to c3."
+      ],
+      "success": "From c3 your pawn hits both knights, and White cannot save them both.",
+      "oops": [
+        "Look at c3. It sits between two very nervous horses.",
+        "The white pawn just jumped beside yours. That is your invitation."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Doubting Scholar",
+    "title": "That Is Not a Real Move",
+    "tier": "mini",
+    "look": { "piece": "b", "skin": "ink", "hat": "pointed-hat" },
+    "windup": 45,
+    "intro": [
+      { "speaker": "boss", "mood": "smug", "text": "En passant does not exist. I have proved it in nine hundred pages. The index alone made me weep." },
+      { "speaker": "coach", "mood": "thinking", "text": "He has never seen it done. He always looks down at his book at exactly the wrong move." },
+      { "speaker": "boss", "mood": "determined", "text": "Capture a pawn on a square where it is not? Absurd. See chapters one to forty." }
+    ],
+    "taunts": [
+      "As I wrote on page six: no.",
+      "You see? Not a real move. You could not even find it.",
+      "I shall add your mistake to the appendix.",
+      "A pawn cannot take what has walked past. I have footnotes.",
+      "My book has never lost an argument. It has never met a reader."
+    ],
+    "ouches": [
+      "That square was EMPTY!",
+      "This will require a second edition.",
+      "Nine hundred pages. Nine hundred!",
+      "No, no. I refuse to have seen that."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "The d5 pawn just jumped from d7 and checks your king. Make it disappear.",
+        "board": { "fen": "7k/8/4p3/3pP3/2K5/8/8/8 w - d6 0 2" },
+        "goal": { "kind": "en-passant" },
+        "line": [{ "by": "player", "san": "exd6", "uci": "e5d6", "say": "Check answered, by a move that does not exist." }],
+        "wrongMoves": [
+          { "uci": "c4d4", "san": "Kd4", "text": "You escaped the check, but left the pawn alive. It could have been yours, this turn only." },
+          { "uci": "c4b3", "san": "Kb3", "text": "A dignified retreat from one pawn. The scholar is writing that down." }
+        ],
+        "hints": [
+          "Ran from a pawn once. My own e5 friend was right there.",
+          "Your king cannot take on d5, but your pawn has a secret way.",
+          "Capture en passant: e5 to d6."
+        ],
+        "success": "The checking pawn is gone, and you took it from a square it was not even on.",
+        "oops": [
+          "Something just jumped to d5. Something of yours stands beside it.",
+          "Running works. Capturing is much more annoying to him."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "You are Black. Push or capture? Get a queen that stays alive.",
+        "board": { "fen": "k7/8/8/8/8/6K1/3p4/4N2R b - - 0 1" },
+        "goal": { "kind": "win-material", "atLeast": 8 },
+        "line": [{ "by": "player", "san": "d1=Q", "uci": "d2d1q", "say": "Sometimes the quiet road is the royal one." }],
+        "wrongMoves": [
+          { "uci": "d2e1q", "san": "dxe1=Q+", "text": "Check, very exciting, and then the rook on h1 takes your queen. A queen for a knight." },
+          { "uci": "d2e1n", "san": "dxe1=N", "text": "The rook on h1 takes your new knight straight back. All that travel for a swap." },
+          { "uci": "d2d1n", "san": "d1=N", "text": "A knight when a queen was free to be had. The scholar approves, which should worry you." }
+        ],
+        "hints": [
+          "Took the horse. Met the rook behind it. Wrote this.",
+          "Who guards e1? Look all the way along the bottom rank.",
+          "Do not capture. Push to d1 and take a queen."
+        ],
+        "success": "The knight on e1 stands between your queen and the rook. She is perfectly safe.",
+        "oops": [
+          "The rook on h1 is half asleep. Do not wake it by taking e1.",
+          "Capturing is not always the better way up."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Black just played d7 to d5. Mate in one.",
+        "board": { "fen": "6bk/7p/8/3pP3/8/8/1B6/6K1 w - d6 0 2" },
+        "goal": { "kind": "checkmate", "in": 1 },
+        "line": [{ "by": "player", "san": "exd6#", "uci": "e5d6" }],
+        "wrongMoves": [
+          { "uci": "e5e6", "san": "e6+", "text": "Check, but the d5 pawn steps to d4 and blocks your bishop. He lives another turn." },
+          { "uci": "b2c3", "san": "Bc3", "text": "The bishop fidgets, Black pushes the h-pawn, and the king gets some air." }
+        ],
+        "hints": [
+          "The bishop did it. The pawn just had to get out of the way. Which way?",
+          "Move the e5 pawn and the bishop sees h8. Leave Black nothing that can block.",
+          "Take the d5 pawn en passant, landing on d6."
+        ],
+        "success": "Checkmate. The pawn left the diagonal and removed the only blocker in the same move.",
+        "oops": [
+          "Your bishop on b2 is aiming at h8 through your own pawn.",
+          "Two ways to move that pawn. Only one leaves him no blocker."
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "shocked", "text": "Mated... by a footnote. By a move I spent my whole life not believing in." },
+      { "speaker": "boss", "mood": "sad", "text": "Nine hundred pages. I suppose it would make a very good doorstop." },
+      { "speaker": "coach", "mood": "proud", "text": "You knew the secret and you used it on time. Keep your voice down about it. It's ours." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "smug", "text": "As predicted in volume one. Volume two predicts that I will be predicting this again." },
+      { "speaker": "coach", "mood": "determined", "text": "Never mind his book. He skipped the rules to write it. Once more, and watch what just jumped." }
+    ]
+  },
+  "recap": [
+    "A pawn reaching the last rank becomes a queen, rook, bishop or knight. Usually pick the queen.",
+    "En passant: capture a pawn that just jumped two squares to land beside yours.",
+    "Only pawns can capture en passant, and only on the very next move.",
+    "A pawn can promote by pushing or by capturing. Check which one keeps your new piece safe."
+  ]
+}

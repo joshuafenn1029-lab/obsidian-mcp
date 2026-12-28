@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "id": "lesson-021",
+  "number": 21,
+  "world": "beginner-dungeon",
+  "title": "Rooks Close the Room",
+  "subtitle": "One wall at a time, until he runs out of room",
+  "objectives": [
+    "Mate a king on the edge with a rook",
+    "Use pawns, a second rook or your king as walls",
+    "Spot a rook that stands too close and unguarded"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "happy", "text": "Today we decorate. A king, a room, and no way out. Sir Pawnsalot, interior designer." },
+        { "speaker": "coach", "mood": "thinking", "text": "The rook on a8 checks along the top. His own three pawns are the other wall." },
+        { "speaker": "coach", "mood": "smug", "text": "He cannot leave the edge, block, or reach the rook. That is mate. He mentions a draught." }
+      ],
+      "board": {
+        "fen": "R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1",
+        "orientation": "w",
+        "arrows": [{ "from": "a8", "to": "g8", "color": "gold" }],
+        "marks": [
+          { "square": "f7", "color": "blue" },
+          { "square": "g7", "color": "blue" },
+          { "square": "h7", "color": "blue" }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "One rook already walls off the seventh row. Mate in one with the other.",
+      "board": {
+        "fen": "4k3/R7/8/8/8/8/8/1R4K1 w - - 0 1",
+        "arrows": [{ "from": "a7", "to": "h7", "color": "blue" }]
+      },
+      "goal": { "kind": "checkmate", "in": 1 },
+      "line": [{ "by": "player", "san": "Rb8#", "uci": "b1b8" }],
+      "wrongMoves": [
+        { "uci": "a7e7", "san": "Re7+", "text": "The king simply eats that rook. It stood right beside him with no friend watching." },
+        { "uci": "a7a8", "san": "Ra8+", "text": "You moved the wall to make the ceiling. He steps down to the seventh row, now wide open." },
+        { "uci": "b1e1", "san": "Re1+", "text": "A check from below. He slides sideways along the top row, complaining about the breeze." }
+      ],
+      "hints": [
+        "One wall was built. I admired it until supper.",
+        "He still has the top row. Which rook can reach it from a safe distance?",
+        "Slide the rook on b1 all the way up to b8."
+      ],
+      "success": "Two rooks, two rows, no room. He asks who shut the window. You did.",
+      "oops": [
+        "He still has somewhere to stand. Shut the top row and keep the wall below him.",
+        "Leave the rook on a7 where it is. It is doing all of the plasterwork."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Check, but is it mate? Tap every square the black king can run to.",
+      "board": {
+        "fen": "R3k3/8/8/8/8/8/8/6K1 b - - 0 1",
+        "orientation": "w",
+        "arrows": [{ "from": "a8", "to": "d8", "color": "gold" }]
+      },
+      "rule": { "kind": "king-escapes" },
+      "answer": ["d7", "e7", "f7"],
+      "wrongSquares": [
+        { "square": "d8", "text": "Still on the top row, so the rook on a8 still sees him there." },
+        { "square": "f8", "text": "The rook looks straight through where he stood. Stepping along the row does not help." }
+      ],
+      "hints": [
+        "The ceiling was lovely. There was no floor.",
+        "He cannot stay on the top row. Look one row down.",
+        "Three squares, all on the seventh row."
+      ],
+      "success": "Three ways down. A rook on the edge only mates if the king cannot step off that edge.",
+      "oops": [
+        "A king steps one square. Which of those squares can the rook not see?",
+        "That square is no refuge. Count only where he may really go."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Walls can run up and down too. His own pawns built one. Mate in one.",
+      "board": { "fen": "8/8/1p6/kp6/1p6/8/5K2/7R w - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 1 },
+      "line": [{ "by": "player", "san": "Ra1#", "uci": "h1a1" }],
+      "wrongMoves": [
+        { "uci": "h1h5", "san": "Rh5", "text": "No check at all. The pawn on b5 is in the way, and the pawn from b4 just walks on." },
+        { "uci": "h1c1", "san": "Rc1", "text": "You are admiring the pawns from the wrong side. No check, and the pawn on b4 strolls off." }
+      ],
+      "hints": [
+        "He put three pawns beside himself. Very tidy. Very silly.",
+        "The king is on the left edge. Which file does he stand on?",
+        "Bring the rook all the way across to a1."
+      ],
+      "success": "Turned sideways, same room. The a-file is the draught, and the pawns are the wall.",
+      "oops": [
+        "The pawns are holding the whole b-file for you. Use the a-file.",
+        "He is on the edge with furniture in the way. Check him along that edge."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "No pawns this time. Your king is the wall. Mate in one.",
+      "board": { "fen": "8/8/8/8/5K1k/8/8/R7 w - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 1 },
+      "line": [{ "by": "player", "san": "Rh1#", "uci": "a1h1" }],
+      "wrongMoves": [
+        { "uci": "a1g1", "san": "Rg1", "text": "That holds the g-file, which your king already covered. The black king just steps along the edge." },
+        { "uci": "f4f5", "san": "Kf5", "text": "The wall got up and walked. Now g3 is free and the occupant leaves through it." },
+        { "uci": "a1a4", "san": "Ra4", "text": "Your own king on f4 blocks that row. The rook gives no check, only a polite cough." }
+      ],
+      "hints": [
+        "Our king stood opposite him. Nobody thanked the king.",
+        "Your king already guards g3, g4 and g5. What is left of his room?",
+        "Check him down the h-file with the rook on h1."
+      ],
+      "success": "Kings facing across one file make a fine wall. The rook only has to shut the door.",
+      "oops": [
+        "Keep your king exactly there. He is the best wall you own.",
+        "The black king lives on the h-file. Send the draught up it."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "The rook on a5 has just given check. Is this checkmate?",
+      "board": { "fen": "1R6/8/k7/R7/8/8/8/6K1 b - - 0 1", "orientation": "w" },
+      "options": [
+        { "text": "No, the king can capture the rook on a5", "correct": true, "reply": "Right. Nothing guards a5. A rook that close without a friend is lunch." },
+        { "text": "Yes, the two rooks have him", "correct": false, "reply": "The rook on b8 holds the b-file, but it cannot see a5. He takes it." },
+        { "text": "No, it is stalemate", "correct": false, "reply": "Stalemate needs no check. He is very much in check, and hungry." }
+      ],
+      "claim": { "kind": "legal", "uci": "a6a5", "is": true },
+      "hints": [
+        "I stood right next to him. Briefly.",
+        "Look at a5. Does any white piece guard it?"
+      ],
+      "success": "Good eyes. Give check from far away, or bring a guard.",
+      "oops": [
+        "Ask what the king can touch, and who objects if he does.",
+        "Trace the rook on b8. It runs down the b-file and along the top, never to a5."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "You are Black now. One rook already guards the b-file. Mate in one.",
+      "board": { "fen": "1r4k1/8/8/8/K7/8/7r/8 b - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 1 },
+      "line": [{ "by": "player", "san": "Ra2#", "uci": "h2a2" }],
+      "wrongMoves": [
+        { "uci": "b8b4", "san": "Rb4+", "text": "The king takes that rook at once. It walked up to him carrying nothing but optimism." },
+        { "uci": "h2h4", "san": "Rh4+", "text": "A check along his row. He moves up or down the a-file and grumbles about it." },
+        { "uci": "b8a8", "san": "Ra8+", "text": "The wall left to be the door. With the b-file open, he walks straight out." }
+      ],
+      "hints": [
+        "The b-file was shut. I went and opened it. Do not.",
+        "Leave the b-file alone. Which rook can give check on the a-file?",
+        "Swing the rook on h2 across to a2."
+      ],
+      "success": "One rook holds the next file, the other checks. He is closed in on every side that matters.",
+      "oops": [
+        "The rook on b8 is a wall. Walls do their best work standing still.",
+        "His whole world is the a-file now. Attack him on it."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "coach", "mood": "thinking", "text": "Sometimes the room has no walls yet. So the first rook builds one, without even giving check." },
+        { "speaker": "coach", "mood": "excited", "text": "Then the second rook shuts the door. He has one move to complain in." }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 3,
+      "prompt": "Build a wall first, then shut the door. Mate in two.",
+      "board": { "fen": "2k5/8/8/8/8/8/7R/3R2K1 w - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 2 },
+      "line": [
+        { "by": "player", "san": "Rh7", "uci": "h2h7", "say": "No check, just masonry. The seventh row is closed." },
+        { "by": "opponent", "san": "Kb8", "uci": "c8b8" },
+        { "by": "player", "san": "Rd8#", "uci": "d1d8", "ask": "He shuffled along the top row. Shut the door." }
+      ],
+      "wrongMoves": [
+        { "uci": "h2h8", "san": "Rh8+", "text": "Check first and he steps down to the seventh row. There is a whole dungeon down there." },
+        { "uci": "d1d7", "san": "Rd7", "text": "The king eats it. Build your wall from the far side of the room." },
+        { "uci": "h2c2", "san": "Rc2+", "text": "He steps to b7 and has more room than before. Take a row away before you knock." }
+      ],
+      "hints": [
+        "I knocked before building anything. He simply walked off.",
+        "Which rook can take the whole seventh row without standing near him?",
+        "Play the rook from h2 to h7, then mate on the top row."
+      ],
+      "success": "Wall, then door. The d-file kept him on the left and the seventh row kept him upstairs.",
+      "oops": [
+        "Think about where he goes if you check now. Then take that away first.",
+        "The rook on d1 already fences the d-file. The other one should take a row."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Draughty Castellan",
+    "title": "Leaves Every Window Open",
+    "tier": "mini",
+    "look": { "piece": "r", "skin": "stone", "hat": "candles" },
+    "windup": 48,
+    "intro": [
+      { "speaker": "boss", "mood": "sad", "text": "Every window in my castle is open. I opened them. Now who keeps sending this wind?" },
+      { "speaker": "boss", "mood": "determined", "text": "It is you. You are the wind. I can tell by the way you stand there." },
+      { "speaker": "coach", "mood": "smug", "text": "We have never been so insulted. Let us go in and be extremely draughty." }
+    ],
+    "taunts": [
+      "I felt nothing. Which is rare, in here.",
+      "That was barely a breeze. I wore a scarf for this?",
+      "You left a gap! I should know. I collect them.",
+      "My candles did not even flicker.",
+      "Call that wind? My east window does better."
+    ],
+    "ouches": [
+      "Oh, that one went right up my stairs!",
+      "My candles! I had only just lit them.",
+      "Somebody shut something! Not you. You did this.",
+      "Brr. That is a very personal breeze."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. His king hides behind his pawns. Mate in one.",
+        "board": { "fen": "r7/8/2k5/8/6P1/6PK/6P1/8 b - - 0 1" },
+        "goal": { "kind": "checkmate", "in": 1 },
+        "line": [{ "by": "player", "san": "Rh8#", "uci": "a8h8" }],
+        "wrongMoves": [
+          { "uci": "a8a3", "san": "Ra3", "text": "You shoved the pawn on g3 from the side. No check, and his king wanders to h4." },
+          { "uci": "a8a1", "san": "Ra1", "text": "No check from down there. The king steps to h2 and closes the shutters." },
+          { "uci": "a8f8", "san": "Rf8", "text": "Next to the right file is not on it. The pawn moves to g5 and life goes on." }
+        ],
+        "hints": [
+          "His pawns bricked him in from one side. All of them.",
+          "He stands on the h-file, at the edge. Can your rook reach that file?",
+          "Send the rook across the top to h8."
+        ],
+        "success": "Three pawns for a wall, one rook for a gale. Down the h-file it goes.",
+        "oops": [
+          "The pawns have done the hard part. Find the open file beside them.",
+          "He cannot go left. Make him want to, and check him on h."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Your king is nearly opposite his. Tap every square the black king can escape to.",
+        "board": { "fen": "4k2R/8/3K4/8/8/8/8/8 b - - 0 1", "orientation": "w" },
+        "rule": { "kind": "king-escapes" },
+        "answer": ["f7"],
+        "wrongSquares": [
+          { "square": "e7", "text": "Your king on d6 touches e7. Kings may not stand side by side." },
+          { "square": "d7", "text": "That is right beside your king. He may not go there." },
+          { "square": "f8", "text": "The rook on h8 sweeps the whole top row, f8 included." }
+        ],
+        "hints": [
+          "Nearly opposite. I said nearly was fine. It was not.",
+          "Your king covers the squares next to him. Check the far side.",
+          "There is exactly one gap, on the seventh row beside e7."
+        ],
+        "success": "One open window at f7. A king wall must stand straight opposite to seal the room.",
+        "oops": [
+          "Check each square against the rook, then against your king.",
+          "Your king reaches only one step. Find the square just beyond him."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "You are Black. Build a wall along a file, then shut the door. Mate in two.",
+        "board": { "fen": "8/8/7K/r7/8/8/k7/1r6 b - - 0 1" },
+        "goal": { "kind": "checkmate", "in": 2 },
+        "line": [
+          { "by": "player", "san": "Rg1", "uci": "b1g1", "say": "The g-file is bricked up. He is stuck on the edge." },
+          { "by": "opponent", "san": "Kh7", "uci": "h6h7" },
+          { "by": "player", "san": "Rh5#", "uci": "a5h5", "ask": "He moved up the h-file. Send the wind after him." }
+        ],
+        "wrongMoves": [
+          { "uci": "a5h5", "san": "Rh5+", "text": "Too soon. The king on h6 stands right beside h5, so he simply eats your rook." },
+          { "uci": "b1h1", "san": "Rh1+", "text": "He simply leaves the h-file for g6 or g7. You knocked before building the wall." },
+          { "uci": "a5g5", "san": "Rg5", "text": "Right file, wrong rook. The king takes it. It was standing right beside him." }
+        ],
+        "hints": [
+          "Shut the next file first. I shut the door on an empty room.",
+          "He is on the h-file. Which file must he lose before you check him?",
+          "Take the g-file with the rook on b1, then give check with the other."
+        ],
+        "success": "A whole file walled off, then the gale. He never found the window.",
+        "oops": [
+          "A check now only shoos him into the middle. Close the g-file first.",
+          "Use one rook as bricks and the other as weather."
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "shocked", "text": "Every side shut. No draught. It is so... stuffy. Could someone open something?" },
+      { "speaker": "coach", "mood": "proud", "text": "Edge, wall, rook. You closed that room better than he ever has." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "smug", "text": "Ha! Blown out. And they say I am careless with windows." },
+      { "speaker": "coach", "mood": "determined", "text": "He left one open for us too. Find the last square, then shut it." }
+    ]
+  },
+  "recap": [
+    "A rook checking along the edge is mate if the king cannot step off, block or capture.",
+    "The wall beside him can be his own pawns, your second rook or your king standing opposite.",
+    "A rook right next to the king needs a guard, or it simply gets eaten.",
+    "With two rooks, one can take away a row or file first, and the other finishes."
+  ]
+}

@@ -1,0 +1,669 @@
+{
+  "schema": 1,
+  "id": "lesson-001",
+  "number": 1,
+  "world": "beginner-dungeon",
+  "title": "The Board Wakes Up",
+  "subtitle": "A guided tour by someone who is completely lost",
+  "objectives": [
+    "Name any square by its file and rank",
+    "Set the board up the right way round",
+    "Tell all six kinds of piece apart"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Welcome to the guided tour. I am Sir Pawnsalot, and I know every one of these squares personally."
+        },
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "Eight squares across, eight up, sixty-four in all. I counted them once and got most of them."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "The residents: pawns in front. Behind them rooks on the ends, then knights, then bishops."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "In the middle, a queen and a king. The king wears the cross. Do not mention it, he gets taller."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "orientation": "w"
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "First stop: the stables. Tap both white knights.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "rule": {
+        "kind": "pieces",
+        "color": "w",
+        "piece": "n"
+      },
+      "answer": [
+        "b1",
+        "g1"
+      ],
+      "wrongSquares": [
+        {
+          "square": "a1",
+          "text": "That is a rook, the little castle tower. It has never eaten a carrot in its life."
+        },
+        {
+          "square": "c1",
+          "text": "That is a bishop, the one with the tall pointed hat. Very proud of the hat."
+        },
+        {
+          "square": "b8",
+          "text": "A knight, yes, but a black one. Wrong stable."
+        }
+      ],
+      "hints": [
+        "Look for the horses. They are the only ones who look back.",
+        "White lives at the bottom. Search the back row for two horse heads.",
+        "Second square in from each end of the bottom row: b1 and g1."
+      ],
+      "success": "Two knights found. You already tour better than I do.",
+      "oops": [
+        "That resident is not a horse. I checked its ears.",
+        "Close. Knights are the ones with the manes, one near each end."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "Now pay your respects. Tap the black queen.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "rule": {
+        "kind": "pieces",
+        "color": "b",
+        "piece": "q"
+      },
+      "answer": [
+        "d8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e8",
+          "text": "That is the king, the one with the cross. He is flattered and confused."
+        },
+        {
+          "square": "d1",
+          "text": "A queen, certainly, but the white one. They do not like being mixed up."
+        }
+      ],
+      "hints": [
+        "Big crown, many points on it. Bow first, then tap.",
+        "Black lives at the top. She stands in the middle, beside her king.",
+        "She is on d8, just left of the black king."
+      ],
+      "success": "Her Majesty. She noticed you, which is more than I ever get.",
+      "oops": [
+        "Not her. She is offended, and so is whoever you tapped.",
+        "Look for the crown with all the little points, at the top of the board."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "On your left, the famous e-file! Fine, the middle. A file is a column, running from my end to theirs."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "A rank is a row, running side to side. They are numbered 1 to 8, starting from White."
+        },
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "A square is named by its file, then its rank. Letter first. Number second. The marked square is e4."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "So that is e4. I have been calling it Geoffrey."
+        }
+      ],
+      "board": {
+        "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+        "arrows": [
+          {
+            "from": "e1",
+            "to": "e8",
+            "color": "blue"
+          },
+          {
+            "from": "a4",
+            "to": "h4",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "e4",
+            "color": "green"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t3",
+      "difficulty": 1,
+      "prompt": "Sightseeing. Tap a1, e4 and h8.",
+      "board": {
+        "fen": "3k4/8/8/8/8/8/8/3K4 w - - 0 1"
+      },
+      "rule": {
+        "kind": "squares"
+      },
+      "answer": [
+        "a1",
+        "e4",
+        "h8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "a8",
+          "text": "That is a8. Right file, wrong end of it."
+        },
+        {
+          "square": "h1",
+          "text": "That is h1. The h-file is correct, but you stayed on the ground floor."
+        },
+        {
+          "square": "d4",
+          "text": "That is d4, one file short. d and e are neighbours and often confused."
+        }
+      ],
+      "hints": [
+        "Letter gets you the column. Number gets you home. Usually.",
+        "Count files a to h from the left, then ranks 1 to 8 from the bottom.",
+        "a1 is the bottom left corner, h8 the top right, and e4 sits just below the middle line."
+      ],
+      "success": "All three, first try or near it. I would have needed a guide. I am the guide.",
+      "oops": [
+        "That square has a lovely name, just not one of these three.",
+        "Find the letter along the bottom first, then climb to the number."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "I have forgotten what this square is called. The one with the knight. Help.",
+      "board": {
+        "fen": "2k5/8/8/8/8/5N2/8/2K5 w - - 0 1",
+        "marks": [
+          {
+            "square": "f3",
+            "color": "gold"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "f3",
+          "correct": true,
+          "reply": "File f, rank 3. Letter, then number. I knew that. I was testing the ceiling."
+        },
+        {
+          "text": "c6",
+          "correct": false,
+          "reply": "That is what you get counting from Black's side. The letters and numbers never turn round."
+        },
+        {
+          "text": "3f",
+          "correct": false,
+          "reply": "Backwards. Letter first, or the Arbiter raises his lantern at you."
+        },
+        {
+          "text": "e3",
+          "correct": false,
+          "reply": "One file to the left of the knight. Count a, b, c, d, e, f."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "Algebraic notation names a square by file letter then rank number; the knight stands on the sixth file, third rank."
+      },
+      "hints": [
+        "Count the letters on your fingers. I ran out of fingers. I have none.",
+        "Start at the left with a and count columns until you reach the knight.",
+        "The knight is on the sixth column and the third row."
+      ],
+      "success": "f3. You read the board. I shall pretend we did it together.",
+      "oops": [
+        "Not that one. Letter from the bottom edge, number from the side.",
+        "Even I would not send a visitor there."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t4",
+      "difficulty": 2,
+      "prompt": "The towers are part of the tour. Tap both white rooks.",
+      "board": {
+        "fen": "6k1/2r2ppp/1b6/3R4/8/6N1/1PP4R/2K5 w - - 0 1"
+      },
+      "rule": {
+        "kind": "pieces",
+        "color": "w",
+        "piece": "r"
+      },
+      "answer": [
+        "d5",
+        "h2"
+      ],
+      "wrongSquares": [
+        {
+          "square": "c7",
+          "text": "A rook indeed, but a black one. It would like you to stop pointing."
+        },
+        {
+          "square": "g3",
+          "text": "A knight. It can be heard neighing, which towers rarely do."
+        },
+        {
+          "square": "b6",
+          "text": "That is a black bishop, pointed hat and all."
+        }
+      ],
+      "hints": [
+        "They left home. Nobody told me. Nobody tells me anything.",
+        "A rook looks like a castle tower. Search the whole board, not just the corners.",
+        "One stands on d5 and the other on h2."
+      ],
+      "success": "Both towers located, nowhere near their corners. Towers wander. It is a known problem.",
+      "oops": [
+        "That is not a tower. No battlements.",
+        "Right colour, or right shape, but we need both at once: white and tower."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s3",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Setting up the exhibit. Turn the board so each player has a light square in the right-hand corner."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Then each queen starts on her own colour. White queen on light, black queen on dark."
+        },
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "The kings stand beside them, on the e-file."
+        },
+        {
+          "speaker": "coach",
+          "mood": "sad",
+          "text": "I once set it up sideways and led a tour for six years. Nobody complained. Nobody came."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "orientation": "w",
+        "marks": [
+          {
+            "square": "h1",
+            "color": "gold"
+          },
+          {
+            "square": "a8",
+            "color": "gold"
+          },
+          {
+            "square": "d1",
+            "color": "blue"
+          },
+          {
+            "square": "d8",
+            "color": "blue"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t5",
+      "difficulty": 2,
+      "prompt": "Check my setup. Tap h1 and a8, the light corner at each player's right hand.",
+      "board": {
+        "fen": "8/8/3k4/8/8/3K4/8/8 w - - 0 1"
+      },
+      "rule": {
+        "kind": "squares"
+      },
+      "answer": [
+        "h1",
+        "a8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "a1",
+          "text": "a1 is a dark corner, and it is on White's left."
+        },
+        {
+          "square": "h8",
+          "text": "h8 is dark, and Black sees it on his left."
+        }
+      ],
+      "hints": [
+        "Light on the right. I wrote it on my hand. The left one.",
+        "White's right hand is at the h end. Black, facing you, has his at the a end.",
+        "h1 is bottom right. a8 is top left."
+      ],
+      "success": "Both light, both on somebody's right. The board is the right way round at last.",
+      "oops": [
+        "That is not one of the two. Letter first, then number.",
+        "A fine square for a picnic. Not either of those corners."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q2",
+      "difficulty": 2,
+      "prompt": "The black queen has missed the start of the tour. Where does she go to set up?",
+      "board": {
+        "fen": "rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "d8, the empty dark square",
+          "correct": true,
+          "reply": "Dark queen, dark square. She curtsies to nobody and takes her place."
+        },
+        {
+          "text": "d6, out in front of her pawns",
+          "correct": false,
+          "reply": "At the start every piece waits on ranks 1, 2, 7 or 8. Rank 6 is open floor."
+        },
+        {
+          "text": "d1, with the other queen",
+          "correct": false,
+          "reply": "The white queen lives on d1. There is one armchair and she is in it."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "In the standard setup the black queen starts on d8, a dark square matching her colour."
+      },
+      "hints": [
+        "Queens match their shoes to the floor. Always have.",
+        "Look at Black's back row. One square there is empty.",
+        "It is the dark square next to the black king: d8."
+      ],
+      "success": "Every resident is home. I have never managed a full set before.",
+      "oops": [
+        "She will not stand there. Her colour, her row.",
+        "Black sets up on ranks 7 and 8. Think about the gap."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t6",
+      "difficulty": 2,
+      "prompt": "Lost property: two pointed hats. Tap both black bishops.",
+      "board": {
+        "fen": "2r3k1/1p3p1p/6b1/4n3/1b6/2N5/PP4B1/3R2K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "pieces",
+        "color": "b",
+        "piece": "b"
+      },
+      "answer": [
+        "b4",
+        "g6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "g2",
+          "text": "A bishop, but a white one. It is not lost, it lives here."
+        },
+        {
+          "square": "e5",
+          "text": "A black knight. Horse head, no hat."
+        },
+        {
+          "square": "c8",
+          "text": "A black rook. Flat top, very different from a pointed one."
+        }
+      ],
+      "hints": [
+        "Tall hats, both of them. I followed one for an hour thinking it was the exit.",
+        "Black bishops only. There is one on each side of the board.",
+        "Try b4 and g6."
+      ],
+      "success": "Both bishops. One light square, one dark. They have not spoken since the clock stopped.",
+      "oops": [
+        "No pointed hat on that one.",
+        "We want black ones with pointed hats. Fussy, I know."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Lost Cartographer",
+    "title": "Has Never Once Found e4",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "bone",
+      "hat": "monocle"
+    },
+    "windup": 55,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Behold my finest map. No letters. No numbers. Letters are for people who are lost."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "Are you lost?"
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "I am EXPLORING. I have been exploring this same square for four hundred years."
+      }
+    ],
+    "taunts": [
+      "I do not need to ask. I have a map!",
+      "That is e4. Probably. Do not check.",
+      "Labels would only spoil the drawing.",
+      "North is wherever I am facing.",
+      "I meant for us to end up here."
+    ],
+    "ouches": [
+      "You can READ the board?",
+      "Stop naming things! They were happier unnamed!",
+      "My map! You wrote a letter on it!",
+      "I was about to find that square myself."
+    ],
+    "rounds": [
+      {
+        "type": "tap",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "No edges to lean on. Tap c6, f3 and e5.",
+        "board": {
+          "fen": "1k6/8/8/8/8/8/8/6K1 w - - 0 1"
+        },
+        "rule": {
+          "kind": "squares"
+        },
+        "answer": [
+          "c6",
+          "f3",
+          "e5"
+        ],
+        "wrongSquares": [
+          {
+            "square": "c3",
+            "text": "That is c3. Right file, but you stopped three ranks early."
+          },
+          {
+            "square": "f6",
+            "text": "That is f6. You wanted the third rank, not the sixth."
+          },
+          {
+            "square": "e4",
+            "text": "That is e4. Do not tell him. He would never recover."
+          }
+        ],
+        "hints": [
+          "He drew all three. Then he sat on the drawing.",
+          "Find each letter along the bottom, then count up to the number.",
+          "c6 is upper left of centre, f3 lower right, e5 just above the middle line."
+        ],
+        "success": "Three squares, deep in open country. He is pretending not to take notes.",
+        "oops": [
+          "That is not on your list, and it is not on his map either.",
+          "Letter first, then count up from White's side."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "He has turned the map round: Black sits at the bottom. Tap every white pawn.",
+        "board": {
+          "fen": "4k3/2p2p2/8/1P2p3/3P2p1/6P1/P7/4K3 w - - 0 1",
+          "orientation": "b"
+        },
+        "rule": {
+          "kind": "pieces",
+          "color": "w",
+          "piece": "p"
+        },
+        "answer": [
+          "a2",
+          "b5",
+          "d4",
+          "g3"
+        ],
+        "wrongSquares": [
+          {
+            "square": "e5",
+            "text": "A pawn, but a black one. Flipping the board does not change anyone's colour."
+          },
+          {
+            "square": "e1",
+            "text": "That is the white king. Important, but not a pawn, as he keeps reminding me."
+          }
+        ],
+        "hints": [
+          "Upside down is still the same place. Ask me how long that took.",
+          "White now starts from the top. The small round heads in white are what you want.",
+          "There are four: a2, b5, d4 and g3."
+        ],
+        "success": "Four pawns, counted upside down. My people thank you.",
+        "oops": [
+          "That one is not a white pawn. I know my own kind.",
+          "Keep looking. White pawns only, anywhere on the board."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Black stays at the bottom. Tap d4, e6 and b3.",
+        "board": {
+          "fen": "7k/8/8/8/8/8/8/K7 w - - 0 1",
+          "orientation": "b"
+        },
+        "rule": {
+          "kind": "squares"
+        },
+        "answer": [
+          "d4",
+          "e6",
+          "b3"
+        ],
+        "wrongSquares": [
+          {
+            "square": "e5",
+            "text": "That is e5. You wanted e6, one rank nearer to Black."
+          },
+          {
+            "square": "g6",
+            "text": "That is g6, which is where b3 would be if the board had not turned."
+          },
+          {
+            "square": "d5",
+            "text": "That is d5. The one you want is d4, one rank toward White, now upward."
+          }
+        ],
+        "hints": [
+          "Turned round, the a-file is on your right. Learned that by walking into it.",
+          "The names do not move. Here files run h to a, left to right, and rank 1 is at the top.",
+          "d4 is just above the middle, e6 lower down, b3 near the right edge, upper half."
+        ],
+        "success": "Found them from the wrong end. That is real navigation. I am taking the credit.",
+        "oops": [
+          "You read it as if White were at the bottom. The board has turned.",
+          "Start from a, which is now on the right, and count leftwards."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Very well. Where... where is e4? Quietly. Please."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "File e, rank 4. There. Nobody laughed. Well, I laughed a small amount."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Lost again! Do not worry. Here, have a map."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "It is blank. We will use letters and numbers instead. Back in we go."
+      }
+    ]
+  },
+  "recap": [
+    "Files are columns a to h, ranks are rows 1 to 8. Name the file first: e4.",
+    "White starts on ranks 1 and 2, Black on ranks 7 and 8.",
+    "A light square goes in each player's right-hand corner, and each queen starts on her own colour.",
+    "The six pieces: pawn, knight, bishop, rook, queen and king."
+  ]
+}

@@ -1,0 +1,614 @@
+{
+  "schema": 1,
+  "id": "lesson-011",
+  "number": 11,
+  "world": "beginner-dungeon",
+  "title": "What Is a Queen Worth?",
+  "subtitle": "Everything has a price, except him",
+  "objectives": [
+    "Name the point value of every piece",
+    "Count both sides to see who is ahead",
+    "Take the prize that wins the most points"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Market day! Everything on this stall has a price. Pawn 1, knight 3, bishop 3, rook 5, queen 9."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "The king has no price. Lose him and the game is over, so nobody is selling."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "And what am I worth? Let me check the tag. One point. There has been a printing error."
+        }
+      ],
+      "board": {
+        "fen": "4k3/8/8/pnbrq3/8/8/8/7K w - - 0 1"
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Your rook can take a pawn or a queen. Shop wisely.",
+      "board": {
+        "fen": "3q4/7k/8/8/2pR4/8/8/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "d8"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rxd8",
+          "uci": "d4d8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d4c4",
+          "san": "Rxc4",
+          "text": "You bought the one-point pawn and left the nine-point queen on the shelf. She is still on d8."
+        },
+        {
+          "uci": "d4d5",
+          "san": "Rd5",
+          "text": "The queen on d8 takes your rook for free. That is five points, gift wrapped."
+        },
+        {
+          "uci": "d4h4",
+          "san": "Rh4+",
+          "text": "A check, and a donation. The queen slides over and takes the rook on h4."
+        }
+      ],
+      "hints": [
+        "Paid for a pawn. Walked straight past the crown. Still sore.",
+        "The nearest thing is not the dearest thing. Look all the way up the d-file.",
+        "Take the queen on d8 with your rook."
+      ],
+      "success": "Nine points, no charge. You are a natural bargain hunter.",
+      "oops": [
+        "Nine beats one. I checked twice, using fingers.",
+        "The best stall is at the far end of the d-file."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap every black piece that costs exactly the same as your bishop.",
+      "board": {
+        "fen": "r2qk3/1p3p2/2n5/8/5n2/8/1n6/4K1B1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "pieces",
+        "color": "b",
+        "piece": "n"
+      },
+      "answer": [
+        "b2",
+        "c6",
+        "f4"
+      ],
+      "wrongSquares": [
+        {
+          "square": "a8",
+          "text": "That rook costs five. Put it down before somebody charges you."
+        },
+        {
+          "square": "d8",
+          "text": "The queen is nine points. She heard you call her three and is furious."
+        },
+        {
+          "square": "e8",
+          "text": "The king has no price tag. I tried to stick one on. He noticed."
+        },
+        {
+          "square": "b7",
+          "text": "A pawn is one point. A fine piece, a modest price. I would know."
+        }
+      ],
+      "hints": [
+        "Horse and pointy hat cost the same. I argued. I lost.",
+        "A bishop is three points. Which black pieces are also three?",
+        "The three knights: b2, c6 and f4."
+      ],
+      "success": "Knight 3, bishop 3. Different walk, same price.",
+      "oops": [
+        "Not a match. The price list says knight 3, bishop 3.",
+        "The stallkeeper shakes his head. Wrong price."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q-king",
+      "difficulty": 1,
+      "prompt": "A customer wants to buy the king. What do you charge?",
+      "options": [
+        {
+          "text": "He has no price: lose him, lose the game",
+          "correct": true,
+          "reply": "Right. Not for sale, not for swapping, not even on Sundays."
+        },
+        {
+          "text": "Ten points, one more than the queen",
+          "correct": false,
+          "reply": "Ten would mean a good enough offer exists. None does. The game ends without him."
+        },
+        {
+          "text": "One point, because he walks slowly",
+          "correct": false,
+          "reply": "One point is my price. He would be insulted, and so am I."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "The king cannot be traded or captured; if he is checkmated the game is lost."
+      },
+      "hints": [
+        "Asked the price of a king. The stallkeeper simply wept.",
+        "Think about what happens to the game if he is gone."
+      ],
+      "success": "No price. You cannot buy what ends the game.",
+      "oops": [
+        "Some things are not on the stall.",
+        "Can you keep playing without him? There is your answer."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "Count the points. Who is ahead?",
+      "board": {
+        "fen": "6k1/1pp5/4n3/8/8/8/5P2/R5K1 w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "White, by one point",
+          "correct": true,
+          "reply": "Rook 5 and pawn 1 make 6. Knight 3 and two pawns make 5."
+        },
+        {
+          "text": "Black, because Black has more pieces",
+          "correct": false,
+          "reply": "Stallkeepers count prices, not heads. Black has 5 points to your 6."
+        },
+        {
+          "text": "Nobody, it is even",
+          "correct": false,
+          "reply": "Close, but no. Add it up: White has 6, Black has 5."
+        }
+      ],
+      "claim": {
+        "kind": "material",
+        "leader": "w"
+      },
+      "hints": [
+        "Counted heads, not prices. Went home without my boots.",
+        "Add each side separately. Kings count for nothing here.",
+        "White: rook and pawn. Black: knight and two pawns."
+      ],
+      "success": "Six against five. Fewer pieces, fatter wallet.",
+      "oops": [
+        "Count again, slowly. I use a spoon to point.",
+        "A rook is five. Start there."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Your knight has two things to buy. Pick the one that leaves you richer.",
+      "board": {
+        "fen": "7k/6p1/5r2/2p5/4N3/8/5PPP/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nxf6",
+          "uci": "e4f6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e4c5",
+          "san": "Nxc5",
+          "text": "A free pawn: one point. Trading your knight for the rook on f6 earns two."
+        },
+        {
+          "uci": "e4d6",
+          "san": "Nd6",
+          "text": "The rook on f6 slides across and takes your knight. Three points, straight into the till."
+        },
+        {
+          "uci": "e4g5",
+          "san": "Ng5",
+          "text": "A window-shopping trip. The rook was on f6 at a knight's reach and you strolled past."
+        }
+      ],
+      "hints": [
+        "My horse had two dinners in reach. It chose the small one. Horses.",
+        "The rook is guarded. Do the sum anyway: what you get, minus what you pay.",
+        "Take the rook on f6. Five for three."
+      ],
+      "success": "Five in, three out. The g7 pawn may take your knight back, and you still profit by two.",
+      "oops": [
+        "Give little, get big. There is a rook within your horse's reach.",
+        "Guarded does not mean too expensive. Subtract."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "swindle",
+          "mood": "happy",
+          "text": "Lovely knight for your tired old rook. Practically new. One careful owner."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Equal trades are fine. Three for three, shake hands. Five for three is how magpies buy castles."
+        },
+        {
+          "speaker": "swindle",
+          "mood": "smug",
+          "text": "And the little knight? I will give you one point for him. Half a point. He is dented."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q2",
+      "difficulty": 2,
+      "prompt": "Swindle offers three swaps. Which one is fair?",
+      "options": [
+        {
+          "text": "Your bishop for her knight",
+          "correct": true,
+          "reply": "Three for three. A fair swap, and she looks physically unwell about it."
+        },
+        {
+          "text": "Your rook for her knight",
+          "correct": false,
+          "reply": "A rook is 5, a knight is 3. You would pay two points for the handshake."
+        },
+        {
+          "text": "Your queen for her rook",
+          "correct": false,
+          "reply": "Nine for five. She would close the stall and retire."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "Standard values: bishop 3, knight 3, rook 5, queen 9."
+      },
+      "hints": [
+        "Swapped my tower for a horse. The magpie sang all evening.",
+        "Compare the two price tags in each offer.",
+        "Which two pieces are both worth three?"
+      ],
+      "success": "Equal price, fair deal. Swindle will need a lie down.",
+      "oops": [
+        "She is smiling. That is never good.",
+        "Read both price tags before you shake the wing."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Black to move. A free knight, or a guarded queen?",
+      "board": {
+        "fen": "7k/1b6/N7/8/8/8/5PQP/6K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 6
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxg2",
+          "uci": "b7g2"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b7a6",
+          "san": "Bxa6",
+          "text": "Free, yes, and worth three. You just left a nine-point queen on g2 to do as she likes."
+        },
+        {
+          "uci": "b7d5",
+          "san": "Bd5",
+          "text": "The queen takes your bishop on d5. You brought your own wrapping paper."
+        },
+        {
+          "uci": "b7e4",
+          "san": "Be4",
+          "text": "She takes the bishop on e4. The queen does not even haggle."
+        }
+      ],
+      "hints": [
+        "Saw a guard, lost my nerve. The queen went home. So did I.",
+        "A guarded piece can still be a bargain. Price the queen against your bishop.",
+        "Take the queen on g2 with the bishop."
+      ],
+      "success": "Nine for three. The king takes your bishop back and sighs all the way there.",
+      "oops": [
+        "Free is nice. Enormous is nicer.",
+        "Follow your bishop down the long diagonal."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Two shiny things, both guarded. Win points, do not lose them.",
+      "board": {
+        "fen": "6k1/p4ppp/1r2p3/3n4/8/4B3/5PPP/3R2K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxb6",
+          "uci": "e3b6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d1d5",
+          "san": "Rxd5",
+          "text": "Rook for knight: the e6 pawn takes back, and you have paid five for three."
+        },
+        {
+          "uci": "e3g5",
+          "san": "Bg5",
+          "text": "Very elegant. The rook on b6 was one diagonal away, priced to sell."
+        },
+        {
+          "uci": "e3c5",
+          "san": "Bc5",
+          "text": "You looked straight at the rook and did not buy it. It will not stay on the shelf."
+        }
+      ],
+      "hints": [
+        "Two bargains on the counter. Only one came with change.",
+        "Check who is taking. Cheap piece buying expensive piece is the good kind.",
+        "Take the rook on b6 with your bishop."
+      ],
+      "success": "Three spent, five bought. The a7 pawn takes back and you are two better off.",
+      "oops": [
+        "Each has one pawn guarding it. Only the price differs.",
+        "Never pay five for something marked three."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Honest Abacus",
+    "title": "The Pawnbroker",
+    "tier": "mini",
+    "look": {
+      "piece": "r",
+      "skin": "rust",
+      "hat": "top-hat"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Welcome, welcome! I am Honest Abacus. Honest is my first name. I checked the paperwork."
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "A queen, you say? Oh, what a shame. In this market I can offer two points. I weep for you."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He runs a pawnshop and takes it literally. Do not let him near me with a price tag."
+      }
+    ],
+    "taunts": [
+      "Oh, you poor dear. I can give you one point for that.",
+      "It hurts me more than you. I will still keep it.",
+      "Such a sad loss. Sign here.",
+      "A rook? Slightly used. Two points, and I am being generous.",
+      "I cried a little. Then I counted it."
+    ],
+    "ouches": [
+      "You can ADD? Nobody told me you could add!",
+      "My margins! My lovely margins!",
+      "That was at full price!",
+      "Sir, this is a pawnshop, not a charity!"
+    ],
+    "rounds": [
+      {
+        "type": "quiz",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Abacus says you are rich because you own the queen. Who is really ahead?",
+        "board": {
+          "fen": "2r3k1/8/2n5/4b3/8/8/1P6/3Q2K1 w - - 0 1"
+        },
+        "options": [
+          {
+            "text": "Black, by one point",
+            "correct": true,
+            "reply": "Rook 5, knight 3, bishop 3 make 11. Your queen and pawn make 10."
+          },
+          {
+            "text": "White, because White has the queen",
+            "correct": false,
+            "reply": "She is nine. His three pieces add to eleven, and your pawn only gets you to ten."
+          },
+          {
+            "text": "It is even",
+            "correct": false,
+            "reply": "Nearly. It is 10 against 11. He keeps the odd point, naturally."
+          }
+        ],
+        "claim": {
+          "kind": "material",
+          "leader": "b"
+        },
+        "hints": [
+          "He praised my queen and never mentioned his three friends.",
+          "Add all of each side before you answer.",
+          "Yours: 9 plus 1. His: 5 plus 3 plus 3."
+        ],
+        "success": "Eleven to ten. A crown is not a calculator.",
+        "oops": [
+          "Do not count the hat. Count the points.",
+          "He is hoping you stop at the queen."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Black to move. He left out a free rook and a guarded queen. Which pays more?",
+        "board": {
+          "fen": "6k1/8/8/4n3/2R5/5Q2/6PP/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 6
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nxf3+",
+            "uci": "e5f3"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e5c4",
+            "san": "Nxc4",
+            "text": "A rook, but then the queen checks on d5 and grabs your knight. You net only two."
+          },
+          {
+            "uci": "e5d3",
+            "san": "Nd3",
+            "text": "The rook checks on g4, your king ducks into the h-file, and the queen mates on h3. No refunds."
+          },
+          {
+            "uci": "e5g4",
+            "san": "Ng4",
+            "text": "The rook takes that knight with check, and the queen finishes on h3. Very expensive window."
+          }
+        ],
+        "hints": [
+          "Big prize, small guard. Subtract before you celebrate.",
+          "A queen minus a knight, or a rook that comes with a catch?",
+          "Take the queen on f3 with your knight. It gives check too."
+        ],
+        "success": "Nine for three, with check. The g2 pawn takes back and Abacus needs a chair.",
+        "oops": [
+          "The free one is bait with a label on it.",
+          "Six points profit is on offer. Keep looking."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "A guarded queen for your rook, or a free rook for your queen. Get the most.",
+        "board": {
+          "fen": "6k1/4qppp/5b2/r7/8/6P1/3Q2PP/4RK2 w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 5
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qxa5",
+            "uci": "d2a5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e1e7",
+            "san": "Rxe7",
+            "text": "The bishop takes back. Nine minus five is four. The free rook on a5 was worth five."
+          },
+          {
+            "uci": "d2d8",
+            "san": "Qd8+",
+            "text": "The black queen takes yours on d8. Nine points, handed over the counter."
+          },
+          {
+            "uci": "d2c2",
+            "san": "Qc2",
+            "text": "Careful, polite, and five points poorer than you could be. The rook on a5 had no guard."
+          }
+        ],
+        "hints": [
+          "Grabbed the crown. The lonely tower was worth more. Sums.",
+          "Work out both profits. A guarded prize costs you the piece that takes it.",
+          "Queen takes the rook on a5: five clear points beats four."
+        ],
+        "success": "Five beats nine minus five. That is the whole trick, and he hates it.",
+        "oops": [
+          "The shiniest thing is not always the best deal.",
+          "Do both sums. One of them says four."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "You added correctly. Twice. I may have to become honest."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "He priced me at one point. You did not sell me. I noticed, and I am not crying, it is the drips."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Such a shame. I will look after your pieces. For a small fee. Per piece. Hourly."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He wins when you do not count. So we count. Again."
+      }
+    ]
+  },
+  "recap": [
+    "Pawn 1, knight 3, bishop 3, rook 5, queen 9. The king has no price.",
+    "Before a capture, subtract what you pay from what you get.",
+    "Equal trades are fine. Giving a rook for a knight loses two points."
+  ]
+}

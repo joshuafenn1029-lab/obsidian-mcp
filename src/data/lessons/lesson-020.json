@@ -1,0 +1,785 @@
+{
+  "schema": 1,
+  "id": "lesson-020",
+  "number": 20,
+  "world": "beginner-dungeon",
+  "title": "The Queen Needs a Friend",
+  "subtitle": "Her Majesty requires assistance. Say nothing.",
+  "objectives": [
+    "Guard the square before your queen lands on it",
+    "Deliver the kiss of death against the edge",
+    "Use any piece as the queen's helper"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Her Majesty has asked for help. You did not hear that. I did not say it. Look natural."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "The kiss of death: queen right next to the king, king against the edge, a friend guarding her."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Without the friend, he simply takes her. With the friend, he may not. That is the entire secret."
+        }
+      ],
+      "board": {
+        "fen": "6k1/6Q1/5P2/8/8/8/8/6K1 b - - 0 1",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "f6",
+            "to": "g7",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "g7",
+            "color": "green"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Your king is already on guard. Mate in one.",
+      "board": {
+        "fen": "6Q1/8/5K2/7k/8/8/8/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qg5#",
+          "uci": "g8g5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g8g4",
+          "san": "Qg4+",
+          "text": "Nobody was guarding g4. His Majesty takes her, and she will not be discussing it."
+        },
+        {
+          "uci": "g8e8",
+          "san": "Qe8+",
+          "text": "A check from across the room. He steps to g4 and carries on living."
+        },
+        {
+          "uci": "g8d5",
+          "san": "Qd5+",
+          "text": "Very far, very loud. He slips to g4. Get close to him, next to your own king."
+        }
+      ],
+      "hints": [
+        "She came alone. I watched. Bring someone.",
+        "Which square next to the black king does your own king also touch?",
+        "Put the queen on g5, right beside him. Your king on f6 has her back."
+      ],
+      "success": "Mate. He cannot take her, because your king is holding the door.",
+      "oops": [
+        "He is still breathing. Stand her next to him, somewhere your king can reach.",
+        "Close. Closer. Right up against him, with a friend watching."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "The queen is right beside the king, and she came alone. What is this?",
+      "board": {
+        "fen": "3kQ3/8/8/8/8/8/8/4K3 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Check, and the king can take her",
+          "correct": true,
+          "reply": "Yes. Nobody guards e8, so that was not a kiss. It was a delivery."
+        },
+        {
+          "text": "Checkmate",
+          "correct": false,
+          "reply": "He can simply capture on e8. Your king on e1 is far too far away to help."
+        },
+        {
+          "text": "Stalemate",
+          "correct": false,
+          "reply": "Stalemate needs him to be out of check. She is breathing on him."
+        }
+      ],
+      "claim": {
+        "kind": "status",
+        "is": "check"
+      },
+      "hints": [
+        "Mine had no friend either. Short reign.",
+        "Look for any white piece that guards the queen on e8.",
+        "Nothing guards her. So is the black king allowed to capture her?"
+      ],
+      "success": "Right. Next to him and unguarded is not mate. It is a present.",
+      "oops": [
+        "Ask who would take back if he ate her. Then count them on zero fingers.",
+        "Look at the square she stands on. Who is watching it?"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "A small friend this time. Mate in one.",
+      "board": {
+        "fen": "1k6/7Q/2P5/8/8/3K4/8/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qb7#",
+          "uci": "h7b7"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "h7c7",
+          "san": "Qc7+",
+          "text": "Your pawn does not guard c7. He takes the queen, then asks after the pawn."
+        },
+        {
+          "uci": "h7a7",
+          "san": "Qa7+",
+          "text": "Nobody is watching a7. The king eats her, politely, with both hands."
+        },
+        {
+          "uci": "c6c7",
+          "san": "c7+",
+          "text": "The pawn charges off with a check. He steps to c8, and the queen never got her moment."
+        }
+      ],
+      "hints": [
+        "Pawns guard diagonally. Short friend. Big help.",
+        "Which squares does the pawn on c6 guard? One of them touches the king.",
+        "Slide the queen along the seventh rank to b7."
+      ],
+      "success": "A pawn held the square for a queen. I have never been prouder of anyone my size.",
+      "oops": [
+        "The pawn on c6 is offering to help. Nobody tell her Majesty it is a pawn.",
+        "Somewhere next to him, one square already belongs to your pawn."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 2,
+      "prompt": "The queen wants to visit g7. Tap every white friend who would guard her there.",
+      "board": {
+        "fen": "6k1/8/7P/5N2/8/8/1B5P/R2Q2K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "attackers-of",
+        "square": "g7",
+        "by": "w"
+      },
+      "answer": [
+        "b2",
+        "f5",
+        "h6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "a1",
+          "text": "The rook on a1 runs along the first rank and the a-file. Neither goes to g7."
+        },
+        {
+          "square": "h2",
+          "text": "Sweet of him to volunteer. A pawn on h2 only guards g3."
+        },
+        {
+          "square": "d1",
+          "text": "She is the one who needs guarding. Also, from d1 she cannot see g7."
+        }
+      ],
+      "hints": [
+        "There were more friends than I thought. One was very far away.",
+        "Check the pawns, the knight, and every long diagonal.",
+        "Three of them: a pawn, a knight, and a bishop in the far corner."
+      ],
+      "success": "Three friends for one square. Her Majesty is practically popular.",
+      "oops": [
+        "Only pieces that could capture on g7 count. Waving from nearby does not.",
+        "Trace each piece to g7 by its own rules."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "You have the black pieces. Mate in one.",
+      "board": {
+        "fen": "6k1/8/8/3b4/8/8/3q4/6K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qg2#",
+          "uci": "d2g2"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d2f2",
+          "san": "Qf2+",
+          "text": "The bishop on d5 does not watch f2. The white king takes her and feels wonderful."
+        },
+        {
+          "uci": "d2h2",
+          "san": "Qh2+",
+          "text": "h2 is unguarded. He captures her, and the bishop pretends to be reading."
+        },
+        {
+          "uci": "d2d1",
+          "san": "Qd1+",
+          "text": "A check from a distance. He steps to f2 and strolls away."
+        }
+      ],
+      "hints": [
+        "Somebody long and thin was watching the corner.",
+        "Follow the diagonal from d5 down toward the white king.",
+        "Put the queen on g2. The bishop on d5 guards it."
+      ],
+      "success": "The bishop guarded her from three squares away. Friends need not stand close.",
+      "oops": [
+        "He escaped. Find the square the bishop on d5 already owns.",
+        "She goes right next to him. The bishop decides which side."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "The knight would like a word. Mate in one.",
+      "board": {
+        "fen": "8/8/k7/8/N6K/4Q3/8/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qb6#",
+          "uci": "e3b6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e3a7",
+          "san": "Qa7+",
+          "text": "The knight on a4 does not reach a7. The king takes her. Knights are fussy."
+        },
+        {
+          "uci": "a4c5",
+          "san": "Nc5+",
+          "text": "The helper has gone off to be the hero. The king steps to b5, unbothered."
+        },
+        {
+          "uci": "e3a3",
+          "san": "Qa3",
+          "text": "Pointing at him from a distance. He goes to b7 and the evening drags on."
+        }
+      ],
+      "hints": [
+        "Knights guard round corners. I forgot. He did not.",
+        "Find the squares the knight on a4 jumps to. One is right beside the king.",
+        "Bring the queen to b6."
+      ],
+      "success": "Knight guards, queen kisses, king has no further remarks.",
+      "oops": [
+        "The knight on a4 is holding a square for her. It has been holding it a while.",
+        "Count one of the knight's jumps, then land the queen there."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "Black to move. A rook is helping from across the board. Mate in one.",
+      "board": {
+        "fen": "1q6/4k3/8/8/8/8/7r/K7 b - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qb2#",
+          "uci": "b8b2"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b8b1",
+          "san": "Qb1+",
+          "text": "Your rook on h2 does not guard b1. The white king takes her."
+        },
+        {
+          "uci": "b8a7",
+          "san": "Qa7+",
+          "text": "He sidesteps to b1. There is still a mate after that, but you were asked for one now."
+        },
+        {
+          "uci": "b8a8",
+          "san": "Qa8+",
+          "text": "A long, grand check. He shuffles to b1 and lives a little longer."
+        }
+      ],
+      "hints": [
+        "Someone stared along the second row all night. Use him.",
+        "The rook on h2 guards every empty square on its rank. Which one touches the king?",
+        "Queen to b2, right in front of his nose."
+      ],
+      "success": "A friend on the far wall, guarding the landing. She never has to know his name.",
+      "oops": [
+        "Look along the rook's rank. It reaches much further than you think.",
+        "The square you want is next to him and level with your rook."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "Sometimes the friend is in position and the queen is not. So she takes one quiet step first."
+        },
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "No check? Just... creeping up? How very un-royal. I love it."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p6",
+      "difficulty": 3,
+      "prompt": "No check yet. Set up the kiss: mate in two.",
+      "board": {
+        "fen": "5rk1/5p1p/5Pp1/8/8/8/3Q4/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qh6",
+          "uci": "d2h6",
+          "say": "Quietly. She can be quiet. Who knew."
+        },
+        {
+          "by": "opponent",
+          "san": "Re8",
+          "uci": "f8e8"
+        },
+        {
+          "by": "player",
+          "san": "Qg7#",
+          "uci": "h6g7",
+          "ask": "Your pawn on f6 has been waiting. Land the kiss."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d2d8",
+          "san": "Qd8",
+          "text": "The rook on f8 takes her. She has asked me to strike this from the record."
+        },
+        {
+          "uci": "d2g5",
+          "san": "Qg5",
+          "text": "Close, but the pawn on g6 stands between g5 and g7. No mate next move."
+        }
+      ],
+      "hints": [
+        "Do not shout yet. The pawn is already where it needs to be.",
+        "Your pawn on f6 guards g7. Get the queen where she can step there next.",
+        "Play the queen to h6, then drop onto g7."
+      ],
+      "success": "One quiet step, one kiss. The pawn did the guarding and wants no thanks. He wants some.",
+      "oops": [
+        "He wriggles. Which square does your pawn guard beside him?",
+        "Aim at g7. Get a clear line to it that black cannot break."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Queen Nearly",
+    "title": "Always One Square Short",
+    "tier": "elite",
+    "look": {
+      "piece": "q",
+      "skin": "wax",
+      "hat": "crown"
+    },
+    "trait": "mends",
+    "windup": 40,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "I very nearly mated a king once. Sit. I will tell it. It was a Tuesday."
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "One square. I was one square short. Anyone could have been."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "She has told that story every night for a thousand years. Tonight we give her a new one."
+      }
+    ],
+    "taunts": [
+      "Nearly! You see? It happens to the best of us.",
+      "One square short. Welcome to my evenings.",
+      "I did exactly that. Told it better, though.",
+      "So close. Shall I tell you about close?",
+      "Ah. A square short. Pull up a chair."
+    ],
+    "ouches": [
+      "That was MY square!",
+      "You reached it? All the way?",
+      "I do not need friends. I have an anecdote.",
+      "That is not how my story goes!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Black to move. Mate in one.",
+        "board": {
+          "fen": "6k1/5ppp/8/3q4/7n/8/5P1P/R5K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qg2#",
+            "uci": "d5g2"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d5h1",
+            "san": "Qh1+",
+            "text": "Nobody guards h1. The white king takes her on the spot."
+          },
+          {
+            "uci": "d5d1",
+            "san": "Qd1+",
+            "text": "The rook on a1 has been waiting all night for that. It takes your queen."
+          },
+          {
+            "uci": "h4f3",
+            "san": "Nf3+",
+            "text": "The friend leapt in alone. The king steps to f1 and your kiss is cancelled."
+          },
+          {
+            "uci": "d5g5",
+            "san": "Qg5+",
+            "text": "A check from far back. He slides to f1. One square short, as she would say."
+          }
+        ],
+        "hints": [
+          "A horse was watching the door. Nobody watches the horse.",
+          "Where does the knight on h4 jump? One of those squares touches the king.",
+          "Queen to g2. The knight guards it."
+        ],
+        "success": "All the way to g2. She only ever got to g3.",
+        "oops": [
+          "The knight on h4 has a square reserved. Use it.",
+          "Next to the king, on a square your knight guards."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The black queen wants g2. Tap every black piece that would guard her there.",
+        "board": {
+          "fen": "4r1k1/1b6/8/2n5/7n/5p2/r6P/6K1 b - - 0 1",
+          "orientation": "w"
+        },
+        "rule": {
+          "kind": "attackers-of",
+          "square": "g2",
+          "by": "b"
+        },
+        "answer": [
+          "a2",
+          "f3",
+          "h4"
+        ],
+        "wrongSquares": [
+          {
+            "square": "b7",
+            "text": "The pawn on f3 is standing in the bishop's diagonal. It cannot see g2."
+          },
+          {
+            "square": "c5",
+            "text": "The knight on c5 is a lovely knight. None of its jumps lands on g2."
+          },
+          {
+            "square": "e8",
+            "text": "The rook on e8 has the e-file and the eighth rank. Not g2."
+          }
+        ],
+        "hints": [
+          "One of them looked like a friend and was only in the way.",
+          "Check the second rank, the knights and the pawn. Is every diagonal really clear?",
+          "Three guards: a rook on the second rank, a knight and a pawn."
+        ],
+        "success": "Three true friends and one bishop stuck behind a pawn.",
+        "oops": [
+          "A guard must be able to capture on g2 right now.",
+          "Trace the whole path. Anything in the way means no."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 2,
+        "prompt": "Black to move. Mate in one.",
+        "board": {
+          "fen": "8/6k1/8/8/7P/1p6/4q2P/K7 b - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qa2#",
+            "uci": "e2a2"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e2b2",
+            "san": "Qb2+",
+            "text": "Your pawn on b3 does not guard b2. The king takes her."
+          },
+          {
+            "uci": "e2e1",
+            "san": "Qe1+",
+            "text": "A check from over there. He steps to b2 and wanders off."
+          },
+          {
+            "uci": "b3b2",
+            "san": "b2+",
+            "text": "The pawn runs ahead with a check. The king steps to b1 and the mate is gone."
+          }
+        ],
+        "hints": [
+          "Do not forget the little one by the edge.",
+          "Black pawns guard downward. Which squares does the pawn on b3 watch?",
+          "Queen to a2, held by the pawn."
+        ],
+        "success": "A pawn, a queen, a corner. No story needed.",
+        "oops": [
+          "The pawn on b3 guards two squares. One of them is the answer.",
+          "Think small. The helper is the smallest one there."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-4",
+        "difficulty": 3,
+        "prompt": "She is watching closely. Mate in one.",
+        "board": {
+          "fen": "7r/6p1/8/K2Q4/8/k7/5P2/1B6 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qa2#",
+            "uci": "d5a2"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d5b3",
+            "san": "Qb3+",
+            "text": "Nothing of yours guards b3. The king takes her, and someone starts a new nightly story."
+          },
+          {
+            "uci": "d5d3",
+            "san": "Qd3+",
+            "text": "A check, not a mate. He goes to b2 and you must do the work again."
+          },
+          {
+            "uci": "d5a8",
+            "san": "Qa8",
+            "text": "The rook on h8 takes her. That was very far to go for that."
+          }
+        ],
+        "hints": [
+          "The bishop in the basement still had a view.",
+          "The bishop on b1 guards one square next to the black king. Find it.",
+          "Queen to a2."
+        ],
+        "success": "Found the guarded square from across the board. She is writing this down.",
+        "oops": [
+          "Start with the helper. Where can the bishop on b1 capture?",
+          "Three checks look good. Only one of them has a friend."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 3,
+        "prompt": "One friend, two landings. Mate in two.",
+        "board": {
+          "fen": "6k1/5p1p/6p1/6N1/7Q/8/8/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qxh7+",
+            "uci": "h4h7",
+            "say": "First kiss. The knight holds it."
+          },
+          {
+            "by": "opponent",
+            "san": "Kf8",
+            "uci": "g8f8"
+          },
+          {
+            "by": "player",
+            "san": "Qxf7#",
+            "uci": "h7f7",
+            "ask": "He moved. The knight on g5 guards another square. Which?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g5f7",
+            "san": "Nxf7",
+            "text": "The king takes your knight. The queen has just lost her only friend."
+          },
+          {
+            "uci": "g5e6",
+            "san": "Ne6",
+            "text": "The pawn on f7 takes the knight. Friends should not be thrown away."
+          },
+          {
+            "uci": "h4h6",
+            "san": "Qh6",
+            "text": "Too slow. f6 attacks your knight, and you will not mate in two."
+          }
+        ],
+        "hints": [
+          "Check him with the guard behind you. Then look again.",
+          "The knight on g5 guards h7 and also f7.",
+          "Take on h7 with the queen. When he steps to f8, take on f7."
+        ],
+        "success": "Two kisses, one knight. He ran a square and found the knight already there.",
+        "oops": [
+          "The knight on g5 has not moved and does not need to.",
+          "Start next to him, on a square the knight guards."
+        ]
+      }
+    ],
+    "secondPhase": {
+      "title": "This Time It Will Be Perfect",
+      "lines": [
+        {
+          "speaker": "boss",
+          "mood": "determined",
+          "text": "Enough! Tonight I do it properly. From further away. With more flourish."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Further from him and further from her friends. She has learned nothing. Excellent."
+        }
+      ]
+    },
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "You were not short. Not by one square. How does it feel? Do not spare me."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Like bringing a friend. You could try it. We will not mention it."
+      },
+      {
+        "speaker": "boss",
+        "mood": "thinking",
+        "text": "...There is a rook in the next corridor who seems nice."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "excited",
+        "text": "I got you! All the way! I shall tell this one for another thousand years."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Let her have one night of it. Then we go back and bring the friend."
+      }
+    ]
+  },
+  "recap": [
+    "The queen cannot mate alone: another piece must guard the square where she lands.",
+    "Kiss of death: queen next to the king, guarded, with him against the edge.",
+    "King, pawn, bishop, knight or rook can all be her guard.",
+    "Before landing next to the king, ask who takes back if he captures her."
+  ]
+}

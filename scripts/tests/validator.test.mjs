@@ -46,7 +46,7 @@ const mustObject = {
   'emoji': [(l) => { l.boss.taunts[0] = 'Too slow! \u{1F525}'; }, /no emoji/],
   'a renamed boss': [(l) => { l.boss.name = 'Steve'; }, /as in the brief/],
   'too few boss rounds': [(l) => { l.boss.rounds.pop(); }, /3 rounds/],
-  'the same position twice': [(l) => { step(l, 'boss-3').board.fen = step(l, 'p2').board.fen; }, /same position as p2|illegal/],
+  'the same position twice': [(l) => { step(l, 'boss-3').board.fen = step(l, 'p2').board.fen; }, /same position as p2/],
   'a repeated id': [(l) => { step(l, 'p2').id = 'p1'; }, /used twice/],
 };
 for (const [name, [change, expected]] of Object.entries(mustObject)) {

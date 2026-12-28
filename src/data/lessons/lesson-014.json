@@ -1,0 +1,692 @@
+{
+  "schema": 1,
+  "id": "lesson-014",
+  "number": 14,
+  "world": "beginner-dungeon",
+  "title": "Run, But Run Well",
+  "subtitle": "How to leave a party with your head still on",
+  "objectives": [
+    "Move a piece away from a cheaper attacker",
+    "Check the landing square before you step on it",
+    "Pick the escape that also does something useful"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Today we study the noble art of leaving a party before something happens to you."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "That bishop is worth three. Your rook is worth five. He would love to swap. Do not let him."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "When something cheaper points at you, staying to argue is how rooks become souvenirs."
+        }
+      ],
+      "board": {
+        "fen": "6k1/6b1/8/8/3R4/8/8/6K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "g7",
+            "to": "d4",
+            "color": "red"
+          }
+        ],
+        "marks": [
+          {
+            "square": "d4",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "The bishop is eyeing your rook. Take your leave.",
+      "board": {
+        "fen": "6k1/6b1/8/8/3R4/8/8/6K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "g7",
+            "to": "d4",
+            "color": "red"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "rescue",
+        "piece": "d4",
+        "how": "move"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ra4",
+          "uci": "d4a4"
+        }
+      ],
+      "alsoGood": [
+        "d4d5",
+        "d4d6",
+        "d4d7",
+        "d4d8",
+        "d4e4",
+        "d4f4",
+        "d4g4",
+        "d4h4",
+        "d4d3",
+        "d4d2",
+        "d4d1",
+        "d4c4",
+        "d4b4"
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g1g2",
+          "san": "Kg2",
+          "text": "The king strolls off while the bishop takes your rook on d4. Lovely walk. Expensive walk."
+        },
+        {
+          "uci": "g1f1",
+          "san": "Kf1",
+          "text": "That was the king leaving. The rook is still on d4, and the bishop on g7 is delighted."
+        }
+      ],
+      "hints": [
+        "A bishop only sees diagonals. I learned this from underneath one.",
+        "Move the rook itself, anywhere off the long slant from g7.",
+        "Slide the rook sideways to a4. Nothing there can touch it."
+      ],
+      "success": "Gone without a word. The finest exits are the ones nobody can follow.",
+      "oops": [
+        "The rook is the one in trouble. Move the rook.",
+        "Somebody has to leave, and it is the tall one on d4."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "The black queen is glaring at your knight. Must he run?",
+      "board": {
+        "fen": "3qk3/8/8/3N4/2P5/8/8/4K3 w - - 0 1",
+        "arrows": [
+          {
+            "from": "d8",
+            "to": "d5",
+            "color": "red"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "No. He is guarded and she costs far more",
+          "correct": true,
+          "reply": "If she takes him, the pawn on c4 takes her. Nine for three. Let her glare."
+        },
+        {
+          "text": "Yes. Anything attacked must run",
+          "correct": false,
+          "reply": "Not from someone pricier. The pawn on c4 is waiting for her to try it."
+        },
+        {
+          "text": "Yes. Nobody is guarding him",
+          "correct": false,
+          "reply": "Look beside him. The pawn on c4 guards d5."
+        }
+      ],
+      "claim": {
+        "kind": "defended",
+        "square": "d5",
+        "is": true
+      },
+      "hints": [
+        "Big guests rarely start fights. Too much to lose.",
+        "Ask who takes back if the queen grabs the knight on d5."
+      ],
+      "success": "Right. Run from the cheap ones. An expensive bully with a guard in the way is only noise.",
+      "oops": [
+        "Count the price of the attacker before you pack your bags.",
+        "There is a small bodyguard on c4. Include him."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "Warning. A knight once fled a pawn and landed straight in front of a bishop. In front of everyone."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Before you run, look where you are going. A door is not an exit if there is a bishop behind it."
+        }
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap every square the bishop on b4 attacks. Those are bad places to flee to.",
+      "board": {
+        "fen": "6k1/8/8/8/1b6/8/3P4/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "attacked-by",
+        "square": "b4"
+      },
+      "answer": [
+        "a3",
+        "a5",
+        "c3",
+        "c5",
+        "d2",
+        "d6",
+        "e7",
+        "f8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "b5",
+          "text": "Bishops never move straight up. That square is beside the point, and beside him."
+        },
+        {
+          "square": "e1",
+          "text": "The pawn on d2 is in his way. A bishop cannot see through anybody, however small."
+        }
+      ],
+      "hints": [
+        "He leans. In four directions. All at once.",
+        "Follow each slant out from b4 until you hit a piece or the edge."
+      ],
+      "success": "Every square he watches. Now you know which doors have a guard dog behind them.",
+      "oops": [
+        "Diagonals only. He has never walked in a straight line in his life.",
+        "Start at b4 and lean. Then lean the other three ways."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "A pawn attacks your knight. Find him a square where he survives.",
+      "board": {
+        "fen": "6k1/1p6/p7/4p3/3N2b1/8/8/6K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "e5",
+            "to": "d4",
+            "color": "red"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "rescue",
+        "piece": "d4",
+        "how": "move"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nc2",
+          "uci": "d4c2",
+          "say": "Out the side door, coat and all."
+        }
+      ],
+      "alsoGood": [
+        "d4b3"
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d4f5",
+          "san": "Nf5",
+          "text": "Away from the pawn, into the bishop. He takes your knight on f5 without getting up."
+        },
+        {
+          "uci": "d4b5",
+          "san": "Nb5",
+          "text": "The pawn on a6 takes him on b5. You have swapped one rude pawn for another."
+        },
+        {
+          "uci": "d4c6",
+          "san": "Nc6",
+          "text": "The pawn on b7 was waiting by that door. It takes your knight on c6."
+        },
+        {
+          "uci": "g1g2",
+          "san": "Kg2",
+          "text": "The king moved. The knight did not. The pawn on e5 takes him."
+        }
+      ],
+      "hints": [
+        "Eight doors. Six of them bite. I counted afterwards.",
+        "The bishop owns the right side. The black pawns on a6 and b7 own the top left.",
+        "Look low and left: c2 or b3."
+      ],
+      "success": "Two quiet squares out of eight, and you found one. He leaves with all his legs.",
+      "oops": [
+        "Check the landing square. Somebody black may already be sitting on it, in spirit.",
+        "Before he jumps, ask who can take him when he lands."
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c1",
+      "difficulty": 2,
+      "prompt": "Collect all three stars without ever landing where Black can catch you.",
+      "board": {
+        "fen": "4r2k/8/2p5/8/3b4/8/6K1/1N6 w - - 0 1"
+      },
+      "piece": "b1",
+      "stars": [
+        "c4",
+        "d6",
+        "g5"
+      ],
+      "maxMoves": 7,
+      "route": [
+        "b1a3",
+        "a3c4",
+        "c4d6",
+        "d6f7",
+        "f7g5"
+      ],
+      "sneak": true,
+      "hints": [
+        "Never used the front door. Still here to write this.",
+        "The rook watches the whole e-file. The bishop watches both slants from d4.",
+        "Go a3, c4, d6, then f7, and slip out to g5."
+      ],
+      "success": "Seen by nobody. You may be the most dignified horse in the Undercroft.",
+      "oops": [
+        "Spotted. Someone black could reach that square.",
+        "Too long at the party. Plan a shorter way round."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "You are Black now. Your bishop is attacked. Slip away safely.",
+      "board": {
+        "fen": "6k1/8/8/PNb1P3/1P1P4/2P5/8/6K1 b - - 0 1",
+        "arrows": [
+          {
+            "from": "d4",
+            "to": "c5",
+            "color": "red"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "rescue",
+        "piece": "c5",
+        "how": "move"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Be7",
+          "uci": "c5e7",
+          "say": "A bow, a step back, and gone."
+        }
+      ],
+      "alsoGood": [
+        "c5f8"
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c5d4",
+          "san": "Bxd4+",
+          "text": "You punched the host. The pawn on c3 takes back: a bishop paid for one pawn."
+        },
+        {
+          "uci": "c5b6",
+          "san": "Bb6",
+          "text": "The pawn on a5 takes him on b6. He did not even reach the coats."
+        },
+        {
+          "uci": "c5a7",
+          "san": "Ba7",
+          "text": "The knight on b5 takes him on a7. Hiding in a corner only works if the corner is empty."
+        },
+        {
+          "uci": "c5d6",
+          "san": "Bd6",
+          "text": "The pawn on e5 takes him on d6. That was not an exit. That was a mouth."
+        }
+      ],
+      "hints": [
+        "The loud way out is crowded. Try the one behind you.",
+        "Every square near the white pieces is covered. Go back towards your own king.",
+        "Retreat up the slant to e7 or f8."
+      ],
+      "success": "He left the way he came in. No shame in it. Plenty of bishop left, too.",
+      "oops": [
+        "Somebody white is watching that square. Retreat, do not advance.",
+        "A grand exit is one you survive."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "Your rook is attacked. Leave with a slam that wins you the knight.",
+      "board": {
+        "fen": "8/n5k1/5b2/8/3R4/8/6K1/8 w - - 0 1",
+        "arrows": [
+          {
+            "from": "f6",
+            "to": "d4",
+            "color": "red"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 3
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rd7+",
+          "uci": "d4d7",
+          "say": "Out the door, and he slammed it."
+        },
+        {
+          "by": "opponent",
+          "san": "Kf8",
+          "uci": "g7f8"
+        },
+        {
+          "by": "player",
+          "san": "Rxa7",
+          "uci": "d7a7",
+          "ask": "The king has dealt with the check. What did he leave behind?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d4g4",
+          "san": "Rg4+",
+          "text": "A safe check, but the knight on a7 is nowhere near it. You left politely with empty pockets."
+        },
+        {
+          "uci": "d4c4",
+          "san": "Rc4",
+          "text": "Safe, and nothing more. There is a rank where the king and the knight both live."
+        },
+        {
+          "uci": "d4d8",
+          "san": "Rd8",
+          "text": "The bishop on f6 takes your rook on d8. You fled straight back into him."
+        }
+      ],
+      "hints": [
+        "Do not just leave. Take something from the buffet.",
+        "The black king and the knight on a7 share a rank.",
+        "Check from d7, then help yourself along the seventh rank."
+      ],
+      "success": "Escaped, checked and fed. That is the best kind of exit: the one that costs them.",
+      "oops": [
+        "Saving the rook is good. Saving it and winning a knight is better.",
+        "Look for an escape that shouts at the king and looks at the knight."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Patient Hound",
+    "title": "Fetches Whatever Runs",
+    "tier": "mini",
+    "look": {
+      "piece": "n",
+      "skin": "bone",
+      "hat": "bandana"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Good evening. Please run whenever you are ready. I do so enjoy bringing things back."
+      },
+      {
+        "speaker": "coach",
+        "mood": "shocked",
+        "text": "He has returned one glove to the same ghost four hundred times. Run somewhere he cannot follow."
+      }
+    ],
+    "taunts": [
+      "I have brought it back. No need to thank me.",
+      "You dropped this. It was you.",
+      "Lovely run. I fetched it straight away.",
+      "Again? Oh, you are kind.",
+      "Here. Only slightly chewed."
+    ],
+    "ouches": [
+      "Oh. That one went where I cannot fetch.",
+      "You did not even wait for me to chase.",
+      "That is not how the game goes. You run, I return.",
+      "I was holding the lead and everything."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "The bishop on c7 attacks your rook. Only one square is safe.",
+        "board": {
+          "fen": "6k1/2b2p1p/p5p1/4R3/7b/2n5/8/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "rescue",
+          "piece": "e5",
+          "how": "move"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Re8+",
+            "uci": "e5e8"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e5e7",
+            "san": "Re7",
+            "text": "The bishop on h4 takes your rook on e7. Fetched from the far side of the room."
+          },
+          {
+            "uci": "e5g5",
+            "san": "Rg5",
+            "text": "The bishop on h4 takes him on g5. He was watching the whole time."
+          },
+          {
+            "uci": "e5d5",
+            "san": "Rd5",
+            "text": "The knight on c3 takes your rook on d5. Good dog. Bad square."
+          },
+          {
+            "uci": "e5e1",
+            "san": "Re1",
+            "text": "All the way home, and the bishop on h4 still takes him. That is a long leash."
+          }
+        ],
+        "hints": [
+          "Two bishops. I only noticed the one.",
+          "Check each square against both bishops, the knight and the pawns.",
+          "Go all the way up the e-file, to e8."
+        ],
+        "success": "The one square in the house with nobody watching it, and you gave check on the way.",
+        "oops": [
+          "He can fetch from there. Try somewhere he cannot.",
+          "Look at the bishop on h4. It has been very quiet."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The pawn on e5 attacks your knight. Find him a way out that stays out.",
+        "board": {
+          "fen": "1k6/8/3N1n2/4P3/8/1B3PN1/8/6K1 b - - 0 1",
+          "arrows": [
+            {
+              "from": "e5",
+              "to": "f6",
+              "color": "red"
+            }
+          ]
+        },
+        "goal": {
+          "kind": "rescue",
+          "piece": "f6",
+          "how": "move"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nh7",
+            "uci": "f6h7"
+          }
+        ],
+        "alsoGood": [
+          "f6d7"
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f6e8",
+            "san": "Ne8",
+            "text": "The knight on d6 takes him on e8. He was brought back in one hop."
+          },
+          {
+            "uci": "f6d5",
+            "san": "Nd5",
+            "text": "The bishop on b3 looks right down the slant and takes your knight on d5."
+          },
+          {
+            "uci": "f6g8",
+            "san": "Ng8",
+            "text": "The bishop on b3 reaches all the way to g8. Very long arm, that one."
+          },
+          {
+            "uci": "f6h5",
+            "san": "Nh5",
+            "text": "The knight on g3 takes him on h5. He ran to the other dog."
+          }
+        ],
+        "hints": [
+          "Eight hops. Six came back in his mouth. I was counting from a safe crate.",
+          "Cross off what the bishop, the two white knights and the pawn on f3 can reach.",
+          "Only h7 and d7 are left unwatched."
+        ],
+        "success": "A clean exit. You checked the door before touching the handle.",
+        "oops": [
+          "A knight hops in an L. Then ask who is waiting where he lands.",
+          "The pawn on e5 will not wait. Move the knight, and move him well."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Your knight is attacked. Run so well that you bring home a rook.",
+        "board": {
+          "fen": "6k1/5ppp/8/4n3/3P4/2P5/3R1P1P/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 5
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nf3+",
+            "uci": "e5f3",
+            "say": "He ran towards them. Scandalous."
+          },
+          {
+            "by": "opponent",
+            "san": "Kh1",
+            "uci": "g1h1"
+          },
+          {
+            "by": "player",
+            "san": "Nxd2",
+            "uci": "f3d2",
+            "ask": "The king has stepped aside. Fetch."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e5d3",
+            "san": "Nd3",
+            "text": "The rook on d2 takes your knight on d3. You ran into the thing you should be fetching."
+          },
+          {
+            "uci": "e5c6",
+            "san": "Nc6",
+            "text": "Safe, but that is all. One hop could have hit the king and the rook together."
+          },
+          {
+            "uci": "e5c4",
+            "san": "Nc4",
+            "text": "He attacks the rook, and the rook simply leaves. Make the king answer first."
+          }
+        ],
+        "hints": [
+          "Sometimes the way out goes through the front of the house.",
+          "Find the square where the knight touches the king and the rook at once.",
+          "Jump to f3 with check, then take on d2."
+        ],
+        "success": "A check on the way out and a rook on the way home. Even the Hound is taking notes.",
+        "oops": [
+          "Running away is fine. Running at two things at once is finer.",
+          "The king and the rook are standing a knight's fork apart."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Nothing left to bring back. I shall sit by the door, in case somebody drops a glove."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "You left when it was wise and landed where it was safe. That is dignity. I have read about it."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Fetched! There you are. I set you back where you started, very gently."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He brings everything back, including your next chance. Look at the landing square first."
+      }
+    ]
+  },
+  "recap": [
+    "When something cheaper attacks your piece, moving it away is often the best answer.",
+    "Before you move, check that nothing can win your piece on the new square.",
+    "The best escape also gives check, attacks something or wins material."
+  ]
+}

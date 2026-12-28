@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "id": "lesson-017",
+  "number": 17,
+  "world": "beginner-dungeon",
+  "title": "Three Doors Out",
+  "subtitle": "Move, block or capture. Try every handle.",
+  "objectives": [
+    "Get out of check by moving, blocking or capturing",
+    "Spot the checks that cannot be blocked",
+    "Choose the way out that loses the least"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "happy", "text": "Your king is in check. Do not panic. I have done the panicking already, very thoroughly." },
+        { "speaker": "arbiter", "mood": "thinking", "text": "There are three ways out. Move the king. Block the line. Capture the attacker." },
+        { "speaker": "coach", "mood": "smug", "text": "Three doors. In this cellar one is usually locked, one painted on, and one I am leaning on." }
+      ],
+      "board": {
+        "fen": "4r1k1/8/8/8/8/8/8/4K3 w - - 0 1",
+        "arrows": [{ "from": "e8", "to": "e1", "color": "red" }],
+        "marks": [{ "square": "e1", "color": "red" }]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Door one. Tap every square your king can run to.",
+      "board": { "fen": "4r1k1/8/8/8/8/8/8/4K3 w - - 0 1" },
+      "rule": { "kind": "king-escapes" },
+      "answer": ["d1", "f1", "d2", "f2"],
+      "wrongSquares": [
+        { "square": "e2", "text": "Still on the e-file. The rook on e8 barely has to turn its head." }
+      ],
+      "hints": [
+        "I ran straight ahead. Do not run straight ahead.",
+        "The rook owns the e-file. Look on either side of it.",
+        "Four squares: d1, d2, f1 and f2."
+      ],
+      "success": "Four ways to shuffle sideways. Dignity is optional. Survival is not.",
+      "oops": [
+        "Kings step one square. Any direction, as long as nobody is watching it.",
+        "Stay near the king and off the rook's file."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "You are Black and in check. Use door one: move the king.",
+      "board": { "fen": "4r1k1/6pp/3p4/8/8/1B6/8/6K1 b - - 0 1" },
+      "goal": { "kind": "escape-check", "how": "move" },
+      "line": [{ "by": "player", "san": "Kh8", "uci": "g8h8" }],
+      "alsoGood": ["g8f8"],
+      "wrongMoves": [
+        { "uci": "e8e6", "san": "Re6", "text": "That is door two, and an expensive one: the bishop takes the rook. I asked for the king." },
+        { "uci": "d6d5", "san": "d5", "text": "A pawn in the doorway. It does block, but I asked the king to move his own legs." }
+      ],
+      "hints": [
+        "He stood very still, hoping. It did not work.",
+        "The bishop on b3 sees along a diagonal. Step the king off it.",
+        "Move the king to h8 or f8."
+      ],
+      "success": "Off the diagonal. The bishop is now glaring at an empty square.",
+      "oops": [
+        "Door one has a king on the handle. Try moving him.",
+        "Follow the line from b3. Get His Majesty out of it."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Door two: block the line. Put something between the rook and your king.",
+      "board": { "fen": "8/7k/8/8/2B5/8/5P2/r5K1 w - - 0 1" },
+      "goal": { "kind": "escape-check", "how": "block" },
+      "line": [{ "by": "player", "san": "Bf1", "uci": "c4f1", "say": "A bishop as a doorstop. He trained for years." }],
+      "wrongMoves": [
+        { "uci": "g1g2", "san": "Kg2", "text": "That works, but it is door one. The bishop on c4 wanted a turn at being brave." },
+        { "uci": "g1h2", "san": "Kh2", "text": "Safe enough, but you walked. I asked for something to stand in the way." }
+      ],
+      "hints": [
+        "Somebody else could have stood there. Nobody offered.",
+        "The check runs along the bottom rank. Which piece can reach a square on it?",
+        "Drop the bishop from c4 back to f1."
+      ],
+      "success": "Blocked. And your king guards f1, so if the rook barges in, you take it.",
+      "oops": [
+        "The king is not the only one with legs. Look further up the board.",
+        "A block has to land between a1 and g1."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Door three: capture whoever is giving check.",
+      "board": { "fen": "6k1/8/8/8/8/5n2/3R1PPP/6K1 w - - 0 1" },
+      "goal": { "kind": "escape-check", "how": "capture" },
+      "line": [{ "by": "player", "san": "gxf3", "uci": "g2f3" }],
+      "wrongMoves": [
+        { "uci": "g1f1", "san": "Kf1", "text": "The knight takes your rook on d2, with check. You ran and left the furniture." },
+        { "uci": "g1h1", "san": "Kh1", "text": "The knight helps itself to the rook on d2. It could not believe its luck." }
+      ],
+      "hints": [
+        "The horse was standing right there. I apologised to it.",
+        "Knights cannot be blocked. Can anything of yours reach f3?",
+        "Take the knight with the pawn on g2."
+      ],
+      "success": "No more knight, no more check, and your rook lives. Best door in the building.",
+      "oops": [
+        "The knight on f3 is still breathing down your neck.",
+        "Before you run, ask who can bite the thing that is chasing you."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "coach", "mood": "thinking", "text": "Some doors are painted on. Knights jump, so you cannot block a knight." },
+        { "speaker": "coach", "mood": "determined", "text": "Nor a pawn, nor anyone standing right next to your king. There is no gap to stand in." }
+      ],
+      "board": {
+        "fen": "6k1/8/5N2/8/8/8/8/6K1 b - - 0 1",
+        "arrows": [{ "from": "f6", "to": "g8", "color": "red" }]
+      }
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "The knight on f6 gives check. Can the rook block it from g7?",
+      "board": { "fen": "6k1/r6p/5N2/8/8/8/8/6K1 b - - 0 1" },
+      "options": [
+        { "text": "No. A knight's check cannot be blocked", "correct": true, "reply": "It jumps. There is no path, so there is nothing to stand in. Move or capture." },
+        { "text": "Yes, g7 is between them", "correct": false, "reply": "It only looks between. The knight never walks through g7. It sails." },
+        { "text": "No, but the rook could block from f7", "correct": false, "reply": "Nothing blocks from anywhere. You would be guarding a road no horse uses." }
+      ],
+      "claim": { "kind": "legal", "uci": "a7g7", "is": false },
+      "hints": [
+        "I put a whole wall in front of it. It went over.",
+        "Think about how a knight gets from f6 to g8.",
+        "Knights jump. Jumping pieces cannot be blocked."
+      ],
+      "success": "Correct. Door two is paint. Very convincing paint, I walked into it twice.",
+      "oops": [
+        "Knock on that door. Hear it? Solid wall.",
+        "Ask whether this attacker travels along a line or hops."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Only blocking works here. Find the block that does not give a piece away.",
+      "board": { "fen": "R5k1/5ppp/3b4/8/2q5/8/8/6K1 b - - 0 1" },
+      "goal": { "kind": "line", "name": "The guarded block" },
+      "line": [{ "by": "player", "san": "Bf8", "uci": "d6f8" }],
+      "wrongMoves": [
+        { "uci": "c4c8", "san": "Qc8", "text": "Nobody guards c8. The rook takes your queen and sends a thank-you note." },
+        { "uci": "d6b8", "san": "Bb8", "text": "Nobody guards b8. The rook takes the bishop with check, and it gets much worse." }
+      ],
+      "hints": [
+        "I blocked with the first thing I grabbed. It was the good china.",
+        "Block next to your king, where he can guard the blocker.",
+        "Bring the bishop to f8."
+      ],
+      "success": "The king guards f8. If the rook takes that bishop, he takes the rook.",
+      "oops": [
+        "A blocker with no friend nearby is just a snack.",
+        "Which blocking square does your own king touch?"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 3,
+      "prompt": "Only the king can get you out. Pick the square that saves your knight too.",
+      "board": { "fen": "6kr/3p4/4n1p1/5p2/5K1N/8/8/8 w - - 0 1" },
+      "goal": { "kind": "rescue", "piece": "h4", "how": "defend" },
+      "line": [{ "by": "player", "san": "Kg3", "uci": "f4g3" }],
+      "wrongMoves": [
+        { "uci": "f4e3", "san": "Ke3", "text": "The rook on h8 slides down and takes your knight. You waved from too far away." },
+        { "uci": "f4f3", "san": "Kf3", "text": "One square short. The rook takes the knight on h4 and you can only watch." },
+        { "uci": "f4e5", "san": "Ke5", "text": "Brave, towards their knight. Meanwhile their rook takes yours on h4." }
+      ],
+      "hints": [
+        "I saved myself. The horse has not spoken to me since.",
+        "The rook on h8 eyes your knight. Which safe square is next to h4?",
+        "Step the king to g3."
+      ],
+      "success": "Out of check and still holding the horse's hand. That is choosing the cheapest door.",
+      "oops": [
+        "You are out of check. Your knight is out of luck.",
+        "Getting out is half the job. Count what you leave behind."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Locksmith",
+    "title": "Has Already Sealed Two of Them",
+    "tier": "mini",
+    "look": { "piece": "r", "skin": "rust", "hat": "eyepatch" },
+    "windup": 50,
+    "intro": [
+      { "speaker": "boss", "mood": "smug", "text": "Every exit is sealed. I counted them twice. There were three, or possibly two." },
+      { "speaker": "coach", "mood": "thinking", "text": "He always forgets one. Watch him. When you look at it, he studies the ceiling." },
+      { "speaker": "boss", "mood": "thinking", "text": "It is a remarkable ceiling." }
+    ],
+    "taunts": [
+      "Locked! Locked and waxed!",
+      "I have the only key. I also have no idea where it is.",
+      "Rattle the handle all you like. I love that sound.",
+      "That door was a painting. My finest work."
+    ],
+    "ouches": [
+      "Not THAT one. I was saving it.",
+      "Who told you about that door?",
+      "I could have sworn I bricked that up.",
+      "Oh, look. The ceiling."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "All three doors are open to you, Black. Take the one that wins something.",
+        "board": { "fen": "2R3k1/5pp1/8/8/6b1/8/3r4/6K1 b - - 0 1" },
+        "goal": { "kind": "win-material", "atLeast": 5 },
+        "line": [{ "by": "player", "san": "Bxc8", "uci": "g4c8" }],
+        "wrongMoves": [
+          { "uci": "d2d8", "san": "Rd8", "text": "The rook on c8 takes your blocker with check. You blocked with a present." },
+          { "uci": "g8h7", "san": "Kh7", "text": "Safe, but their rook lives to bother you again. Somebody of yours could have eaten it." }
+        ],
+        "hints": [
+          "Look further back. Further. I did not.",
+          "Something of yours looks a long way along a diagonal, right at c8.",
+          "Capture on c8 with the bishop on g4."
+        ],
+        "success": "The bishop crossed the whole cellar and took the rook. The Locksmith forgot he was there.",
+        "oops": [
+          "Check all three doors before you walk through one.",
+          "The attacker on c8 is not guarded. Does that interest anyone?"
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "He says your black king is sealed in. Tap every square it can go to.",
+        "board": { "fen": "8/8/8/3Pk3/8/1N5B/8/4R1K1 b - - 0 1", "orientation": "w" },
+        "rule": { "kind": "king-escapes" },
+        "answer": ["d6", "f6", "f4", "d5"],
+        "wrongSquares": [
+          { "square": "d4", "text": "The knight on b3 is guarding that one. Horses reach round corners." },
+          { "square": "f5", "text": "The bishop on h3 has a long diagonal and nothing else to do." },
+          { "square": "e4", "text": "Still on the e-file, still in front of the rook on e1." },
+          { "square": "e6", "text": "The rook looks up the e-file, and the bishop and pawn watch e6 as well." }
+        ],
+        "hints": [
+          "One door has a pawn standing in it. Check whether anyone minds.",
+          "A king may capture a neighbour that nobody guards.",
+          "Four squares: d5, d6, f4 and f6."
+        ],
+        "success": "Four exits, one of them through a pawn. He is now extremely busy with the ceiling.",
+        "oops": [
+          "Test each neighbour: rook, knight, bishop, pawn. Who is looking?",
+          "Do not forget that capturing is also a way for a king to leave."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Check, and your queen is behind your king. Find the door that wins the rook.",
+        "board": { "fen": "4B1k1/8/8/8/r3K2Q/5N2/8/8 w - - 0 1" },
+        "goal": { "kind": "win-material", "atLeast": 5 },
+        "line": [{ "by": "player", "san": "Bxa4", "uci": "e8a4" }],
+        "wrongMoves": [
+          { "uci": "f3d4", "san": "Nd4", "text": "It blocks, and the rook survives to pester you. There was a chance to simply remove it." },
+          { "uci": "e4d5", "san": "Kd5", "text": "The king steps aside like a curtain and the rook takes your queen on h4." },
+          { "uci": "e4f5", "san": "Kf5", "text": "You left the rank. Behind you stood the queen, and the rook noticed." }
+        ],
+        "hints": [
+          "The far corner of the room is still part of the room.",
+          "Trace diagonals from your bishop on e8. Where does one end?",
+          "Take the rook on a4 with the bishop."
+        ],
+        "success": "Rook gone, queen saved, check over. One move, and the best door of the three.",
+        "oops": [
+          "If the king just walks, look who is standing behind him.",
+          "Before moving or blocking, ask who can reach a4."
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "sad", "text": "Three doors. I always lose count at three. It is a very large number." },
+      { "speaker": "coach", "mood": "proud", "text": "You tried every handle before choosing. I am not crying. The ceiling drips." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "excited", "text": "Sealed! All of them! Please do not check the third one." },
+      { "speaker": "coach", "mood": "determined", "text": "There was a way out. Move, block, capture. Once more, and try every handle." }
+    ]
+  },
+  "recap": [
+    "Three ways out of check: move the king, block the line, or capture the attacker.",
+    "A knight, a pawn or a piece right next to your king cannot be blocked.",
+    "Look at all three every time, then choose the one that loses least."
+  ]
+}

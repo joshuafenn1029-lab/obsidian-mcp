@@ -401,8 +401,9 @@ export function checkLesson(lesson, brief) {
   const seen = new Map();
   for (const s of all) {
     if (s.type === 'story' || !s.board) continue;
-    const key = s.board.fen.split(' ').slice(0, 2).join(' ');
-    if (seen.has(key) && !/^rnbqkbnr\/pppppppp/.test(key)) error(s.id, `uses the same position as ${seen.get(key)}`);
+    // Looking at one board in two ways is good teaching: count attackers, then defenders, then play. Asking the same thing twice is not.
+    const key = [...s.board.fen.split(' ').slice(0, 2), s.type, s.goal?.kind ?? s.rule?.kind ?? s.claim?.kind].join(' ');
+    if (seen.has(key) && !/^rnbqkbnr\/pppppppp/.test(key)) error(s.id, `asks the same thing about the same position as ${seen.get(key)}`);
     seen.set(key, s.id);
   }
   return { errors, warnings };

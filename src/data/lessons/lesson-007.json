@@ -1,0 +1,338 @@
+{
+  "schema": 1,
+  "id": "lesson-007",
+  "number": 7,
+  "world": "beginner-dungeon",
+  "title": "Jump First, Look Later",
+  "subtitle": "Two squares, a sharp turn, and no apologies",
+  "objectives": [
+    "Move a knight in its L shape",
+    "Jump over a wall of pieces and capture what is behind it",
+    "Know why a knight in the corner is half asleep"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "hobble", "mood": "happy", "text": "Dame Hobble, retired. Watch the knees, dear. Two squares one way, then one to the side." },
+        { "speaker": "coach", "mood": "thinking", "text": "I am taking notes from under this table. For height reasons. Note one: it makes an L." },
+        { "speaker": "hobble", "mood": "determined", "text": "An L in any direction. Lying down, upside down, backwards. My hips have done all eight." }
+      ],
+      "board": {
+        "fen": "7k/8/8/8/3N4/8/8/K7 w - - 0 1",
+        "arrows": [
+          { "from": "d4", "to": "e6", "color": "gold" },
+          { "from": "d4", "to": "b3", "color": "blue" }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "A bishop is loitering. Jump your knight onto it.",
+      "board": { "fen": "4k3/8/8/3b4/8/2N5/8/6K1 w - - 0 1" },
+      "goal": { "kind": "capture", "target": "d5" },
+      "line": [{ "by": "player", "san": "Nxd5", "uci": "c3d5" }],
+      "wrongMoves": [
+        { "uci": "c3e4", "san": "Ne4", "text": "A fine L, straight into the bishop's diagonal. It takes your knight and feels clever." },
+        { "uci": "c3b5", "san": "Nb5", "text": "A lovely jump to nowhere. The bishop on d5 was free, and it is still loitering." }
+      ],
+      "hints": [
+        "Two up, one over. I wrote this from the wrong square.",
+        "Your knight on c3 can reach the bishop in one L.",
+        "Two squares up from c3, then one to the right: d5."
+      ],
+      "success": "Captured. A knight takes whatever it lands on, and only what it lands on.",
+      "oops": [
+        "That was a move. It was even an L. It just was not the useful L.",
+        "Count it out: two squares one way, then one to the side."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Middle of the board: tap every square the knight on d4 can jump to.",
+      "board": { "fen": "7k/8/8/8/3N4/8/8/K7 w - - 0 1" },
+      "rule": { "kind": "moves-from", "square": "d4" },
+      "answer": ["c2", "e2", "b3", "f3", "b5", "f5", "c6", "e6"],
+      "wrongSquares": [
+        { "square": "d6", "text": "Two up and no turn. That is half a jump. Dame Hobble does not do halves." },
+        { "square": "f6", "text": "Two up and two across. That is a diagonal stroll, and the bishops will complain." }
+      ],
+      "hints": [
+        "They go all round him like a clock. I counted eight, then sat down.",
+        "Go two squares up, down, left and right. From each, step one to either side."
+      ],
+      "success": "Eight jumps. From the middle a knight is a one-horse festival.",
+      "oops": [
+        "An L is two squares and then one, with a proper turn in the middle.",
+        "Work round the clock. Every direction gets two landing squares."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "Now the edge. Tap every square the knight on h4 can jump to.",
+      "board": { "fen": "1k6/8/8/8/7N/8/8/1K6 w - - 0 1" },
+      "rule": { "kind": "moves-from", "square": "h4" },
+      "answer": ["g2", "f3", "f5", "g6"],
+      "wrongSquares": [
+        { "square": "g4", "text": "One step sideways is a shuffle. Knights do not shuffle, they leap." },
+        { "square": "h6", "text": "Straight up two and no turn. Your knight has forgotten the corner of the L." }
+      ],
+      "hints": [
+        "Half my jumps fell off the side. So did my sandwich.",
+        "Nothing to the right of the h-file exists. Look left, two up and two down."
+      ],
+      "success": "Only four. The edge of the board ate the other half.",
+      "oops": [
+        "All the landing squares are on the left. The right is just wall.",
+        "Two then one, or one then... no, two then one. My notes are clear."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t3",
+      "difficulty": 1,
+      "prompt": "Worst seat in the castle. Tap every jump for the knight on a8.",
+      "board": { "fen": "N6k/8/8/8/8/8/8/4K3 w - - 0 1" },
+      "rule": { "kind": "moves-from", "square": "a8" },
+      "answer": ["b6", "c7"],
+      "wrongSquares": [
+        { "square": "c6", "text": "Two across and two down. Generous, but that is not an L." }
+      ],
+      "hints": [
+        "Came to the corner for a quiet life. Got one. Very quiet.",
+        "Try two down then one right, and two right then one down."
+      ],
+      "success": "Two. Eight in the middle, four on this kind of edge, two in the corner.",
+      "oops": [
+        "The corner offers very little. Find it anyway.",
+        "Only two landing squares, both a proper L from a8."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "One knight sits in the corner, one in the middle. How many jumps does each get?",
+      "board": { "fen": "6k1/8/8/8/4N3/8/8/N5K1 w - - 0 1" },
+      "options": [
+        { "text": "Corner 2, middle 8", "correct": true, "reply": "Yes. Same horse, four times the options. Location, location, hooves." },
+        { "text": "Both get 8", "correct": false, "reply": "The one on a1 would need board that is not there. It gets b3 and c2." },
+        { "text": "Corner 4, middle 8", "correct": false, "reply": "Four is for the edge, like h4. In the corner on a1 there are only b3 and c2." }
+      ],
+      "claim": { "kind": "fact", "source": "A knight on a1 has two moves (b3, c2) and a knight on e4 has eight on an open board." },
+      "hints": [
+        "Stay central, said the pawn in the corner.",
+        "Count the landing squares that are still on the board for each knight."
+      ],
+      "success": "Right. Bring knights towards the middle, where they have somewhere to go.",
+      "oops": [
+        "Count again, slowly. Jumps that leave the board do not count.",
+        "The knight on a1 is squashed into a corner. Start with that one."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "hobble", "mood": "excited", "text": "Walls, dear? I go over. Pawns, rooks, bishops. Only the landing square matters." },
+        { "speaker": "coach", "mood": "shocked", "text": "Note two: no other piece can do that. Note three: she went over my table." },
+        { "speaker": "coach", "mood": "smug", "text": "You cannot land on your own side. You can land on theirs, and then it is yours." }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "arrows": [
+          { "from": "b1", "to": "c3", "color": "gold" },
+          { "from": "g1", "to": "f3", "color": "gold" }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Your knight is walled in by friends. Capture the black rook anyway.",
+      "board": { "fen": "6k1/8/8/3PPP2/3PNP2/2rPPP2/8/6K1 w - - 0 1" },
+      "goal": { "kind": "capture", "target": "c3" },
+      "line": [{ "by": "player", "san": "Nxc3", "uci": "e4c3" }],
+      "wrongMoves": [
+        { "uci": "e4f6", "san": "Nf6+", "text": "A check, very dashing. The king steps to f7 and your free rook is still standing there." },
+        { "uci": "e4c5", "san": "Nc5", "text": "Right over the wall, to the wrong place. The rook on c3 thanks you and moves along." },
+        { "uci": "d5d6", "san": "d6", "text": "You nudged a brick. The knight never needed the wall moved, and the rook can now leave." }
+      ],
+      "hints": [
+        "Eight pawns around me. Stayed put for years. Nobody told me.",
+        "The wall does not matter. Which L ends on the rook on c3?",
+        "Two squares left from e4, then one down."
+      ],
+      "success": "Straight over the masonry and onto the rook. Walls are a rumour to a knight.",
+      "oops": [
+        "The pawns are not in your way. Look past them.",
+        "Somebody behind that wall is worth five points."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "You are Black now. Your knight is boxed in the corner. Catch the queen.",
+      "board": { "fen": "5rnk/4Qppp/8/8/8/8/5PPP/6K1 b - - 0 1" },
+      "goal": { "kind": "capture", "target": "e7" },
+      "line": [{ "by": "player", "san": "Nxe7", "uci": "g8e7" }],
+      "wrongMoves": [
+        { "uci": "g8f6", "san": "Nf6", "text": "You left the rook alone with her. The queen takes on f8 with check. Awkward." },
+        { "uci": "g8h6", "san": "Nh6", "text": "Over the pawns and away from the party. The queen takes your rook on f8, with check." },
+        { "uci": "f8c8", "san": "Rc8", "text": "The rook went for a walk. The queen slips away, and the knight could have had her." }
+      ],
+      "hints": [
+        "She looked very close. She was. I looked far.",
+        "Check all the L shapes from g8, not just the ones that hop forward.",
+        "Two squares left from g8, then one down."
+      ],
+      "success": "A whole queen, caught by the one piece stuck in the broom cupboard.",
+      "oops": [
+        "The queen is nine points and one L away.",
+        "Sideways Ls count too. Two across, then one down."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q2",
+      "difficulty": 2,
+      "prompt": "Your knight on e5 stands on a dark square. After one jump, what colour is it on?",
+      "board": { "fen": "k7/8/8/4N3/8/8/8/6K1 w - - 0 1" },
+      "options": [
+        { "text": "Light, every time", "correct": true, "reply": "Every time. Dark to light, light to dark. Hooves are very strict about it." },
+        { "text": "Dark, like a bishop", "correct": false, "reply": "Bishops keep their colour. The knight changes it with every single jump." },
+        { "text": "It depends which way it jumps", "correct": false, "reply": "All eight jumps from e5 land on light squares. Check any of them." }
+      ],
+      "claim": { "kind": "fact", "source": "Every knight move changes the colour of the square the knight stands on." },
+      "hints": [
+        "New square, new colour. My socks never managed it.",
+        "Look at d7, f7, g6 and g4. What do they share?"
+      ],
+      "success": "Right. A knight swaps colour with every jump. Note four. Underlined.",
+      "oops": [
+        "Peek at any landing square from e5 and check its colour.",
+        "Follow one L with your finger and see where the colour ends up."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Old Lintel",
+    "title": "The Lowest Doorway in the World",
+    "tier": "mini",
+    "look": { "piece": "r", "skin": "stone", "hat": "none" },
+    "windup": 50,
+    "intro": [
+      { "speaker": "boss", "mood": "determined", "text": "DUCK. All who pass must duck. I am the lowest doorway in the world, and very proud of it." },
+      { "speaker": "boss", "mood": "shocked", "text": "Is that a knight? Are you practising JUMPS? In front of me?" },
+      { "speaker": "coach", "mood": "smug", "text": "Good news. I fit under him without ducking. Your knight can handle the rest." }
+    ],
+    "taunts": [
+      "You should have ducked.",
+      "Bow lower. Lower. Now stay there.",
+      "A thousand years of bumped heads, and you are next.",
+      "Jumping is just ducking done wrong.",
+      "Mind your head. I certainly will not."
+    ],
+    "ouches": [
+      "OVER? You went OVER?",
+      "Nobody goes over a doorway. It is in the name of things.",
+      "My keystone! You scuffed it with a hoof.",
+      "I have never felt so tall, and I hate it."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Two knights, one wall. Capture the rook hiding behind it.",
+        "board": { "fen": "7k/8/8/1pppr3/2Np4/6N1/8/1K6 w - - 0 1" },
+        "goal": { "kind": "capture", "target": "e5" },
+        "line": [{ "by": "player", "san": "Nxe5", "uci": "c4e5" }],
+        "wrongMoves": [
+          { "uci": "g3e4", "san": "Ne4", "text": "Wrong horse. The pawn on d5 takes your other knight on c4 while you admire this one." },
+          { "uci": "c4d6", "san": "Nd6", "text": "Over the wall, then past the loot. The rook on e5 moves, and it was free a moment ago." },
+          { "uci": "c4d2", "san": "Nd2", "text": "A retreat. Very low, very humble. Old Lintel approves, which is a bad sign." }
+        ],
+        "hints": [
+          "Tried the far horse first. It was far.",
+          "Only one of your knights is a single L from e5.",
+          "Use the knight on c4: two squares right, one up."
+        ],
+        "success": "Over five stones and onto the rook. He did not see it coming, being a doorway.",
+        "oops": [
+          "Check both knights before choosing one.",
+          "The pawns cannot stop a jump. Find the L that ends on the rook."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Crowded doorway. Tap every square the knight on c4 can legally jump to.",
+        "board": { "fen": "6k1/8/3p4/pPPP4/1PN5/2PPB3/1P1P4/6K1 w - - 0 1" },
+        "rule": { "kind": "moves-from", "square": "c4" },
+        "answer": ["a3", "a5", "e5", "b6", "d6"],
+        "wrongSquares": [
+          { "square": "b2", "text": "Your own pawn lives on b2. Knights jump over friends, never onto them." },
+          { "square": "d2", "text": "That is your pawn on d2. Landing on it would be rude and also illegal." },
+          { "square": "e3", "text": "Your bishop is on e3. There is room for exactly one of you." }
+        ],
+        "hints": [
+          "Landed on a friend once. We do not speak now.",
+          "Check all eight Ls. Your own pieces rule a square out, enemy pieces do not."
+        ],
+        "success": "Five squares: empty ones and black pawns. Friends block the landing, never the flight.",
+        "oops": [
+          "Count all eight, then cross out the ones your own side is sitting on.",
+          "The crowd in between is irrelevant. Look only at where you land."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "You are Black. Jump out of the masonry and take the piece that costs you nothing.",
+        "board": { "fen": "6k1/1ppp4/1pnp4/1prp4/1N1R4/P7/8/6K1 b - - 0 1" },
+        "goal": { "kind": "capture", "target": "d4" },
+        "line": [{ "by": "player", "san": "Nxd4", "uci": "c6d4" }],
+        "wrongMoves": [
+          { "uci": "c6b4", "san": "Nxb4", "text": "The pawn on a3 takes straight back. A knight for a knight, when a rook was going free." },
+          { "uci": "c6e7", "san": "Ne7", "text": "You leapt to safety and left a rook behind. Lintel calls that good manners." }
+        ],
+        "hints": [
+          "One was bait. I can confirm the bait was bait.",
+          "Two white pieces are one jump away. Which one has a bodyguard?",
+          "Take the rook on d4: one square right, two down."
+        ],
+        "success": "The rook had no guard and the knight on b4 did. You looked before you leapt. Mostly.",
+        "oops": [
+          "Before taking something, check who takes back.",
+          "Two targets within an L. One of them is defended by a humble pawn."
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "sad", "text": "Not one of you ducked. A thousand years, and it turns out people can simply go over." },
+      { "speaker": "coach", "mood": "proud", "text": "Cheer up. I still walk under you. Somebody has to, and I am very good at it." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "smug", "text": "CLONK. Another forehead for the collection. Do come again, and do come lower." },
+      { "speaker": "coach", "mood": "determined", "text": "Rub your head. Two squares, one to the side, and we go back over him." }
+    ]
+  },
+  "recap": [
+    "A knight moves in an L: two squares one way, then one square to the side.",
+    "It jumps over pieces. Only the landing square matters, and it cannot hold your own piece.",
+    "Every jump changes square colour.",
+    "Eight jumps in the middle, only two in a corner. Bring knights towards the centre."
+  ]
+}

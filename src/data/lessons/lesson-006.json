@@ -1,0 +1,317 @@
+{
+  "schema": 1,
+  "id": "lesson-006",
+  "number": 6,
+  "world": "beginner-dungeon",
+  "title": "The Queen Does As She Likes",
+  "subtitle": "Her diary says one thing. She does another.",
+  "objectives": [
+    "Move the queen along any straight line or diagonal",
+    "Spot the squares she cannot reach",
+    "Check who can capture her before she lands"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "proud", "text": "Great news. I have been appointed keeper of Her Majesty's diary. By me, but still." },
+        { "speaker": "coach", "mood": "thinking", "text": "Monday: move like a rook, up, down and sideways. Tuesday: like a bishop, on the diagonals." },
+        { "speaker": "coach", "mood": "shocked", "text": "She has read neither. She does both, any day, as far as she likes, until something is in the way." }
+      ],
+      "board": {
+        "fen": "4k3/8/8/8/3Q4/8/8/6K1 w - - 0 1",
+        "arrows": [
+          { "from": "d4", "to": "d8", "color": "blue" },
+          { "from": "d4", "to": "a4", "color": "blue" },
+          { "from": "d4", "to": "h8", "color": "gold" },
+          { "from": "d4", "to": "a1", "color": "gold" }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap every square the queen on a1 can move to.",
+      "board": { "fen": "4k3/8/8/8/P2P4/8/8/Q2K4 w - - 0 1" },
+      "rule": { "kind": "moves-from", "square": "a1" },
+      "answer": ["b1", "c1", "a2", "b2", "a3", "c3"],
+      "wrongSquares": [
+        { "square": "a5", "text": "That is past the pawn on a4. She is royal, not airborne." },
+        { "square": "e5", "text": "The pawn on d4 stands on that diagonal. She does not climb over staff." },
+        { "square": "e1", "text": "Your king is on d1, between her and e1. Even monarchs queue behind him." },
+        { "square": "b3", "text": "One step over and two up is how a knight hops. She does not hop." }
+      ],
+      "hints": [
+        "Three roads out of her corner. I blocked one by standing in it.",
+        "Look up, right and diagonally. Stop just before the first piece on each line.",
+        "Two squares up, two to the right, two on the diagonal. Six in all."
+      ],
+      "success": "Six squares, three directions. From a corner and hemmed in, she still has plans.",
+      "oops": [
+        "That square is not in the diary, or on any of her lines.",
+        "Straight or diagonal, and nothing in between. Try again, secretary."
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c1",
+      "difficulty": 1,
+      "prompt": "Two appointments: collect both stars with the queen in 2 moves.",
+      "board": { "fen": "6k1/8/8/8/8/2P5/8/2Q3K1 w - - 0 1" },
+      "piece": "c1",
+      "stars": ["c6", "h6"],
+      "maxMoves": 2,
+      "route": ["c1h6", "h6c6"],
+      "hints": [
+        "Straight up looked quickest. There was a pawn. It was my cousin.",
+        "The pawn on c3 blocks the way up. Which star sits on a diagonal from her?",
+        "Glide to h6 first, then sweep left to c6."
+      ],
+      "success": "Diagonal, then sideways. One piece, two sets of manners.",
+      "oops": [
+        "Late for both. Her Majesty blames the diary.",
+        "She cannot pass through the pawn on c3. Go round it in style."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "The diary says: queen from d4 to e6 at noon. Can she?",
+      "board": {
+        "fen": "4k3/8/8/8/3Q4/8/8/6K1 w - - 0 1",
+        "marks": [{ "square": "e6", "color": "red" }]
+      },
+      "options": [
+        { "text": "No, that is a knight's jump", "correct": true, "reply": "Right. e6 is on none of her lines. I shall cross it out." },
+        { "text": "Yes, a queen goes anywhere", "correct": false, "reply": "Anywhere in a straight line or diagonal. e6 is neither from d4." },
+        { "text": "Yes, because nothing is in the way", "correct": false, "reply": "The road is clear, but there is no road. No line runs from d4 to e6." }
+      ],
+      "claim": { "kind": "legal", "uci": "d4e6", "is": false },
+      "hints": [
+        "Asked her to hop once. Still sweeping up the diary.",
+        "Is e6 on the same file, rank or diagonal as d4?"
+      ],
+      "success": "Every direction in a line, but never the knight's crooked hop.",
+      "oops": [
+        "Draw a line from d4 to e6 with your finger. It bends, does it not?",
+        "Power is one thing. Geometry is another."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Three black pieces in view. Take the one that is safe to take.",
+      "board": { "fen": "6k1/p1r3p1/8/8/3Q3b/8/8/6K1 w - - 0 1" },
+      "goal": { "kind": "capture", "target": "h4" },
+      "line": [{ "by": "player", "san": "Qxh4", "uci": "d4h4" }],
+      "wrongMoves": [
+        { "uci": "d4g7", "san": "Qxg7+", "text": "The king takes her. You traded a queen for a pawn and called it a meeting." },
+        { "uci": "d4a7", "san": "Qxa7", "text": "The rook on c7 looks along the row and takes her. A pawn is a small lunch for that price." },
+        { "uci": "d4d8", "san": "Qd8+", "text": "The bishop on h4 takes her from across the board. The very bishop you could have eaten." }
+      ],
+      "hints": [
+        "Grabbed the nearest one. Had a bodyguard. So it goes.",
+        "For each target ask: if she lands there, can anything capture her?",
+        "Look right along her row. The bishop on h4 is all alone."
+      ],
+      "success": "A free bishop. Nobody was guarding it, and you checked first.",
+      "oops": [
+        "Lovely square. There is an unguarded piece elsewhere, waiting.",
+        "Her Majesty strolls. The free capture remains uncollected."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "coach", "mood": "determined", "text": "She is the strongest piece we have. So anything that can take her will, and send flowers later." },
+        { "speaker": "coach", "mood": "smug", "text": "Before she lands, read the guest list: who can capture on that square? Pawns, kings, far-off bishops." }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You command the black queen. Which meal is safe?",
+      "board": { "fen": "6k1/8/8/1R2q3/8/8/1P3PPN/2B3K1 b - - 0 1" },
+      "goal": { "kind": "capture", "target": "b5" },
+      "line": [{ "by": "player", "san": "Qxb5", "uci": "e5b5" }],
+      "wrongMoves": [
+        { "uci": "e5b2", "san": "Qxb2", "text": "The bishop on c1 guards that pawn. It now owns one slightly used queen." },
+        { "uci": "e5h2", "san": "Qxh2+", "text": "The king on g1 guards the knight. He takes her and does not even stand up." }
+      ],
+      "hints": [
+        "Ate the pawn. Met the bishop. Would not recommend.",
+        "Two of your targets have a friend next to them, diagonally. One has none.",
+        "Slide left along the row and take the rook on b5."
+      ],
+      "success": "A whole rook, and nobody to complain to. Excellent diary management.",
+      "oops": [
+        "A quiet move, with a rook lying about unguarded. Bold.",
+        "She has three things in reach. Check each one for a guard."
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c2",
+      "difficulty": 2,
+      "prompt": "Collect all three stars in 5 moves. Never stop where black can capture her.",
+      "board": { "fen": "2r3k1/8/8/5n2/8/8/8/Q5K1 w - - 0 1" },
+      "piece": "a1",
+      "stars": ["a7", "f5", "h3"],
+      "maxMoves": 5,
+      "route": ["a1a7", "a7f2", "f2f5", "f5h3"],
+      "sneak": true,
+      "hints": [
+        "Rooks see whole columns. Learned that halfway up one.",
+        "Stay off the c-file, and mind where the knight on f5 can hop until you take it.",
+        "Go to a7, slide down to f2, take on f5, then drift to h3."
+      ],
+      "success": "Three visits, no incidents. She may even read the diary now. She will not.",
+      "oops": [
+        "Caught, or late. The diary records both in very small writing.",
+        "Before each stop, ask what the rook and the knight can reach."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Three targets, one safe. Choose with care.",
+      "board": { "fen": "7k/3r4/5n2/7b/n7/8/8/3Q2K1 w - - 0 1" },
+      "goal": { "kind": "capture", "target": "a4" },
+      "line": [{ "by": "player", "san": "Qxa4", "uci": "d1a4" }],
+      "wrongMoves": [
+        { "uci": "d1d7", "san": "Qxd7", "text": "The knight on f6 takes her. A queen for a rook is a poor swap with a nice hat." },
+        { "uci": "d1h5", "san": "Qxh5+", "text": "Check, very dramatic. Then the knight on f6 takes her, also dramatically." },
+        { "uci": "d1d4", "san": "Qd4", "text": "The rook on d7 sees straight down to d4. She walked into its column uninvited." }
+      ],
+      "hints": [
+        "One horse, two bodyguard jobs. I counted it once. Too late.",
+        "The knight on f6 protects two of your targets. Find the third.",
+        "Take the knight on a4, up the left diagonal."
+      ],
+      "success": "The lonely knight on a4. The biggest meal was not the best one.",
+      "oops": [
+        "Not that one. Trace each diagonal as far as it goes.",
+        "The free piece is the one with no friends. Sad for it. Good for you."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Understudy",
+    "title": "Queen for One Night",
+    "tier": "mini",
+    "look": { "piece": "p", "skin": "moonlit", "hat": "crown" },
+    "windup": 45,
+    "intro": [
+      { "speaker": "boss", "mood": "proud", "text": "Kneel. I am the real queen. The gown fits perfectly, if you ignore the yard of it on the floor." },
+      { "speaker": "coach", "mood": "smug", "text": "Splendid, Majesty. Would you care to walk diagonally for us?" },
+      { "speaker": "boss", "mood": "shocked", "text": "Not tonight. I have a... thing. In my knee. Guards, ask them something else!" }
+    ],
+    "taunts": [
+      "A real queen would never miss. Do not look at me.",
+      "I could have shown you. I simply choose not to move.",
+      "That was rehearsed. My mistakes, never.",
+      "Diagonals are terribly last season.",
+      "Call me Majesty. Please. Somebody."
+    ],
+    "ouches": [
+      "Not the gown! It is on loan!",
+      "That was a DIAGONAL. In front of everyone.",
+      "My crown slipped. It does that to real queens.",
+      "They will send me back to the second row."
+    ],
+    "rounds": [
+      {
+        "type": "tap",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Show the pretender how it is done: tap every square the queen on c3 can move to.",
+        "board": { "fen": "4k3/8/5p2/2P5/8/2Q1P3/2P2P2/2K5 w - - 0 1" },
+        "rule": { "kind": "moves-from", "square": "c3" },
+        "answer": ["a1", "e1", "b2", "d2", "a3", "b3", "d3", "b4", "c4", "d4", "a5", "e5", "f6"],
+        "wrongSquares": [
+          { "square": "c5", "text": "Your own pawn lives on c5. A queen does not sit on the staff." },
+          { "square": "g7", "text": "The pawn on f6 is as far as she goes. Take it, yes. Pass it, no." },
+          { "square": "d5", "text": "That is a knight's hop. Even the pretender knows better. Probably." },
+          { "square": "f3", "text": "The pawn on e3 is in the way along that row." }
+        ],
+        "hints": [
+          "Eight directions. I only ever checked four.",
+          "Follow all four diagonals too. An enemy piece can be a landing square.",
+          "Count the two lower diagonals, b4 and a5, and the long road up to the pawn on f6."
+        ],
+        "success": "Thirteen squares, diagonals included. The pretender is taking notes.",
+        "oops": [
+          "Go round all eight directions, one at a time.",
+          "Stop before your own pieces. Stop on theirs."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "One capture wins a rook and keeps your queen. Find it.",
+        "board": { "fen": "6k1/1r3pp1/8/8/8/1p6/r5Q1/6K1 w - - 0 1" },
+        "goal": { "kind": "capture", "target": "b7" },
+        "line": [{ "by": "player", "san": "Qxb7", "uci": "g2b7" }],
+        "wrongMoves": [
+          { "uci": "g2a2", "san": "Qxa2", "text": "The pawn on b3 takes her. Then it heads for a1 to become the next queen." },
+          { "uci": "g2g7", "san": "Qxg7+", "text": "The king on g8 takes her. A queen for a pawn, the pretender is delighted." },
+          { "uci": "g2d5", "san": "Qd5", "text": "Safe, and it gets nothing. The rook on b7 was free to take right now." }
+        ],
+        "hints": [
+          "Looked sideways. The good one was slantwise.",
+          "Two rooks in view. Which one has no pawn or piece guarding it?",
+          "Run the long diagonal from g2 up to b7."
+        ],
+        "success": "The long diagonal, all the way. She cannot bear to watch.",
+        "oops": [
+          "The pretender approves of that move. Worry about that.",
+          "One rook is guarded by a pawn. The other is not guarded at all."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Check the black king without giving your queen away.",
+        "board": { "fen": "r5k1/3b1p1p/8/8/8/8/4Q3/6K1 w - - 0 1" },
+        "goal": { "kind": "check" },
+        "line": [{ "by": "player", "san": "Qg2+", "uci": "e2g2", "say": "Check, and she is eyeing the rook on a8 along the diagonal." }],
+        "wrongMoves": [
+          { "uci": "e2e8", "san": "Qe8+", "text": "The bishop on d7 takes her. The rook on a8 was also waiting, politely." },
+          { "uci": "e2g4", "san": "Qg4+", "text": "The bishop on d7 takes her along its diagonal. It was not as asleep as it looked." }
+        ],
+        "hints": [
+          "Three doors to the king. A bishop lives behind two.",
+          "Follow the diagonals from the bishop on d7. Keep her off them.",
+          "Step to g2. She checks up the file and watches the far corner."
+        ],
+        "success": "Safe check, and a rook in the far corner is next on the list. Majestic.",
+        "oops": [
+          "No check there, or no queen afterwards. The diary needs both.",
+          "The king is on g8. Which lines reach him where the bishop cannot reach you?"
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "sad", "text": "Fine. I am a pawn. I borrowed the gown. I only go diagonal when there is something to capture." },
+      { "speaker": "coach", "mood": "happy", "text": "Keep walking and you may earn a real one. Ask at the eighth rank. Bring the gown back." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "excited", "text": "You believed me! Someone believed me! I shall tell the whole cellar." },
+      { "speaker": "coach", "mood": "determined", "text": "She is one rehearsal from collapse. Check every square before you land, and again." }
+    ]
+  },
+  "recap": [
+    "The queen moves in any straight line or diagonal, as far as the road is clear.",
+    "She cannot jump over pieces and cannot move like a knight.",
+    "Before she lands or captures, check what could capture her there."
+  ]
+}

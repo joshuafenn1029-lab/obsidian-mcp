@@ -1,0 +1,539 @@
+{
+  "schema": 1,
+  "id": "lesson-012",
+  "number": 12,
+  "world": "beginner-dungeon",
+  "title": "Nobody Is Watching That One",
+  "subtitle": "A night stroll past some very tired sentries",
+  "objectives": [
+    "Spot pieces that no friend is guarding",
+    "Find the one free capture among guarded ones",
+    "Check your own pieces for missing guards"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "A night stroll past the sentries. Keep your voice down. Several of them are working."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "The pawn on b7 guards the knight on c6. Take the knight, and the pawn takes you back."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "The bishop on h5 has no friend watching it. We call that loose. Loose things go missing."
+        }
+      ],
+      "board": {
+        "fen": "6k1/1p3ppp/2n5/7b/8/8/5PPP/6K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "b7",
+            "to": "c6",
+            "color": "green"
+          }
+        ],
+        "marks": [
+          {
+            "square": "h5",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap the black piece that no friend is guarding.",
+      "board": {
+        "fen": "5rk1/5ppp/8/n7/8/8/5PPP/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "loose-pieces",
+        "color": "b"
+      },
+      "answer": [
+        "a5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "f8",
+          "text": "The king on g8 is right next to that rook. Dozing, but right next to it."
+        },
+        {
+          "square": "f7",
+          "text": "Both the king and the rook on f8 watch this pawn. Overstaffed, if anything."
+        }
+      ],
+      "hints": [
+        "Somebody wandered off alone. I waved. It did not end well for him.",
+        "Look far from the king, out on the left edge.",
+        "The knight on a5. Nothing black is watching it."
+      ],
+      "success": "The knight on a5, all alone in the dark. Somebody should tell it. Not us.",
+      "oops": [
+        "That one has company. Find the piece standing all by itself.",
+        "Ask who could take back if it were captured. You want the answer to be nobody."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Two things to take. One has a guard. Take the free one.",
+      "board": {
+        "fen": "6k1/5ppp/p7/1n1R2b1/8/8/5PPP/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "g5"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rxg5",
+          "uci": "d5g5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d5b5",
+          "san": "Rxb5",
+          "text": "The pawn on a6 was awake. It takes your rook, which is a lot to pay for one knight."
+        },
+        {
+          "uci": "d5d8",
+          "san": "Rd8+",
+          "text": "The bishop on g5 reaches all the way back to d8. It takes your rook and says thank you."
+        }
+      ],
+      "hints": [
+        "Checked one sleeper. Forgot his little friend. Check for little friends.",
+        "Look behind each target for someone who could take back.",
+        "The bishop on g5 has no guard. Send the rook there."
+      ],
+      "success": "A whole bishop, and nobody even rolled over. That is how you stroll.",
+      "oops": [
+        "Very quiet. Too quiet. There was a free bishop to the right.",
+        "Your rook can reach two black pieces. Only one of them is on its own."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Your queen can take three things. Only one is free.",
+      "board": {
+        "fen": "6k1/5pp1/4p2p/3r4/1n6/7P/3Q1PP1/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "b4"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qxb4",
+          "uci": "d2b4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d2d5",
+          "san": "Qxd5",
+          "text": "The pawn on e6 guards that rook. You get a rook, they get a queen, and they get the better night."
+        },
+        {
+          "uci": "d2h6",
+          "san": "Qxh6",
+          "text": "The pawn on g7 was only pretending to sleep. It takes your queen for the price of a pawn."
+        }
+      ],
+      "hints": [
+        "Grabbed the biggest one. It had a bodyguard. I have no queen now.",
+        "Check each of the three targets for a pawn standing guard.",
+        "The knight on b4 has nobody. Take it with the queen."
+      ],
+      "success": "The knight was the only one with no guard. Smaller prize, no bill.",
+      "oops": [
+        "Your queen is in the rook's line of sight. Do something profitable with her.",
+        "Three targets, two traps. Count the guards one at a time."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "A pawn stands right behind the knight on c5. Is the knight guarded?",
+      "board": {
+        "fen": "6k1/5ppp/2p5/2n5/8/8/5PPP/2R3K1 w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "No, it is loose",
+          "correct": true,
+          "reply": "Right. Black pawns guard diagonally downward. The one behind it is just standing there."
+        },
+        {
+          "text": "Yes, the pawn on c6 has its back",
+          "correct": false,
+          "reply": "It can only see the back of its neck. Pawns never capture straight ahead."
+        },
+        {
+          "text": "Yes, the king on g8 watches it",
+          "correct": false,
+          "reply": "A king guards one step around himself. c5 is a long, cold walk from g8."
+        }
+      ],
+      "claim": {
+        "kind": "defended",
+        "square": "c5",
+        "is": false
+      },
+      "hints": [
+        "Stood right behind my friend. Very supportive. Could not do a thing.",
+        "Which two squares can the pawn on c6 actually capture on?",
+        "The pawn on c6 guards b5 and d5, not c5. Nothing else does either."
+      ],
+      "success": "Loose. Standing close is not guarding. Ask anyone who has slept beside a sentry.",
+      "oops": [
+        "Do not judge by distance. Ask who could take back on c5.",
+        "Think about how a pawn captures, not how it walks."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Three things to take, one free. Some of them are a long way off.",
+      "board": {
+        "fen": "r7/2p2pk1/p2b2p1/1p5p/8/2N5/5PBP/3R2K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "a8"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxa8",
+          "uci": "g2a8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d1d6",
+          "san": "Rxd6",
+          "text": "The pawn on c7 takes your rook. Meanwhile a whole rook sat in the far corner for free."
+        },
+        {
+          "uci": "c3b5",
+          "san": "Nxb5",
+          "text": "The pawn on a6 guards b5. A knight for a pawn, while the rook on a8 gets time to wake up and leave."
+        }
+      ],
+      "hints": [
+        "Skipped the long way round. Turns out it was one move long.",
+        "Follow your bishop's long diagonal all the way to the end.",
+        "The bishop on g2 can take the rook on a8. Nothing guards it."
+      ],
+      "success": "Corner to corner. He never heard you coming, mostly because he was asleep.",
+      "oops": [
+        "Close targets are loud. Look for the quiet one far away.",
+        "The bishop on g2 can see much further than you are letting it."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "You counted their sleepers very carefully. Who is counting yours?"
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Every turn: look for their loose pieces. Then look at your own. Even the ones you like."
+        }
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 2,
+      "prompt": "Now your own side. Tap both white pieces that nobody is guarding.",
+      "board": {
+        "fen": "6k1/5ppp/8/2b5/7N/8/1B3PPP/2R3K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "loose-pieces",
+        "color": "w"
+      },
+      "answer": [
+        "b2",
+        "h4"
+      ],
+      "wrongSquares": [
+        {
+          "square": "c1",
+          "text": "The bishop on b2 guards this rook, one step diagonally. It is watched."
+        },
+        {
+          "square": "f2",
+          "text": "Your king on g1 is beside this pawn. Guarded, if not inspired."
+        }
+      ],
+      "hints": [
+        "Set a fine watch over the rook. Nobody watched the watcher.",
+        "A guard can be loose too. Check every piece, one at a time.",
+        "The bishop on b2 and the knight on h4 have no protectors."
+      ],
+      "success": "Both found. The bishop guards your rook and nobody guards the bishop. Classic night shift.",
+      "oops": [
+        "For each white piece, ask: who could take back for it?",
+        "Guarding someone else does not count as being guarded."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t3",
+      "difficulty": 3,
+      "prompt": "Loose is not the same as doomed. Tap every black piece you could win right now.",
+      "board": {
+        "fen": "6k1/5ppp/p2p4/bn2r3/2P5/8/1B3PPP/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "hanging-pieces",
+        "color": "b"
+      },
+      "answer": [
+        "b5",
+        "e5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "a5",
+          "text": "Loose, yes, but nothing of yours attacks it yet. Keep an eye on it."
+        },
+        {
+          "square": "d6",
+          "text": "You would have to ask it nicely. None of your pieces can reach that pawn."
+        }
+      ],
+      "hints": [
+        "Guarded, I thought, so I walked past. Pawns are cheap. I forgot.",
+        "A guard does not help much if your attacker is cheaper than the piece.",
+        "Your pawn on c4 hits b5, and your bishop on b2 hits e5."
+      ],
+      "success": "Both are guarded and both can still be won: a pawn for a knight, a bishop for a rook.",
+      "oops": [
+        "See what your pawn and bishop are pointing at.",
+        "It counts if you come out ahead, even when they can take back."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Napping Sentry",
+    "title": "On Duty, Technically",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "stone",
+      "hat": "bucket-helm"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "Halt! I was not asleep. I was resting my eyes. For the ninth time tonight."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "He sleeps standing up. Nobody has dared tell him it shows."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "Everything here is guarded. I checked it all personally, with my eyes shut."
+      }
+    ],
+    "taunts": [
+      "Ha! I saw that. Through my eyelids.",
+      "Resting is a kind of watching.",
+      "You woke me for THAT move?",
+      "Ninth nap tonight, and still you cannot sneak past.",
+      "Mmm. Five more minutes. You are doing fine for me."
+    ],
+    "ouches": [
+      "I was only blinking! Slowly!",
+      "Who moved that while I was not looking?",
+      "My eyes! I shall have to open them.",
+      "That piece was under my very snore."
+    ],
+    "rounds": [
+      {
+        "type": "tap",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Check your own side first. Tap every white piece Black could win right now.",
+        "board": {
+          "fen": "4r1k1/5pbp/6p1/1p6/R3B3/2N5/5PPP/6K1 w - - 0 1"
+        },
+        "rule": {
+          "kind": "hanging-pieces",
+          "color": "w"
+        },
+        "answer": [
+          "a4",
+          "c3"
+        ],
+        "wrongSquares": [
+          {
+            "square": "e4",
+            "text": "The rook on a4 guards it. If Black takes, he pays a rook to get a bishop."
+          },
+          {
+            "square": "f2",
+            "text": "The king is right beside this pawn, and nothing black is even looking at it."
+          }
+        ],
+        "hints": [
+          "Looked at what was near. Trouble came from far up the diagonal.",
+          "One attacker is small and close. The other is long and sleepy.",
+          "The pawn on b5 hits the rook on a4, and the bishop on g7 hits the knight on c3."
+        ],
+        "success": "Rook under a pawn, knight under a far bishop. You saw both before he woke.",
+        "oops": [
+          "Follow every black line and see what sits at the end.",
+          "A guarded piece is safe only if the trade does not cost you."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "You have the black pieces. Three captures, one free. Find it.",
+        "board": {
+          "fen": "4r1k1/5pbp/1n4p1/8/2P1B3/1P1P4/6K1/R7 b - - 0 1",
+          "orientation": "b"
+        },
+        "goal": {
+          "kind": "capture",
+          "target": "a1"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bxa1",
+            "uci": "g7a1"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e8e4",
+            "san": "Rxe4",
+            "text": "The pawn on d3 takes your rook. A bishop is nice, but the rook on a1 was nicer and free."
+          },
+          {
+            "uci": "b6c4",
+            "san": "Nxc4",
+            "text": "The pawn on b3 guards c4. You traded a knight for a pawn, very quietly."
+          }
+        ],
+        "hints": [
+          "Upside down and half asleep, I never looked in the far corner.",
+          "Your bishop on g7 has a long, clear view. Use it.",
+          "Take the rook on a1 with the bishop."
+        ],
+        "success": "All the way down the diagonal, and a rook comes home in your pocket.",
+        "oops": [
+          "The nearby prizes have pawns watching them.",
+          "Look down the longest line you own."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Three captures for your queen. Guards can be very far away.",
+        "board": {
+          "fen": "6k1/5pb1/4b2p/7n/8/8/1n2Q1PP/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "capture",
+          "target": "h5"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qxh5",
+            "uci": "e2h5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e2b2",
+            "san": "Qxb2",
+            "text": "The bishop on g7 was guarding from across the board. It takes your queen."
+          },
+          {
+            "uci": "e2e6",
+            "san": "Qxe6",
+            "text": "The pawn on f7 guards e6. Your queen for a bishop is not a bargain."
+          }
+        ],
+        "hints": [
+          "Thought that knight was alone. A bishop far away disagreed.",
+          "One guard is a neighbour. One is far off on a long diagonal. One target has neither.",
+          "The pawn on h6 does not guard h5. Take the knight there."
+        ],
+        "success": "The pawn behind it was only scenery. The knight on h5 had nobody.",
+        "oops": [
+          "Trace every diagonal back before she takes anything.",
+          "Two of these targets have someone awake. Find out which."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "I rested my eyes, and when I opened them, there was nothing left to guard."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "You looked where he did not. Theirs first, then yours. Sleep well, sentry."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Another intruder defeated. I did it in my sleep. Literally, I am told."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Loose pieces do not announce themselves. We check them one by one, and go again."
+      }
+    ]
+  },
+  "recap": [
+    "A piece no friend is guarding is loose. Loose pieces get lost.",
+    "Every turn, look for enemy pieces nobody protects, near and far.",
+    "Then check your own. A guard can be loose too."
+  ]
+}

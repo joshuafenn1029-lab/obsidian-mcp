@@ -222,7 +222,7 @@ export type TapRule =
   | { kind: 'hanging-pieces'; color: Color }
   /** Pieces pinned to their own king. */
   | { kind: 'pinned-pieces'; color: Color }
-  /** Every square the king of the side to move may legally go to. */
+  /** Every square the king of the side to move may legally step to. Castling is not included; use `moves-from` for that. */
   | { kind: 'king-escapes' }
   /** Squares named in the prompt, e.g. "Tap e4 and d5". */
   | { kind: 'squares' };

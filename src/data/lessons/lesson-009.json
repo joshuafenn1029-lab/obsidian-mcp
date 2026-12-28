@@ -1,0 +1,364 @@
+{
+  "schema": 1,
+  "id": "lesson-009",
+  "number": 9,
+  "world": "beginner-dungeon",
+  "title": "A King Walks Carefully",
+  "subtitle": "One square at a time, and watch your toes",
+  "objectives": [
+    "Move the king one square in any direction",
+    "Keep him off every square the enemy attacks",
+    "Capture with the king only when nobody guards the piece"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "proud", "text": "Behold the king. Most important person on the board. Walks like it is a dark kitchen and he has no shoes." },
+        { "speaker": "coach", "mood": "thinking", "text": "One square, any direction. Forward, back, sideways, slantwise. Never two. He might stub something." },
+        { "speaker": "coach", "mood": "happy", "text": "Those green squares are all his. I once tried being that careful. I lasted nearly a minute." }
+      ],
+      "board": {
+        "fen": "7k/8/8/8/4K3/8/8/8 w - - 0 1",
+        "marks": [
+          { "square": "d3", "color": "green" },
+          { "square": "e3", "color": "green" },
+          { "square": "f3", "color": "green" },
+          { "square": "d4", "color": "green" },
+          { "square": "f4", "color": "green" },
+          { "square": "d5", "color": "green" },
+          { "square": "e5", "color": "green" },
+          { "square": "f5", "color": "green" }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap every square your king can step to.",
+      "board": { "fen": "7k/8/8/8/3K4/8/8/8 w - - 0 1" },
+      "rule": { "kind": "king-escapes" },
+      "answer": ["c3", "d3", "e3", "c4", "e4", "c5", "d5", "e5"],
+      "hints": [
+        "He goes all round himself. I checked twice, one toe at a time.",
+        "One square each way, and that includes the diagonals.",
+        "Tap all eight squares touching the king on d4."
+      ],
+      "success": "Eight squares. A whole ring of floor, and not one of them bit him.",
+      "oops": [
+        "Too far. His Majesty does not leap. Leaping is how crowns come off.",
+        "One step only. Look for squares that touch him."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "A black rook is within reach and nobody is guarding it. Take it.",
+      "board": { "fen": "7k/8/8/8/4K3/3r4/8/8 w - - 0 1" },
+      "goal": { "kind": "capture", "target": "d3" },
+      "line": [{ "by": "player", "san": "Kxd3", "uci": "e4d3" }],
+      "wrongMoves": [
+        { "uci": "e4f4", "san": "Kf4", "text": "You tiptoed away from a free rook. It slides off to h3, safe and very pleased with itself." },
+        { "uci": "e4e5", "san": "Ke5", "text": "The free rook was right there. Now it goes to e3 and gives you check for your manners." },
+        { "uci": "e4f5", "san": "Kf5", "text": "That walks past a rook nobody is guarding. Even I would have picked it up." }
+      ],
+      "hints": [
+        "Big things can be stepped on too, if they come alone.",
+        "Which black piece is touching your king, with no friend watching it?",
+        "Step diagonally onto d3 and take the rook."
+      ],
+      "success": "A king can capture like anyone else. That rook brought no friends.",
+      "oops": [
+        "The rook on d3 is one step away and all alone. It is practically asking.",
+        "Very cautious. Also very rookless."
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c1",
+      "difficulty": 1,
+      "prompt": "Collect both stars with the king. Stay off squares the bishop attacks.",
+      "board": { "fen": "7k/8/8/8/4b3/8/8/K7 w - - 0 1" },
+      "piece": "a1",
+      "stars": ["b3", "d2"],
+      "maxMoves": 6,
+      "route": ["a1b2", "b2b3", "b3c3", "c3d2"],
+      "sneak": true,
+      "hints": [
+        "Mind the slanted boards. They creak all the way from that bishop.",
+        "The bishop on e4 watches diagonals, so c2 and d3 are traps.",
+        "Go b2, b3, then c3 and down to d2."
+      ],
+      "success": "Both stars, and the bishop never heard a floorboard.",
+      "oops": [
+        "Caught. A bishop's diagonal is long and it does not blink.",
+        "Trace both diagonals out of e4 before you put a foot down."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "Can the white king step forward from e4 to e5?",
+      "board": { "fen": "8/8/4k3/8/4K3/8/8/8 w - - 0 1" },
+      "options": [
+        { "text": "Yes, the square is empty", "correct": false, "reply": "Empty, but the black king on e6 can touch it. No king steps into another king's reach." },
+        { "text": "No, the two kings would be touching", "correct": true, "reply": "Right. Kings always keep at least one square between them." },
+        { "text": "Yes, if he says excuse me", "correct": false, "reply": "Manners do not work on e5. The black king on e6 guards it all the same." }
+      ],
+      "claim": { "kind": "legal", "uci": "e4e5", "is": false },
+      "hints": [
+        "Never got closer than one tile to the other fellow. Lived.",
+        "Which squares can the black king on e6 reach?",
+        "e5 is right next to e6. That settles it."
+      ],
+      "success": "Two kings can never stand side by side. They are both far too nervous.",
+      "oops": [
+        "Count the squares around the black king. e5 is one of them.",
+        "The other king has a ring of floor too. Stay out of it."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 2,
+      "prompt": "Now there are traps. Tap every square the white king can safely step to.",
+      "board": { "fen": "7k/8/7b/7r/1p1K4/8/8/8 w - - 0 1" },
+      "rule": { "kind": "king-escapes" },
+      "answer": ["d3", "c4", "e4"],
+      "wrongSquares": [
+        { "square": "d5", "text": "The rook on h5 looks all the way along that row. d5 is a trap tile." },
+        { "square": "c3", "text": "The pawn on b4 attacks c3, one step diagonally down the board." },
+        { "square": "e3", "text": "Follow the bishop from h6: g5, f4, e3. It has been waiting for that toe." }
+      ],
+      "hints": [
+        "Three of them lay the traps. I only noticed two.",
+        "Check the rook's row, then the bishop's diagonal, then what the pawn bites.",
+        "Three squares are safe: one below him, one left and one right."
+      ],
+      "success": "Three safe tiles out of eight. A king who checks first stays a king.",
+      "oops": [
+        "Something can see that square. Ask the rook, the bishop and the pawn in turn.",
+        "Pawns attack diagonally forward, and Black's forward is down."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "You are Black. The white queen barged in with check. Is she really guarded?",
+      "board": { "fen": "8/5Qk1/8/3p4/8/1B6/8/6K1 b - - 0 1" },
+      "goal": { "kind": "capture", "target": "f7" },
+      "line": [{ "by": "player", "san": "Kxf7", "uci": "g7f7" }],
+      "wrongMoves": [
+        { "uci": "g7h8", "san": "Kh8", "text": "Into the corner, where queen and bishop soon mate you. And she was free all along." },
+        { "uci": "g7h6", "san": "Kh6", "text": "Safe for now, but the bishop takes your pawn on d5 and you leave a free queen behind." }
+      ],
+      "hints": [
+        "She had a bodyguard. Something was standing in his way.",
+        "Trace the bishop from b3 toward f7. What does it bump into?",
+        "Your pawn on d5 blocks the bishop. Take the queen on f7."
+      ],
+      "success": "The bishop's view stops at d5, so the queen was alone. His Majesty ate royalty.",
+      "oops": [
+        "Scary is not the same as guarded. Check who can really see f7.",
+        "You ran from a queen with nobody behind her."
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c2",
+      "difficulty": 2,
+      "prompt": "Your black king wants both stars in 10 moves. Watch for traps, and for anything left unguarded.",
+      "board": { "fen": "7k/8/8/5R2/8/1B6/8/6K1 b - - 0 1" },
+      "piece": "h8",
+      "stars": ["d6", "c3"],
+      "maxMoves": 10,
+      "route": ["h8g7", "g7g6", "g6f5", "f5e5", "e5d6", "d6e5", "e5d4", "d4c3"],
+      "sneak": true,
+      "hints": [
+        "The wall has a door. Actually, the wall can be eaten.",
+        "Nobody guards the rook on f5. With it gone, a lot of floor opens up.",
+        "Walk g7, g6, take on f5, then head for d6. Come back down through e5 and d4."
+      ],
+      "success": "He removed a trap by swallowing it. I have never been so proud or so worried.",
+      "oops": [
+        "That tile was watched. Check the bishop's diagonals and the rook's lines.",
+        "The rook on f5 is not guarded. It is in the way and it is edible."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are Black. The rook guards the pawn. Win them both, one careful step at a time.",
+      "board": { "fen": "8/8/4k3/3R4/3P4/8/8/6K1 b - - 0 1" },
+      "goal": { "kind": "win-material", "atLeast": 6 },
+      "line": [
+        { "by": "player", "san": "Kxd5", "uci": "e6d5", "say": "The guard is gone. Look who is shivering." },
+        { "by": "opponent", "san": "Kf2", "uci": "g1f2" },
+        { "by": "player", "san": "Kxd4", "uci": "d5d4", "ask": "Who is guarding that pawn now?" }
+      ],
+      "wrongMoves": [
+        { "uci": "e6f6", "san": "Kf6", "text": "The rook on d5 had no guard at all, and you edged away from it. It lives to bully again." },
+        { "uci": "e6e7", "san": "Ke7", "text": "A careful step backwards, away from a free rook. Too careful." }
+      ],
+      "hints": [
+        "Start with the one doing the guarding.",
+        "The rook on d5 guards the pawn on d4. Who guards the rook?",
+        "Take on d5 first, then step down and take on d4."
+      ],
+      "success": "First the guard, then the guarded. A rook and a pawn, collected barefoot.",
+      "oops": [
+        "Your king is touching a rook with no defender. Start there.",
+        "Look at d5. Then look at who else is looking at d5. Nobody."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "arbiter", "mood": "thinking", "text": "A king is never captured. If he is attacked and cannot get safe, the game ends there." },
+        { "speaker": "coach", "mood": "thinking", "text": "Which is why he tiptoes. Everyone else can be lost and replaced by shouting. He cannot." }
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q2",
+      "difficulty": 2,
+      "prompt": "The rook attacks the black king. He has no safe step and nothing can help. What now?",
+      "board": { "fen": "R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1", "orientation": "w" },
+      "options": [
+        { "text": "The rook captures him next turn", "correct": false, "reply": "There is no next turn. The game stops before anyone lays a finger on a king." },
+        { "text": "Checkmate, and the game is over", "correct": true, "reply": "Yes. Attacked, no way out, game lost. He keeps his dignity, roughly." },
+        { "text": "He may stay put and hope", "correct": false, "reply": "A king may never stay under attack. Hope is not on the list of moves." }
+      ],
+      "claim": { "kind": "status", "is": "checkmate" },
+      "hints": [
+        "Nobody carried him off. They simply stopped playing.",
+        "Can he step to f8 or h8? The rook sees along the whole row.",
+        "Attacked with no way out has a name, and it ends the game."
+      ],
+      "success": "Checkmate. Lose the king, lose the game, and nobody even touches him.",
+      "oops": [
+        "Kings are never taken off the board. Think about what happens instead.",
+        "His own pawns are in the way and the rook owns the back row."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Tiptoe Regent",
+    "title": "Afraid of His Own Floor",
+    "tier": "mini",
+    "look": { "piece": "k", "skin": "bone", "hat": "candles" },
+    "windup": 45,
+    "intro": [
+      { "speaker": "boss", "mood": "shocked", "text": "Do not move! That tile is a trap. So is that one. I have not sat down since the clock stopped." },
+      { "speaker": "coach", "mood": "smug", "text": "He wears candles so he can see the floor. He is still not happy about the floor." },
+      { "speaker": "boss", "mood": "determined", "text": "Walk my hall, little pawn. One wrong tile and I shall be unbearably right." }
+    ],
+    "taunts": [
+      "A trap tile! I TOLD you. I tell everyone.",
+      "You trod without testing. Who raised you?",
+      "I have a list of bad tiles. You are on all of them.",
+      "Shoes off. Now creep. No, creep properly."
+    ],
+    "ouches": [
+      "You found a safe one? Among MY tiles?",
+      "My candles! I nearly had to step!",
+      "That square was suspicious. It remains suspicious.",
+      "Stop walking so confidently. It is upsetting the floor."
+    ],
+    "rounds": [
+      {
+        "type": "tap",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You hold the black king. Tap every tile that is not a trap.",
+        "board": { "fen": "8/8/8/1P1k4/8/8/7B/4R1K1 b - - 0 1" },
+        "rule": { "kind": "king-escapes" },
+        "answer": ["c4", "d4", "c5"],
+        "wrongSquares": [
+          { "square": "e4", "text": "The rook on e1 looks straight up the e-file. That tile is taken." },
+          { "square": "c6", "text": "The pawn on b5 attacks c6. A small trap is still a trap." },
+          { "square": "d6", "text": "The bishop on h2 sees along the diagonal to d6." }
+        ],
+        "hints": [
+          "Small pawn, long bishop, straight rook. All three set something.",
+          "Rule out the rook's file, the bishop's diagonal and the pawn's two bites.",
+          "Three tiles are safe: one below the king and two on the c-file."
+        ],
+        "success": "Three clean tiles. The Regent is writing them down as suspicious.",
+        "oops": [
+          "Something white can see that tile.",
+          "White pawns bite up the board. Mind the one on b5."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Rook and knight both look tasty. Take the one that is really free.",
+        "board": { "fen": "6k1/8/b7/8/5n2/3rK3/8/8 w - - 0 1" },
+        "goal": { "kind": "capture", "target": "f4" },
+        "line": [{ "by": "player", "san": "Kxf4", "uci": "e3f4" }],
+        "wrongMoves": [
+          { "uci": "e3f2", "san": "Kf2", "text": "You fled past a free knight. The rook now gets to chase you about." },
+          { "uci": "e3e4", "san": "Ke4", "text": "That tile is safe, but the knight had no guard and now it simply hops away." }
+        ],
+        "hints": [
+          "Somebody here has a friend very far away. Friends count.",
+          "Follow the bishop from a6 down its diagonal. What does it reach?",
+          "The rook on d3 is guarded. Take the knight on f4."
+        ],
+        "success": "The bishop guards the rook from across the hall. Nobody guards the knight.",
+        "oops": [
+          "Look at both pieces and ask who would take your king back.",
+          "The free one is on f4. I am only hinting loudly."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Surrounded! Tap every black piece your king is allowed to capture.",
+        "board": { "fen": "7k/b7/8/2rp4/2pK4/2b1n3/8/8 w - - 0 1" },
+        "rule": { "kind": "captures-from", "square": "d4" },
+        "answer": ["c3", "e3"],
+        "wrongSquares": [
+          { "square": "c5", "text": "The rook on c5 is guarded by the bishop on a7. Look down that diagonal." },
+          { "square": "d5", "text": "The rook on c5 is right beside that pawn and guards it." },
+          { "square": "c4", "text": "The pawn on d5 guards c4, diagonally down the board." }
+        ],
+        "hints": [
+          "Holding hands, most of them. Take the lonely ones.",
+          "For each piece, ask whether another black piece could take back there. Two cannot be answered.",
+          "The free ones are both on the third rank."
+        ],
+        "success": "The bishop on c3 and the knight on e3 were alone. Everyone else had a friend.",
+        "oops": [
+          "That one is guarded, so your king may not touch it.",
+          "Check every defender. Pawns, rooks and faraway bishops all count."
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "sad", "text": "You crossed it. All of it. Perhaps some tiles are only tiles..." },
+      { "speaker": "boss", "mood": "shocked", "text": "No. That is exactly what a tile would want me to think." },
+      { "speaker": "coach", "mood": "proud", "text": "You looked before you stepped. That is the whole job of a king, and you did it in shoes." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "smug", "text": "Trap. It is always a trap. I am so rarely this pleased and so often this correct." },
+      { "speaker": "coach", "mood": "determined", "text": "Before each step, ask who can see that square. Then we try his floor again." }
+    ]
+  },
+  "recap": [
+    "The king moves one square in any direction.",
+    "He may never step onto an attacked square, so two kings can never touch.",
+    "He may capture an unguarded piece, but never a guarded one.",
+    "A king is never captured: attacked with no way out is checkmate, and the game is lost."
+  ]
+}

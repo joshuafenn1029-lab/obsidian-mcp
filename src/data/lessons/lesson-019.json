@@ -1,0 +1,618 @@
+{
+  "schema": 1,
+  "id": "lesson-019",
+  "number": 19,
+  "world": "beginner-dungeon",
+  "title": "Mate, Check or Oops",
+  "subtitle": "Three envelopes. Open the right one.",
+  "objectives": [
+    "Tell check, checkmate and stalemate apart",
+    "Spot a stalemate before you cause one",
+    "Deliver mate when a draw looks just as tempting"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "Three envelopes. Same paper, same wax. I have sniffed all three. No help whatsoever."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "One holds victory. One holds a warning. One holds a very long silence."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Their names are Checkmate, Check and Stalemate. We open them carefully. I open them with Doom."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "Open the first envelope. The rook checks Black along the back row. What is it?",
+      "board": {
+        "fen": "3R2k1/5ppp/8/8/8/8/8/6K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Checkmate",
+          "correct": true,
+          "reply": "Attacked, and no way out. That is the victory envelope."
+        },
+        {
+          "text": "Check, but he can get out",
+          "correct": false,
+          "reply": "Out where? His own three pawns fill row seven, and the rook sweeps row eight."
+        }
+      ],
+      "claim": {
+        "kind": "status",
+        "is": "checkmate"
+      },
+      "hints": [
+        "His own pawns did half the work. Nobody thanked them.",
+        "Try to run, block or capture. Black can do none of the three."
+      ],
+      "success": "Checkmate. Attacked and no way out. The game ends right there.",
+      "oops": [
+        "Look for any escape at all. Take your time. He cannot.",
+        "Three pawns, one rook, zero exits."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q2",
+      "difficulty": 1,
+      "prompt": "Second envelope. Your king is the one in the corner. What is this?",
+      "board": {
+        "fen": "r5k1/8/8/8/8/8/8/K7 w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "Check",
+          "correct": true,
+          "reply": "Attacked, but b1 and b2 are open. A warning, not an ending."
+        },
+        {
+          "text": "Checkmate",
+          "correct": false,
+          "reply": "Too gloomy. Your king can still step to b1 or b2."
+        },
+        {
+          "text": "Stalemate",
+          "correct": false,
+          "reply": "Stalemate needs a king nobody is attacking. That rook is very much attacking yours."
+        }
+      ],
+      "claim": {
+        "kind": "status",
+        "is": "check"
+      },
+      "hints": [
+        "Got shouted at by a rook. Moved one step. Felt fine.",
+        "Is your king attacked? Then is there anywhere he can go?"
+      ],
+      "success": "Check. You are attacked, you have a way out, the game goes on.",
+      "oops": [
+        "Follow the a-file, then look beside your king.",
+        "Attacked, yes. Trapped, look again."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The rook gives check. Tap every square the black king can escape to.",
+      "board": {
+        "fen": "8/8/8/7k/8/6K1/8/7R b - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "king-escapes"
+      },
+      "answer": [
+        "g5",
+        "g6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "h6",
+          "text": "Still on the h-file. The rook on h1 has excellent posture and sees all the way up."
+        },
+        {
+          "square": "h4",
+          "text": "Stepping toward the rook, on its own file. Brave. Also illegal."
+        },
+        {
+          "square": "g4",
+          "text": "The white king on g3 guards g4. Kings may not stand side by side."
+        }
+      ],
+      "hints": [
+        "Ran toward the rook once. Do not.",
+        "Leave the h-file, but stay away from the white king.",
+        "Two squares on the g-file, both at the top end: g5 and g6."
+      ],
+      "success": "Two ways out. As long as there is one, it is only check.",
+      "oops": [
+        "That square is either watched or too far. Kings are short walkers.",
+        "Check the rook's file and the white king's neighbours."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "The third envelope. Nobody is attacking the king, yet every move he has would be illegal."
+        },
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "Not in check. No legal move by any piece. Stalemate. The game is drawn."
+        },
+        {
+          "speaker": "coach",
+          "mood": "sad",
+          "text": "Drawn. You could own nine queens. Half a point each, and a very long silence."
+        }
+      ],
+      "board": {
+        "fen": "k7/2Q5/8/8/8/8/8/6K1 b - - 0 1",
+        "orientation": "w",
+        "marks": [
+          {
+            "square": "a7",
+            "color": "red"
+          },
+          {
+            "square": "b7",
+            "color": "red"
+          },
+          {
+            "square": "b8",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "quiz",
+      "id": "q3",
+      "difficulty": 2,
+      "prompt": "Black to move. White has a whole queen extra. What is the result here?",
+      "board": {
+        "fen": "7k/8/6Q1/8/8/8/8/6K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Stalemate, a draw",
+          "correct": true,
+          "reply": "Not attacked, nowhere to go. The queen wins nothing but an awkward pause."
+        },
+        {
+          "text": "Checkmate",
+          "correct": false,
+          "reply": "Nothing is attacking h8. No attack, no mate, however smug the queen looks."
+        },
+        {
+          "text": "Check",
+          "correct": false,
+          "reply": "Trace her lines. The queen on g6 just misses h8."
+        }
+      ],
+      "claim": {
+        "kind": "status",
+        "is": "stalemate"
+      },
+      "hints": [
+        "Counted my queen. Twice. Still a draw.",
+        "Is h8 attacked? Then test g8, g7 and h7."
+      ],
+      "success": "Stalemate. She guards every door and forgot to knock on his.",
+      "oops": [
+        "First ask: is he attacked? Then ask: can anything move?",
+        "The king is safe where he is. That is the problem."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q4",
+      "difficulty": 2,
+      "prompt": "The same trap, plus one small black pawn. Black to move. Now what?",
+      "board": {
+        "fen": "7k/8/6Q1/p7/8/8/8/6K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Nothing special: the game goes on",
+          "correct": true,
+          "reply": "The king is stuck, but the pawn can march to a4. One legal move is enough."
+        },
+        {
+          "text": "Stalemate",
+          "correct": false,
+          "reply": "Almost. But the pawn on a5 can still step forward, so Black has a move."
+        },
+        {
+          "text": "Checkmate",
+          "correct": false,
+          "reply": "Nobody is attacking the king. There is nothing to be mated by."
+        },
+        {
+          "text": "Check",
+          "correct": false,
+          "reply": "The queen on g6 does not touch h8. No warning envelope today."
+        }
+      ],
+      "claim": {
+        "kind": "status",
+        "is": "none"
+      },
+      "hints": [
+        "Forgot the little fellow on the side. So did everyone.",
+        "Stalemate means no legal move by any piece, not only the king.",
+        "The pawn on a5 can still walk."
+      ],
+      "success": "Right. No check, and a move to make. Plain old chess, the fourth and dullest envelope.",
+      "oops": [
+        "Look at the whole board, not only the royal corner.",
+        "Somebody on the a-file would like a word."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Send victory, not silence. Checkmate in one.",
+      "board": {
+        "fen": "k7/8/1K6/8/8/8/2Q5/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qc8#",
+          "uci": "c2c8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c2c7",
+          "san": "Qc7",
+          "text": "Silence. a8 is not attacked, and a7, b7 and b8 are all covered. Stalemate, a draw."
+        },
+        {
+          "uci": "c2h2",
+          "san": "Qh2",
+          "text": "She guards b8 from far away and attacks nobody. Black has no move: stalemate."
+        },
+        {
+          "uci": "c2c6",
+          "san": "Qc6+",
+          "text": "Only a warning. The king slips to b8 and you have to finish it later."
+        }
+      ],
+      "hints": [
+        "Trapped him nicely. Forgot to attack him. Drew.",
+        "Mate must attack the king. Which queen move looks at a8 along the back row?",
+        "Put the queen on c8."
+      ],
+      "success": "Attacked and no way out. That is the right envelope, and you did not even lick it.",
+      "oops": [
+        "Ask two things: does it attack him, and can he leave?",
+        "A quiet move next to a stuck king is how draws are born."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are Black now. One move mates, another only mumbles. Checkmate in one.",
+      "board": {
+        "fen": "8/8/8/8/8/6k1/r7/7K b - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ra1#",
+          "uci": "a2a1"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a2g2",
+          "san": "Rg2",
+          "text": "No check, and g1, g2 and h2 are all covered. Stalemate. Your extra rook buys nothing."
+        },
+        {
+          "uci": "a2h2",
+          "san": "Rh2+",
+          "text": "A warning only. The white king steps to g1 and lives."
+        }
+      ],
+      "hints": [
+        "Squeezed him tight. He could not move. We split the point.",
+        "Your king already guards g2 and h2. What is left is to attack along row one.",
+        "Slide the rook down to a1."
+      ],
+      "success": "The king holds the doors, the rook delivers the letter.",
+      "oops": [
+        "The white king needs to be attacked, not merely inconvenienced.",
+        "Check first, then count the exits."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "A free pawn sits there looking delicious. Checkmate in one.",
+      "board": {
+        "fen": "7k/7p/5N1K/8/8/8/8/6R1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rg8#",
+          "uci": "g1g8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f6h7",
+          "san": "Nxh7",
+          "text": "You ate the only black piece that could move. The king is not attacked: stalemate."
+        },
+        {
+          "uci": "g1g7",
+          "san": "Rg7",
+          "text": "The pawn is blocked, the king is boxed, and nobody is in check. Stalemate."
+        },
+        {
+          "uci": "g1a1",
+          "san": "Ra1",
+          "text": "The rook wandered off. Black is not in check and cannot move at all. A draw."
+        }
+      ],
+      "hints": [
+        "Ate the pawn. It was the last thing he could move. Sorry, me.",
+        "Attack h8. Your knight already watches one square on the back row.",
+        "The rook goes to g8, where the knight on f6 protects it."
+      ],
+      "success": "He cannot take the rook: the knight guards g8. Victory, sealed and delivered.",
+      "oops": [
+        "Snacks later. Envelopes first.",
+        "If it does not give check here, read it very carefully."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Undecided Judge",
+    "title": "Rules Both Ways",
+    "tier": "mini",
+    "look": {
+      "piece": "b",
+      "skin": "bone",
+      "hat": "laurel"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "thinking",
+        "text": "I find for White. I also find for Black. Court is adjourned until I agree with myself."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "He has been rereading one verdict since before the clock stopped. Hand him something final."
+      }
+    ],
+    "taunts": [
+      "Guilty! Or the other thing.",
+      "Let me read that again. And again.",
+      "Both sides make excellent points. Sadly.",
+      "I shall adjourn and think about it.",
+      "Is that a ruling? It felt like a maybe."
+    ],
+    "ouches": [
+      "A clear verdict? In MY court?",
+      "Objection! I object to myself!",
+      "I was nearly sure you were wrong."
+    ],
+    "rounds": [
+      {
+        "type": "quiz",
+        "id": "boss-1",
+        "difficulty": 3,
+        "prompt": "The judge cannot decide. Black to move. You rule.",
+        "board": {
+          "fen": "kb5R/8/1K6/8/8/8/8/8 b - - 0 1",
+          "orientation": "w"
+        },
+        "options": [
+          {
+            "text": "Stalemate",
+            "correct": true,
+            "reply": "No check, and the bishop cannot leave the row without exposing the king. No moves."
+          },
+          {
+            "text": "Checkmate",
+            "correct": false,
+            "reply": "The bishop on b8 stands between the rook and the king. He is not attacked."
+          },
+          {
+            "text": "Check",
+            "correct": false,
+            "reply": "The rook's view stops at the bishop on b8. No check reaches a8."
+          },
+          {
+            "text": "Game goes on: the bishop moves",
+            "correct": false,
+            "reply": "If the bishop leaves, the rook hits the king. That is a pin, so no bishop move is legal."
+          }
+        ],
+        "claim": {
+          "kind": "status",
+          "is": "stalemate"
+        },
+        "hints": [
+          "Had a bishop. Could not use him. Sat down.",
+          "Is the king attacked? Then could the bishop leave without exposing him?",
+          "The bishop is pinned to the king, and a7 and b7 are guarded."
+        ],
+        "success": "A pinned bishop and no squares. The long silence, correctly read.",
+        "oops": [
+          "Count legal moves, not pieces.",
+          "The bishop is there. Being there is all he can do."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "You are Black. Give the court a verdict it cannot reread: mate in one.",
+        "board": {
+          "fen": "1q6/8/8/8/8/5k2/8/5K2 b - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qb1#",
+            "uci": "b8b1"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "b8g3",
+            "san": "Qg3",
+            "text": "Every square is covered but f1 itself. No check, no move: stalemate."
+          },
+          {
+            "uci": "b8b5",
+            "san": "Qb5+",
+            "text": "Check, but he steps to g1. The court adjourns and you must come back."
+          },
+          {
+            "uci": "b8h2",
+            "san": "Qh2",
+            "text": "No check. The white king slips to e1 and the case drags on."
+          }
+        ],
+        "hints": [
+          "Came close. Very close. Too close, he had no move.",
+          "Your king covers row two. Attack the white king along row one.",
+          "Drop the queen all the way to b1."
+        ],
+        "success": "Final. Your king shuts row two, your queen signs along row one.",
+        "oops": [
+          "The verdict must attack the king. Yours merely stared near him.",
+          "Row one. He lives on row one."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Now you are losing. Give your rook away so White has no legal move left.",
+        "board": {
+          "fen": "k7/p7/8/8/8/8/5q2/1R5K w - - 0 1"
+        },
+        "goal": {
+          "kind": "stalemate"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rb8+",
+            "uci": "b1b8",
+            "say": "A gift he cannot refuse."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "b1b2",
+            "san": "Rb2",
+            "text": "The queen takes the rook and the game carries on without your dignity."
+          },
+          {
+            "uci": "b1g1",
+            "san": "Rg1",
+            "text": "The rook survives, so you still have moves. Black keeps the queen and plenty of time."
+          },
+          {
+            "uci": "b1a1",
+            "san": "Ra1",
+            "text": "Guarding your corner keeps the rook alive. A living rook means no stalemate."
+          }
+        ],
+        "hints": [
+          "Lost everything. Best thing that ever happened to me.",
+          "Your king cannot move already. Only the rook stands between you and a draw.",
+          "Check on b8. The black king has to take it."
+        ],
+        "success": "Stalemate! He takes the rook, you cannot move, nobody is in check. A draw out of nowhere.",
+        "oops": [
+          "Holding on to that rook is exactly what loses.",
+          "Your king has no squares. Make sure nothing else has any either."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "A draw, a mate, a warning... all clear at once. I shall have to retire."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Attacked and stuck is mate. Stuck but not attacked is a draw. You read every envelope."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Case adjourned. I win. Or you do. Come back and we will see."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Ask it slowly: is he attacked, and can anything move? Then we go again."
+      }
+    ]
+  },
+  "recap": [
+    "Check: the king is attacked but there is a way out. Checkmate: attacked with no way out.",
+    "Stalemate: not attacked, but no legal move at all. It is a draw, however far ahead you are.",
+    "When winning, leave the enemy king a move, unless your move is mate."
+  ]
+}

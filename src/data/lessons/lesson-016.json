@@ -1,0 +1,583 @@
+{
+  "schema": 1,
+  "id": "lesson-016",
+  "number": 16,
+  "world": "beginner-dungeon",
+  "title": "Knock, Knock",
+  "subtitle": "Somebody is home. Make him admit it.",
+  "objectives": [
+    "Spot when a king is under attack",
+    "Give check with rooks, bishops, knights, pawns and queens",
+    "Refuse checks that lose the piece giving them"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Doors. The Undercroft has hundreds. Behind this one, a king is holding his breath."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Attack a king and that is check. It is a knock he is not allowed to ignore."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "He must answer at once. No finishing his soup. No pretending to be a coat stand."
+        }
+      ],
+      "board": {
+        "fen": "6k1/8/8/8/8/8/B7/6K1 b - - 0 1",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "a2",
+            "to": "g8",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "g8",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The black king is in check. Tap the white piece that is knocking.",
+      "board": {
+        "fen": "4k3/8/8/8/8/2N5/8/4R1K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "attackers-of",
+        "square": "e8",
+        "by": "w"
+      },
+      "answer": [
+        "e1"
+      ],
+      "wrongSquares": [
+        {
+          "square": "c3",
+          "text": "The knight on c3 is nowhere near that door. He is just loitering in the hall."
+        },
+        {
+          "square": "g1",
+          "text": "That is your own king. Kings never knock. They would have to stand far too close."
+        }
+      ],
+      "hints": [
+        "Looked for him up close. He was at the far end of the corridor.",
+        "Start at the black king and look straight down his file.",
+        "It is the rook on e1. Tap him."
+      ],
+      "success": "The rook, from seven squares away. Check does not need to be close. It needs a clear path.",
+      "oops": [
+        "That one is not attacking anybody. Lovely posture, though.",
+        "Ask which white piece could reach e8 on its next move."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Knock with the rook: give check.",
+      "board": {
+        "fen": "7k/8/8/8/8/8/8/R5K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "check"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ra8+",
+          "uci": "a1a8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a1a7",
+          "san": "Ra7",
+          "text": "The rook stops one rank short. The king on h8 hears nothing and puts the kettle on."
+        },
+        {
+          "uci": "a1b1",
+          "san": "Rb1",
+          "text": "The rook shuffled sideways. Nothing on the b-file cares, least of all the king."
+        }
+      ],
+      "hints": [
+        "Knocked on the wrong floor. Twice.",
+        "Rooks knock in straight lines. Which row is the king sitting on?",
+        "Send the rook from a1 all the way up to a8."
+      ],
+      "success": "Ra8. The whole back row is one long hallway, and he lives at the end of it.",
+      "oops": [
+        "The king has not even looked up. Line the rook up with him.",
+        "A very quiet move. Check is meant to be noisy."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Now the bishop. Give check, and keep your bishop.",
+      "board": {
+        "fen": "4k3/5p2/8/8/2B5/8/PP6/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "check"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bb5+",
+          "uci": "c4b5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c4f7",
+          "san": "Bxf7+",
+          "text": "It is check, and the king simply takes the bishop. You knocked and handed him your coat."
+        },
+        {
+          "uci": "c4e6",
+          "san": "Be6",
+          "text": "Not check, and the pawn on f7 takes the bishop. All of the cost, none of the knock."
+        },
+        {
+          "uci": "c4d5",
+          "san": "Bd5",
+          "text": "The bishop looks at the pawn on f7 and not at the king. Wrong door."
+        }
+      ],
+      "hints": [
+        "The nearest door bites.",
+        "There are two knocks. After one of them, the king can reach your bishop.",
+        "Go to b5 and knock along the diagonal."
+      ],
+      "success": "Bb5. A knock from a safe distance. He has to deal with it and he cannot touch you.",
+      "oops": [
+        "Bishops knock diagonally. Trace the lines that end at e8.",
+        "The king is still comfortably not home. Find a diagonal to him."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "The bishop on b2 is leaning towards the black king. Is this check?",
+      "board": {
+        "fen": "8/6k1/8/4p3/8/8/1B6/6K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "No, the pawn on e5 is in the way",
+          "correct": true,
+          "reply": "Yes. The knock stops at the pawn. The king hears nothing."
+        },
+        {
+          "text": "Yes, the bishop is aiming at him",
+          "correct": false,
+          "reply": "Aiming is not attacking. The pawn on e5 is standing right in the doorway."
+        },
+        {
+          "text": "Yes, the pawn on e5 gives check",
+          "correct": false,
+          "reply": "That pawn is his own. A pawn does not knock on its own king."
+        }
+      ],
+      "claim": {
+        "kind": "status",
+        "is": "none"
+      },
+      "hints": [
+        "Heard nothing. Turns out there was a doormat in the way. A large one.",
+        "Walk the diagonal from b2 one square at a time. Does anything stop you?",
+        "The pawn on e5 sits between b2 and g7."
+      ],
+      "success": "No check. A line with something in it is only a line with plans.",
+      "oops": [
+        "Count the squares between them. One is occupied.",
+        "Follow the diagonal slowly. Bishops cannot climb over anyone."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "Every piece may give check. The king may not."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "A check that loses your piece is not an attack. It is a delivery."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "So before you knock, look who can answer the door with a club."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Knock with the knight. Make sure he comes home with you.",
+      "board": {
+        "fen": "4k3/6p1/8/3N4/8/8/5PP1/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "check"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nc7+",
+          "uci": "d5c7"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d5f6",
+          "san": "Nf6+",
+          "text": "Check, yes. Then the pawn on g7 takes your knight. A short visit."
+        },
+        {
+          "uci": "d5e3",
+          "san": "Ne3",
+          "text": "The knight stepped back from both doors. The king sends his thanks."
+        },
+        {
+          "uci": "d5b6",
+          "san": "Nb6",
+          "text": "From b6 the knight does not reach e8. He is knocking on a cupboard."
+        }
+      ],
+      "hints": [
+        "Picked the door with the pawn behind it. Do not.",
+        "Two knight jumps reach the king. Check which landing square a black pawn covers.",
+        "Jump to c7. The pawn on g7 cannot get near it."
+      ],
+      "success": "Nc7. Knights knock in a crooked way that nobody can block.",
+      "oops": [
+        "That jump does not touch the king. Think in L shapes.",
+        "The knight is enjoying the exercise. The king is enjoying the silence."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Even a pawn can knock. Give check.",
+      "board": {
+        "fen": "8/8/3k4/8/1PP5/8/6K1/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "check"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "c5+",
+          "uci": "c4c5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b4b5",
+          "san": "b5",
+          "text": "No check, and the king strolls to c5 and picks up the pawn on c4."
+        },
+        {
+          "uci": "g2f3",
+          "san": "Kf3",
+          "text": "Your king went for a walk. His king enjoyed the peace and quiet."
+        }
+      ],
+      "hints": [
+        "Small fist, still counts.",
+        "A pawn attacks one square diagonally forward. Which pawn can step to where it attacks d6?",
+        "Push the c-pawn to c5. The pawn on b4 will guard it."
+      ],
+      "success": "c5. A pawn knocks, the king has to answer, and the pawn on b4 is holding its hand.",
+      "oops": [
+        "Pawns attack diagonally, not straight ahead. Look again at d6.",
+        "That did not reach him. Which pawn can end up diagonal to d6?"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 3,
+      "prompt": "The queen has many knocks. Find the check that does not lose her.",
+      "board": {
+        "fen": "r4r2/5pk1/6p1/8/8/8/5PPP/3Q2K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "check"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qd4+",
+          "uci": "d1d4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d1a1",
+          "san": "Qa1+",
+          "text": "Check, and the rook on a8 takes her. With checkmate. The most expensive knock in the castle."
+        },
+        {
+          "uci": "d1d7",
+          "san": "Qd7",
+          "text": "Not a check, and you left home. The rook drops to a1, and it ends in mate against you."
+        },
+        {
+          "uci": "d1g4",
+          "san": "Qg4",
+          "text": "Looking is not knocking. The rook comes down to a1 and your own king gets mated."
+        }
+      ],
+      "hints": [
+        "Tried the far corner. Somebody lived there.",
+        "The king on g7 sits on a long diagonal. Check which queen squares the black rooks watch.",
+        "Put the queen on d4, where neither rook can reach her."
+      ],
+      "success": "Qd4. From the middle of the board, one knock straight up the diagonal, and no rook can reach her.",
+      "oops": [
+        "The queen can knock on many doors. Try one nobody is guarding.",
+        "Trace both black rooks first. Then find a square they cannot see."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Baron Not-Home",
+    "title": "Pretends the House Is Empty",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "stone",
+      "hat": "hood"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "There is nobody here. I should know. I have been nobody here for a thousand years."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "The door is talking, Baron."
+      },
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "It is a recording. Go away."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Three knocks, young pawn. Real ones, the kind he cannot sleep through."
+      }
+    ],
+    "taunts": [
+      "Nobody home. Kindly stop asking.",
+      "The Baron is away. Signed, the Baron.",
+      "I heard nothing. I heard it very clearly.",
+      "Try next century. I will be out then too.",
+      "That was the wind. I am also the wind."
+    ],
+    "ouches": [
+      "Who is it? I mean, nobody is asking who it is!",
+      "I am not opening. Ow. I am still not opening.",
+      "You knocked on ME. That was not the door.",
+      "Fine, somebody is home. A small somebody."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You have black now. Check him with the knight, and keep it.",
+        "board": {
+          "fen": "6k1/8/8/8/3n4/8/6PP/R5K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "check"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ne2+",
+            "uci": "d4e2"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d4f3",
+            "san": "Nf3+",
+            "text": "It is check, and the pawn on g2 takes the knight. He answered with a fist."
+          },
+          {
+            "uci": "d4c2",
+            "san": "Nc2",
+            "text": "You poked the rook and forgot the king. The rook simply steps aside to b1."
+          },
+          {
+            "uci": "d4b3",
+            "san": "Nb3",
+            "text": "Nagging the rook is not knocking. It moves to b1 and the Baron naps on."
+          }
+        ],
+        "hints": [
+          "One of the porches has a pawn hiding under it.",
+          "Two jumps give check. See what the pawns on g2 and h2 attack.",
+          "Jump from d4 to e2."
+        ],
+        "success": "Ne2. He cannot block a knight and nothing can take it. He will have to get up.",
+        "oops": [
+          "The king on g1 is still pretending. Find an L shape that ends on him.",
+          "A jump into nowhere. The Baron has plenty of nowhere."
+        ]
+      },
+      {
+        "type": "quiz",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The Baron, on h8, says nobody has knocked. Is he telling the truth?",
+        "board": {
+          "fen": "5r1k/7p/3p2p1/2n2P2/8/8/1B4P1/6K1 b - - 0 1",
+          "orientation": "w"
+        },
+        "options": [
+          {
+            "text": "Liar: the bishop on b2 has him in check",
+            "correct": true,
+            "reply": "From b2 through c3, d4, e5, f6 and g7. Every one empty."
+          },
+          {
+            "text": "Truth: nothing is attacking him",
+            "correct": false,
+            "reply": "Look far down the long diagonal. The bishop on b2 has a clear view."
+          },
+          {
+            "text": "Liar: the pawn on f5 has him in check",
+            "correct": false,
+            "reply": "The pawn on f5 attacks e6 and g6. It cannot reach h8."
+          }
+        ],
+        "claim": {
+          "kind": "status",
+          "is": "check"
+        },
+        "hints": [
+          "He said he was out. His slippers were in check.",
+          "Look at the long diagonals from his corner, all the way to the other side.",
+          "Follow b2 up to h8. Count what is in between."
+        ],
+        "success": "Caught. A knock from across the whole castle is still a knock.",
+        "oops": [
+          "Check every line into h8, especially the long ones.",
+          "The Baron is counting on you only looking nearby."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Black to move. One queen check is safe. Find it.",
+        "board": {
+          "fen": "2q3k1/6pp/8/8/8/5N2/1P4P1/R2R2K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "check"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qc5+",
+            "uci": "c8c5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c8c1",
+            "san": "Qc1",
+            "text": "No check, and a rook takes your queen on c1. She knocked on a rook."
+          },
+          {
+            "uci": "c8c3",
+            "san": "Qc3",
+            "text": "No check, and the pawn on b2 takes your queen. Defeated by the doorstep."
+          },
+          {
+            "uci": "c8c4",
+            "san": "Qc4",
+            "text": "No knock. A rook checks you from a8, and whether you block or run, your queen is lost."
+          }
+        ],
+        "hints": [
+          "All my other knocks landed on somebody large.",
+          "The king on g1 has one open diagonal. It runs up to the left.",
+          "Put the queen on c5."
+        ],
+        "success": "Qc5. Straight down the diagonal to g1. He can put something in the way, but he cannot ignore you.",
+        "oops": [
+          "That does not reach him. Which squares line up with g1?",
+          "The Baron yawns through the letterbox. Find the line to his king."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "All right. I am home. I was always home. Nobody knocked properly until now."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "See? Lonely. You knocked safely and he had to answer. Put the kettle on, Baron."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Still not in. Leave a message with the door. I am the door's secretary."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He is in there. I can hear him not breathing. Dust off, we knock again."
+      }
+    ]
+  },
+  "recap": [
+    "Check is an attack on the king. It has to be answered at once.",
+    "Every piece can give check except the king.",
+    "Before you check, see whether your checking piece can simply be taken."
+  ]
+}

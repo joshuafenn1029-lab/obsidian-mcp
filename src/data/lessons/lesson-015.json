@@ -1,0 +1,688 @@
+{
+  "schema": 1,
+  "id": "lesson-015",
+  "number": 15,
+  "world": "beginner-dungeon",
+  "title": "Count the Swords",
+  "subtitle": "War is mostly bookkeeping. With sharper pencils.",
+  "objectives": [
+    "Count the attackers and defenders of a square",
+    "Capture with your cheapest piece first",
+    "Spot when the count says no"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "Sir Pawnsalot, Chartered Accountant of War. I certified myself. The exam was very fair."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Both sides want d5. So we do the books: who can hit that square, and who guards it."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "More swords than shields usually means profit. Count first. Stab second."
+        }
+      ],
+      "board": {
+        "fen": "6k1/5ppp/2p2n2/3n4/8/1BN5/5PPP/3R2K1 w - - 0 1",
+        "marks": [
+          {
+            "square": "d5",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Count the swords: tap every white piece attacking the knight on d5.",
+      "hints": [
+        "Three of mine. I counted two and went home early.",
+        "Look along the d-file, then along both roads that end on d5: a bishop's and a knight's.",
+        "The rook on d1, the bishop on b3 and the knight on c3."
+      ],
+      "success": "Three swords: rook, bishop, knight. Entered in the ledger.",
+      "oops": [
+        "That one cannot reach d5. It is moral support, and we do not bill for it.",
+        "An attacker must be able to take on d5 right now. Recount."
+      ],
+      "board": {
+        "fen": "6k1/5ppp/2p2n2/3n4/8/1BN5/5PPP/3R2K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "attackers-of",
+        "square": "d5",
+        "by": "w"
+      },
+      "answer": [
+        "d1",
+        "b3",
+        "c3"
+      ],
+      "wrongSquares": [
+        {
+          "square": "f2",
+          "text": "The pawn on f2 is nowhere near d5. It is here for tax reasons."
+        }
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "Same square, other column. Tap every black piece guarding d5.",
+      "hints": [
+        "They had a friend who hops. Nobody told me.",
+        "Ask who could take back if something of yours landed on d5.",
+        "The pawn on c6 and the knight on f6."
+      ],
+      "success": "Two guards. Three against two. I am getting a little flushed.",
+      "oops": [
+        "A guard must be able to take back on d5. That one can only wish.",
+        "Look at what stands diagonally next to d5, and a knight's jump away."
+      ],
+      "board": {
+        "fen": "6k1/5ppp/2p2n2/3n4/8/1BN5/5PPP/3R2K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "defenders-of",
+        "square": "d5"
+      },
+      "answer": [
+        "c6",
+        "f6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "g8",
+          "text": "The king on g8 is three rows from d5. He guards nothing there but his feelings."
+        },
+        {
+          "square": "f7",
+          "text": "The pawn on f7 guards e6 and g6. It has no opinion about d5."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "New square, e5. Two swords, two shields. Does the knight's charge pay?",
+      "hints": [
+        "Equal piles. I charged anyway. Ask me how I feel.",
+        "Count who takes last: yours, theirs, yours, theirs.",
+        "Black has the last take, and your knight is worth more than that pawn."
+      ],
+      "success": "Level count, so the guards get the last word. Leave that pawn alone.",
+      "oops": [
+        "Count again: knight and rook against pawn and knight.",
+        "Play it through: take, take back, take, take back. Now count your pockets."
+      ],
+      "board": {
+        "fen": "6k1/5ppp/2np4/4p3/8/5N2/5PPP/4R1K1 w - - 0 1",
+        "marks": [
+          {
+            "square": "e5",
+            "color": "red"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "No. The guards take last",
+          "correct": true,
+          "reply": "Right. You would spend a knight and a rook to collect two pawns. A dreadful quarter."
+        },
+        {
+          "text": "Yes. Two attackers is lots",
+          "correct": false,
+          "reply": "They have two guards. Lots meets lots, and theirs gets the final bite."
+        },
+        {
+          "text": "Yes, if the rook goes first",
+          "correct": false,
+          "reply": "Spending five points to open a one-point pawn. The accountants have fainted."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "Nf3 and Re1 attack e5, d6 and Nc6 guard it, so White loses material by capturing."
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Two swords on e5, one shield. Do the trade and come out ahead.",
+      "hints": [
+        "Small one first. I sent the big one. We do not discuss it.",
+        "The bishop on b2 and the rook on e1 both reach e5. Which is cheaper?",
+        "Take on e5 with the bishop, then take back with the rook."
+      ],
+      "success": "Two against one: a knight and a pawn for your bishop. The books are glowing.",
+      "oops": [
+        "That leaves the knight on e5 unaudited.",
+        "Two attackers, one guard. Start with the cheaper attacker."
+      ],
+      "board": {
+        "fen": "6k1/6pp/5p2/4n3/8/8/1B3PPP/4R1K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxe5",
+          "uci": "b2e5",
+          "say": "Three points in."
+        },
+        {
+          "by": "opponent",
+          "san": "fxe5",
+          "uci": "f6e5"
+        },
+        {
+          "by": "player",
+          "san": "Rxe5",
+          "uci": "e1e5",
+          "ask": "He took back. Who else was aiming at e5?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e1e5",
+          "san": "Rxe5",
+          "text": "Rook first: the pawn takes it, your bishop takes the pawn. Five points out, four in. I am weeping."
+        },
+        {
+          "uci": "b2d4",
+          "san": "Bd4",
+          "text": "You pointed at the knight and waited. It reads the room and leaves for d7."
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "Count attackers. Count defenders. Then take with the least valuable piece first."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Spend the pennies before the crowns. A pawn goes in first. I volunteer somebody else."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "And if the front sword is a queen, with a guard waiting, the count is lying to you."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Three swords point at f5. Draw them in the right order.",
+      "hints": [
+        "Pawns go first, he told me. Then he went. He was a pawn.",
+        "Knight, rook and pawn all reach f5. Which would you miss least?",
+        "Take on f5 with the pawn on e4."
+      ],
+      "success": "Pawn first. A bishop for one pawn, and your knight never even got a scratch.",
+      "oops": [
+        "There is a bishop on f5 and three ways to bill it. Use the smallest.",
+        "Lovely. Unprofitable, but lovely. Look at f5 again."
+      ],
+      "board": {
+        "fen": "6k1/7p/6p1/5b2/3NP3/8/6PP/5RK1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 3
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "exf5",
+          "uci": "e4f5",
+          "say": "A penny buys a bishop."
+        },
+        {
+          "by": "opponent",
+          "san": "gxf5",
+          "uci": "g6f5"
+        },
+        {
+          "by": "player",
+          "san": "Nxf5",
+          "uci": "d4f5",
+          "ask": "They took your pawn. Send the next cheapest."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d4f5",
+          "san": "Nxf5",
+          "text": "You do get a point out of it. The pawn on e4 would have got you three. Cheapest first."
+        },
+        {
+          "uci": "f1f5",
+          "san": "Rxf5",
+          "text": "The rook goes in first, the g6 pawn takes it, and you get a pawn back. Net loss. Sit down."
+        },
+        {
+          "uci": "e4e5",
+          "san": "e5",
+          "text": "Your pawn strolls past the bishop, which retreats to d7 with all its money."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Your queen and both rooks eye the pawn on d5. Check the books, then profit.",
+      "hints": [
+        "Big queen, small pawn, one guard. Do the sum before you do the deed.",
+        "Whoever hits d5 first is the queen. Is anything else on the board guarded by nobody?",
+        "The knight on a3 has no guard. Your queen can reach it along the third rank."
+      ],
+      "success": "A free knight. The d5 pawn was bait: three swords, but the first one was a crown.",
+      "oops": [
+        "The count says no to d5. Look elsewhere for income.",
+        "There is money lying on the far left of this board."
+      ],
+      "board": {
+        "fen": "6k1/5ppp/2p5/3p4/8/n2Q4/3R2PP/3R2K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "a3"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qxa3",
+          "uci": "d3a3"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d3d5",
+          "san": "Qxd5",
+          "text": "The c6 pawn takes your queen. Three attackers, and you led with nine points for one."
+        },
+        {
+          "uci": "d3h7",
+          "san": "Qxh7+",
+          "text": "Check, yes. Then the king eats your queen. That is not accountancy. That is a bonfire."
+        },
+        {
+          "uci": "d1e1",
+          "san": "Re1",
+          "text": "Patient. Too patient. The knight on a3 is free this very turn. Take it."
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Tallyman",
+    "title": "Who Has Already Counted You",
+    "tier": "elite",
+    "look": {
+      "piece": "p",
+      "skin": "ink",
+      "hat": "monocle"
+    },
+    "trait": "hastens",
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "One intruder. Two eyes. One ridiculous plume. I counted you on the stairs."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "You have blinked four times. Five. Now count my pieces, before I finish counting yours."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He counts everything. We only count what is aimed at the square. It is much quicker."
+      }
+    ],
+    "taunts": [
+      "That is mistake one. I have a whole page ready.",
+      "Six blinks. Seven. Take your time, I am itemising it.",
+      "You counted on your fingers. You have none.",
+      "I make it three errors. I rounded up.",
+      "One, two, three seconds of pure hesitation."
+    ],
+    "ouches": [
+      "Minus one! I hate minus!",
+      "That was NOT in my column!",
+      "Wait. Was that four, or the other four?",
+      "My monocle! That is one monocle!"
+    ],
+    "rounds": [
+      {
+        "type": "tap",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black now. Tap every black piece attacking the pawn on e4.",
+        "hints": [
+          "Somebody far away is looking. Somebody always is.",
+          "Check the file, the long diagonal and the knight's jumps.",
+          "The rook on e8, the bishop on b7 and the knight on f6."
+        ],
+        "success": "Three attackers: rook, bishop, knight. Even the Tallyman agrees, and hates it.",
+        "oops": [
+          "An attacker must be able to hit e4 this very turn.",
+          "Recount. He is counting your recounts."
+        ],
+        "board": {
+          "fen": "4r1k1/1b3ppp/3p1n2/8/4P3/2N2P2/6PP/6K1 b - - 0 1",
+          "orientation": "b"
+        },
+        "rule": {
+          "kind": "attackers-of",
+          "square": "e4",
+          "by": "b"
+        },
+        "answer": [
+          "f6",
+          "b7",
+          "e8"
+        ],
+        "wrongSquares": [
+          {
+            "square": "d6",
+            "text": "The d6 pawn moves down the board and takes diagonally, onto c5 or e5. Not e4."
+          },
+          {
+            "square": "g7",
+            "text": "The pawn on g7 covers f6 and h6. It cannot reach e4."
+          }
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Black to move. Bishop and rook both aim at d4. Cash in.",
+        "hints": [
+          "Had them outnumbered. Got the order backwards.",
+          "The bishop on g7 and the rook on d8. Which one costs less?",
+          "Capture on d4 with the bishop first."
+        ],
+        "success": "Bishop first, rook second. A rook and a pawn for one bishop.",
+        "oops": [
+          "The rook on d4 is overdue. Collect it.",
+          "Two swords, one shield. Lead with the smaller sword."
+        ],
+        "board": {
+          "fen": "3r2k1/5pbp/6p1/8/3R4/2P4P/1P3PP1/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 3
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bxd4",
+            "uci": "g7d4",
+            "say": "Entry one."
+          },
+          {
+            "by": "opponent",
+            "san": "cxd4",
+            "uci": "c3d4"
+          },
+          {
+            "by": "player",
+            "san": "Rxd4",
+            "uci": "d8d4",
+            "ask": "Your rook is still owed. Collect."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d8d4",
+            "san": "Rxd4",
+            "text": "Rook first: the c3 pawn takes it, you take that pawn, and you net one point, not three."
+          },
+          {
+            "uci": "g7f8",
+            "san": "Bf8",
+            "text": "The rook on d4 takes your rook on d8 for free. You were busy tidying the bishop."
+          }
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 2,
+        "prompt": "Black to move. Two rooks in a queue for c2. Settle the account.",
+        "hints": [
+          "Knock twice. I knocked once and waited for applause.",
+          "The knight on c2 has one rook guarding it from the side. You have two on the file.",
+          "Take on c2, and when the white rook takes back, take again."
+        ],
+        "success": "Rook, rook, rook. When it is over, yours is the only one standing.",
+        "oops": [
+          "Two attackers, one defender. The sum is not hard. He is just loud.",
+          "The knight on c2 is still breathing. Look down the c-file."
+        ],
+        "board": {
+          "fen": "2r3k1/2r2ppp/8/8/8/8/R1N2PPP/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 3
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rxc2",
+            "uci": "c7c2",
+            "say": "Knock."
+          },
+          {
+            "by": "opponent",
+            "san": "Rxc2",
+            "uci": "a2c2"
+          },
+          {
+            "by": "player",
+            "san": "Rxc2",
+            "uci": "c8c2",
+            "ask": "His only guard has spent himself. Who is next in line?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c7c6",
+            "san": "Rc6",
+            "text": "The knight accepts your kindness and hops away to e3."
+          },
+          {
+            "uci": "h7h6",
+            "san": "h6",
+            "text": "A fine little pawn move. The knight uses the time to leave for e3."
+          }
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-4",
+        "difficulty": 3,
+        "prompt": "Black to move. He has left two things on the table. Only one pays.",
+        "hints": [
+          "I hit the guarded one. It was very guarded.",
+          "Count d4: two swords, two shields. Now count the bishop on b4.",
+          "Your knight can take the bishop on b4, which nobody guards."
+        ],
+        "success": "The loose bishop. d4 was two against two, and level counts do not pay.",
+        "oops": [
+          "Count the guards on d4 before you touch it.",
+          "Somewhere a bishop is standing alone, filling in no forms."
+        ],
+        "board": {
+          "fen": "3r2k1/5ppp/2n5/8/1B1P4/4PN2/5PPP/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 3
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nxb4",
+            "uci": "c6b4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c6d4",
+            "san": "Nxd4",
+            "text": "The e3 pawn takes your knight. Three points spent to buy one. He is framing that receipt."
+          },
+          {
+            "uci": "d8d4",
+            "san": "Rxd4",
+            "text": "The e3 pawn takes your rook. You can grab the bishop after, and still finish behind."
+          }
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 3,
+        "prompt": "White again. Two black pieces under your eye. Find the square where the count says yes.",
+        "hints": [
+          "Wrong door first. Two guards behind it. Obviously.",
+          "The knight on c5 has two pawns guarding it. Count the guards of the bishop on f6.",
+          "Take on f6 with your bishop, then follow with the rook."
+        ],
+        "success": "Two swords, one shield on f6. You audited the right square.",
+        "oops": [
+          "Count both squares, c5 and f6. Only one column adds up.",
+          "A level count buys nothing. Find the uneven one."
+        ],
+        "board": {
+          "fen": "6k1/5pp1/1p1p1b2/2n5/8/4B3/1B4PP/2R2RK1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bxf6",
+            "uci": "b2f6",
+            "say": "The right column."
+          },
+          {
+            "by": "opponent",
+            "san": "gxf6",
+            "uci": "g7f6"
+          },
+          {
+            "by": "player",
+            "san": "Rxf6",
+            "uci": "f1f6",
+            "ask": "The guard has been spent. Collect the change."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e3c5",
+            "san": "Bxc5",
+            "text": "Two attackers, two guards. Black takes your other bishop first and it all comes out level."
+          },
+          {
+            "uci": "f1f6",
+            "san": "Rxf6",
+            "text": "Right square, wrong sword. Rook first costs five and brings back only four."
+          },
+          {
+            "uci": "c1c5",
+            "san": "Rxc5",
+            "text": "c5 has two pawn guards. The rook goes in, and you finish a point poorer."
+          }
+        ]
+      }
+    ],
+    "secondPhase": {
+      "title": "Who Has Lost Count",
+      "lines": [
+        {
+          "speaker": "boss",
+          "mood": "shocked",
+          "text": "Forty-one, forty-two... no. NO. Where was I? One. ONE. One two three four!"
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "He has lost his place. He will now count faster, which has never once helped anybody."
+        }
+      ]
+    },
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "I counted everything in this cellar. Nobody ever asked me for the total."
+      },
+      {
+        "speaker": "coach",
+        "mood": "happy",
+        "text": "Go on, then, what is it? ... Just you? Well. Today we can round it up to three."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Swords, shields, cheapest first. You may now audit anyone."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "One defeat. Yours. I shall count it again later, for pleasure."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Recount and return. Point at the square, then count who can reach it."
+      }
+    ]
+  },
+  "recap": [
+    "Before you take, count who attacks the square and who defends it.",
+    "More attackers than defenders usually wins the piece.",
+    "Capture with your cheapest piece first.",
+    "Values matter: a queen should not lead the charge into a guarded pawn."
+  ]
+}

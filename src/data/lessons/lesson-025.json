@@ -1,0 +1,815 @@
+{
+  "schema": 1,
+  "id": "lesson-025",
+  "number": 25,
+  "world": "beginner-dungeon",
+  "title": "The Walled-In Rook",
+  "subtitle": "Everything you know, against one very patient wall",
+  "objectives": [
+    "Ask what can be taken and whether your king is safe",
+    "Count guards and attackers before capturing",
+    "Finish off a king with help from your own pieces"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "The oldest corner of the Undercroft. The drips down here are antiques."
+        },
+        {
+          "speaker": "coach",
+          "mood": "sad",
+          "text": "Somebody waited here a very long time. I think he was hoping that... that someone would..."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Anyway! Exam day. Everything you know, in one sack. I have brought Doom, for morale."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Before every move ask three things. What can they take? What can I take? Is my king safe?"
+        }
+      ],
+      "board": {
+        "fen": "6k1/8/8/8/8/8/6PP/4K2R w K - 0 1",
+        "marks": [
+          {
+            "square": "h1",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Moving: tap every black piece your rook on d4 can capture.",
+      "hints": [
+        "Rooks go straight. I went sideways once. Long story, short pawn.",
+        "Look up the d-file and along the fourth rank.",
+        "One is on d7 and one is on g4."
+      ],
+      "success": "Both found. A rook sees in four straight lines until something stands in the way.",
+      "oops": [
+        "The rook cannot turn corners. It has tried. There was paperwork.",
+        "Follow a straight line out from d4: up, down, left or right."
+      ],
+      "board": {
+        "fen": "6k1/3n4/1r6/8/3R2b1/8/6K1/8 w - - 0 1"
+      },
+      "rule": {
+        "kind": "captures-from",
+        "square": "d4"
+      },
+      "answer": [
+        "d7",
+        "g4"
+      ],
+      "wrongSquares": [
+        {
+          "square": "b6",
+          "text": "The rook on b6 is on neither of your lines. It is just standing there looking available."
+        }
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c1",
+      "difficulty": 1,
+      "prompt": "Moving, with eyes open: collect three stars. Never stop where Black can take your rook.",
+      "hints": [
+        "Stars are nice. Staying alive is nicer. Signed, the late scout.",
+        "The bishop on g5 watches diagonals. The pawn on c3 watches b2 and d2.",
+        "Go along the bottom to e1, up to e5, then across to a5."
+      ],
+      "success": "Out of the corner and back in one piece. Some rooks never manage the first part.",
+      "oops": [
+        "Count your moves. A rook can cross the whole board in one.",
+        "Before you land, ask what can take you there."
+      ],
+      "board": {
+        "fen": "7k/8/8/6b1/8/2p5/8/R5K1 w - - 0 1"
+      },
+      "piece": "a1",
+      "stars": [
+        "a5",
+        "e5",
+        "e1"
+      ],
+      "maxMoves": 4,
+      "route": [
+        "a1e1",
+        "e1e5",
+        "e5a5"
+      ],
+      "sneak": true
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 2,
+      "prompt": "Guarding: tap every white piece that protects your knight on e5.",
+      "hints": [
+        "Friends far away still count. Friends behind friends do not.",
+        "Ask each white piece: if something took on e5, could you take back?",
+        "A pawn, a bishop and a rook. The queen has someone in her way."
+      ],
+      "success": "Pawn d4, bishop g3, rook e1. Three guards. That knight has never felt so loved.",
+      "oops": [
+        "Standing nearby is not guarding. Could it take back on e5?",
+        "Check the long lines. A guard can stand across the board."
+      ],
+      "board": {
+        "fen": "6k1/8/8/4N3/3P4/6B1/1Q4P1/4R1K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "defenders-of",
+        "square": "e5"
+      },
+      "answer": [
+        "d4",
+        "e1",
+        "g3"
+      ],
+      "wrongSquares": [
+        {
+          "square": "b2",
+          "text": "The queen looks down that diagonal, but your own pawn on d4 is in the way."
+        },
+        {
+          "square": "g2",
+          "text": "The pawn on g2 guards f3 and h3. e5 is far outside its ambitions."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "Castling, with a catch: may White castle right now?",
+      "hints": [
+        "Looks clear. Looked clear to me too. Check the long diagonals.",
+        "Follow the bishop on a6 all the way down to the right.",
+        "The king would have to cross f1, and the bishop sees f1."
+      ],
+      "success": "Right. A king may not castle through a square the enemy attacks.",
+      "oops": [
+        "Empty squares are not enough. Ask who is looking at them.",
+        "The king walks over f1 on the way. Who can see it?"
+      ],
+      "board": {
+        "fen": "6k1/8/b7/8/8/8/6PP/4K2R w K - 0 1"
+      },
+      "options": [
+        {
+          "text": "No, the king would cross an attacked square",
+          "correct": true,
+          "reply": "The bishop on a6 watches f1. The king may not even pass through."
+        },
+        {
+          "text": "Yes, f1 and g1 are both empty",
+          "correct": false,
+          "reply": "Empty, yes. Safe, no. The bishop on a6 is staring straight at f1."
+        },
+        {
+          "text": "No, the rook must move first",
+          "correct": false,
+          "reply": "Move the rook first and you can never castle with it. It is a one-ticket ride."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "e1g1",
+        "is": false
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 2,
+      "prompt": "Counting: a guarded piece can still be a bargain. Win the most material.",
+      "hints": [
+        "Pay little, take much. I did it the other way round. Bootless now.",
+        "Guarded or not, compare prices: what do you pay and what do you get?",
+        "Your pawn on f4 can take the rook on e5."
+      ],
+      "success": "A rook for a pawn. Even with a guard behind it, that is daylight robbery.",
+      "oops": [
+        "Look for the most expensive thing your cheapest piece can touch.",
+        "Before you move: what can you take, and what does it cost?"
+      ],
+      "board": {
+        "fen": "6k1/pp3p1p/3p4/3nr3/5P2/8/PP1Q2PP/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 4
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "fxe5",
+          "uci": "f4e5",
+          "say": "One pawn in, one rook out. I approve of this exchange rate."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d2d5",
+          "san": "Qxd5",
+          "text": "The knight was guarded by the rook on e5. You just swapped a queen for a horse."
+        },
+        {
+          "uci": "g2g3",
+          "san": "g3",
+          "text": "The rook on e5 was yours for a pawn. Now it simply leaves, to f5 for instance."
+        },
+        {
+          "uci": "d2e3",
+          "san": "Qe3",
+          "text": "The rook on e5 takes her straight down the file. She did not enjoy the visit."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "King safety: you are in check. Get out of it the most profitable way.",
+      "hints": [
+        "Run, block, or bite. I ran. I recommend biting.",
+        "Who else can see the square the bishop is standing on?",
+        "Your rook on g4 can slide along the fourth rank to b4."
+      ],
+      "success": "Out of check and a bishop richer. Capture, block, run: look at all three.",
+      "oops": [
+        "That escapes, or tries to. Is there a way that gets paid?",
+        "Check the whole fourth rank before the king goes jogging."
+      ],
+      "board": {
+        "fen": "6k1/5ppp/8/8/1b4R1/8/2P2PPP/1N2K3 w - - 0 1"
+      },
+      "goal": {
+        "kind": "escape-check",
+        "how": "capture"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rxb4",
+          "uci": "g4b4",
+          "say": "He knocked. You took the door off."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c2c3",
+          "san": "c3",
+          "text": "It blocks, but the bishop just backs away to a5 and keeps his job."
+        },
+        {
+          "uci": "b1d2",
+          "san": "Nd2",
+          "text": "The bishop takes the knight with check and you take back. A swap, when he was free."
+        },
+        {
+          "uci": "e1f1",
+          "san": "Kf1",
+          "text": "Safe, but the bishop on b4 was hanging. You left a free meal on the table."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Mating: you have the black pieces. Checkmate in one.",
+      "hints": [
+        "His back wall has one brick. I kicked the wrong one.",
+        "The white king is stuck behind his pawns. What is guarding the first rank?",
+        "Take the rook on c1 with your queen."
+      ],
+      "success": "Mate. The only guard is gone, and three pawns hold the king in place for you.",
+      "oops": [
+        "Look at his first rank. It is practically undefended.",
+        "Three pawns, no air. Get something heavy to the bottom row."
+      ],
+      "board": {
+        "fen": "4r1k1/5ppp/8/8/8/q7/5PPP/2R3K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qxc1#",
+          "uci": "a3c1"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e8e1",
+          "san": "Re1+",
+          "text": "The rook on c1 simply takes on e1. Your check lasted one breath."
+        },
+        {
+          "uci": "a3a1",
+          "san": "Qa1",
+          "text": "The rook on c1 takes her. She walked up to it and waited politely."
+        },
+        {
+          "uci": "h7h6",
+          "san": "h6",
+          "text": "A nice quiet air hole. You had mate, and you went to open a window."
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "The corner stone is warm. He has been listening to every answer."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Moving, seeing, counting, guarding, castling, mating. You have the whole sack."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "He will be big, slow and upset. Ask your three questions anyway. Every single move."
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Murrow",
+    "title": "The Walled-In",
+    "tier": "world",
+    "look": {
+      "piece": "r",
+      "skin": "stone",
+      "hat": "none",
+      "portrait": "murrow"
+    },
+    "trait": "mends",
+    "windup": 38,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "A visitor. Have you come to castle? No. They never come to castle."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "I stood ready for a thousand years. The wall grew over me. I did not even move."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "He is more hurt than angry. Sadly, he is also extremely large."
+      }
+    ],
+    "taunts": [
+      "Nobody waited for you either, did they?",
+      "Your king walks off without me. Typical.",
+      "I have had a thousand years to see that coming.",
+      "Undeveloped! You leave things undeveloped!",
+      "Leave your rook in the corner. See how it likes it."
+    ],
+    "ouches": [
+      "My wall! That was load-bearing sulking.",
+      "You moved. All of you keep moving.",
+      "A crack. Is that daylight? Close it.",
+      "You coordinate... on purpose?"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Safe capture. Two targets are in reach. Take the one that costs you nothing.",
+        "hints": [
+          "Bigger is not freer. Ask the pawn on b5. I did, too late.",
+          "One black piece in your reach has no guard at all.",
+          "Send the queen along the diagonal to h5."
+        ],
+        "success": "Free bishop. The rook was worth more, but it came with a bill.",
+        "oops": [
+          "Who would take back? Check before you grab.",
+          "Two diagonals, two targets. Only one has no friends."
+        ],
+        "board": {
+          "fen": "6k1/5pp1/7p/1p5b/r7/7P/5PP1/3Q2K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "capture",
+          "target": "h5"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qxh5",
+            "uci": "d1h5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d1a4",
+            "san": "Qxa4",
+            "text": "The pawn on b5 takes her. That rook was bait with a very small fisherman."
+          },
+          {
+            "uci": "d1d8",
+            "san": "Qd8+",
+            "text": "The king steps to h7. Meanwhile a free bishop was waiting on h5."
+          },
+          {
+            "uci": "d1d5",
+            "san": "Qd5",
+            "text": "Now the rook checks you on a1, and the free bishop on h5 is still waiting."
+          }
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 3,
+        "prompt": "Count the square d5: your three in a line against two guards. Start in the right order.",
+        "hints": [
+          "Three of ours, two of theirs. I miscounted and became a lesson.",
+          "Count guards: the bishop on b7 and the rook on d8. Then count your line.",
+          "Take on d5 with the front rook, and keep taking."
+        ],
+        "success": "Three against two. You spent the rooks first and the queen last, and came out ahead.",
+        "oops": [
+          "Count the guards, then count your attackers. Out loud, if he is not listening.",
+          "The line is on the d-file. Start at the front."
+        ],
+        "board": {
+          "fen": "r2r2k1/1b3pp1/7p/3n4/8/1P1R3P/3R1PP1/3Q2K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Line of three"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rxd5",
+            "uci": "d3d5",
+            "say": "Front rook first. Rude, but correct."
+          },
+          {
+            "by": "opponent",
+            "san": "Bxd5",
+            "uci": "b7d5"
+          },
+          {
+            "by": "player",
+            "san": "Rxd5",
+            "uci": "d2d5",
+            "ask": "His bishop took your rook. Who is next in your line?"
+          },
+          {
+            "by": "opponent",
+            "san": "Rxd5",
+            "uci": "d8d5"
+          },
+          {
+            "by": "player",
+            "san": "Qxd5",
+            "uci": "d1d5",
+            "ask": "Both guards are spent. Who is left at the back?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d1f3",
+            "san": "Qf3",
+            "text": "A polite stare at d5. Black gets a move to sort things out, and your chance is gone."
+          },
+          {
+            "uci": "d3e3",
+            "san": "Re3",
+            "text": "You broke up your own queue. The bishop steps to c6 and shelters the knight."
+          },
+          {
+            "uci": "g2g3",
+            "san": "g3",
+            "text": "Air for your king, later. Right now the knight on d5 was outnumbered."
+          }
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 2,
+        "prompt": "Out of check. Two captures, one of them a disaster.",
+        "hints": [
+          "Send the cheap one in first. Nobody sent me anywhere nice.",
+          "The rook on e8 guards e2. Which capturer can you best afford to lose?",
+          "Take the knight with the bishop from b5."
+        ],
+        "success": "If he takes your bishop, the queen takes back and you are well ahead. Calm work.",
+        "oops": [
+          "Look at what guards the checker before you choose who bites it.",
+          "Run, block, capture. One capture is much cheaper than the other."
+        ],
+        "board": {
+          "fen": "4r1k1/5ppp/8/1B6/8/8/3QnPPP/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "capture",
+          "target": "e2"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bxe2",
+            "uci": "b5e2",
+            "say": "Bishop first. The queen stays home with all her nine points."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d2e2",
+            "san": "Qxe2",
+            "text": "The rook on e8 takes the queen. You get the rook back, but that is a bad day."
+          },
+          {
+            "uci": "g1f1",
+            "san": "Kf1",
+            "text": "You ran, and left the checking knight on the menu without ordering it."
+          },
+          {
+            "uci": "g1h1",
+            "san": "Kh1",
+            "text": "The king hides in the corner. The knight could have just been eaten."
+          }
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-4",
+        "difficulty": 2,
+        "prompt": "Castle. It is the one thing he waited a thousand years to see.",
+        "hints": [
+          "King and rook, together, one move. He only ever wanted to watch.",
+          "Move the king two squares towards the rook on a1.",
+          "Castle long: king from e1 to c1."
+        ],
+        "success": "The rook came out of its corner with check. Somewhere in the stone, someone is crying.",
+        "oops": [
+          "Castling is a king move. Pick up the king and take two steps.",
+          "Not yet. He has waited long enough for this one."
+        ],
+        "board": {
+          "fen": "3k4/ppp5/8/8/8/8/PPP2PPP/R3K3 w Q - 0 1"
+        },
+        "goal": {
+          "kind": "castle",
+          "side": "queen"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "O-O-O+",
+            "uci": "e1c1",
+            "say": "...Look at that. Out of the corner, king tucked in, and check. He saw it."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "a1d1",
+            "san": "Rd1+",
+            "text": "A check, but the rook went alone. Once it has moved, you can never castle with it."
+          },
+          {
+            "uci": "e1d2",
+            "san": "Kd2",
+            "text": "The king walked. Now he can never castle, and someone in the wall heard that."
+          },
+          {
+            "uci": "e1f1",
+            "san": "Kf1",
+            "text": "The king shuffled off and gave up castling for good. The wall groaned."
+          }
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 3,
+        "prompt": "En passant. The black pawn just ran d7 to d5 and is checking your king.",
+        "hints": [
+          "It ran past your pawn. Running past is not the same as escaping.",
+          "A pawn that jumps two squares can be taken as if it moved one. Right now only.",
+          "Move your e5 pawn diagonally to d6."
+        ],
+        "success": "Out of check, and your pawn is on d6 with a clear road. Two more steps to a queen.",
+        "oops": [
+          "The strange capture. You know the one. It expires this turn.",
+          "Your king need not move at all. Look at the pawn on e5."
+        ],
+        "board": {
+          "fen": "7k/6pp/8/3pP3/2K5/8/6PP/8 w - d6 0 1"
+        },
+        "goal": {
+          "kind": "en-passant"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "exd6",
+            "uci": "e5d6",
+            "say": "Taken in passing. He never even got to sit down."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c4d5",
+            "san": "Kxd5",
+            "text": "You escape the check and win a pawn. But en passant would put your pawn two steps from a crown."
+          },
+          {
+            "uci": "c4d4",
+            "san": "Kd4",
+            "text": "A stroll. The checking pawn could be taken in passing, and only on this turn."
+          },
+          {
+            "uci": "c4d3",
+            "san": "Kd3",
+            "text": "The pawn marches on to d4. You had one turn to catch it in passing."
+          }
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-6",
+        "difficulty": 2,
+        "prompt": "Mate in one, with a helper. Somebody small is already in position.",
+        "hints": [
+          "The little one on f6 holds the door. Somebody small always does.",
+          "Which square next to the black king does your pawn guard?",
+          "Put the queen on g7."
+        ],
+        "success": "The queen gives mate, the pawn guards her. I have never been so proud of a relative.",
+        "oops": [
+          "The queen needs a friend behind her. Find the square your pawn protects.",
+          "A queen alone gets eaten. A queen with a pawn gets a victory."
+        ],
+        "board": {
+          "fen": "5rk1/5p1p/5PpQ/8/8/8/8/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qg7#",
+            "uci": "h6g7"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "h6f8",
+            "san": "Qxf8+",
+            "text": "The king takes her. A rook for a queen, and no mate to show for it."
+          },
+          {
+            "uci": "h6h7",
+            "san": "Qxh7+",
+            "text": "Nobody guards h7, so the king eats her. Brave, brief."
+          },
+          {
+            "uci": "h6e3",
+            "san": "Qe3",
+            "text": "The rook gets time to step to d8. The mate was right in front of you."
+          }
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-7",
+        "difficulty": 3,
+        "prompt": "The last one. Two rooks, one line: mate in two.",
+        "hints": [
+          "Give one away. The other was always the point.",
+          "His queen is the only defender of e8, and you aim at it twice.",
+          "Check on e8 with the front rook, then take back with the other."
+        ],
+        "success": "Mate. Two rooks working together. He always wondered what that was like.",
+        "oops": [
+          "His king has no air. One check on the back rank is nearly enough.",
+          "Two rooks, one file, one defender. Count it."
+        ],
+        "board": {
+          "fen": "3q2k1/5ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Re8+",
+            "uci": "e2e8",
+            "say": "Knocking. Loudly."
+          },
+          {
+            "by": "opponent",
+            "san": "Qxe8",
+            "uci": "d8e8"
+          },
+          {
+            "by": "player",
+            "san": "Rxe8#",
+            "uci": "e1e8",
+            "ask": "His queen had to take. Who is still standing on that file?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "h2h3",
+            "san": "h3",
+            "text": "The king steps to f8 and the back rank is not a trap any more."
+          },
+          {
+            "uci": "e2e7",
+            "san": "Re7",
+            "text": "A handsome rook on the seventh. The king slips to f8 and the mate is gone."
+          },
+          {
+            "uci": "e2e3",
+            "san": "Re3",
+            "text": "Backwards at the final door. The king steps to f8 and breathes."
+          }
+        ]
+      }
+    ],
+    "secondPhase": {
+      "name": "The Undercroft",
+      "title": "Every Stone at Once",
+      "lines": [
+        {
+          "speaker": "boss",
+          "mood": "shocked",
+          "text": "You think I am in the wall? I AM the wall. Every door, every drip, every cellar."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "The whole dungeon just woke up. Good. You know every corner of it now."
+        }
+      ]
+    },
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Someone castled. I saw it. You may have the door. I am... I can rest now."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "You did all of it. Moving, counting, guarding, mating. I only helped by being magnificent."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Stay, then. It is not so bad in the wall after the first century."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Up you get. What can they take, what can we take, is the king safe. Again."
+      }
+    ]
+  },
+  "recap": [
+    "Before every move: what can they take, what can I take, is my king safe?",
+    "Count attackers and guards, and compare what each piece is worth.",
+    "Castle early. It guards your king and brings a rook out of the corner.",
+    "Mate needs teamwork: one piece checks while others guard or cover the exits."
+  ]
+}

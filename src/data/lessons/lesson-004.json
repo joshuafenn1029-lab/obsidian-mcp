@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "id": "lesson-004",
+  "number": 4,
+  "world": "beginner-dungeon",
+  "title": "Straight Lines Only",
+  "subtitle": "The rook has heard of diagonals. He is not convinced.",
+  "objectives": [
+    "Move a rook along ranks and files",
+    "Spot which pieces block a rook and which it can capture",
+    "Choose the right capture when several enemies are in sight"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "happy", "text": "Meet the rook. Up, down, left, right, as far as he likes. He calls that all the directions." },
+        { "speaker": "coach", "mood": "thinking", "text": "I mentioned diagonals. He said, \"Never heard of them.\" He was standing next to one." },
+        { "speaker": "coach", "mood": "smug", "text": "Columns are files. Rows are ranks. He knows both words and refuses to learn a third." }
+      ],
+      "board": {
+        "fen": "8/6k1/8/8/3R4/8/8/K7 w - - 0 1",
+        "arrows": [
+          { "from": "d4", "to": "d8", "color": "gold" },
+          { "from": "d4", "to": "d1", "color": "gold" },
+          { "from": "d4", "to": "a4", "color": "gold" },
+          { "from": "d4", "to": "h4", "color": "gold" }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap every square the rook on a1 can move to.",
+      "board": { "fen": "8/7k/8/8/P7/8/8/R2K4 w - - 0 1" },
+      "rule": { "kind": "moves-from", "square": "a1" },
+      "answer": ["a2", "a3", "b1", "c1"],
+      "wrongSquares": [
+        { "square": "a4", "text": "Your own pawn lives there. Rooks do not sit on friends. It was discussed at length." },
+        { "square": "a5", "text": "That is behind your pawn on a4. A rook cannot jump. He will not even hop." },
+        { "square": "b2", "text": "A diagonal. He looked straight at it and saw a wall." }
+      ],
+      "hints": [
+        "Went up. Met a friend. Went sideways. Met the king.",
+        "Follow the file upward and the rank to the right. Stop before your own pieces.",
+        "Two squares above the rook and two beside it."
+      ],
+      "success": "Four squares. The pawn and the king are in the way, and he is too polite to climb.",
+      "oops": [
+        "Straight lines from a1. Stop one square short of a friend.",
+        "He would love to go there. He would have to turn, and then it is another move."
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c1",
+      "difficulty": 1,
+      "prompt": "Collect all three stars with the rook, in 4 moves or fewer.",
+      "board": { "fen": "k7/8/1p6/7P/2P5/8/4P3/1R4K1 w - - 0 1" },
+      "piece": "b1",
+      "stars": ["b5", "g5", "g8"],
+      "maxMoves": 4,
+      "route": ["b1b5", "b5g5", "g5g8"],
+      "hints": [
+        "Three stars. Turned twice. Felt dizzy. Worth it.",
+        "Go up the b-file first. The first star is waiting under the black pawn.",
+        "b5, then across to g5, then straight up to g8."
+      ],
+      "success": "Up, across, up. A ninety degree turn costs one move. He enjoys charging for it.",
+      "oops": [
+        "Out of moves. He took the scenic route, and the scenery is all straight lines.",
+        "Each move is one straight line. Look for a star you can reach right now."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 2,
+      "prompt": "A friend and an enemy. Tap every square the rook on d4 can move to.",
+      "board": { "fen": "8/6k1/8/8/1P1R1b2/8/8/K7 w - - 0 1" },
+      "rule": { "kind": "moves-from", "square": "d4" },
+      "answer": ["d1", "d2", "d3", "d5", "d6", "d7", "d8", "c4", "e4", "f4"],
+      "wrongSquares": [
+        { "square": "b4", "text": "That is your own pawn. He may lean on it. He may not move there." },
+        { "square": "a4", "text": "Behind your pawn on b4. No jumping. The rook has a bad knee and a worse attitude." },
+        { "square": "g4", "text": "The bishop on f4 is in the way. You may take him, but you cannot go through him." },
+        { "square": "e5", "text": "Diagonal. The rook would like it noted that he does not believe in that square." }
+      ],
+      "hints": [
+        "The bishop stopped me. Or I stopped on the bishop. Both count.",
+        "An enemy in the line can be captured. A friend cannot. Neither can be passed.",
+        "All of the d-file, then c4, e4 and f4."
+      ],
+      "success": "Ten squares. He stops before a friend, and on top of an enemy.",
+      "oops": [
+        "Walk each of the four lines until something is there. Then ask whose side it is on.",
+        "That one is off his lines. He considers it a rumour."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 2,
+      "prompt": "Three black pieces in sight. Capture the one your rook can actually reach.",
+      "board": { "fen": "6k1/2n5/8/2P1b3/8/2R4n/8/1K6 w - - 0 1" },
+      "goal": { "kind": "capture", "target": "h3" },
+      "line": [{ "by": "player", "san": "Rxh3", "uci": "c3h3" }],
+      "wrongMoves": [
+        { "uci": "c3c4", "san": "Rc4", "text": "The knight on c7 is still behind your own pawn. Meanwhile the free one on h3 wanders off." },
+        { "uci": "c3d3", "san": "Rd3", "text": "A small shuffle. The knight on h3 was on your rank with nothing in between. It leaves." },
+        { "uci": "c3b3", "san": "Rb3", "text": "You walked away from a free knight. He will not stay on h3 out of courtesy." }
+      ],
+      "hints": [
+        "Looked up, saw my own pawn. Should have looked sideways.",
+        "Check all four lines. One black piece is off them and one is hidden behind a friend.",
+        "Slide along the third rank to h3."
+      ],
+      "success": "A clear rank, a free knight. The bishop on e5 is diagonal, so the rook denies he exists.",
+      "oops": [
+        "The knight on c7 is behind your pawn and the bishop is diagonal. Who is left?",
+        "A rook sees four ways. You checked some of them. Probably."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "coach", "mood": "determined", "text": "I drew him a diagonal. A nice one, with labels. Just try it, I said. Once." },
+        { "speaker": "coach", "mood": "sad", "text": "He looked at it for a long while. Then he turned ninety degrees and left." },
+        { "speaker": "arbiter", "mood": "thinking", "text": "On an empty board a rook reaches fourteen squares. From anywhere. Seven on its rank, seven on its file." }
+      ],
+      "board": {
+        "fen": "8/6k1/8/8/3R4/8/8/K7 w - - 0 1",
+        "marks": [
+          { "square": "e5", "color": "red" },
+          { "square": "f6", "color": "red" }
+        ]
+      }
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "The rook sulks off to a corner of an empty board. How many squares can he reach now?",
+      "board": { "fen": "7R/8/8/8/8/1k6/8/1K6 w - - 0 1" },
+      "options": [
+        { "text": "14", "correct": true, "reply": "Seven along the rank, seven down the file. A corner does not bother him at all." },
+        { "text": "7", "correct": false, "reply": "That is only one of his two lines. He has a rank and a file, even while sulking." },
+        { "text": "28", "correct": false, "reply": "Only if he used diagonals. He would sooner become a teapot." }
+      ],
+      "claim": { "kind": "fact", "source": "A rook on an empty rank and file has 7 squares on each, 14 in total, from any square." },
+      "hints": [
+        "Counted from the middle. Counted from the corner. Wasted good chalk.",
+        "Count the other squares on his rank, then the other squares on his file.",
+        "Seven one way and seven the other."
+      ],
+      "success": "Fourteen, corner or middle. Very few pieces are that hard to discourage.",
+      "oops": [
+        "Count along the eighth rank, then down the h-file. Do not count where he stands.",
+        "The corner takes nothing from him. Count both lines."
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c2",
+      "difficulty": 2,
+      "prompt": "Black rook this time. Find the way round your own pawns and take both stars.",
+      "board": { "fen": "4k2r/8/7p/K7/6p1/8/8/8 b - - 0 1" },
+      "piece": "h8",
+      "stars": ["h2", "b2"],
+      "maxMoves": 5,
+      "route": ["h8f8", "f8f2", "f2h2", "h2b2"],
+      "hints": [
+        "Front door is blocked by a friend. Friend will not budge.",
+        "The h-file is shut at h6. Step sideways and travel a different file.",
+        "Try f8, then the whole f-file to f2."
+      ],
+      "success": "Round the side. A detour, made entirely of right angles. He is thrilled.",
+      "oops": [
+        "Your own pawn on h6 is not moving. Find another file.",
+        "He ran out of moves, turned ninety degrees, and sat down."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You play Black. Three targets, all reachable. Take the one nobody guards.",
+      "board": { "fen": "6k1/8/8/B2r2N1/1P6/8/3N4/4K3 b - - 0 1" },
+      "goal": { "kind": "capture", "target": "g5" },
+      "line": [{ "by": "player", "san": "Rxg5", "uci": "d5g5" }],
+      "wrongMoves": [
+        { "uci": "d5d2", "san": "Rxd2", "text": "The king takes your rook back. You swapped five points for three and called it a raid." },
+        { "uci": "d5a5", "san": "Rxa5", "text": "The pawn on b4 was guarding that bishop. It takes your rook. Small pawn, big day." },
+        { "uci": "d5e5", "san": "Re5+", "text": "Check, very loud. A knight steps in the way and you have won nothing at all." }
+      ],
+      "hints": [
+        "Grabbed the first one I saw. It had a friend.",
+        "Before you take, ask who takes back. One of the three has nobody.",
+        "Slide along the fifth rank to g5."
+      ],
+      "success": "Unguarded and in a straight line. That is his favourite kind of anything.",
+      "oops": [
+        "Something there takes back. A rook is worth more than what you would get.",
+        "Look at each target and hunt for its bodyguard."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Round Baron",
+    "title": "Cannot Abide a Corner",
+    "tier": "mini",
+    "look": { "piece": "k", "skin": "wax", "hat": "top-hat" },
+    "windup": 45,
+    "intro": [
+      { "speaker": "boss", "mood": "smug", "text": "Welcome to my round table. It has no head, no foot and, above all, no corners." },
+      { "speaker": "boss", "mood": "shocked", "text": "What is that? A rook? It moves in STRAIGHT LINES. In my house? I have just eaten." },
+      { "speaker": "coach", "mood": "determined", "text": "Lines, Baron. Long, flat, unbending ones. My friend here brought nothing else." }
+    ],
+    "taunts": [
+      "Round you go! Round and round, the way nature intended.",
+      "A circle never gets blocked. A circle never gets anything.",
+      "Have some pie. It is the only shape I trust.",
+      "You argue in a straight line. How dreadful. Come back round to it.",
+      "My table agrees with me. It agrees all the way round."
+    ],
+    "ouches": [
+      "Ugh! A right angle! Fetch my fainting cushion. The round one.",
+      "That line went straight through my luncheon.",
+      "I can feel a corner coming on.",
+      "Must you be so... direct?"
+    ],
+    "rounds": [
+      {
+        "type": "tap",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Tap every square the rook on e4 can move to.",
+        "board": { "fen": "7k/8/4p3/8/1P2R2n/8/4K3/8 w - - 0 1" },
+        "rule": { "kind": "moves-from", "square": "e4" },
+        "answer": ["e3", "e5", "e6", "c4", "d4", "f4", "g4", "h4"],
+        "wrongSquares": [
+          { "square": "b4", "text": "Your own pawn is there. Stop one short." },
+          { "square": "e7", "text": "The pawn on e6 is in the way. Capture it or stop before it. No hopping over." },
+          { "square": "e1", "text": "Your king is standing on e2. The rook may not go through him, however royal the errand." },
+          { "square": "f5", "text": "A diagonal. The Baron might curve there. The rook certainly will not." }
+        ],
+        "hints": [
+          "Four roads. Two of them end early. I found out which.",
+          "Own pieces stop him before their square. Enemies stop him on their square.",
+          "e3, e5, e6, and along the fourth rank from c4 to h4, except where he stands."
+        ],
+        "success": "Eight squares, all perfectly straight. The Baron has gone a little green.",
+        "oops": [
+          "Trace each line until it bumps into something.",
+          "Not on his file or his rank. Not his square."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Win a piece for nothing. Mind what stands in the way, and what guards what.",
+        "board": { "fen": "6k1/1n6/p7/1p2n3/8/8/1R4b1/4K3 w - - 0 1" },
+        "goal": { "kind": "capture", "target": "g2" },
+        "line": [{ "by": "player", "san": "Rxg2+", "uci": "b2g2" }],
+        "wrongMoves": [
+          { "uci": "b2b5", "san": "Rxb5", "text": "The pawn on a6 takes your rook. The knight on b7 watches, unbothered, from behind." },
+          { "uci": "b2e2", "san": "Re2", "text": "The knight on e5 jumps to f3 with check, and the bishop on g2 you ignored is very pleased." },
+          { "uci": "b2b4", "san": "Rb4", "text": "A knight jumps to d3 with check and then eats your rook. Round trip, one way." }
+        ],
+        "hints": [
+          "Went up. Regretted it. There is a whole rank, you know.",
+          "Up the file there is a guarded pawn. Look along the rank instead.",
+          "The bishop at the far end of the second rank has no guard."
+        ],
+        "success": "The whole rank, end to end, and a free bishop. With check, to spoil his lunch.",
+        "oops": [
+          "The knight on e5 is diagonal from your rook. It only looks close.",
+          "Which black piece is on a clear line and has no friend watching?"
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Black to move. Three targets. Two have guards, some of them a long way off.",
+        "board": { "fen": "N1r3B1/8/3k4/8/8/8/2B5/3K3B b - - 0 1" },
+        "goal": { "kind": "capture", "target": "g8" },
+        "line": [{ "by": "player", "san": "Rxg8", "uci": "c8g8" }],
+        "wrongMoves": [
+          { "uci": "c8a8", "san": "Rxa8", "text": "The bishop on h1 takes back from the far corner of the board. He was awake after all." },
+          { "uci": "c8c2", "san": "Rxc2", "text": "The king on d1 takes your rook. He is slow, but he was standing right there." },
+          { "uci": "c8f8", "san": "Rf8", "text": "You poked the bishop on g8 and it left. You could have simply eaten it." }
+        ],
+        "hints": [
+          "The guard was in the other corner. I did not walk that far.",
+          "Follow the long diagonal from h1 before you touch the knight on a8.",
+          "Along the eighth rank, all the way to g8."
+        ],
+        "success": "Far guards checked, free bishop taken. The Baron calls it a very pointed remark.",
+        "oops": [
+          "One target is guarded from h1, another by the king. Find the lonely one.",
+          "Count every guard, even the ones on the other side of the board."
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "sad", "text": "Straight through. My beautiful round afternoon, cut into squares." },
+      { "speaker": "boss", "mood": "thinking", "text": "Is a square... merely a circle that has made up its mind?" },
+      { "speaker": "coach", "mood": "proud", "text": "You drove that rook perfectly. He will not say so. He has already turned and left." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "excited", "text": "Splendid! We are back where we began, which is the finest thing about circles." },
+      { "speaker": "coach", "mood": "determined", "text": "Back to the start, then. Straight back. Check each line before you slide." }
+    ]
+  },
+  "recap": [
+    "A rook moves any distance in a straight line, along a rank or a file.",
+    "It cannot jump. It stops before a friend, or captures an enemy and stops on that square.",
+    "On an empty board a rook reaches 14 squares, wherever it stands.",
+    "Before capturing, check whether anything guards the target, even from far away."
+  ]
+}

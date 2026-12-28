@@ -1,0 +1,573 @@
+{
+  "schema": 1,
+  "id": "lesson-003",
+  "number": 3,
+  "world": "beginner-dungeon",
+  "title": "Pawns Bite Sideways",
+  "subtitle": "Polite straight ahead. Dangerous at an angle.",
+  "objectives": [
+    "Capture diagonally with a pawn",
+    "Spot the squares a pawn guards, even empty ones",
+    "Know when two pawns or pieces are stuck"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Meet the pawn. Lovely manners. Walks straight ahead and never bumps anyone on purpose."
+        },
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "Then you stand next to him. At an angle. And he bites."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "A pawn captures one square diagonally forward. Those two red squares. Nowhere else."
+        }
+      ],
+      "board": {
+        "fen": "6k1/8/8/8/3P4/8/8/6K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "d4",
+            "to": "c5",
+            "color": "red"
+          },
+          {
+            "from": "d4",
+            "to": "e5",
+            "color": "red"
+          }
+        ],
+        "marks": [
+          {
+            "square": "c5",
+            "color": "red"
+          },
+          {
+            "square": "e5",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap every black piece the white pawn on d4 can capture.",
+      "board": {
+        "fen": "6k1/8/8/2nrb3/3P4/8/8/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "captures-from",
+        "square": "d4"
+      },
+      "answer": [
+        "c5",
+        "e5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d5",
+          "text": "The rook is nose to nose with your pawn. A pawn cannot capture straight ahead. They just stare."
+        }
+      ],
+      "hints": [
+        "Looked straight ahead all day. Caught nothing. Try squinting sideways.",
+        "Look one step forward and one step to the side, both sides.",
+        "The knight on c5 and the bishop on e5."
+      ],
+      "success": "Knight and bishop, both diagonal, both in biting range. The rook in front is perfectly safe.",
+      "oops": [
+        "Your pawn only bites on the slant. One square, forwards.",
+        "Not that one. Picture a small V opening above the pawn."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "Black's turn to lurk. Tap both squares the black pawn on e5 guards.",
+      "board": {
+        "fen": "6k1/8/8/4p3/8/8/8/6K1 w - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "attacked-by",
+        "square": "e5"
+      },
+      "answer": [
+        "d4",
+        "f4"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e4",
+          "text": "He can walk to e4, but he guards nothing there. Feet and teeth point different ways."
+        },
+        {
+          "square": "d6",
+          "text": "That is behind him. Black pawns march down the board, so they bite downwards."
+        },
+        {
+          "square": "f6",
+          "text": "Behind him. A pawn has never once looked over its shoulder."
+        }
+      ],
+      "hints": [
+        "Nobody was on the square. I stepped on it. Somebody was watching it.",
+        "Black moves down the board. Which two squares slant downwards from e5?",
+        "d4 and f4."
+      ],
+      "success": "Both empty, both guarded. Anything that lands there gets bitten.",
+      "oops": [
+        "Empty squares count. He is waiting for guests.",
+        "For Black, forward is down. Then slant."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "The knight stands right in front of your pawn. Can the pawn on e4 capture it?",
+      "board": {
+        "fen": "6k1/8/8/4n3/4P3/8/8/6K1 w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "No. It is stuck behind the knight.",
+          "correct": true,
+          "reply": "Stuck. No capture ahead, no walking through, and nobody to bite on d5 or f5."
+        },
+        {
+          "text": "Yes, straight ahead onto e5",
+          "correct": false,
+          "reply": "A pawn never captures straight ahead. The knight could eat his lunch in front of him."
+        },
+        {
+          "text": "No, but it can slip to d5",
+          "correct": false,
+          "reply": "d5 is empty. A pawn only goes diagonally when there is something to capture."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "e4e5",
+        "is": false
+      },
+      "hints": [
+        "Pushed and pushed. He did not budge. Neither did I.",
+        "How does a pawn capture? Is the knight on one of those squares?",
+        "No. The knight is straight ahead, so the pawn cannot touch it."
+      ],
+      "success": "Right. Straight ahead is a wall, and empty diagonals are not roads.",
+      "oops": [
+        "Pawns walk straight and capture slanted. Never swapped, not even on birthdays.",
+        "Check both diagonals. Is anyone home?"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "A rook has wandered within reach of your pawn. Capture it.",
+      "board": {
+        "fen": "6k1/8/8/6r1/5P2/8/8/2K5 w - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "g5"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "fxg5",
+          "uci": "f4g5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f4f5",
+          "san": "f5",
+          "text": "You walked politely past a whole rook. It returns the courtesy by taking your pawn on f5."
+        },
+        {
+          "uci": "c1d2",
+          "san": "Kd2",
+          "text": "The king strolls off and the rook is free to leave. It was one diagonal step from your pawn."
+        }
+      ],
+      "hints": [
+        "Saw a big tower. Walked past it. Think about that often.",
+        "Look diagonally forward from your pawn on f4.",
+        "Capture on g5 with the pawn: fxg5."
+      ],
+      "success": "One small slanted step and a whole rook is gone. It never saw the angle.",
+      "oops": [
+        "The rook is still there, looking surprised and grateful.",
+        "Your pawn has teeth on the corners. Use a corner."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "There was a pawn who only ever looked straight ahead. Everyone forgets him. He is still standing there."
+        },
+        {
+          "speaker": "coach",
+          "mood": "sad",
+          "text": "Yes. Well. We look at the corners. And remember, black pawns bite down the board."
+        }
+      ],
+      "board": {
+        "fen": "6k1/8/8/4p3/4P3/8/8/6K1 w - - 0 1"
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are Black now. Your pawns march downwards. Win the bishop.",
+      "board": {
+        "fen": "7k/8/8/3p4/2B5/1P6/8/6K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "c4"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "dxc4",
+          "uci": "d5c4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d5d4",
+          "san": "d4",
+          "text": "You marched past the bishop. It was right there, diagonally, being expensive."
+        },
+        {
+          "uci": "h8g7",
+          "san": "Kg7",
+          "text": "The king fidgets and the bishop helps itself to your pawn on d5."
+        }
+      ],
+      "hints": [
+        "Forgot which way was forward. It was the other one.",
+        "Which white piece is diagonally below your pawn on d5?",
+        "Capture the bishop: dxc4."
+      ],
+      "success": "A bishop for a pawn. White may take back on c4, and you are still delighted.",
+      "oops": [
+        "Down and sideways. That is where your pawn's teeth are.",
+        "The bishop on c4 has not noticed it is in danger. Neither, apparently, have you."
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c1",
+      "difficulty": 2,
+      "prompt": "Zigzag up the board: capture all four starred pieces with one pawn.",
+      "board": {
+        "fen": "7k/8/3q4/2r5/1b6/ppn5/1P6/6K1 w - - 0 1"
+      },
+      "piece": "b2",
+      "stars": [
+        "c3",
+        "b4",
+        "c5",
+        "d6"
+      ],
+      "maxMoves": 4,
+      "route": [
+        "b2c3",
+        "c3b4",
+        "b4c5",
+        "c5d6"
+      ],
+      "hints": [
+        "Took the first pawn I saw. Ended up on the edge, alone.",
+        "The first star is up and to the right. After that it goes left, right, right.",
+        "Capture c3, then b4, then c5, then d6."
+      ],
+      "success": "Knight, bishop, rook, queen. All eaten by one polite little person.",
+      "oops": [
+        "The zigzag broke. A pawn cannot back up to try again, but you can.",
+        "That pawn on a3 is bait. No star, no lunch."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Two black visitors among your pawns. Make the capture that is actually possible.",
+      "board": {
+        "fen": "6k1/8/8/2n1q3/1P2P3/5P2/8/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "c5"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "bxc5",
+          "uci": "b4c5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b4b5",
+          "san": "b5",
+          "text": "Straight past the knight. The queen then pops down to g3 with check and collects a pawn."
+        },
+        {
+          "uci": "f3f4",
+          "san": "f4",
+          "text": "A brave shove at the queen. She checks you on d4 and then helps herself to b4."
+        }
+      ],
+      "hints": [
+        "Tried to eat the queen head on. She did not notice.",
+        "The queen is straight ahead of e4. Check what your other pawns can slant into.",
+        "The pawn on b4 captures the knight on c5."
+      ],
+      "success": "A knight for a pawn. The queen may take back on c5, and that is still a good trade.",
+      "oops": [
+        "The queen is right in front of e4, which makes her the safest thing on the board from it.",
+        "One of your pawns has someone on its corner. Find which."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Toll Pawn",
+    "title": "Stands in Every Road",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "ember",
+      "hat": "bandana"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "HALT. I stand directly in front of you. That will be one toll."
+      },
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Nobody has ever got past me. Forwards. I have not checked any other way."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "He has never once looked at his own corners. Come round the side."
+      }
+    ],
+    "taunts": [
+      "Toll! Exact change only!",
+      "In front of you again. It is a gift.",
+      "Push all you like. I do not budge.",
+      "Pay up. I accept coins, buttons and tears.",
+      "The only road is straight. I have decided."
+    ],
+    "ouches": [
+      "From the SIDE? Is that allowed?",
+      "Nobody told me I had sides!",
+      "My toll booth only faces one way!",
+      "That was the unguarded flank of my dignity!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. The Toll Pawn blocks your d-pawn. Take him from the side.",
+        "board": {
+          "fen": "6k1/8/1p6/3pp2p/3P3P/2P5/8/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "capture",
+          "target": "d4"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "exd4",
+            "uci": "e5d4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e5e4",
+            "san": "e4",
+            "text": "You walked right past the Toll Pawn. He is still on d4, and he is thrilled."
+          },
+          {
+            "uci": "g8f7",
+            "san": "Kf7",
+            "text": "The king wanders while the Toll Pawn takes your pawn on e5. From the side, too. Cheek."
+          },
+          {
+            "uci": "b6b5",
+            "san": "b5",
+            "text": "A quiet step far away. Meanwhile the Toll Pawn on d4 takes your pawn on e5."
+          }
+        ],
+        "hints": [
+          "Paid him twice. My friend next to me never paid once.",
+          "Your d5 pawn is nose to nose with him. Who stands at an angle?",
+          "The pawn on e5 captures on d4."
+        ],
+        "success": "Round the side. His friend on c3 may take back, but the toll booth is empty.",
+        "oops": [
+          "The pawn in front of him is stuck. Its neighbour is not.",
+          "Black bites downwards. Which pawn has him on a corner?"
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "White's pawns guard the road. Tap every square the black king can still go to.",
+        "board": {
+          "fen": "8/8/4k3/2P5/4P3/8/8/6K1 b - - 0 1",
+          "orientation": "w"
+        },
+        "rule": {
+          "kind": "king-escapes"
+        },
+        "answer": [
+          "e5",
+          "f6",
+          "d7",
+          "e7",
+          "f7"
+        ],
+        "wrongSquares": [
+          {
+            "square": "d6",
+            "text": "The pawn on c5 guards d6, empty or not."
+          },
+          {
+            "square": "d5",
+            "text": "The pawn on e4 guards d5 on the slant."
+          },
+          {
+            "square": "f5",
+            "text": "The pawn on e4 guards f5. It does not need anyone there first."
+          }
+        ],
+        "hints": [
+          "In front of a pawn is the safest seat in the house. Wish I had known.",
+          "Each white pawn bans two squares diagonally above it. The rest are open.",
+          "e5, f6, d7, e7 and f7."
+        ],
+        "success": "Even e5, right in front of e4, is safe. A pawn cannot touch what stands before it.",
+        "oops": [
+          "Count both teeth on each pawn, then see what is left.",
+          "Straight ahead of a pawn is not guarded. Slanted is."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Three black pieces up ahead. Make the capture, then bite again.",
+        "board": {
+          "fen": "7k/8/2n1n3/3b4/4P3/8/8/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 5
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "exd5",
+            "uci": "e4d5",
+            "say": "Now look. Your pawn bites both ways."
+          },
+          {
+            "by": "opponent",
+            "san": "Ncd8",
+            "uci": "c6d8"
+          },
+          {
+            "by": "player",
+            "san": "dxe6",
+            "uci": "d5e6",
+            "ask": "One knight fled to d8 to guard the other. Take it anyway?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e4e5",
+            "san": "e5",
+            "text": "You strolled past the bishop. A knight hops over and takes your pawn on e5."
+          },
+          {
+            "uci": "g1g2",
+            "san": "Kg2",
+            "text": "The king shuffles. The bishop on d5 takes your pawn on e4 with check."
+          }
+        ],
+        "hints": [
+          "Took the first bite. Did not know there was a second.",
+          "Capture the bishop, then see which squares your pawn guards from there.",
+          "exd5 first, then dxe6."
+        ],
+        "success": "A bishop and a knight for one small pawn. Black may take back. It is still robbery.",
+        "oops": [
+          "Something is sitting on your pawn's corner. Start there.",
+          "The road ahead is a distraction. Look diagonally."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "Taken sideways. In broad midnight. I want a receipt."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "You took the angle. That is most of pawn warfare, and all of manners."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Toll paid. Do come again. You will, I am in the way."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He only watches the front. Back we go, and aim for the corner."
+      }
+    ]
+  },
+  "recap": [
+    "A pawn captures one square diagonally forward, and only there.",
+    "It cannot capture straight ahead, so two pawns nose to nose are stuck.",
+    "A pawn only moves diagonally when it is capturing.",
+    "A pawn guards both squares diagonally in front of it, even when they are empty."
+  ]
+}
