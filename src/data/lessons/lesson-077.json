@@ -1,0 +1,600 @@
+{
+  "schema": 1,
+  "id": "lesson-077",
+  "number": 77,
+  "world": "grandmaster-citadel",
+  "title": "Will He Catch It?",
+  "subtitle": "One pawn, one winded king, one invisible square",
+  "objectives": [
+    "Draw the square of a running pawn",
+    "Tell at a glance whether a king can catch it",
+    "Allow for the double jump from the starting square"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "The Royal Running Yard. Two stewards still hold the finishing ribbon. Moss has reached their elbows."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Today's race: a pawn who cannot turn round, against a king who cannot run. I have money on the moss."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Count the pawn's road to the end: four steps. Now go four squares sideways. Draw a square."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "King inside it, or able to step in on his move? He catches the pawn. If not, save his breath."
+        }
+      ],
+      "board": {
+        "fen": "8/8/8/8/2P5/7k/8/K7 w - - 0 1",
+        "arrows": [
+          {
+            "from": "c4",
+            "to": "c8",
+            "color": "gold"
+          },
+          {
+            "from": "c4",
+            "to": "g4",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "c4",
+            "color": "gold"
+          },
+          {
+            "square": "c8",
+            "color": "gold"
+          },
+          {
+            "square": "g8",
+            "color": "gold"
+          },
+          {
+            "square": "g4",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The road is 3 steps. Tap its end, e8, then b5, which is 3 steps sideways.",
+      "board": {
+        "fen": "8/8/8/4P3/8/8/k7/7K w - - 0 1",
+        "arrows": [
+          {
+            "from": "e5",
+            "to": "e8",
+            "color": "gold"
+          }
+        ]
+      },
+      "rule": {
+        "kind": "squares"
+      },
+      "answer": [
+        "e8",
+        "b5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "c5",
+          "text": "Two squares sideways. The road is three, and a square is very fussy about its sides."
+        },
+        {
+          "square": "a5",
+          "text": "Four squares sideways. That is a rectangle, and nobody races in a rectangle."
+        }
+      ],
+      "hints": [
+        "As long as it is wide. I learned this from the floor.",
+        "The road goes e6, e7, e8. Sideways goes d5, c5, and one more.",
+        "Tap e8 and b5."
+      ],
+      "success": "Add b8 and you have the whole square: b5, e5, e8, b8. Drawn without a ruler.",
+      "oops": [
+        "Count the steps to e8, then count the same number sideways.",
+        "The pawn will not turn round to help you. Count from where he stands."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "Black to move. Will the king catch the pawn?",
+      "board": {
+        "fen": "8/8/8/6k1/1P6/8/8/7K b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Yes, he steps into the square",
+          "correct": true,
+          "reply": "The square is b4 to f8. From g5 he steps onto the f-file and he is in."
+        },
+        {
+          "text": "No, the pawn is too far ahead",
+          "correct": false,
+          "reply": "He is only one file outside, and it is his move. One step fixes that."
+        }
+      ],
+      "claim": {
+        "kind": "outcome",
+        "is": "draw"
+      },
+      "hints": [
+        "The corner is on f4. Somebody scratched it there.",
+        "The road from b4 is four steps, so the square reaches the f-file."
+      ],
+      "success": "Outside, but on his move. One step in and the ribbon stays dry.",
+      "oops": [
+        "Draw it first: four steps up, four squares across.",
+        "Check whose move it is. Then check the f-file."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q2",
+      "difficulty": 1,
+      "prompt": "Same runners, same spots. Now White moves first. Will the king catch it?",
+      "board": {
+        "fen": "8/8/8/6k1/1P6/8/8/7K w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "Yes, nothing has changed",
+          "correct": false,
+          "reply": "The pawn goes to b5 and the square shrinks to the e-file. He can only reach f."
+        },
+        {
+          "text": "No, b5 shrinks the square",
+          "correct": true,
+          "reply": "b5 first. The square now ends on the e-file, and g5 is two files away."
+        }
+      ],
+      "claim": {
+        "kind": "outcome",
+        "is": "w"
+      },
+      "hints": [
+        "He blinked. The pawn did not.",
+        "Move the pawn to b5 in your head, then draw the square again."
+      ],
+      "success": "One move changed hands and the whole race went with it.",
+      "oops": [
+        "The pawn gets to move first. Redraw from b5.",
+        "A square that was big enough a moment ago is not big enough now."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 2,
+      "prompt": "Your pawn, your move. The king is one step from the square. Keep him out of it.",
+      "board": {
+        "fen": "8/8/8/5k2/P7/8/8/7K w - - 0 1"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "win"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "a5",
+          "uci": "a4a5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "h1g2",
+          "san": "Kg2",
+          "text": "A lovely stroll. Black steps onto the e-file, inside the square, and catches your pawn."
+        },
+        {
+          "uci": "h1g1",
+          "san": "Kg1",
+          "text": "Your king cannot help from there. Black moves into the square and the race is over."
+        },
+        {
+          "uci": "h1h2",
+          "san": "Kh2",
+          "text": "You gave the slower runner a free step. He used it to get inside the square."
+        }
+      ],
+      "hints": [
+        "Do not stop to wave. I stopped to wave.",
+        "If Black moved now, he would step in. So what must happen first?",
+        "Push the pawn to a5."
+      ],
+      "success": "a5 shrinks the square to the d-file. He is two files out and can only walk one.",
+      "oops": [
+        "The pawn only knows one direction. Use it.",
+        "Your king is a spectator here. The runner is on a4."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are Black now. One king move still catches that pawn. Find it.",
+      "board": {
+        "fen": "8/8/8/2P5/6k1/8/8/K7 b - - 0 1"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "draw"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kf5",
+          "uci": "g4f5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g4f4",
+          "san": "Kf4",
+          "text": "You ran alongside, below the square. After c6 it starts on rank six and you cannot reach it."
+        },
+        {
+          "uci": "g4f3",
+          "san": "Kf3",
+          "text": "Downhill is easier. It is also away from the finish. c6 and you are far outside."
+        },
+        {
+          "uci": "g4g5",
+          "san": "Kg5",
+          "text": "Level with the pawn, one file short. After c6 the square ends on e, and you reach only f."
+        }
+      ],
+      "hints": [
+        "I ran sideways. Very fast. Wrong way, but fast.",
+        "The square runs from c5 across to f5. Step inside it.",
+        "Go to f5."
+      ],
+      "success": "Kf5, inside by a toenail. When the pawn goes to c6, you go to e6 and stay with it.",
+      "oops": [
+        "He cannot run, so every step has to count. Draw the square.",
+        "Which of your squares is inside c5 to f8?"
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s3",
+      "lines": [
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "A pawn still on its starting square may jump two. Draw his square as if he had already taken one step."
+        },
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "So he starts with a head start. I have complained about less."
+        }
+      ],
+      "board": {
+        "fen": "8/8/8/8/1k6/8/7P/K7 w - - 0 1",
+        "arrows": [
+          {
+            "from": "h2",
+            "to": "h4",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "quiz",
+      "id": "q3",
+      "difficulty": 2,
+      "prompt": "White to move. The king looks close. Will he catch the h2 pawn?",
+      "board": {
+        "fen": "8/8/8/8/1k6/8/7P/K7 w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "Yes, he is inside the square from h2",
+          "correct": false,
+          "reply": "That square forgot the jump. h4 goes first, and the real one ends on the d-file."
+        },
+        {
+          "text": "No, h4 leaves him outside",
+          "correct": true,
+          "reply": "After h4 the square runs from h4 to d8. From b4 he can only reach c."
+        },
+        {
+          "text": "Yes, but only if the pawn waits",
+          "correct": false,
+          "reply": "It will not wait. That is the other gentleman's whole complaint."
+        }
+      ],
+      "claim": {
+        "kind": "outcome",
+        "is": "w"
+      },
+      "hints": [
+        "Measured from where it stood. Poor soul.",
+        "Let the pawn jump two, then draw the square from where it lands.",
+        "After h4 the square stops at d. Can b4 get there in one step?"
+      ],
+      "success": "No catch. The jump shrinks the square before he has lifted a foot.",
+      "oops": [
+        "Move the pawn first. It is White's turn and it can jump.",
+        "Draw the square again from h4."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Black's pawn has not moved yet. Catch it: only one king move will do.",
+      "board": {
+        "fen": "8/K5p1/8/8/8/8/k7/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "draw"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kb6",
+          "uci": "a7b6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a7b7",
+          "san": "Kb7",
+          "text": "Too high. The pawn jumps to g5 and the square now tops out on rank five."
+        },
+        {
+          "uci": "a7a6",
+          "san": "Ka6",
+          "text": "The a-file is one short. After g5 the square ends on c, and you can only reach b."
+        },
+        {
+          "uci": "a7b8",
+          "san": "Kb8",
+          "text": "You went to greet him at the far end. After g5 you can never get back inside."
+        }
+      ],
+      "hints": [
+        "Mind the big first jump. I did not mind it.",
+        "His square is measured from g6. It stretches across to the b-file.",
+        "Step diagonally to b6."
+      ],
+      "success": "b6 is the corner of his square. Even a double jump cannot shake you now.",
+      "oops": [
+        "Draw from g6, then put your king inside the lines.",
+        "Diagonal steps go down and across at once. That is as close to running as you get."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Breathless King",
+    "title": "Always One Step Behind",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "rust",
+      "hat": "none"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Wait. Wait for me. I would have caught the last nine pawns, if they had only waited."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "This time I start... shortly. Once I have my breath. Do not start without me."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "We are starting without him. It is the whole point of a race."
+      }
+    ],
+    "taunts": [
+      "One step! I was only ONE step behind.",
+      "Ha! You waited for me. Nobody ever waits for me.",
+      "Slow down. No, keep doing that. That was slow.",
+      "I nearly had a pawn there. I can feel it.",
+      "Count your squares, little one. I never do."
+    ],
+    "ouches": [
+      "Wait! I was tying my cloak.",
+      "One step behind. Again. Always.",
+      "That pawn did not even look back.",
+      "You drew a square. Unsporting."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Win the race. The king is coming, and your pawn has not moved.",
+        "board": {
+          "fen": "8/8/8/8/6k1/8/P7/7K w - - 0 1"
+        },
+        "goal": {
+          "kind": "hold",
+          "result": "win"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "a4",
+            "uci": "a2a4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "a2a3",
+            "san": "a3",
+            "text": "A polite little step. Black moves to f5, inside the square from a3, and catches you."
+          },
+          {
+            "uci": "h1g2",
+            "san": "Kg2",
+            "text": "The pawn waits, the king does not. One step from Black and he is inside."
+          },
+          {
+            "uci": "h1g1",
+            "san": "Kg1",
+            "text": "A quiet moment for your king. The other one spends it getting into the square."
+          }
+        ],
+        "hints": [
+          "Both legs. Use both legs. I used one.",
+          "A starting pawn has a bigger stride than usual.",
+          "Jump two squares, to a4."
+        ],
+        "success": "The double jump. From a4 the square stops at the e-file and he is stuck outside it.",
+        "oops": [
+          "One small step is not always the careful choice.",
+          "Compare the square from a3 with the square from a4."
+        ]
+      },
+      {
+        "type": "quiz",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Black to move, and the a7 pawn may jump. Can the White king catch it?",
+        "board": {
+          "fen": "8/p7/8/8/8/5K2/8/7k b - - 0 1",
+          "orientation": "w"
+        },
+        "options": [
+          {
+            "text": "No, the double jump gets away",
+            "correct": false,
+            "reply": "After a5 the square runs across to e1. From f3 the king steps to e3 and is in."
+          },
+          {
+            "text": "Yes, he can step into the square",
+            "correct": true,
+            "reply": "a5 makes the square a5 to e1. One step from f3 to the e-file and he is inside."
+          },
+          {
+            "text": "No, he is already outside it for good",
+            "correct": false,
+            "reply": "Outside, yes. For good, no. It is White's move right after the jump."
+          }
+        ],
+        "claim": {
+          "kind": "outcome",
+          "is": "draw"
+        },
+        "hints": [
+          "It jumped. I screamed. I should have counted.",
+          "Imagine it has jumped to a5, then draw the square down to rank one.",
+          "The square reaches the e-file. The king is on f3."
+        ],
+        "success": "He gets in with one step. A big jump is not always big enough.",
+        "oops": [
+          "Let the pawn jump first, then count the files.",
+          "The square from a5 is five squares wide. Is e3 in it?"
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Catch the a5 pawn. Several steps look close. Only one is inside.",
+        "board": {
+          "fen": "8/8/5K2/p7/8/8/8/7k w - - 0 1"
+        },
+        "goal": {
+          "kind": "hold",
+          "result": "draw"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ke5",
+            "uci": "f6e5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f6e6",
+            "san": "Ke6",
+            "text": "Right file, one rank too high. After a4 the square ends on rank four, out of reach."
+          },
+          {
+            "uci": "f6f5",
+            "san": "Kf5",
+            "text": "Level with him but a file short. After a4 the square ends on d and you reach only e."
+          },
+          {
+            "uci": "f6e7",
+            "san": "Ke7",
+            "text": "You headed for the finishing line. The pawn goes to a4 and you cannot get in at all."
+          }
+        ],
+        "hints": [
+          "Aim for the corner, not the ribbon. I aimed for the ribbon.",
+          "The square runs from a5 across to the e-file and down to rank one.",
+          "Step diagonally down to e5."
+        ],
+        "success": "Ke5, the very corner. From there you step in again after every move he makes.",
+        "oops": [
+          "Which of your squares is inside a5, e5, e1 and a1?",
+          "Black's pawn runs downward. So does his square."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Ten pawns. If this one had waited... I would have made such a fine speech."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "You saw the finish before anyone moved. That is the whole trick of the square."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "excited",
+        "text": "I caught one! I must sit down. Possibly for several winters."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He cannot run and you can count. Draw the square again, and this time before you move."
+      }
+    ]
+  },
+  "recap": [
+    "Draw a square from the pawn to its last rank, as wide as it is long.",
+    "If the defending king is in the square, or can step in on his move, he catches the pawn.",
+    "A pawn on its starting square counts as one step further on, because it can jump two."
+  ]
+}

@@ -1,0 +1,879 @@
+{
+  "schema": 1,
+  "id": "lesson-060",
+  "number": 60,
+  "world": "opening-wizard",
+  "title": "The Quiet Game",
+  "subtitle": "The Italian Game, played at a polite volume",
+  "objectives": [
+    "Play the Italian Game: e4, Nf3 and Bc4",
+    "Build the centre with c3 and d4, or stay quiet with d3",
+    "Spot the weak pawn on f7 and its twin on f2"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Shh. A concert, in the Library's Great Hall. The piano has been tuned. Nobody will say to what."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "TONIGHT: THE ITALIAN GAME. Sorry. Tonight, the Italian Game. A quiet piece in three notes."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "A pawn takes the centre, a knight attacks, a bishop takes aim. Every note means something."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "The Italians call it the quiet game. I have rehearsed it at the top of my voice."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "arrows": [
+          {
+            "from": "e2",
+            "to": "e4",
+            "color": "gold"
+          },
+          {
+            "from": "g1",
+            "to": "f3",
+            "color": "blue"
+          },
+          {
+            "from": "f1",
+            "to": "c4",
+            "color": "green"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "First note: push the pawn in front of your king two squares, to e4.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Italian Game"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e4",
+          "uci": "e2e4",
+          "say": "A claim on the centre, and two pieces can now get out. Lovely."
+        },
+        {
+          "by": "opponent",
+          "san": "e5",
+          "uci": "e7e5"
+        },
+        {
+          "by": "player",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "ask": "Second note: bring out the king-side knight so that it attacks the pawn on e5.",
+          "say": "Attacking and developing at once. The front row applauds softly."
+        },
+        {
+          "by": "opponent",
+          "san": "Nc6",
+          "uci": "b8c6"
+        },
+        {
+          "by": "player",
+          "san": "Bc4",
+          "uci": "f1c4",
+          "ask": "Third note: put your bishop on c4, where it looks at f7.",
+          "say": "BRAVO. Sorry. Bravo."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e2e3",
+          "san": "e3",
+          "text": "One square only, and your dark-squared bishop on c1 stays shut behind the pawns. Go two."
+        },
+        {
+          "uci": "a2a4",
+          "san": "a4",
+          "text": "A pawn on the edge does nothing for the centre. The audience in the centre seats saw nothing."
+        },
+        {
+          "uci": "f2f3",
+          "san": "f3",
+          "text": "That pawn takes the best square from your knight and opens a draught onto your king."
+        }
+      ],
+      "hints": [
+        "Start in the middle. I started at the side and nobody heard me.",
+        "The pawn on e2 wants to travel two squares.",
+        "Play e4, then Nf3, then Bc4."
+      ],
+      "success": "Pawn, knight, bishop. Three moves and every one has a job.",
+      "oops": [
+        "That note is not in the music. I checked, loudly.",
+        "Shh. Try again. Centre first, then knight, then bishop.",
+        "A bold improvisation. We do not do those until the encore."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The bishop on c4 stares at f7. Tap every black piece that guards that pawn.",
+      "board": {
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "c4",
+            "to": "f7",
+            "color": "gold"
+          }
+        ]
+      },
+      "rule": {
+        "kind": "defenders-of",
+        "square": "f7"
+      },
+      "answer": [
+        "e8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "g8",
+          "text": "The knight on g8 covers e7, f6 and h6. It cannot reach f7 from there."
+        },
+        {
+          "square": "d8",
+          "text": "The queen on d8 has no straight line or diagonal to f7."
+        },
+        {
+          "square": "f8",
+          "text": "The bishop on f8 moves only on diagonals, and f7 is straight in front of it."
+        }
+      ],
+      "hints": [
+        "Fewer than you hope. I counted twice and got the same lonely number.",
+        "Look at who stands next to f7 and can capture there.",
+        "Only the king on e8. Tap him."
+      ],
+      "success": "Only the king. That is why f7 is the softest seat in Black's house.",
+      "oops": [
+        "That one is busy elsewhere. Who could actually take back on f7?",
+        "Standing nearby is not guarding. Ask any usher."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "His bishop on c5 is aiming at your own soft seat. Now you want the whole centre."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "c3 first. It is the little pawn holding the music stand, so that d4 can stand up straight."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Then d4. If he takes it, the c-pawn takes back, and you still have two pawns in the middle."
+        }
+      ],
+      "board": {
+        "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+        "arrows": [
+          {
+            "from": "c2",
+            "to": "c3",
+            "color": "blue"
+          },
+          {
+            "from": "d2",
+            "to": "d4",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "f2",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Prepare d4: move the pawn that will back it up.",
+      "board": {
+        "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Italian Game, classical centre"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "c3",
+          "uci": "c2c3",
+          "say": "Quiet as a mouse, and the whole plan is hiding behind it."
+        },
+        {
+          "by": "opponent",
+          "san": "Nf6",
+          "uci": "g8f6"
+        },
+        {
+          "by": "player",
+          "san": "d4",
+          "uci": "d2d4",
+          "ask": "The support is ready. Now strike the centre with your d-pawn.",
+          "say": "The bishop on c5 has been asked to leave."
+        },
+        {
+          "by": "opponent",
+          "san": "exd4",
+          "uci": "e5d4"
+        },
+        {
+          "by": "player",
+          "san": "cxd4",
+          "uci": "c3d4",
+          "ask": "Take back on d4 with the pawn that came to help.",
+          "say": "Two pawns abreast in the middle. A duet."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d2d4",
+          "san": "d4",
+          "text": "Too early. The pawn on e5 takes on d4 and taking back now costs you more. c3 first."
+        },
+        {
+          "uci": "c4f7",
+          "san": "Bxf7+",
+          "text": "The king simply takes your bishop. You paid three points for one pawn and a bit of noise."
+        },
+        {
+          "uci": "d2d3",
+          "san": "d3",
+          "text": "A sound quiet move, but tonight's second half is loud. We want d4, so get its support ready."
+        }
+      ],
+      "hints": [
+        "Build the stand before the music. I put the music on the floor.",
+        "A pawn beside d2 can guard d4 before it arrives.",
+        "Play c3, then d4, then recapture with the c-pawn."
+      ],
+      "success": "c3, d4, cxd4. Your pawns hold the middle and the bishop on c5 is shoved.",
+      "oops": [
+        "Not that one. Think about which pawn can stand behind d4.",
+        "Shh. The centre is being built. No wandering.",
+        "Lovely move, wrong concert."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s3",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "There is also a softer way: d3. It guards e4, opens a bishop, and wakes nobody."
+        },
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "Both are permitted. The loud centre uses c3 and d4. The quiet game uses d3."
+        }
+      ],
+      "board": {
+        "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "d3",
+            "to": "e4",
+            "color": "green"
+          }
+        ]
+      }
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "Black's knight on f6 is eyeing e4. After d3, who has that pawn's back?",
+      "board": {
+        "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+        "orientation": "w",
+        "marks": [
+          {
+            "square": "e4",
+            "color": "gold"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "The pawn on d3",
+          "correct": true,
+          "reply": "Yes. A pawn guarding a pawn: cheap, silent, and very hard to argue with."
+        },
+        {
+          "text": "The knight on f3",
+          "correct": false,
+          "reply": "It is busy eyeing e5, g5, d4 and h4. e4 is not on its list."
+        },
+        {
+          "text": "Nobody, it is free",
+          "correct": false,
+          "reply": "If the knight takes on e4, the pawn on d3 takes the knight. Not free at all."
+        }
+      ],
+      "claim": {
+        "kind": "defended",
+        "square": "e4",
+        "is": true
+      },
+      "hints": [
+        "Small guards small. I was the small one. Nobody thanked me.",
+        "Which of your pieces could capture on e4 if Black moved there?",
+        "Look diagonally from d3."
+      ],
+      "success": "d3 guards e4. Quiet moves can still be doing work.",
+      "oops": [
+        "Trace the captures: who can land on e4?",
+        "Listen closer. It is a very small guard."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "The pieces are out and the king is still in the aisle. Tuck him away.",
+      "board": {
+        "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5"
+      },
+      "goal": {
+        "kind": "castle",
+        "side": "king"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "O-O",
+          "uci": "e1g1"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c4f7",
+          "san": "Bxf7+",
+          "text": "The king takes the bishop. A loud note that costs you a whole piece for a pawn."
+        },
+        {
+          "uci": "e1e2",
+          "san": "Ke2",
+          "text": "He took one step and lost the right to castle for the rest of the evening."
+        },
+        {
+          "uci": "h1f1",
+          "san": "Rf1",
+          "text": "The rook moved first, so it can never castle that side now. The king is stuck in the aisle."
+        }
+      ],
+      "hints": [
+        "Seats on the side are safest. I sat in the middle and got a rook in the lap.",
+        "The squares between your king and the rook on h1 are empty.",
+        "Castle on the king side."
+      ],
+      "success": "King tucked in, rook joins the orchestra. One move, two jobs.",
+      "oops": [
+        "Fine move. The king is still standing in the doorway.",
+        "Both king and rook are untouched. Use them together."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Black's bishop wandered to g4. Strike f7 and come out a pawn ahead.",
+      "board": {
+        "fen": "3qkb1r/ppppnppp/8/8/2B1P1b1/5N2/PPPP1PPP/3QK2R w Kk - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxf7+",
+          "uci": "c4f7",
+          "say": "FORTISSIMO. Sorry. He has to take it."
+        },
+        {
+          "by": "opponent",
+          "san": "Kxf7",
+          "uci": "e8f7"
+        },
+        {
+          "by": "player",
+          "san": "Ne5+",
+          "uci": "f3e5",
+          "ask": "Now one knight move checks the king and attacks the bishop on g4.",
+          "say": "Check, and the bishop is in the same spotlight."
+        },
+        {
+          "by": "opponent",
+          "san": "Ke8",
+          "uci": "f7e8"
+        },
+        {
+          "by": "player",
+          "san": "Nxg4",
+          "uci": "e5g4",
+          "ask": "Collect the bishop."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f3e5",
+          "san": "Ne5",
+          "text": "Cheeky: grabbing your queen gets him mated. But he can play Be6 instead, and you win nothing."
+        },
+        {
+          "uci": "e1g1",
+          "san": "O-O",
+          "text": "Calm, but the bishop on g4 can trade itself for your knight on f3, and the chance has gone."
+        },
+        {
+          "uci": "d1e2",
+          "san": "Qe2",
+          "text": "The queen steps out of the pin, but he can trade on f3 and nothing is won."
+        }
+      ],
+      "hints": [
+        "Give one, get one back, keep the change. It took me years.",
+        "f7 has one guard. Send the bishop, then look for a knight check.",
+        "Bxf7+ first. After the king takes, Ne5+ forks him and the bishop."
+      ],
+      "success": "Bishop out, bishop back, plus a pawn. And his king can no longer castle.",
+      "oops": [
+        "Too quiet. Look at f7, where only the king is on duty.",
+        "The knight on f3 has a big solo coming. Set it up first."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Maestro Piano",
+    "title": "Plays Softly, Hits Hard",
+    "tier": "elite",
+    "look": {
+      "piece": "b",
+      "skin": "moonlit",
+      "hat": "moustache"
+    },
+    "trait": "dims",
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "thinking",
+        "text": "Silence, please. My piano is asleep and only I may disturb it."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "He means he wants quiet. I CAN DO QUIET."
+      },
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "You cannot. Sit. I shall play very softly, and then I shall not."
+      }
+    ],
+    "taunts": [
+      "Shh. That mistake was far too loud.",
+      "I played that so softly you missed it.",
+      "Someone coughed. Was it your knight?",
+      "Gently, gently. Then all at once.",
+      "Do you hear that? Me neither. Perfect."
+    ],
+    "ouches": [
+      "Ow. Pianissimo, please.",
+      "You made me raise my voice!",
+      "That was my softest pawn.",
+      "The lid was not ready for that."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black now. Answer 1.e4 in the Italian style, note by note.",
+        "board": {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Italian Game, from Black's side"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "e5",
+            "uci": "e7e5"
+          },
+          {
+            "by": "opponent",
+            "san": "Nf3",
+            "uci": "g1f3"
+          },
+          {
+            "by": "player",
+            "san": "Nc6",
+            "uci": "b8c6",
+            "ask": "The white knight attacks e5. Guard it with your queen-side knight."
+          },
+          {
+            "by": "opponent",
+            "san": "Bc4",
+            "uci": "f1c4"
+          },
+          {
+            "by": "player",
+            "san": "Bc5",
+            "uci": "f8c5",
+            "ask": "Mirror his bishop: put yours on c5, looking at f2."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f7f6",
+            "san": "f6",
+            "text": "That weakens the squares around your own king and takes f6 away from your knight."
+          },
+          {
+            "uci": "b8c6",
+            "san": "Nc6",
+            "text": "A fine knight, but the Italian opens with a pawn. Claim the centre with e5 first."
+          },
+          {
+            "uci": "e7e6",
+            "san": "e6",
+            "text": "Only one square. Your light-squared bishop on c8 is now shut in behind it."
+          }
+        ],
+        "hints": [
+          "Same song, other side of the piano. I sang it backwards.",
+          "Match him: a centre pawn, then a knight, then a bishop.",
+          "e5, then Nc6, then Bc5."
+        ],
+        "success": "Three notes in reply. Both sides now stare at the other's soft pawn.",
+        "oops": [
+          "Wrong note. Think centre, knight, bishop.",
+          "He is waiting for the matching move, in his own soft way."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "White has just played d4. Tap every black piece attacking that pawn.",
+        "board": {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+          "orientation": "w",
+          "marks": [
+            {
+              "square": "d4",
+              "color": "gold"
+            }
+          ]
+        },
+        "rule": {
+          "kind": "attackers-of",
+          "square": "d4",
+          "by": "b"
+        },
+        "answer": [
+          "c5",
+          "e5",
+          "c6"
+        ],
+        "wrongSquares": [
+          {
+            "square": "f6",
+            "text": "The knight on f6 is busy with e4. From f6 it cannot jump to d4."
+          },
+          {
+            "square": "d8",
+            "text": "The queen on d8 has her own pawn on d7 in the way."
+          },
+          {
+            "square": "d7",
+            "text": "Black pawns capture diagonally downwards. From d7 that means c6 and e6, not d4."
+          }
+        ],
+        "hints": [
+          "Three in the choir, I think. I only heard two, and then the third.",
+          "Check a pawn, a knight and a bishop near d4.",
+          "The e5 pawn, the c6 knight and the c5 bishop."
+        ],
+        "success": "Three attackers. That is why c3 came first: the recapture was waiting.",
+        "oops": [
+          "Follow each piece's own way of capturing to d4.",
+          "Count the whole choir, not only the loud one."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 2,
+        "prompt": "The knight on f6 is eyeing e4. Guard the pawn, the quiet way if you can.",
+        "board": {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+        },
+        "goal": {
+          "kind": "rescue",
+          "piece": "e4"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "d3",
+            "uci": "d2d3"
+          }
+        ],
+        "alsoGood": [
+          "b1c3",
+          "d1e2",
+          "f3g5",
+          "c4d3",
+          "c4d5"
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e1g1",
+            "san": "O-O",
+            "text": "e4 is still unguarded, so the knight just takes it. You might win it back, noisily."
+          },
+          {
+            "uci": "c2c3",
+            "san": "c3",
+            "text": "That supports d4 later, but nothing guards e4 now. The knight takes it."
+          },
+          {
+            "uci": "c4f7",
+            "san": "Bxf7+",
+            "text": "The king takes your bishop. You answered a whisper by throwing the piano."
+          }
+        ],
+        "hints": [
+          "Look after the little one first. I was not looked after.",
+          "A pawn on the d-file can guard e4 and open your other bishop.",
+          "Play d3."
+        ],
+        "success": "e4 is guarded and nothing got louder than it needed to.",
+        "oops": [
+          "e4 is still on its own. Give it a friend.",
+          "Count the guards on e4 after your move."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-4",
+        "difficulty": 3,
+        "prompt": "Your turn to strike the soft pawn, as Black. Come out a pawn ahead.",
+        "board": {
+          "fen": "2bqk2r/pppp1ppp/5n2/2b3B1/8/8/PPPPNPPP/3QKB1R b Kk - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bxf2+",
+            "uci": "c5f2"
+          },
+          {
+            "by": "opponent",
+            "san": "Kxf2",
+            "uci": "e1f2"
+          },
+          {
+            "by": "player",
+            "san": "Ne4+",
+            "uci": "f6e4",
+            "ask": "Now your knight can give check and open the queen's view of g5."
+          },
+          {
+            "by": "opponent",
+            "san": "Ke1",
+            "uci": "f2e1"
+          },
+          {
+            "by": "player",
+            "san": "Qxg5",
+            "uci": "d8g5",
+            "ask": "The bishop on g5 has nobody left to guard it. Take it."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f6e4",
+            "san": "Ne4",
+            "text": "Without a check first, White can reply Be3 and the pieces just trade. Nothing won."
+          },
+          {
+            "uci": "h7h6",
+            "san": "h6",
+            "text": "He takes your knight on f6, you take back, and the chance has gone."
+          },
+          {
+            "uci": "c5b6",
+            "san": "Bb6",
+            "text": "Safe and soft. The pawn on f2 had only the king, and you let it keep him company."
+          }
+        ],
+        "hints": [
+          "It is the f7 tune, upside down. I fell over hearing it.",
+          "f2 is guarded only by the king. Then look for a knight check.",
+          "Bxf2+, then Ne4+, then take the bishop on g5."
+        ],
+        "success": "The f2 pawn has a twin, and you played both parts. A pawn up, and his king cannot castle.",
+        "oops": [
+          "Look at f2. Who is on duty there?",
+          "Check first, collect second. In that order."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 3,
+        "prompt": "Black's knight grabbed a pawn. One queen move threatens mate on f7 and eyes the knight.",
+        "board": {
+          "fen": "r1bqk2r/pppp1ppp/1bn5/4P3/2B1n3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 7"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qd5",
+            "uci": "d1d5",
+            "say": "Two threats. He can only answer one."
+          },
+          {
+            "by": "opponent",
+            "san": "O-O",
+            "uci": "e8g8"
+          },
+          {
+            "by": "player",
+            "san": "Qxe4",
+            "uci": "d5e4",
+            "ask": "He castled to stop the mate. Now take what he left behind."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c4f7",
+            "san": "Bxf7+",
+            "text": "The king steps to f8 and nothing is won. The queen had a far better note."
+          },
+          {
+            "uci": "e1g1",
+            "san": "O-O",
+            "text": "The knight takes on f2, and after the trades the material is level. Your chance to win material is gone."
+          },
+          {
+            "uci": "d1d3",
+            "san": "Qd3",
+            "text": "No threat to f7, and the knight on e4 jumps into f2 and takes a pawn."
+          }
+        ],
+        "hints": [
+          "One singer, two songs. I only ever managed one, badly.",
+          "Find a square where the queen lines up with c4 against f7 and also sees e4.",
+          "Play Qd5, then take on e4."
+        ],
+        "success": "He had to stop the mate, so the knight was left alone. Loud and correct.",
+        "oops": [
+          "Which queen move makes two threats at once?",
+          "The bishop on c4 is holding f7 for someone. Who?"
+        ]
+      }
+    ],
+    "secondPhase": {
+      "title": "Fortissimo",
+      "lines": [
+        {
+          "speaker": "boss",
+          "mood": "excited",
+          "text": "Enough whispering. Lights down. Lid UP."
+        },
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "He was loud all along. I feel so much better about myself."
+        }
+      ]
+    },
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Nobody has ever stayed to the end before. They always leave at the loud part."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "We stayed. Clap for him. Softly. SOFTLY. Good enough."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "And that was only the overture. Shh."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Same tune again: centre, knight, bishop. This time we know where he gets loud."
+      }
+    ]
+  },
+  "recap": [
+    "The Italian Game: 1.e4 e5 2.Nf3 Nc6 3.Bc4. Take the centre, attack e5, aim at f7.",
+    "c3 then d4 builds a broad centre. d3 guards e4 and keeps the game quiet.",
+    "At the start f7 and f2 are guarded only by their king. Watch both."
+  ]
+}

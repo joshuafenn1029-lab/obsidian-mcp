@@ -1,0 +1,716 @@
+{
+  "schema": 1,
+  "id": "lesson-058",
+  "number": 58,
+  "world": "opening-wizard",
+  "title": "The Four-Move Ambush",
+  "subtitle": "The oldest trick in the schoolyard",
+  "objectives": [
+    "Mate on f7 with queen and bishop",
+    "Stop the ambush with g6 and Nf6",
+    "Punish a queen that comes out too early"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "Behold the Academy schoolyard. Empty for a thousand years, and still undefeated at hopscotch."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Here I learned a secret weapon. Every pupil knows it. That is how secret it is."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Black's f7 pawn has one guard: the king. Aim your queen and bishop at it and see who is paying attention."
+        }
+      ],
+      "board": {
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "h5",
+            "to": "f7",
+            "color": "gold"
+          },
+          {
+            "from": "c4",
+            "to": "f7",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "f7",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap both white pieces that are aiming at f7.",
+      "board": {
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "attackers-of",
+        "square": "f7",
+        "by": "w"
+      },
+      "answer": [
+        "c4",
+        "h5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e4",
+          "text": "The pawn on e4 is busy being a pawn. It looks at d5 and f5 and nothing else."
+        },
+        {
+          "square": "g1",
+          "text": "The knight on g1 has not got out of bed. He is aiming at nothing."
+        }
+      ],
+      "hints": [
+        "Two of them. One tall, one pointy. I only saw the tall one.",
+        "Follow the diagonals that end on f7, from both sides.",
+        "The queen on h5 and the bishop on c4."
+      ],
+      "success": "Queen and bishop, both staring at one small pawn. It has a single bodyguard, and he is the king.",
+      "oops": [
+        "That one is not looking at f7. It has its own problems.",
+        "Trace the lines into f7. Only two white pieces are on them."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Spring the ambush as White. Start by moving the king's pawn two squares.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Scholar's mate"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e4",
+          "uci": "e2e4",
+          "say": "Two doors open: one for the queen, one for the bishop."
+        },
+        {
+          "by": "opponent",
+          "san": "e5",
+          "uci": "e7e5"
+        },
+        {
+          "by": "player",
+          "san": "Bc4",
+          "uci": "f1c4",
+          "ask": "Send the bishop to where it can see f7."
+        },
+        {
+          "by": "opponent",
+          "san": "Nc6",
+          "uci": "b8c6"
+        },
+        {
+          "by": "player",
+          "san": "Qh5",
+          "uci": "d1h5",
+          "ask": "Now the queen. Put her on h5, looking at f7 too.",
+          "say": "Act natural."
+        },
+        {
+          "by": "opponent",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "say": "He attacked the queen and forgot the pawn. Magnificent."
+        },
+        {
+          "by": "player",
+          "san": "Qxf7#",
+          "uci": "h5f7",
+          "ask": "Take the pawn on f7 with the queen."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g1f3",
+          "san": "Nf3",
+          "text": "A fine move elsewhere. Here the knight on f3 stands in your queen's path to h5."
+        },
+        {
+          "uci": "d2d4",
+          "san": "d4",
+          "text": "A respectable pawn. But the ambush starts in front of the king, not the queen."
+        },
+        {
+          "uci": "e2e3",
+          "san": "e3",
+          "text": "One step is shy. The king's pawn goes two, all the way to e4."
+        }
+      ],
+      "hints": [
+        "Pawn, bishop, queen. In that order. I led with my chin.",
+        "Open with the pawn in front of your king, then aim the bishop and queen at f7.",
+        "e4, then Bc4, then Qh5, then take on f7."
+      ],
+      "success": "Four moves, checkmate. The bishop on c4 guards the queen, so the king cannot touch her.",
+      "oops": [
+        "That is not in the schoolyard handbook. The handbook is one page long.",
+        "The trick needs the king's pawn, then the bishop, then the queen."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Same trick, new classroom. White mates in one.",
+      "board": {
+        "fen": "r1bqk2r/pppp1ppp/8/8/8/1B3Q2/5PPP/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qxf7#",
+          "uci": "f3f7"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b3f7",
+          "san": "Bxf7+",
+          "text": "Wrong one first. The king steps aside from the bishop. The queen is the one who mates."
+        },
+        {
+          "uci": "f3b7",
+          "san": "Qxb7",
+          "text": "The bishop on c8 takes your queen. You swapped a mate for a pawn and a farewell."
+        },
+        {
+          "uci": "f3e4",
+          "san": "Qe4+",
+          "text": "Check, but Black can put his queen in the way on e7. Mate was waiting on f7."
+        }
+      ],
+      "hints": [
+        "Different desk, same answer. I still copied it wrong.",
+        "The bishop moved to b3. Where does its diagonal go?",
+        "Queen takes f7. The bishop on b3 holds her coat."
+      ],
+      "success": "The queen came from f3 and the bishop from b3. The target never moved house.",
+      "oops": [
+        "Two white pieces can reach f7. Only one should go.",
+        "Look down the diagonal from the bishop on b3."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Now it is Black's turn to be sneaky. Mate in one.",
+      "board": {
+        "fen": "4k3/8/8/2b5/7q/8/3P1PPP/3QKB2 b - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qxf2#",
+          "uci": "h4f2"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c5f2",
+          "san": "Bxf2+",
+          "text": "The bishop barges in first and the king walks out to e2. Send the queen, keep the bishop behind."
+        },
+        {
+          "uci": "h4h2",
+          "san": "Qxh2",
+          "text": "You ate a pawn on h2 while the king sat there, one move from mate. Snack later."
+        },
+        {
+          "uci": "h4e4",
+          "san": "Qe4+",
+          "text": "A check he can block. You walked past the weak pawn right next to his chair."
+        }
+      ],
+      "hints": [
+        "White has a soft spot too. Found it under my own feet.",
+        "Black's target is f2, the pawn beside the white king.",
+        "Queen takes f2. The bishop on c5 is behind her."
+      ],
+      "success": "f2 is f7 seen from the other side of the desk. Only the king guards it at the start.",
+      "oops": [
+        "Find the pawn that only the white king looks after.",
+        "Your bishop on c5 is pointing at something. It is rude, but follow it."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "Black put a knight on h6, and White took on f7 anyway. What is this?",
+      "board": {
+        "fen": "r1bqkb1r/pppp1Qpp/2n4n/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Check, and the queen can be taken",
+          "correct": true,
+          "reply": "The knight on h6 takes her. One extra guard and the whole trick falls over."
+        },
+        {
+          "text": "Checkmate",
+          "correct": false,
+          "reply": "Not with a knight on h6 watching f7. He has been waiting all lesson for this."
+        },
+        {
+          "text": "Stalemate",
+          "correct": false,
+          "reply": "Stalemate has no check in it. This king is very much in check, and very much rescued."
+        }
+      ],
+      "claim": {
+        "kind": "status",
+        "is": "check"
+      },
+      "hints": [
+        "Count the friends of f7 before you jump. I counted after.",
+        "The king cannot take. Can anyone else reach f7?",
+        "Look at the knight on h6."
+      ],
+      "success": "Just check. The knight takes the queen, and White has swapped a queen for one pawn.",
+      "oops": [
+        "Look for every black piece that can reach f7.",
+        "A knight jumps. Check where the one on h6 can land."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "swindle",
+          "mood": "smug",
+          "text": "I sell that ambush, dear. Slightly used. The cure costs extra."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "The cure is free. Guard f7 or chase the queen. Then laugh, quietly, because she is out far too early."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "You are Black. White threatens mate on f7. Stop it.",
+      "board": {
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3"
+      },
+      "goal": {
+        "kind": "rescue",
+        "piece": "f7"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "g6",
+          "uci": "g7g6"
+        }
+      ],
+      "alsoGood": [
+        "d8e7",
+        "d8f6",
+        "g8h6"
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g8f6",
+          "san": "Nf6",
+          "text": "Too soon. The knight hits the queen, but she takes f7 first and it is mate."
+        },
+        {
+          "uci": "d7d6",
+          "san": "d6",
+          "text": "A calm little move while the house is on fire. Qxf7 is mate."
+        },
+        {
+          "uci": "g7g5",
+          "san": "g5",
+          "text": "Right pawn, one square too enthusiastic. The queen ignores it and mates on f7."
+        }
+      ],
+      "hints": [
+        "Shoo her or bar the door. I waved politely.",
+        "Either block the queen's path to f7 or add a guard. A pawn can do the first.",
+        "Push the g-pawn one square, to g6."
+      ],
+      "success": "f7 is safe. The oldest trick in the yard just met somebody who was looking.",
+      "oops": [
+        "f7 still has only the king. The queen has noticed.",
+        "Before anything else: what does White do to f7 next turn?"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "The full cure, as Black. Answer the king's pawn with yours.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Stopping Scholar's mate"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e5",
+          "uci": "e7e5"
+        },
+        {
+          "by": "opponent",
+          "san": "Bc4",
+          "uci": "f1c4"
+        },
+        {
+          "by": "player",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "ask": "Bring out the queen's side knight to c6, guarding your e5 pawn."
+        },
+        {
+          "by": "opponent",
+          "san": "Qh5",
+          "uci": "d1h5",
+          "say": "There she is. Try not to stare."
+        },
+        {
+          "by": "player",
+          "san": "g6",
+          "uci": "g7g6",
+          "ask": "Block the queen's road to f7 with the g-pawn."
+        },
+        {
+          "by": "opponent",
+          "san": "Qf3",
+          "uci": "h5f3",
+          "say": "She moved over and aimed at f7 again. Persistent."
+        },
+        {
+          "by": "player",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "ask": "Stand your other knight between the queen and f7."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d7d5",
+          "san": "d5",
+          "text": "A real opening, for another day. Today you meet e4 with e5 and wait for the trick."
+        },
+        {
+          "uci": "g7g5",
+          "san": "g5",
+          "text": "That pawn has charged off to fight nobody. The centre is over here, by e5."
+        },
+        {
+          "uci": "f7f6",
+          "san": "f6",
+          "text": "Your knight wanted f6. Now a pawn is sitting in his chair."
+        }
+      ],
+      "hints": [
+        "Pawn, horse, pawn, horse. I did horse, horse, oh no.",
+        "First claim the centre, then deal with the queen each time she looks at f7.",
+        "e5, then Nc6, then g6, then Nf6."
+      ],
+      "success": "Stopped twice. Your pieces came out to do it, and White mostly moved a queen around.",
+      "oops": [
+        "Keep f7 in mind. It is small and it cannot shout.",
+        "The order is centre, knight, block, knight."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 2,
+      "prompt": "The ambush failed. Tap every square White's knight on g1 can move to now.",
+      "board": {
+        "fen": "r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 5"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "g1"
+      },
+      "answer": [
+        "e2",
+        "h3"
+      ],
+      "wrongSquares": [
+        {
+          "square": "f3",
+          "text": "That is the knight's favourite square. A queen is standing on it, looking pleased."
+        }
+      ],
+      "hints": [
+        "His best seat was taken. By royalty. He stood.",
+        "A knight moves in an L. One of his three landing spots is occupied.",
+        "Only e2 and h3 are free."
+      ],
+      "success": "Only e2 and h3. His own queen took f3, the good square. That is your reward for surviving.",
+      "oops": [
+        "Knights jump in an L, and cannot land on a friend.",
+        "Start on g1. Two squares one way, one square sideways."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Schoolyard Champion",
+    "title": "Knows Exactly One Trick",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "ember",
+      "hat": "crown"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "Kneel on the cobbles! I am unbeaten at my Secret Move. Eleven wins!"
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "What happens in game twelve?"
+      },
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "There has never been a game twelve. I always go home for tea."
+      }
+    ],
+    "taunts": [
+      "It worked! It always works! Eleven times!",
+      "You forgot f7. They all forget f7.",
+      "I would do it again. I can only do it again.",
+      "Tell the others. No, do not tell the others."
+    ],
+    "ouches": [
+      "You have seen it before? WHO TOLD YOU?",
+      "That is not what happens next. I know what happens next.",
+      "My one trick! I only brought the one!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Borrow his trick as Black, from further away. Mate in one.",
+        "board": {
+          "fen": "6k1/b7/5q2/8/8/8/3P1PPP/3QKB1R b - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qxf2#",
+            "uci": "f6f2"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "a7f2",
+            "san": "Bxf2+",
+            "text": "Bishop first lets the king slip to e2. The queen goes in, the bishop watches from a7."
+          },
+          {
+            "uci": "f6f4",
+            "san": "Qf4",
+            "text": "She is admiring f2 from two squares away. Go in."
+          },
+          {
+            "uci": "f6a1",
+            "san": "Qa1",
+            "text": "The queen on d1 takes yours. A long walk for a short visit."
+          }
+        ],
+        "hints": [
+          "He sat far off in the reeds. I never looked that way.",
+          "A bishop on a7 sees a long way. What is at the end near the white king?",
+          "Queen takes f2."
+        ],
+        "success": "Mate on f2, with a bishop all the way back on a7. The Champion did not know it reached that far.",
+        "oops": [
+          "Two black pieces point at the same pawn. Find it.",
+          "The white king has one weak neighbour."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "He tries his trick with the queen on f3. You are Black. Stop the mate.",
+        "board": {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 3 3"
+        },
+        "goal": {
+          "kind": "rescue",
+          "piece": "f7"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nf6",
+            "uci": "g8f6"
+          }
+        ],
+        "alsoGood": [
+          "d8e7",
+          "d8f6",
+          "g8h6",
+          "f7f6"
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c6d4",
+            "san": "Nd4",
+            "text": "You attacked the queen, but she moves first: she takes f7 and it is mate."
+          },
+          {
+            "uci": "d7d6",
+            "san": "d6",
+            "text": "The queen takes f7, the bishop on c4 guards her, and he gets win number twelve."
+          },
+          {
+            "uci": "f8c5",
+            "san": "Bc5",
+            "text": "A lovely bishop move, admired briefly, until the queen mates you on f7."
+          }
+        ],
+        "hints": [
+          "New seat, same stare. I thought she had changed her mind.",
+          "Her path to f7 runs straight up the f-file. Put something in it, or guard the pawn.",
+          "A knight to f6 stands right in her way."
+        ],
+        "success": "f7 is safe. He has never practised what to do now.",
+        "oops": [
+          "The queen on f3 and the bishop on c4 both point at f7.",
+          "Block the f-file or add a guard."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 2,
+        "prompt": "His queen is out early. You are Black. Make him pay: win big material.",
+        "board": {
+          "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/P4Q2/1PPP1PPP/RNB1K1NR b KQkq - 0 4"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 6
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nxf3+",
+            "uci": "d4f3"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d4c2",
+            "san": "Nxc2+",
+            "text": "A pawn and a check. Very nice. Meanwhile a whole queen stood next to your knight."
+          },
+          {
+            "uci": "d8f6",
+            "san": "Qf6",
+            "text": "That offers a queen swap. You could take his queen and keep yours."
+          },
+          {
+            "uci": "g8f6",
+            "san": "Nf6",
+            "text": "It blocks the mate, politely, and lets the queen stroll away. She was yours to take."
+          }
+        ],
+        "hints": [
+          "He was so busy looking at f7 that he sat down next to a horse.",
+          "Which black piece can reach the white queen right now?",
+          "The knight on d4 takes on f3."
+        ],
+        "success": "A queen for a knight. He brought her out early so that everyone could have a turn.",
+        "oops": [
+          "Look at what your knight on d4 can capture.",
+          "The queen is the prize. Do not settle for less."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Twelve games. Eleven wins. Is there... is there a second move?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "happy",
+        "text": "Thousands. Come on. I will show you one after your tea."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "excited",
+        "text": "Twelve! I shall carve it into a desk!"
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He has one trick and you now know it. Chin up and go again."
+      }
+    ]
+  },
+  "recap": [
+    "Scholar's mate: bishop on c4 and queen on h5 or f3 aim at f7, then the queen takes.",
+    "Stop it by guarding f7 or blocking the queen: after Qh5 play g6, and after Qf3 play Nf6.",
+    "f7 and f2 start with only the king guarding them.",
+    "A queen out early gets chased and stands in her own army's way."
+  ]
+}

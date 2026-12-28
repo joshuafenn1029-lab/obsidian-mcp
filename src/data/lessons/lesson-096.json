@@ -1,0 +1,659 @@
+{
+  "schema": 1,
+  "id": "lesson-096",
+  "number": 96,
+  "world": "grandmaster-citadel",
+  "title": "The Third-Rank Wall",
+  "subtitle": "One rank. One rook. Nobody gets through.",
+  "objectives": [
+    "Hold your third rank with a rook so their king cannot advance",
+    "Wait on that rank until their pawn steps onto it",
+    "Run your rook far behind and check from the back"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "The old masons' yard. They began a great wall, got three ranks up, and went for lunch."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "A rook ending. Their king and pawn want to march. Our rook on a6 says the yard is closed."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Your third rank is the wall. Their king may look over it. He may not climb it."
+        }
+      ],
+      "board": {
+        "fen": "4k3/7R/r7/3KP3/8/8/8/8 b - - 0 1",
+        "arrows": [
+          {
+            "from": "a6",
+            "to": "h6",
+            "color": "blue"
+          }
+        ],
+        "marks": [
+          {
+            "square": "d5",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Their king wants to step forward. Tap c6, d6 and e6, the three doors the rook has shut.",
+      "board": {
+        "fen": "4k3/7R/r7/3KP3/8/8/8/8 b - - 0 1"
+      },
+      "rule": {
+        "kind": "squares"
+      },
+      "answer": [
+        "c6",
+        "d6",
+        "e6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "c4",
+          "text": "That is behind him. He may stroll back there all he likes. We encourage it."
+        },
+        {
+          "square": "a6",
+          "text": "That is the rook himself. He is the wall, not the door."
+        }
+      ],
+      "hints": [
+        "He knocked on all three. None of them were doors any more.",
+        "Look at the three squares just in front of the white king on d5.",
+        "Tap c6, then d6, then e6."
+      ],
+      "success": "All shut. One rook on a6, and a whole king has nowhere to go but backwards.",
+      "oops": [
+        "The doors are on the rank your rook is standing on.",
+        "Read along from a6. The wall is one long straight line."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Build the wall: put your rook on your third rank, before their king steps onto it.",
+      "board": {
+        "fen": "3k4/R7/8/3PK3/8/8/7r/8 b - - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Philidor: build the wall"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rh6",
+          "uci": "h2h6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "h2h5",
+          "san": "Rh5+",
+          "text": "A check, and his king steps forward to d6. That is the very square the wall was for."
+        },
+        {
+          "uci": "h2h1",
+          "san": "Rh1",
+          "text": "Too far back, too soon. The pawn strolls to d6 and the yard fills up with white pieces."
+        },
+        {
+          "uci": "d8c8",
+          "san": "Kc8",
+          "text": "The king tidied himself away while the pawn walked to d6. Build first. Hide later."
+        }
+      ],
+      "hints": [
+        "Should have built it before he got there. I built it after.",
+        "You are Black, so count three ranks from your own side. Where is that?",
+        "Move the rook from h2 up to h6."
+      ],
+      "success": "Up it goes. The rook on h6 guards the whole rank, and the white king stops at the foot of it.",
+      "oops": [
+        "Lovely move for some other ending. This one needs a wall on the sixth rank.",
+        "The bricks go on rank six. That is your third, counting from home."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Your wall is up and their rook has moved. Make a waiting move that keeps the wall standing.",
+      "board": {
+        "fen": "3k4/1R6/7r/3PK3/8/8/8/8 b - - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Philidor: wait on the wall"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ra6",
+          "uci": "h6a6"
+        }
+      ],
+      "alsoGood": [
+        "h6g6"
+      ],
+      "wrongMoves": [
+        {
+          "uci": "h6b6",
+          "san": "Rb6",
+          "text": "The white rook on b7 takes it. A short wait, then."
+        },
+        {
+          "uci": "h6c6",
+          "san": "Rc6",
+          "text": "The pawn on d5 takes on c6. Beaten by the smallest thing in the yard."
+        },
+        {
+          "uci": "h6f6",
+          "san": "Rf6",
+          "text": "The king on e5 is right next door, and he eats the wall."
+        }
+      ],
+      "hints": [
+        "I waited. Carefully. Only the far ends were any good.",
+        "Slide along rank 6 to a square no white king, rook or pawn can reach.",
+        "Slide the rook from h6 all the way to a6."
+      ],
+      "success": "Still on rank six, out of reach. Waiting is a move. A very stubborn one.",
+      "oops": [
+        "If the pawn has not moved, neither does the wall. Stay on rank six.",
+        "Somewhere along that rank is a quiet spot. Go and be annoying there."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Now the clever bit. One day their pawn gets bored and steps onto your wall."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "That pawn was his king's umbrella. Once it moves up, he has nothing to hide behind."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "So leave the wall. Run the rook to the far end of the board and check him from behind."
+        }
+      ],
+      "board": {
+        "fen": "4k3/7R/1r2P3/3K4/8/8/8/8 b - - 0 1",
+        "arrows": [
+          {
+            "from": "b6",
+            "to": "b1",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "e6",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are White. The pawn has stepped onto your third rank. Run your rook far behind it.",
+      "board": {
+        "fen": "8/8/8/8/3k4/2p4R/r7/2K5 w - - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Philidor: run behind"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rh8",
+          "uci": "h3h8",
+          "say": "As far as the board goes. Now he has to look over his shoulder."
+        },
+        {
+          "by": "opponent",
+          "san": "Kd3",
+          "uci": "d4d3"
+        },
+        {
+          "by": "player",
+          "san": "Rd8+",
+          "uci": "h8d8",
+          "ask": "He threatens Ra1 mate. Check him from behind first."
+        }
+      ],
+      "alsoGood": [
+        "h3h7",
+        "h3h6"
+      ],
+      "wrongMoves": [
+        {
+          "uci": "h3c3",
+          "san": "Rxc3",
+          "text": "The king on d4 guards that pawn. You swap a whole rook for it and then have no wall at all."
+        },
+        {
+          "uci": "h3h1",
+          "san": "Rh1",
+          "text": "Black checks on a1, you step aside, and the rook on a1 carries on to take h1."
+        }
+      ],
+      "hints": [
+        "The umbrella moved. I did not. I got rained on.",
+        "Far away is safe. Which square on the h-file is farthest from their king?",
+        "Send the rook from h3 all the way to h8."
+      ],
+      "success": "Check from the back. His pawn has gone on ahead to c3, and it cannot shield him from back there.",
+      "oops": [
+        "Too close to the trouble. A rook checks best from a long way off.",
+        "Go north. Then keep going until the board stops you."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "The whole defence, start to finish. First, wait on the wall.",
+      "board": {
+        "fen": "4k3/7R/r7/3KP3/8/8/8/8 b - - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Philidor position"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rb6",
+          "uci": "a6b6",
+          "say": "Waiting. With tremendous menace."
+        },
+        {
+          "by": "opponent",
+          "san": "e6",
+          "uci": "e5e6"
+        },
+        {
+          "by": "player",
+          "san": "Rb1",
+          "uci": "b6b1",
+          "ask": "The pawn has stepped onto your wall. Run to the far end."
+        },
+        {
+          "by": "opponent",
+          "san": "Kd6",
+          "uci": "d5d6"
+        },
+        {
+          "by": "player",
+          "san": "Rd1+",
+          "uci": "b1d1",
+          "ask": "He wants Rh8 mate. Check him from behind."
+        },
+        {
+          "by": "opponent",
+          "san": "Ke5",
+          "uci": "d6e5"
+        },
+        {
+          "by": "player",
+          "san": "Re1+",
+          "uci": "d1e1",
+          "ask": "He stepped aside. Follow him."
+        }
+      ],
+      "alsoGood": [
+        "a6g6"
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a6a1",
+          "san": "Ra1",
+          "text": "You left the wall early. His king walks to c6, straight past where your wall stood. Wait for the pawn."
+        },
+        {
+          "uci": "a6h6",
+          "san": "Rh6",
+          "text": "The rook on h7 is standing right next door. It takes yours, and the wall is rubble."
+        },
+        {
+          "uci": "a6f6",
+          "san": "Rf6",
+          "text": "The pawn on e5 takes f6. Demolished by the shortest builder on site."
+        }
+      ],
+      "hints": [
+        "I ran early. He walked in. Do not run early.",
+        "Stay on rank 6 and keep the rook away from the king, the pawn and the other rook.",
+        "Start with Rb6. When the pawn moves to e6, drop to b1."
+      ],
+      "success": "Wall, wait, run, check, check. That is the Philidor position, and it holds the draw.",
+      "oops": [
+        "Order matters: hold the rank until the pawn moves, then go to the back.",
+        "If the pawn is still on e5, you are still a wall. Walls do not wander."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "Check from behind. Why can't the white king simply hide from these checks?",
+      "board": {
+        "fen": "4k3/7R/4P3/4K3/8/8/8/4r3 w - - 0 1",
+        "orientation": "b"
+      },
+      "options": [
+        {
+          "text": "His pawn moved up to e6, where he could have hidden",
+          "correct": true,
+          "reply": "Yes. With the pawn still on e5, he could step in front of it. Now it has left him behind."
+        },
+        {
+          "text": "A king in check is not allowed to move",
+          "correct": false,
+          "reply": "He may move, and often must. The trouble is where to. Every new square gets checked too."
+        },
+        {
+          "text": "His own rook on h7 has him pinned",
+          "correct": false,
+          "reply": "Your own side cannot pin you. That rook is merely standing there, being no help."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "With the pawn on e6 the white king has no square in front of it to shelter from rear checks."
+      },
+      "hints": [
+        "Looked for my pawn to hide behind. It had gone on ahead.",
+        "Compare where the pawn used to stand with where it is now. Which square did it take up?"
+      ],
+      "success": "No roof, no hiding. The rook can keep knocking on his back all morning.",
+      "oops": [
+        "Think about what used to shelter him, and where it went.",
+        "The answer is the little one standing on e6."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Battering Ram",
+    "title": "Only Knows Forwards",
+    "tier": "mini",
+    "look": {
+      "piece": "r",
+      "skin": "ember",
+      "hat": "horns"
+    },
+    "windup": 48,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "I am the Battering Ram. I have one direction and I am extremely good at it."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "There is an open gate just to your left."
+      },
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "Left? What is left? FORWARDS!"
+      }
+    ],
+    "taunts": [
+      "Forwards! It has never let me down. Often it has let me into things.",
+      "Go round? Round is for wheels.",
+      "I shall now advance. As opposed to my other option.",
+      "Every wall is a door I have not finished with.",
+      "I had a reverse gear once. I ran it over."
+    ],
+    "ouches": [
+      "From BEHIND? I don't have a behind. Not one I've seen.",
+      "Ow. That came from the direction I don't do.",
+      "Who keeps knocking back there?",
+      "I would turn round, but I would have to learn how."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "The Ram is coming. Build your wall on the third rank.",
+        "board": {
+          "fen": "2k5/4R3/8/1KP5/8/8/8/6r1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Philidor: build the wall"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rg6",
+            "uci": "g1g6"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g1b1",
+            "san": "Rb1+",
+            "text": "His king steps to a6, forward and out of the check. The rank you needed is still wide open."
+          },
+          {
+            "uci": "g1c1",
+            "san": "Rc1",
+            "text": "Staring at the pawn does not stop the king. He walks to c6 and settles in."
+          },
+          {
+            "uci": "g1g5",
+            "san": "Rg5",
+            "text": "One brick short. The king slips to c6, above your rank of choice."
+          }
+        ],
+        "hints": [
+          "He only goes forwards. So put something in front.",
+          "Which rank is third from Black's side? Get the rook there.",
+          "Play the rook from g1 to g6."
+        ],
+        "success": "He meets the wall nose first, and has no idea what a nose is for after that.",
+        "oops": [
+          "That is not a wall. That is a rook having a think.",
+          "Rank six. Count from your own end."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The pawn has charged to f6. Run to the far end, then check him.",
+        "board": {
+          "fen": "5k2/R7/1r3P2/4K3/8/8/8/8 b - - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Philidor: run behind"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rb1",
+            "uci": "b6b1",
+            "say": "Gone. He will not think to look."
+          },
+          {
+            "by": "opponent",
+            "san": "Ke6",
+            "uci": "e5e6"
+          },
+          {
+            "by": "player",
+            "san": "Re1+",
+            "uci": "b1e1",
+            "ask": "His king stepped up and wants Ra8 mate. Check from behind."
+          }
+        ],
+        "alsoGood": [
+          "b6b2"
+        ],
+        "wrongMoves": [
+          {
+            "uci": "b6f6",
+            "san": "Rxf6",
+            "text": "The king takes back. A rook for a pawn is the sort of trade the Ram dreams about."
+          },
+          {
+            "uci": "b6b7",
+            "san": "Rb7",
+            "text": "You ran the wrong way, into the rook on a7. Behind him is down the board."
+          }
+        ],
+        "hints": [
+          "Once it charged, there was lots of room behind it.",
+          "Their pawn moves up the board. So which end is behind it?",
+          "Drop the rook to b1, then check on the e-file."
+        ],
+        "success": "Checked from behind. The Ram has filed a complaint, in the forwards direction.",
+        "oops": [
+          "Get distance first. The far end of the b-file is waiting.",
+          "Behind a white pawn means down near rank one."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "You are White now. Wait on the wall, and when the pawn charges, get behind it.",
+        "board": {
+          "fen": "8/8/8/8/3kp3/R7/7r/4K3 w - - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Philidor position"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rb3",
+            "uci": "a3b3",
+            "say": "Still a wall. Excellent loitering."
+          },
+          {
+            "by": "opponent",
+            "san": "e3",
+            "uci": "e4e3"
+          },
+          {
+            "by": "player",
+            "san": "Rb8",
+            "uci": "b3b8",
+            "ask": "The pawn is on your wall. Where does the rook go now?"
+          },
+          {
+            "by": "opponent",
+            "san": "Kd3",
+            "uci": "d4d3"
+          },
+          {
+            "by": "player",
+            "san": "Rd8+",
+            "uci": "b8d8",
+            "ask": "He threatens mate on h1. Check him from behind."
+          }
+        ],
+        "alsoGood": [
+          "a3g3"
+        ],
+        "wrongMoves": [
+          {
+            "uci": "a3a1",
+            "san": "Ra1",
+            "text": "Black checks on h1, your king steps off, and the rook on h1 takes a1."
+          },
+          {
+            "uci": "a3a2",
+            "san": "Ra2",
+            "text": "You offered him a swap of the only thing holding the yard. The rook on h2 just takes it."
+          },
+          {
+            "uci": "a3a8",
+            "san": "Ra8",
+            "text": "Too eager. The pawn has not moved, so his king can walk to d3, straight through your missing wall."
+          }
+        ],
+        "hints": [
+          "Same wall, other side. It took me two goes to notice.",
+          "Stay on rank 3 until the e-pawn steps there. Only then run to rank 8.",
+          "Start Rb3. After e3, go to b8, then check on the d-file."
+        ],
+        "success": "Held. He went forwards as hard as he could and arrived at a draw.",
+        "oops": [
+          "Patience on rank 3 first. The running comes after the pawn moves.",
+          "For White, the third rank is rank 3. The back of the board is rank 8."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "I went forwards. All of it. There was still wall, and then there was still behind."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Third rank, wait, run behind. Half a point, saved by one stubborn rook."
+      },
+      {
+        "speaker": "coach",
+        "mood": "happy",
+        "text": "He is welcome to go round. He will not. That is rather the point of him."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "excited",
+        "text": "FORWARDS WINS! I shall celebrate by continuing until something stops me."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Rebuild. Wall first, run second. The bricks are not offended, and neither am I."
+      }
+    ]
+  },
+  "recap": [
+    "Rook ending a pawn down: hold your third rank so their king cannot come forward.",
+    "Wait on that rank, moving only along it, while their pawn stays behind.",
+    "Once the pawn steps onto it, send your rook far behind and check from the back."
+  ]
+}

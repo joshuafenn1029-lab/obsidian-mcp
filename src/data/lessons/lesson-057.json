@@ -1,0 +1,582 @@
+{
+  "schema": 1,
+  "id": "lesson-057",
+  "number": 57,
+  "world": "opening-wizard",
+  "title": "The Librarian's Checklist",
+  "subtitle": "Four questions. Then a few more. Then you move.",
+  "objectives": [
+    "Check for threats before making any opening move",
+    "Take the centre, wake a piece or castle when nothing is attacked",
+    "Pick opening moves that do two jobs at once"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "The librarian left a checklist behind. I rescued it from a very determined moth. Mostly."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Is something attacked? Can I take the centre? Who is still asleep? Is my king safe?"
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Run down it before every opening move. Threats go first. The rest can wait a move."
+        },
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "Item five: feed the moth. That was not there a moment ago."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Nothing is attacked yet. Next question: take the centre.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "center"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e4",
+          "uci": "e2e4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a2a4",
+          "san": "a4",
+          "text": "You have claimed a corner of the library nobody was using. The centre is still free."
+        },
+        {
+          "uci": "g1f3",
+          "san": "Nf3",
+          "text": "A fine knight move, but today the question is the centre. Put a pawn there."
+        }
+      ],
+      "hints": [
+        "Item two. I skipped to item nine and fell down the stairs.",
+        "The centre is the four middle squares. Which pawns can reach them?",
+        "Push the king pawn or the queen pawn two squares."
+      ],
+      "success": "A pawn in the centre, and it opened doors for your bishop and queen. Two jobs, one tick.",
+      "oops": [
+        "That pawn is paddling at the edge. The middle is where the reading happens.",
+        "Tick withheld. Nothing of yours stands in the centre yet."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "White to move. Which item on the list matters most here?",
+      "board": {
+        "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+      },
+      "options": [
+        {
+          "text": "Something is attacked",
+          "correct": true,
+          "reply": "The pawn on d5 is biting your pawn on e4, and nobody guards it. Deal with that first."
+        },
+        {
+          "text": "Take the centre",
+          "correct": false,
+          "reply": "You have a pawn there already. It is about to be eaten."
+        },
+        {
+          "text": "Wake a sleeping piece",
+          "correct": false,
+          "reply": "Only if the piece also helps e4. Waking up is not a plan by itself."
+        },
+        {
+          "text": "Get the king safe",
+          "correct": false,
+          "reply": "Nobody is near your king. Somebody is very near your pawn."
+        }
+      ],
+      "claim": {
+        "kind": "defended",
+        "square": "e4",
+        "is": false
+      },
+      "hints": [
+        "Read the top line first. I read the bottom one.",
+        "Look at what the black pawn can take.",
+        "The pawn on e4 is attacked and has no guard."
+      ],
+      "success": "Threats first. The list agrees, and the list rarely agrees with anyone.",
+      "oops": [
+        "You have skipped an item. It is the one with teeth.",
+        "Look for anything of yours that can be captured."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "A list. Numbered. In order. I approve."
+        },
+        {
+          "speaker": "arbiter",
+          "mood": "determined",
+          "text": "Threats are first. A move that answers one and also does a second job is correct twice."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "He has never said anything so warm. Look, his lantern is blushing."
+        }
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 2,
+      "prompt": "Item one, as White. Tap every white piece or pawn Black could win right now.",
+      "board": {
+        "fen": "r1bqkb1r/2pp1ppp/p1n2n2/1p2p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6"
+      },
+      "rule": {
+        "kind": "hanging-pieces",
+        "color": "w"
+      },
+      "answer": [
+        "c4",
+        "e4"
+      ],
+      "wrongSquares": [
+        {
+          "square": "f3",
+          "text": "Nothing black is attacking the knight on f3. It is just standing there, being smug."
+        },
+        {
+          "square": "a1",
+          "text": "The rook on a1 has no guard, but nobody can reach it. Unguarded is not yet in trouble."
+        }
+      ],
+      "hints": [
+        "There were two. I counted one and felt very pleased.",
+        "Follow the black pawn on b5 and the black knight on f6.",
+        "Tap the bishop on c4 and the pawn on e4."
+      ],
+      "success": "Both found. Item one, ticked twice.",
+      "oops": [
+        "That one is safe. Ask what each black piece is biting.",
+        "Attacked and worth taking. Look again with Black eyes."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Run the list. Black has just attacked something.",
+      "board": {
+        "fen": "rnbqkbnr/ppp1pppp/8/8/3pP3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3"
+      },
+      "goal": {
+        "kind": "rescue",
+        "piece": "c3"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nce2",
+          "uci": "c3e2"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g1f3",
+          "san": "Nf3",
+          "text": "A new knight arrives just in time to watch the pawn on d4 take the old one."
+        },
+        {
+          "uci": "f1c4",
+          "san": "Bc4",
+          "text": "The bishop looks splendid. The pawn on d4 takes your knight on c3."
+        },
+        {
+          "uci": "d2d3",
+          "san": "d3",
+          "text": "The knight stays put, the pawn on d4 takes it, and you only get a pawn back."
+        }
+      ],
+      "hints": [
+        "A pawn said boo to my horse. I did not listen. My horse did.",
+        "Something of yours on c3 is being poked by a pawn.",
+        "Jump the knight from c3 somewhere safe, such as e2."
+      ],
+      "success": "Threat answered. The other pieces can wait one move, and they will.",
+      "oops": [
+        "Your knight on c3 is still under that pawn's nose.",
+        "Lovely item, wrong order. Threats first."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "You are Black. Item one before anything else.",
+      "board": {
+        "fen": "rnbqkb1r/pppppppp/5n2/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2"
+      },
+      "goal": {
+        "kind": "rescue",
+        "piece": "f6"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nd5",
+          "uci": "f6d5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b8c6",
+          "san": "Nc6",
+          "text": "Good knight, wrong knight. The pawn on e5 takes the one on f6."
+        },
+        {
+          "uci": "d7d6",
+          "san": "d6",
+          "text": "You poke the pawn, but it moves first: exf6, and your knight is gone."
+        },
+        {
+          "uci": "e7e6",
+          "san": "e6",
+          "text": "A quiet, sensible move. The pawn on e5 takes your knight, sensibly."
+        }
+      ],
+      "hints": [
+        "The pawn stepped forward. My horse did not. I walk now.",
+        "The knight on f6 is attacked. Where can it go and stay alive?",
+        "Jump the knight from f6 to d5."
+      ],
+      "success": "The knight escapes into the middle of the board. Saved and still useful: two jobs.",
+      "oops": [
+        "Your knight on f6 is still sitting under that pawn.",
+        "The list says threats first. It says it in red ink."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Nothing of yours is hanging. Is your king safe?",
+      "board": {
+        "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5"
+      },
+      "goal": {
+        "kind": "castle",
+        "side": "king"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "O-O",
+          "uci": "e1g1"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c4f7",
+          "san": "Bxf7+",
+          "text": "The king takes your bishop. You gave three points for one and a short thrill."
+        },
+        {
+          "uci": "e1e2",
+          "san": "Ke2",
+          "text": "Your king takes a stroll, stays in the middle and can never castle again."
+        },
+        {
+          "uci": "e1f1",
+          "san": "Kf1",
+          "text": "He shuffles one step, gives up castling and boxes in the rook on h1."
+        }
+      ],
+      "hints": [
+        "Slept with my door open. In a library. Woke up catalogued.",
+        "Your king still lives in the middle. There is a quick way out.",
+        "Castle on the king side."
+      ],
+      "success": "King tucked away and the rook brought closer to work. Two ticks.",
+      "oops": [
+        "Your king is still out in the corridor in his slippers.",
+        "Every other item is fine for now. The king one is not."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "Nothing attacked, king home. Wake a sleeping knight or bishop.",
+      "board": {
+        "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 0 7"
+      },
+      "goal": {
+        "kind": "develop"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nbd2",
+          "uci": "b1d2"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "h2h3",
+          "san": "h3",
+          "text": "Handy one day. Meanwhile a knight and a bishop are still snoring on the back rank."
+        },
+        {
+          "uci": "b2b4",
+          "san": "b4",
+          "text": "You chase the bishop, and the knight on b1 sleeps through the whole thing."
+        }
+      ],
+      "hints": [
+        "Woke everyone but the one in the corner. He kept my blanket.",
+        "Look along your back rank for knights and bishops that have not moved.",
+        "Bring out the knight on b1 or the bishop on c1."
+      ],
+      "success": "Another worker is up. Fewer sleepers, more options.",
+      "oops": [
+        "Somebody on your back rank is still dreaming.",
+        "That helps a piece already awake. Find one that is not."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Clerk Addendum",
+    "title": "One More Thing",
+    "tier": "mini",
+    "look": {
+      "piece": "b",
+      "skin": "ink",
+      "hat": "monocle"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Welcome. Please complete my list. It has four items. Five. Forgive me, nine."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Ignore the extras. Four questions, threats first. He cannot add to that."
+      },
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Item ten: yes I can."
+      }
+    ],
+    "taunts": [
+      "One more thing. You forgot one more thing.",
+      "I have added your mistake as item sixty.",
+      "Unticked! Also undotted and uncrossed.",
+      "And another. And, while we are here, another."
+    ],
+    "ouches": [
+      "That was not on my list!",
+      "You ticked faster than I can write.",
+      "My margin. You have hit me in the margin.",
+      "One less thing? Unthinkable."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. A knight has just come out. Run the list.",
+        "board": {
+          "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3"
+        },
+        "goal": {
+          "kind": "rescue",
+          "piece": "d5"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qa5",
+            "uci": "d5a5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g8f6",
+            "san": "Nf6",
+            "text": "A natural move, and the knight on c3 takes your queen. You only get a knight back."
+          },
+          {
+            "uci": "b8c6",
+            "san": "Nc6",
+            "text": "The knight on c3 takes your queen and nothing takes back. Addendum is thrilled."
+          },
+          {
+            "uci": "e7e6",
+            "san": "e6",
+            "text": "The knight takes your queen. A pawn takes the knight. That is not a fair swap."
+          }
+        ],
+        "hints": [
+          "The horse looked harmless. It was reading me.",
+          "What does the white knight on c3 attack?",
+          "Move your queen somewhere the knight and friends cannot reach her."
+        ],
+        "success": "The queen lives. Sleeping pieces can wake next turn.",
+        "oops": [
+          "Her Majesty is still on the knight's list.",
+          "Item one. The queen is rather a large item."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "You are Black. The d4 pawn now attacks your bishop. Get the bishop out.",
+        "board": {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6"
+        },
+        "goal": {
+          "kind": "rescue",
+          "piece": "c5"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bb4+",
+            "uci": "c5b4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e8g8",
+            "san": "O-O",
+            "text": "Safe king, lost bishop. The pawn on d4 takes on c5."
+          },
+          {
+            "uci": "f6e4",
+            "san": "Nxe4",
+            "text": "You grab a pawn, White grabs a bishop with dxc5. Poor exchange rate."
+          },
+          {
+            "uci": "d7d5",
+            "san": "d5",
+            "text": "White takes your bishop and you take his. Level, but yours was supposed to survive."
+          }
+        ],
+        "hints": [
+          "It bit me on a diagonal. Left before the second bite.",
+          "The bishop must move. Can it do something useful as it leaves?",
+          "Retreat the bishop with check on b4."
+        ],
+        "success": "The bishop escapes. If it left with check, it did two jobs and Addendum has to write twice.",
+        "oops": [
+          "The bishop on c5 is still on the menu.",
+          "Threats before castles, moths and everything else."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "You are Black, and f7 is under fire. Take the centre and block in one move.",
+        "board": {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4"
+        },
+        "goal": {
+          "kind": "center"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "d5",
+            "uci": "d7d5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f8c5",
+            "san": "Bc5",
+            "text": "You develop nicely while the knight takes on f7, poking your queen and rook."
+          },
+          {
+            "uci": "h7h6",
+            "san": "h6",
+            "text": "The knight does not leave. It takes on f7 and attacks queen and rook together."
+          },
+          {
+            "uci": "f6e4",
+            "san": "Nxe4",
+            "text": "Greedy. The knight takes on f7 and attacks your queen and rook at once."
+          }
+        ],
+        "hints": [
+          "Two of them looked at f7. I looked at lunch.",
+          "The bishop on c4 needs its view of f7 cut off. Which pawn can do that in the centre?",
+          "Push the queen pawn two squares."
+        ],
+        "success": "Centre taken, bishop blocked, two more pieces get air. Three jobs. Show-off.",
+        "oops": [
+          "Something else must wait. f7 cannot.",
+          "Find the move that slams a door on the bishop."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "All ticked. All of it. What do I write on now?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "happy",
+        "text": "Try the moth, Clerk. Item five."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Incomplete. Kindly begin again, with appendix."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Four questions, friend. Start at the top. I will hold the chewed end."
+      }
+    ]
+  },
+  "recap": [
+    "Before each opening move ask: attacked? centre? sleeping piece? king safe?",
+    "Threats come first. Everything else can wait a move.",
+    "The best opening moves usually do two of those jobs at once."
+  ]
+}

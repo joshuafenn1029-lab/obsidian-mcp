@@ -1,0 +1,742 @@
+{
+  "schema": 1,
+  "id": "lesson-062",
+  "number": 62,
+  "world": "opening-wizard",
+  "title": "Open It With a Bang",
+  "subtitle": "The Scotch Game, played at the top of your voice",
+  "objectives": [
+    "Play the Scotch: e4, Nf3, then d4 on move three",
+    "Count who has more knights and bishops out",
+    "Punish a slow opponent once the centre is open"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "The Hall of Silence. Forty signs say QUIET. One of them is about me, personally."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "So, in a very small voice: today we blow the middle of the board wide open."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "It is the Scotch Game. You push the d-pawn at the black pawn on e5 on move three. Softly."
+        }
+      ],
+      "board": {
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+        "arrows": [
+          {
+            "from": "d2",
+            "to": "d4",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "e5",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Knights are out. Open the centre: push the d-pawn two squares.",
+      "board": {
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Scotch Game"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d4",
+          "uci": "d2d4",
+          "say": "Bang. Sorry. A much smaller bang."
+        },
+        {
+          "by": "opponent",
+          "san": "exd4",
+          "uci": "e5d4",
+          "say": "He takes. He was always going to take."
+        },
+        {
+          "by": "player",
+          "san": "Nxd4",
+          "uci": "f3d4",
+          "ask": "Take that pawn back with your knight.",
+          "say": "A knight in the middle, and a great deal of room behind him."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f3e5",
+          "san": "Nxe5",
+          "text": "The knight on c6 takes your knight. You got one pawn for him. The librarians gasped."
+        },
+        {
+          "uci": "f1c4",
+          "san": "Bc4",
+          "text": "A good move from a different book. This one opens with the d-pawn, and it does not wait."
+        },
+        {
+          "uci": "d2d3",
+          "san": "d3",
+          "text": "One square. The door to the centre stays shut, very quietly."
+        }
+      ],
+      "hints": [
+        "Pushed it two squares. Woke the whole library. Worth it.",
+        "Your d-pawn can walk right up to the black pawn on e5.",
+        "Play d4. When he takes it, take back with the knight from f3."
+      ],
+      "success": "Three moves in and the middle is open. Both sides now have to hurry, and you started first.",
+      "oops": [
+        "Admirably silent. Also not the move.",
+        "The d-pawn is standing there with its hand up.",
+        "Somewhere a book about this has a blank where your move should be."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Your d-pawn has gone. Tap every square the bishop on c1 can move to now.",
+      "board": {
+        "fen": "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "c1"
+      },
+      "answer": [
+        "d2",
+        "e3",
+        "f4",
+        "g5",
+        "h6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "a3",
+          "text": "Your own pawn on b2 is in the way. He cannot climb it."
+        },
+        {
+          "square": "b2",
+          "text": "That square has a pawn in it. Yours. He is using it."
+        }
+      ],
+      "hints": [
+        "Followed the slope off to the right. Counted five loud steps.",
+        "The d2 square is empty now. Keep sliding along that diagonal.",
+        "Start at d2 and go up: d2, then e3, f4, g5 and h6."
+      ],
+      "success": "Five squares, and before d4 he had none. That is what an open centre pays.",
+      "oops": [
+        "A bishop goes diagonally. Even in a library.",
+        "Slide from c1 towards the far corner and count each stop."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Once the middle is open, a knight or bishop left at home is a book nobody opened."
+        },
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "A move that brings out nothing is still a move. The other side receives it with thanks."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "So we count. Knights and bishops off their starting squares. Whoever has more is winning the race."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "Black spent a move on the pawn to a6. Who has more knights and bishops out?",
+      "board": {
+        "fen": "r1bqkbnr/1ppp1ppp/p1n5/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 1 5",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "White, two to one",
+          "correct": true,
+          "reply": "The knights on d4 and c3 against the lonely knight on c6. Count done."
+        },
+        {
+          "text": "It is level, one each",
+          "correct": false,
+          "reply": "White has two knights off the back row: d4 and c3. Count them again, quietly."
+        },
+        {
+          "text": "Black, because of the pawn on a6",
+          "correct": false,
+          "reply": "A pawn on a6 is not a piece out. It is a pawn having a little think."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "White has developed knights on d4 and c3; Black has developed only the knight on c6."
+      },
+      "hints": [
+        "Counted the pawns first. Wasted the afternoon.",
+        "Only knights and bishops that have left home count.",
+        "White has knights on c3 and d4. Black has one on c6."
+      ],
+      "success": "Two against one. Black's a6 changed very little, and the race did not wait for it.",
+      "oops": [
+        "Pawns do not count. They are very hurt about it.",
+        "Look at who has left the back row."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Now all of it, from the first move. Start with the king's pawn, two squares.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Scotch Game"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e4",
+          "uci": "e2e4"
+        },
+        {
+          "by": "opponent",
+          "san": "e5",
+          "uci": "e7e5"
+        },
+        {
+          "by": "player",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "ask": "Bring the knight from g1 to attack the pawn on e5."
+        },
+        {
+          "by": "opponent",
+          "san": "Nc6",
+          "uci": "b8c6"
+        },
+        {
+          "by": "player",
+          "san": "d4",
+          "uci": "d2d4",
+          "ask": "Move three. Open it: the d-pawn, two squares.",
+          "say": "I said nothing. Loudly."
+        },
+        {
+          "by": "opponent",
+          "san": "exd4",
+          "uci": "e5d4"
+        },
+        {
+          "by": "player",
+          "san": "Nxd4",
+          "uci": "f3d4",
+          "ask": "Recapture on d4 with the knight."
+        },
+        {
+          "by": "opponent",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "say": "He hits your pawn on e4. Both sides hurry now."
+        },
+        {
+          "by": "player",
+          "san": "Nxc6",
+          "uci": "d4c6",
+          "ask": "Trade knights: take the one on c6."
+        },
+        {
+          "by": "opponent",
+          "san": "bxc6",
+          "uci": "b7c6"
+        },
+        {
+          "by": "player",
+          "san": "e5",
+          "uci": "e4e5",
+          "ask": "Now shove the e-pawn at the knight on f6.",
+          "say": "The knight on f6 has to leave. He does not want to."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d2d4",
+          "san": "d4",
+          "text": "A fine first move for a queen's pawn book. The Scotch begins with e4."
+        },
+        {
+          "uci": "g1f3",
+          "san": "Nf3",
+          "text": "Sensible, but the order here is pawn first. The e-pawn is waiting to be asked."
+        },
+        {
+          "uci": "f2f4",
+          "san": "f4",
+          "text": "That is another, rowdier opening. It also opens a draught on your own king."
+        }
+      ],
+      "hints": [
+        "Started with the wrong pawn once. Ended up in another shelf.",
+        "The pawn in front of your king goes first.",
+        "Play e4, then Nf3, then d4. Each new step will tell you the next."
+      ],
+      "success": "Six moves of the Scotch. White has space, the pieces can breathe, and the f6 knight is being evicted.",
+      "oops": [
+        "Not in this book. I checked both pages.",
+        "Follow the line: pawn, knight, then the big d-pawn.",
+        "The knight on the shelf says no."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 1,
+      "prompt": "The centre is open. Bring out one more knight or bishop.",
+      "board": {
+        "fen": "r1bqkb1r/pppp1ppp/2n5/8/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5"
+      },
+      "goal": {
+        "kind": "develop"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bc4",
+          "uci": "f1c4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d1d5",
+          "san": "Qd5",
+          "text": "A queen is neither knight nor bishop. She goes out later, after the staff."
+        },
+        {
+          "uci": "h2h3",
+          "san": "h3",
+          "text": "A tiny pawn move on the edge. Nobody new joins the race, and Black thanks you."
+        },
+        {
+          "uci": "e4e5",
+          "san": "e5",
+          "text": "The knight on c6 simply takes that pawn. You pushed it into his lap."
+        }
+      ],
+      "hints": [
+        "Left my bishops at home to keep them dry. They are still there.",
+        "Look along your back row. Who has not left it yet?",
+        "Slide the bishop from f1 to c4, or hop the knight from b1 to c3."
+      ],
+      "success": "One more in the race. In an open position, a piece at home is a piece you are not using.",
+      "oops": [
+        "That brings nobody new to the party. Quiet party, admittedly.",
+        "Knights and bishops. The ones still sitting on the back row."
+      ],
+      "alsoGood": [
+        "b1a3",
+        "b1c3",
+        "b1d2",
+        "c1d2",
+        "c1e3",
+        "c1f4",
+        "f1e2",
+        "f1d3",
+        "f1b5"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Black's knight and bishop stand close. Make one pawn attack both.",
+      "board": {
+        "fen": "4k3/ppp2ppp/2n1b3/8/3PP3/8/PP3PPP/4K3 w - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "c6",
+          "e6"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d5",
+          "uci": "d4d5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e4e5",
+          "san": "e5",
+          "text": "Nothing is forked. The bishop on e6 helps himself to your pawn on a2."
+        },
+        {
+          "uci": "a2a3",
+          "san": "a3",
+          "text": "The knight on c6 takes your pawn on d4. You saved a2 and lost the middle."
+        },
+        {
+          "uci": "e1d2",
+          "san": "Kd2",
+          "text": "Your king strolls over, too late. The knight on c6 takes the pawn on d4."
+        }
+      ],
+      "hints": [
+        "They stood one square apart. I saw it on the way home.",
+        "A pawn attacks both forward diagonals at once. Which square touches c6 and e6?",
+        "Push the d-pawn to d5. The pawn on e4 guards it."
+      ],
+      "success": "d5 hits both, and e4 backs it up. One of them leaves the board for the price of a pawn.",
+      "oops": [
+        "Two pieces, one square between them. A pawn would fit.",
+        "Your pawn on d4 has been waiting its whole life for this."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "Castle so that your rook arrives shouting at the black king.",
+      "board": {
+        "fen": "3k3r/ppp2ppp/8/8/8/2N5/PPP2PPP/R3K3 w Q - 0 1"
+      },
+      "goal": {
+        "kind": "castle",
+        "side": "queen"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "O-O-O+",
+          "uci": "e1c1",
+          "say": "A castle with a check in it. So much for the sign."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a1d1",
+          "san": "Rd1+",
+          "text": "Check, yes. But your king is still in the middle, and he can no longer castle."
+        },
+        {
+          "uci": "c3d5",
+          "san": "Nd5",
+          "text": "Nice hop, no noise. The open d-file and the king on d8 are still waiting."
+        },
+        {
+          "uci": "e1d2",
+          "san": "Kd2",
+          "text": "You walked the king into the middle and threw away castling. Nothing was attacked."
+        }
+      ],
+      "hints": [
+        "Moved the rook on its own. King sulked in the middle all week.",
+        "The black king is on the d-file. One move can put your rook there and tuck your king away.",
+        "Castle long: the king goes to c1 and the rook lands on d1."
+      ],
+      "success": "One move, two jobs: your king is safe and the rook checks on the open file.",
+      "oops": [
+        "Your king and rook have a move they make together. Once.",
+        "The d-file is open and there is a king at the end of it."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Keeper of Quiet",
+    "title": "Shhh",
+    "tier": "mini",
+    "look": {
+      "piece": "q",
+      "skin": "ink",
+      "hat": "candles"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "Shhh. This hall has been silent for a thousand years. Every capture is FAR too loud."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "She is a queen made of ink with candles on her head. Whisper your captures at her. Firmly."
+      }
+    ],
+    "taunts": [
+      "Shhh. That is better. Lose quietly.",
+      "A lovely silent mistake. More of those.",
+      "Hush. The books are trying not to be finished.",
+      "Softer. Softer. Now stop moving altogether.",
+      "I have stamped you overdue."
+    ],
+    "ouches": [
+      "The NOISE. Shhh!",
+      "You captured that out loud!",
+      "My candles are flickering. Stop it.",
+      "A check? In HERE?"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. White played e4. Answer with the king's pawn, two squares.",
+        "board": {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Scotch Game"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "e5",
+            "uci": "e7e5"
+          },
+          {
+            "by": "opponent",
+            "san": "Nf3",
+            "uci": "g1f3"
+          },
+          {
+            "by": "player",
+            "san": "Nc6",
+            "uci": "b8c6",
+            "ask": "Guard your e5 pawn with the queen's knight."
+          },
+          {
+            "by": "opponent",
+            "san": "d4",
+            "uci": "d2d4",
+            "say": "The Scotch, from the other end of the hall."
+          },
+          {
+            "by": "player",
+            "san": "exd4",
+            "uci": "e5d4",
+            "ask": "Take the pawn on d4."
+          },
+          {
+            "by": "opponent",
+            "san": "Nxd4",
+            "uci": "f3d4"
+          },
+          {
+            "by": "player",
+            "san": "Nf6",
+            "uci": "g8f6",
+            "ask": "Bring out the other knight and hit the pawn on e4."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c7c5",
+            "san": "c5",
+            "text": "A good defence from a different shelf. Here the Keeper wants e5."
+          },
+          {
+            "uci": "e7e6",
+            "san": "e6",
+            "text": "One square, very polite. Your bishop on c8 is now looking at its own pawn."
+          },
+          {
+            "uci": "f7f6",
+            "san": "f6",
+            "text": "That takes the best square from your own knight and opens a draught by your king."
+          }
+        ],
+        "hints": [
+          "Sat on this side once. Copied him. It went fine.",
+          "Meet his centre pawn with your own.",
+          "Play e5, then Nc6, take on d4, then Nf6."
+        ],
+        "success": "You know it from both chairs now. Black brings out pieces fast and pokes e4.",
+        "oops": [
+          "Shelved in the wrong place.",
+          "Match him in the middle, then bring out knights."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The centre is wide open. Fork the king and the knight.",
+        "board": {
+          "fen": "r2qkb1r/ppp2ppp/8/8/4n3/2P5/PP3PPP/RNBQKB1R w KQkq - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 3
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qa4+",
+            "uci": "d1a4"
+          },
+          {
+            "by": "opponent",
+            "san": "c6",
+            "uci": "c7c6"
+          },
+          {
+            "by": "player",
+            "san": "Qxe4+",
+            "uci": "a4e4",
+            "ask": "He blocked the check. Collect the other prong."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d1d8",
+            "san": "Qxd8+",
+            "text": "The king takes back. Queens swapped, and his knight is still sitting on e4."
+          },
+          {
+            "uci": "f1b5",
+            "san": "Bb5+",
+            "text": "He blocks with c6. Your queen still has not touched the knight on e4."
+          },
+          {
+            "uci": "d1d5",
+            "san": "Qd5",
+            "text": "The queen on d8 takes yours. A very loud way to lose a lady."
+          }
+        ],
+        "hints": [
+          "Two things on two lines. Only the queen reads both.",
+          "Which queen square looks along the fourth rank and also at e8?",
+          "Go to a4 with check, then take the knight on e4."
+        ],
+        "success": "Check first, collect second. A king in an open centre makes everything else loose.",
+        "oops": [
+          "The knight on e4 has no guard. Notice it.",
+          "Find a check that also looks sideways."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "His king is stuck in the open. Mate in two.",
+        "board": {
+          "fen": "rnbk1b1r/pp3ppp/2p5/4q3/4n3/8/PPPB1PPP/2KR1BNR w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bg5+",
+            "uci": "d2g5",
+            "say": "Two checks at once. He can only run."
+          },
+          {
+            "by": "opponent",
+            "san": "Kc7",
+            "uci": "d8c7"
+          },
+          {
+            "by": "player",
+            "san": "Bd8#",
+            "uci": "g5d8",
+            "ask": "He ran to c7. Your bishop has one more thing to say."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d2f4",
+            "san": "Bf4+",
+            "text": "That wins his queen, and it is a fine noise. There was a checkmate on offer."
+          },
+          {
+            "uci": "d2c3",
+            "san": "Bc3+",
+            "text": "He blocks with the queen on d6. You win material and miss the mate."
+          },
+          {
+            "uci": "d2a5",
+            "san": "Ba5+",
+            "text": "The king just steps to e7. Plenty of noise, no mate."
+          }
+        ],
+        "hints": [
+          "Moved the bishop. Heard two checks. Fainted.",
+          "When the bishop leaves d2, the rook speaks too. Pick a square where the bishop also checks.",
+          "Bishop to g5, then to d8. If he goes to e8 instead, the rook mates on d8."
+        ],
+        "success": "Double check, then mate. Every piece he left at home stood and watched.",
+        "oops": [
+          "Your rook is hiding behind your own bishop. Move him with purpose.",
+          "A double check leaves the king one choice: walk."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "So loud... and nobody came to complain. It has been so long since anybody came."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Come and read with us sometime. We will whisper the captures."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Shhh. There. Peace, and a closed book."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "She likes it quiet. Open the middle again and give her something to hush."
+      }
+    ]
+  },
+  "recap": [
+    "The Scotch Game: 1.e4 e5 2.Nf3 Nc6 3.d4 opens the centre at once.",
+    "After exd4 Nxd4 White has space and free pieces. Both sides need to hurry.",
+    "In an open centre, get knights and bishops out and castle before attacking pieces find your king."
+  ]
+}

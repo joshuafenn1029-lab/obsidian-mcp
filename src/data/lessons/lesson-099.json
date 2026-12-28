@@ -1,0 +1,614 @@
+{
+  "schema": 1,
+  "id": "lesson-099",
+  "number": 99,
+  "world": "grandmaster-citadel",
+  "title": "The Last Pawn Standing",
+  "subtitle": "One step from a crown. You are in the way.",
+  "objectives": [
+    "Beat a far-advanced pawn with check, block and a king step",
+    "Finish with queen and king mates in two and three",
+    "Spot the corner draw against bishop and rook pawns"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "The Robing Room. A pawn who reaches the last rank changes here. The cake has been waiting so long it is a rock."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "The pawn on e2 is one step from that. I brought him a card. I wrote it in green. He is going to love it."
+        },
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "What do you mean we are White?"
+        },
+        {
+          "speaker": "coach",
+          "mood": "sad",
+          "text": "Fine. A queen usually beats a pawn this close. Usually. I will teach you, and I will not enjoy it."
+        }
+      ],
+      "board": {
+        "fen": "3Q4/8/8/8/8/1K6/4p3/5k2 w - - 0 1",
+        "marks": [
+          {
+            "square": "e1",
+            "color": "gold"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "e2",
+            "to": "e1",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Know what he wants. Tap e1, the square the black pawn is one step from.",
+      "board": {
+        "fen": "3Q4/8/8/8/8/1K6/4p3/5k2 w - - 0 1"
+      },
+      "rule": {
+        "kind": "squares"
+      },
+      "answer": [
+        "e1"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e3",
+          "text": "That is behind him. Black pawns walk down the board, and he has walked nearly all of it."
+        },
+        {
+          "square": "d8",
+          "text": "That is your queen. She has already had her party."
+        }
+      ],
+      "hints": [
+        "He only ever looked one way. Down.",
+        "The pawn stands on e2 and walks towards the bottom of the board.",
+        "It is e1, directly below the pawn."
+      ],
+      "success": "e1. If he gets there he puts on the crown, and your easy afternoon is over.",
+      "oops": [
+        "Follow the little fellow's nose. One step.",
+        "He is Black, so forward is down. I checked with him."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 2,
+      "prompt": "Bring your king closer the clever way: check first, so he must stand in front of his pawn.",
+      "board": {
+        "fen": "1Q6/8/8/8/8/3K4/6p1/7k w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qh8+",
+          "uci": "b8h8",
+          "say": "Check. He has to step to g1, right in front of his own pawn."
+        },
+        {
+          "by": "opponent",
+          "san": "Kg1",
+          "uci": "h1g1"
+        },
+        {
+          "by": "player",
+          "san": "Ke3",
+          "uci": "d3e3",
+          "ask": "The pawn is stuck behind him. You have one free move. Spend it on your king.",
+          "say": "One step closer. He cannot queen through his own king."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b8h2",
+          "san": "Qh2+",
+          "text": "The king takes her. She walked up to him alone, with nobody behind her."
+        },
+        {
+          "uci": "b8b1",
+          "san": "Qb1+",
+          "text": "The pawn steps to g1, becomes a queen and blocks your check. Queens get traded and it is over."
+        },
+        {
+          "uci": "d3e2",
+          "san": "Ke2",
+          "text": "Too keen. The pawn queens on g1 before your king can do anything about it."
+        }
+      ],
+      "hints": [
+        "Brought the queen. Left the king at home. Had to go back for him.",
+        "Check him from far away. When he steps to g1, his pawn cannot move.",
+        "Play Qh8+, and after Kg1 walk your king to e3."
+      ],
+      "success": "That is the whole machine: check, he blocks his own pawn, your king creeps closer. Repeat.",
+      "oops": [
+        "The queen cannot do this alone. She needs a moment to fetch the king.",
+        "Look for a check that pushes him onto g1."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Check, he hides in front of his pawn, your king takes a step. Again and again until your king arrives."
+        },
+        {
+          "speaker": "coach",
+          "mood": "sad",
+          "text": "Every step is a little bit of his dream gone. I have turned the card face down."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "One other trick: the queen can also pin a pawn to its king. You are Black now. Do not tell him I showed you."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Black to move. Freeze the white pawn: pin it against its own king.",
+      "board": {
+        "fen": "2K5/3P4/8/6k1/8/8/8/4q3 b - - 0 1"
+      },
+      "goal": {
+        "kind": "pin",
+        "pinned": "d7",
+        "behind": "c8"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qe6",
+          "uci": "e1e6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e1d2",
+          "san": "Qd2",
+          "text": "The pawn queens on d8 with check. You trade queens and the fight ends level."
+        },
+        {
+          "uci": "e1c1",
+          "san": "Qc1+",
+          "text": "A check, but the king walks to b7 and the pawn is still free to dream."
+        },
+        {
+          "uci": "e1e7",
+          "san": "Qe7",
+          "text": "The pawn queens anyway. You swap queens and there is nothing left to win with."
+        }
+      ],
+      "hints": [
+        "My own king stood right behind me. I could not move for the embarrassment.",
+        "Which diagonal runs through both the pawn on d7 and the king on c8?",
+        "Put the queen on e6."
+      ],
+      "success": "Pinned. The pawn may not move while its king stands behind it on that diagonal.",
+      "oops": [
+        "He can still move. Draw a line from his king through him and stand on it.",
+        "A diagonal, please. The one going down and right from c8."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Your king has arrived. Mate in two.",
+      "board": {
+        "fen": "8/8/8/8/3KQ3/8/3p4/3k4 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kc3",
+          "uci": "d4c3",
+          "say": "No check at all. He has exactly one move, and he hates it."
+        },
+        {
+          "by": "opponent",
+          "san": "Kc1",
+          "uci": "d1c1"
+        },
+        {
+          "by": "player",
+          "san": "Qc2#",
+          "uci": "e4c2",
+          "ask": "He has stepped off the pawn's path. Finish it, gently."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d4d3",
+          "san": "Kd3",
+          "text": "He slips to c1. You are still winning, but the mate in two has gone."
+        },
+        {
+          "uci": "d4e3",
+          "san": "Ke3",
+          "text": "That lets him walk to c1 with room to breathe. No mate in two from there."
+        },
+        {
+          "uci": "e4f3",
+          "san": "Qf3+",
+          "text": "The check sends him to c2, and now he has places to go."
+        }
+      ],
+      "hints": [
+        "No need to shout. The winning move made no noise at all.",
+        "Look for a quiet king move that leaves him only one square.",
+        "Play Kc3. After Kc1, the queen mates on c2."
+      ],
+      "success": "A quiet king step, then mate. Your king was the half of the job that walks.",
+      "oops": [
+        "Checks are loud. This wants your king, on tiptoe.",
+        "The king can help. That was the point of fetching him."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s3",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Now the good news. I mean the bad news. Some pawns have a secret."
+        },
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "On the bishop's file or the rook's file, the corner is very warm. A king can hide there."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Here is one on f2. His king is in the corner on h1. Take the pawn and Black has no move at all. Stalemate."
+        }
+      ],
+      "board": {
+        "fen": "8/8/8/8/8/1K4Q1/5p2/7k w - - 0 1",
+        "marks": [
+          {
+            "square": "h1",
+            "color": "blue"
+          },
+          {
+            "square": "f2",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "His pawn is on f2 and your king is far away. Black knows the corner trick. How does this end?",
+      "board": {
+        "fen": "3Q4/8/8/8/8/1K6/5p2/6k1 w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "A draw",
+          "correct": true,
+          "reply": "When you check on the g-file he ducks into h1. Taking on f2 is stalemate."
+        },
+        {
+          "text": "White wins by checking again and again",
+          "correct": false,
+          "reply": "Check all you like. In the corner he does not need to block the pawn, so your king never gets a turn."
+        },
+        {
+          "text": "Black wins, the pawn queens",
+          "correct": false,
+          "reply": "Not with your queen watching. You can keep him busy for ever. You just cannot beat him."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "Queen against a bishop's pawn on the seventh with the attacking king far away is a theoretical draw by the h1 stalemate."
+      },
+      "hints": [
+        "Took the pawn in the corner. Have been apologising ever since.",
+        "Which file is the pawn on? Remember what the ghost said about bishop's files.",
+        "It is the f-file, a bishop's file, and your king is too far off. Draw."
+      ],
+      "success": "A draw. Sometimes almost is enough to save you. He has earned that much.",
+      "oops": [
+        "The queen is mighty. The corner does not care.",
+        "Count how often your king gets a free move. It is a short count."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Cornered Pawn",
+    "title": "One Step from Glory",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "wax",
+      "hat": "crown"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "One step. I have been one step from it for a thousand years. I tried the crown on early."
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "It slips over my ears. Please do not make it almost again."
+      },
+      {
+        "speaker": "coach",
+        "mood": "sad",
+        "text": "I am so sorry. My student is very good. I may have overdone it."
+      }
+    ],
+    "taunts": [
+      "Almost! Ha. Now you know how it feels.",
+      "So close. I could tell you all about so close.",
+      "You nearly had it. I nearly had a coronation.",
+      "One step short. Welcome. There is a chair.",
+      "Do not be sad. After the first century it is only tiring."
+    ],
+    "ouches": [
+      "Not again. I could see the carpet.",
+      "I had a speech. It was only two words.",
+      "Almost. Put it on my banner. Almost.",
+      "The cake would not have been good anyway."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You have the black pieces. Mate in two, before that pawn gets ideas.",
+        "board": {
+          "fen": "4K3/4P3/3k4/8/8/8/8/1q6 b - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qf5",
+            "uci": "b1f5",
+            "say": "Quiet, and very unkind."
+          },
+          {
+            "by": "opponent",
+            "san": "Kd8",
+            "uci": "e8d8"
+          },
+          {
+            "by": "player",
+            "san": "Qd7#",
+            "uci": "f5d7",
+            "ask": "He stepped out from in front. Now finish."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "b1b8",
+            "san": "Qb8+",
+            "text": "The king steps to f7 and guards his pawn. The mate in two is gone."
+          },
+          {
+            "uci": "d6e6",
+            "san": "Ke6",
+            "text": "The king slides to f8 and makes room. No mate in two after that."
+          },
+          {
+            "uci": "b1g6",
+            "san": "Qg6+",
+            "text": "He goes to f8 and the pawn gets another moment of hope. Too kind."
+          }
+        ],
+        "hints": [
+          "Read this standing on your head. The pawn is white this time.",
+          "No check yet. Leave the white king only one square to go to.",
+          "Put the queen on f5, then mate on d7."
+        ],
+        "success": "Same craft, other side of the board. Quiet move first, then the door closes.",
+        "oops": [
+          "A check there only gives him somewhere nicer to stand.",
+          "Look for the move that takes squares without saying anything."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "A knight's-file pawn has no corner trick. Mate in two.",
+        "board": {
+          "fen": "8/1Q6/8/8/8/4K3/6p1/6k1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qh7",
+            "uci": "b7h7",
+            "say": "He has one square left. He knows which."
+          },
+          {
+            "by": "opponent",
+            "san": "Kf1",
+            "uci": "g1f1"
+          },
+          {
+            "by": "player",
+            "san": "Qb1#",
+            "uci": "h7b1",
+            "ask": "He left the front of his pawn. Strike along the bottom."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e3f3",
+            "san": "Kf3",
+            "text": "He slips out to h2. There is mate later, but not in two."
+          },
+          {
+            "uci": "b7g7",
+            "san": "Qg7",
+            "text": "He goes to h2 and keeps the pawn company a while longer."
+          },
+          {
+            "uci": "b7b1",
+            "san": "Qb1+",
+            "text": "The check lets him out to h2. Save that one for the second move."
+          }
+        ],
+        "hints": [
+          "Saved my best check for last. Should have saved it one move longer.",
+          "Move the queen quietly so the black king must leave g1 for f1.",
+          "Play Qh7, then Qb1 is mate."
+        ],
+        "success": "First you push him off the step, then you close it. Very thorough. Very sad.",
+        "oops": [
+          "The queen wants a long quiet walk first.",
+          "Both of your moves are the queen's. The king is already in place."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Far corner to near corner. Mate in three.",
+        "board": {
+          "fen": "7Q/8/8/8/8/2K5/3p4/2k5 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 3
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qh6",
+            "uci": "h8h6",
+            "say": "The pawn is pinned to its king. It cannot take that last step."
+          },
+          {
+            "by": "opponent",
+            "san": "Kb1",
+            "uci": "c1b1"
+          },
+          {
+            "by": "player",
+            "san": "Qxd2",
+            "uci": "h6d2",
+            "ask": "He has left the pawn behind. You know what to do, and so does he."
+          },
+          {
+            "by": "opponent",
+            "san": "Ka1",
+            "uci": "b1a1"
+          },
+          {
+            "by": "player",
+            "san": "Qb2#",
+            "uci": "d2b2",
+            "ask": "One move left. He is in the corner with no pawn to hide behind."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "h8h1",
+            "san": "Qh1+",
+            "text": "The pawn steps to d1 and becomes a bishop, blocking the check. No mate in three."
+          },
+          {
+            "uci": "h8f8",
+            "san": "Qf8",
+            "text": "The pawn queens into a knight on d1 with check. That costs you the queen."
+          },
+          {
+            "uci": "h8b8",
+            "san": "Qb8",
+            "text": "A knight appears on d1 with check, and your queen is the price."
+          }
+        ],
+        "hints": [
+          "The far corner is a fine place to start. It is a bad place to stay.",
+          "Pin the pawn to its king along the diagonal that runs through d2.",
+          "Start with Qh6. When the king leaves, take the pawn."
+        ],
+        "success": "Pinned, taken, mated. Three moves, and a thousand years of almost.",
+        "oops": [
+          "The pawn is one step away. Stop that step first.",
+          "Find the diagonal through his pawn and his king."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "So that is it. Not almost. Just no. It is strangely restful."
+      },
+      {
+        "speaker": "coach",
+        "mood": "sad",
+        "text": "I kept the card. Next time, little fellow. Some of us get there."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "I made it? No. You only slipped. I am still on the step."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Check, block, creep closer. Once more, and I shall look away during the sad part."
+      }
+    ]
+  },
+  "recap": [
+    "Check until the king stands in front of his pawn, then bring your king one step closer. Repeat.",
+    "A queen can also pin the pawn to its king. Once your king arrives, look for quiet moves and mate.",
+    "A queen usually beats a pawn on its seventh rank. Against bishop or rook pawns it can be a draw."
+  ]
+}

@@ -1,0 +1,715 @@
+{
+  "schema": 1,
+  "id": "lesson-067",
+  "number": 67,
+  "world": "opening-wizard",
+  "title": "The Solid One",
+  "subtitle": "The Caro-Kann: build the wall, keep a window",
+  "objectives": [
+    "Play the Caro-Kann as Black up to 6...h6",
+    "Get the light-squared bishop out before you play ...e6",
+    "Spot the Nd6 mate against a pinned e-pawn"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Eight library towers lean. The ninth never has, and it would quite like you to notice."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "I have no opinion on it. Certainly not that it is magnificent."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "White opened with e4. You are Black, and we are going to build something like that. Drier."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "arrows": [
+          {
+            "from": "c7",
+            "to": "c6",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Lay the first stone: push your c-pawn one square.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Caro-Kann Defence"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "c6",
+          "uci": "c7c6",
+          "say": "A small step. It is holding the door for the d-pawn."
+        },
+        {
+          "by": "opponent",
+          "san": "d4",
+          "uci": "d2d4"
+        },
+        {
+          "by": "player",
+          "san": "d5",
+          "uci": "d7d5",
+          "ask": "White has two pawns in the middle. Hit e4 with your d-pawn, two squares.",
+          "say": "And c6 is right there to take back. Sturdy. Not that I care."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e7e6",
+          "san": "e6",
+          "text": "That is the French, from next door. It shuts your c8 bishop indoors. We want him out."
+        },
+        {
+          "uci": "d7d5",
+          "san": "d5",
+          "text": "Too soon. After exd5 your queen usually takes back, and comes out early to be chased."
+        }
+      ],
+      "hints": [
+        "Put a helper down first, then argue about the middle.",
+        "The pawn that will support d5 stands on c7.",
+        "Play the c7 pawn to c6, then the d7 pawn to d5."
+      ],
+      "success": "c6 then d5. The foundation is in, and nothing is wobbling.",
+      "oops": [
+        "A stone, but in the wrong place. Start on the c-file.",
+        "The masons would like a word. The word is c6."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "This is the French's cousin. The difference: your c8 bishop gets outside before e6 shuts the door."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "White guards e4 with a knight. Swap pawns on e4, and the bishop has somewhere to go."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+        "arrows": [
+          {
+            "from": "d5",
+            "to": "e4",
+            "color": "gold"
+          },
+          {
+            "from": "c8",
+            "to": "f5",
+            "color": "blue"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 1,
+      "prompt": "Clear the middle, then bring the bishop outside.",
+      "board": {
+        "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Caro-Kann, Classical"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "dxe4",
+          "uci": "d5e4"
+        },
+        {
+          "by": "opponent",
+          "san": "Nxe4",
+          "uci": "c3e4"
+        },
+        {
+          "by": "player",
+          "san": "Bf5",
+          "uci": "c8f5",
+          "ask": "Now the c8 bishop can leave. Send him to f5, where he hits the knight.",
+          "say": "Outdoors, and already bothering someone. Good bishop."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g8f6",
+          "san": "Nf6",
+          "text": "A real move for another day. Today we take on e4 first and open the bishop's road."
+        },
+        {
+          "uci": "e7e6",
+          "san": "e6",
+          "text": "Now the c8 bishop is bricked in behind e6. That was the one thing we came to avoid."
+        }
+      ],
+      "hints": [
+        "I swapped on e4 and the whole room got bigger.",
+        "Your d5 pawn can capture. After that, look down the bishop's diagonal.",
+        "Take on e4 with the d-pawn, then play the bishop to f5."
+      ],
+      "success": "Pawn swapped, bishop out, e6 still to come. Nothing is stuck.",
+      "oops": [
+        "Start with the capture. The middle is crowded.",
+        "The bishop on c8 is pressing his nose to the glass."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "The knight is shooing your bishop. Step back, stay on the same diagonal.",
+      "board": {
+        "fen": "rn1qkbnr/pp2pppp/2p5/5b2/3P4/6N1/PPP2PPP/R1BQKBNR b KQkq - 2 5",
+        "arrows": [
+          {
+            "from": "g3",
+            "to": "f5",
+            "color": "red"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Caro-Kann, Classical main line"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bg6",
+          "uci": "f5g6"
+        },
+        {
+          "by": "opponent",
+          "san": "h4",
+          "uci": "h2h4",
+          "say": "That pawn wants to reach h5 and leave your bishop no square at all."
+        },
+        {
+          "by": "player",
+          "san": "h6",
+          "uci": "h7h6",
+          "ask": "Make your bishop a bolt-hole on h7 before h5 arrives.",
+          "say": "A spare room on h7. The masons are furious they did not think of it."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f5g4",
+          "san": "Bg4",
+          "text": "The queen on d1 sees straight to g4. She takes him, and says nothing, which is worse."
+        },
+        {
+          "uci": "f5c2",
+          "san": "Bxc2",
+          "text": "A bishop for one pawn. Qxc2 takes him back, and the pawn on d4 is small comfort."
+        },
+        {
+          "uci": "f5e6",
+          "san": "Be6",
+          "text": "Safe, but now he stands in front of your own e-pawn. The rest of the army is stuck behind him."
+        }
+      ],
+      "hints": [
+        "Move him one step back. Then give him a back door.",
+        "The bishop goes to g6. When the h-pawn advances, your own h-pawn has a job.",
+        "Play the bishop to g6, then the h7 pawn to h6."
+      ],
+      "success": "Bg6 and h6. Chased, not caught, and nothing on your side is stuck.",
+      "oops": [
+        "Look at what g3 is pointing at. Then move it one square back.",
+        "He is being chased. Pick a retreat on the long diagonal."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "A pawn is hitting your bishop. Find the one square that saves him.",
+      "board": {
+        "fen": "4k3/5pp1/4p1bp/5p1P/6P1/8/8/4K3 b - - 0 1"
+      },
+      "goal": {
+        "kind": "rescue",
+        "piece": "g6"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bh7",
+          "uci": "g6h7"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g6h5",
+          "san": "Bxh5",
+          "text": "The pawn on g4 guards h5. You swapped a whole bishop for one very smug pawn."
+        },
+        {
+          "uci": "f5g4",
+          "san": "fxg4",
+          "text": "The bishop is still standing there. hxg6 takes him, and a pawn is poor wages for a bishop."
+        },
+        {
+          "uci": "e8d7",
+          "san": "Kd7",
+          "text": "A lovely walk for the king. Meanwhile hxg6, and the bishop is rubble."
+        }
+      ],
+      "hints": [
+        "That little h6 pawn was holding the door open. Use the door.",
+        "Every square but one is blocked or covered. Look behind the bishop.",
+        "Slide the bishop from g6 to h7."
+      ],
+      "success": "Home on h7. That is why h6 gets built before anyone needs it.",
+      "oops": [
+        "He is still in danger. Something is pointing at g6.",
+        "Your own pawns are in the way almost everywhere. Almost."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "Develop the c8 bishop to the one square where nothing can take him.",
+      "board": {
+        "fen": "2b3k1/p5pp/2p2p2/2Np4/3P4/5P2/PP4PP/6K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "develop"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bf5",
+          "uci": "c8f5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c8e6",
+          "san": "Be6",
+          "text": "The knight on c5 takes him, and nobody takes back. He barely saw the view."
+        },
+        {
+          "uci": "c8g4",
+          "san": "Bg4",
+          "text": "The pawn on f3 takes him. He walked into the one pawn that was waiting up."
+        },
+        {
+          "uci": "c8d7",
+          "san": "Bd7",
+          "text": "The knight on c5 reaches d7, and your king is too far away to take it back."
+        }
+      ],
+      "hints": [
+        "I peered at every square the knight peered at. Then I went further.",
+        "The knight covers d7 and e6. Pawns cover g4 and h3. What is left?",
+        "Play the bishop to f5."
+      ],
+      "success": "Bf5 again. Out of the house, out of reach, and very pleased with the address.",
+      "oops": [
+        "Get the bishop off c8, somewhere safe. Check each square for a guard.",
+        "Knights reach odd places. Look where the one on c5 reaches."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s3",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Solid does not mean asleep. This time Black put a knight on d7 and left the bishop at home. You are White."
+        },
+        {
+          "speaker": "swindle",
+          "mood": "smug",
+          "text": "I fell for this one. White plays Qe2, Black plays Ngf6, and then. Well. It cost me a set."
+        }
+      ],
+      "board": {
+        "fen": "r1bqkbnr/pp1npppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+        "arrows": [
+          {
+            "from": "d1",
+            "to": "e2",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p6",
+      "difficulty": 2,
+      "prompt": "Queen to e2, knight to f6. You are White: mate in one.",
+      "board": {
+        "fen": "r1bqkb1r/pp1npppp/2p2n2/8/3PN3/8/PPP1QPPP/R1B1KBNR w KQkq - 3 6"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nd6#",
+          "uci": "e4d6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e4f6",
+          "san": "Nxf6+",
+          "text": "Check, and then three different pieces can take that knight. You had mate and chose a swap."
+        },
+        {
+          "uci": "e4c5",
+          "san": "Nc5",
+          "text": "The knight on d7 just takes it. The mate has left, and it took the knight with it."
+        },
+        {
+          "uci": "e2b5",
+          "san": "Qb5",
+          "text": "The c6 pawn takes your queen. It has waited its whole life for this."
+        }
+      ],
+      "hints": [
+        "My queen stood opposite their king. I moved the knight out of the way.",
+        "Once the e4 knight leaves, what does your queen on e2 see? Which pawn can no longer capture?",
+        "Jump the knight from e4 to d6."
+      ],
+      "success": "Mate. The e7 pawn is pinned by your queen: if it takes, its own king is in check.",
+      "oops": [
+        "There is a mate here. The knight on e4 knows where.",
+        "Look for a square deep in Black's house that only a pinned pawn guards."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "The e7 pawn is looking right at the knight on d6. Why can't it take?",
+      "board": {
+        "fen": "r1bqkb1r/pp1npppp/2pN1n2/8/3P4/8/PPP1QPPP/R1B1KBNR b KQkq - 4 6",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "e2",
+            "to": "e7",
+            "color": "red"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "It is pinned to its king by the queen",
+          "correct": true,
+          "reply": "Yes. Take on d6 and the e-file opens straight from e2 to e8. Not allowed."
+        },
+        {
+          "text": "Pawns cannot capture knights",
+          "correct": false,
+          "reply": "They can, and they love it. This one has a different problem, behind it."
+        },
+        {
+          "text": "The knight is guarded",
+          "correct": false,
+          "reply": "Nothing guards it. And a guard would not stop a pawn anyway. Look up the e-file."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "e7d6",
+        "is": false
+      },
+      "hints": [
+        "Behind that pawn is someone important. In front of it, someone patient.",
+        "Follow the e-file from the white queen, through e7."
+      ],
+      "success": "A pinned pawn is a painting of a pawn. It guards nothing you can use.",
+      "oops": [
+        "Imagine the pawn gone. Who is facing whom?",
+        "The answer is standing on e2."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Unimpressed Mason",
+    "title": "Has Seen Worse",
+    "tier": "mini",
+    "look": {
+      "piece": "r",
+      "skin": "stone",
+      "hat": "moustache"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "So you built a wall. I have seen worse. I have seen better. Mostly I have seen worse."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He has inspected this tower for nine ceiling collapses and never once said nice."
+      }
+    ],
+    "taunts": [
+      "Seen worse. Not often, mind.",
+      "I knew a pawn who did that. Once.",
+      "That will be coming down, then.",
+      "Worse than the west arch. And we lost the west arch.",
+      "I have seen better. In a garden wall."
+    ],
+    "ouches": [
+      "Hm. That was... adequate.",
+      "I have seen worse. Than me. Just now.",
+      "Who taught you pointing? That is good pointing.",
+      "My moustache disagrees, but quietly."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "The same stonework, turned round. You are Black: mate in one.",
+        "board": {
+          "fen": "4k3/pp2qppp/8/2n5/8/2P5/PP1NPPPP/2BQKB1R b K - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nd3#",
+            "uci": "c5d3"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e7e2",
+            "san": "Qxe2+",
+            "text": "White's queen takes yours. You broke the pin yourself, with your own head."
+          },
+          {
+            "uci": "c5d7",
+            "san": "Nd7",
+            "text": "The knight goes home for a lie down. The mate was waiting on d3."
+          }
+        ],
+        "hints": [
+          "I saw this from the other side. It was less fun from there.",
+          "Your queen on e7 pins a pawn. Which square did that pawn think it guarded?",
+          "Jump the knight from c5 to d3."
+        ],
+        "success": "Pinned on e2, smothered on e1. The trick works in both directions.",
+        "oops": [
+          "His king has no room at all. One check will do.",
+          "Ask what the e2 pawn is allowed to capture. Very little."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Survey the damage. Tap every white piece pinned to its own king.",
+        "board": {
+          "fen": "4k3/pp2qppp/8/8/1b1P3b/2N2NP1/PPP1PP2/R1BQKB1R w KQ - 0 1"
+        },
+        "rule": {
+          "kind": "pinned-pieces",
+          "color": "w"
+        },
+        "answer": [
+          "c3",
+          "e2"
+        ],
+        "wrongSquares": [
+          {
+            "square": "g3",
+            "text": "The bishop on h4 hits it, but f2 still stands between that bishop and the king."
+          },
+          {
+            "square": "f3",
+            "text": "No black piece has a line through f3 to the king. It is free to complain and leave."
+          },
+          {
+            "square": "f2",
+            "text": "The g3 pawn shields it from h4. It may move when it likes."
+          }
+        ],
+        "hints": [
+          "Draw a line from each black piece to e1. Count what stands in the way.",
+          "A pin needs exactly one white piece between the attacker and the king.",
+          "One is on the diagonal from b4. One is on the e-file."
+        ],
+        "success": "Both pins found. A pinned piece looks like part of the wall and holds up nothing.",
+        "oops": [
+          "Attacked is not the same as pinned. The king must be behind it.",
+          "Trace the e-file, then the diagonals that end at e1."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Build the whole wall from the ground up. White has played e4.",
+        "board": {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Caro-Kann, Classical main line"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "c6",
+            "uci": "c7c6"
+          },
+          {
+            "by": "opponent",
+            "san": "d4",
+            "uci": "d2d4"
+          },
+          {
+            "by": "player",
+            "san": "d5",
+            "uci": "d7d5",
+            "ask": "Challenge the middle with your d-pawn."
+          },
+          {
+            "by": "opponent",
+            "san": "Nc3",
+            "uci": "b1c3"
+          },
+          {
+            "by": "player",
+            "san": "dxe4",
+            "uci": "d5e4",
+            "ask": "The knight guards e4. Take the pawn there anyway."
+          },
+          {
+            "by": "opponent",
+            "san": "Nxe4",
+            "uci": "c3e4"
+          },
+          {
+            "by": "player",
+            "san": "Bf5",
+            "uci": "c8f5",
+            "ask": "Let the c8 bishop out, onto the knight."
+          },
+          {
+            "by": "opponent",
+            "san": "Ng3",
+            "uci": "e4g3"
+          },
+          {
+            "by": "player",
+            "san": "Bg6",
+            "uci": "f5g6",
+            "ask": "He is hit. One step back along his diagonal."
+          },
+          {
+            "by": "opponent",
+            "san": "h4",
+            "uci": "h2h4"
+          },
+          {
+            "by": "player",
+            "san": "h6",
+            "uci": "h7h6",
+            "ask": "h5 is coming. Make room on h7."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c7c5",
+            "san": "c5",
+            "text": "That is the Sicilian. A fine building, on somebody else's land."
+          },
+          {
+            "uci": "e7e5",
+            "san": "e5",
+            "text": "A perfectly good move for a different wall. This one begins on c6."
+          }
+        ],
+        "hints": [
+          "Same order as before. I wrote it on my hand and then washed.",
+          "Two pawns, a swap, the bishop out, the bishop back, a little door.",
+          "Start with c6, then d5, and take on e4 with the d-pawn."
+        ],
+        "success": "Six moves, no cracks. The Mason is looking for one and his knees hurt.",
+        "oops": [
+          "A brick out of order. Begin with the c-pawn and build up.",
+          "That is not on the plans. The plans say solid."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "I have seen worse. I... have not, today, seen much better. Do not repeat that."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "And I shall say it too, since he started. Good wall. Really very good wall."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Down it comes. Seen it before. Brought sandwiches."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "The stones are all still here. We stack them again, bishop first out, e-pawn after."
+      }
+    ]
+  },
+  "recap": [
+    "Caro-Kann: 1.e4 c6 2.d4 d5. The c6 pawn supports your strike in the middle.",
+    "After 3.Nc3 dxe4 4.Nxe4 Bf5, the bishop is out before ...e6 can shut it in.",
+    "If chased: Bg6, and meet h4 with h6 so the bishop can hide on h7.",
+    "After 4...Nd7 5.Qe2, do not play ...Ngf6: Nd6 is mate because the e7 pawn is pinned."
+  ]
+}

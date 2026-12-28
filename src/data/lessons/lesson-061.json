@@ -1,0 +1,800 @@
+{
+  "schema": 1,
+  "id": "lesson-061",
+  "number": 61,
+  "world": "opening-wizard",
+  "title": "The Spanish Question",
+  "subtitle": "Why does that bishop keep staring at a knight?",
+  "objectives": [
+    "Play the first six moves of the Ruy Lopez",
+    "Step the bishop back and keep the pressure on",
+    "Win back the pawn with a queen fork on d4"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "A cloister with five hundred arches, and one very old opening asking questions in all of them: the Ruy Lopez."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "The bishop on b5 asks the knight on c6 a question: how long can you keep guarding e5?"
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "I asked a passing friar for the answer. He asked why I wanted to know."
+        }
+      ],
+      "board": {
+        "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "b5",
+            "to": "c6",
+            "color": "gold"
+          },
+          {
+            "from": "c6",
+            "to": "e5",
+            "color": "blue"
+          }
+        ],
+        "marks": [
+          {
+            "square": "e5",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Your knight on f3 is eyeing e5. Tap the only black piece guarding that pawn.",
+      "board": {
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+      },
+      "rule": {
+        "kind": "defenders-of",
+        "square": "e5"
+      },
+      "answer": [
+        "c6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d8",
+          "text": "The queen on d8 cannot reach e5 from there. She is busy looking important."
+        },
+        {
+          "square": "d7",
+          "text": "The d7 pawn guards c6 and e6. It has no opinion on e5."
+        },
+        {
+          "square": "f3",
+          "text": "That is your knight. It is the one asking, not the one guarding."
+        }
+      ],
+      "hints": [
+        "I looked for a bodyguard. There was one. It had four legs.",
+        "Which black piece could capture something that landed on e5?",
+        "The knight on c6."
+      ],
+      "success": "One knight holds e5. So bother the knight. That is the whole Spanish idea.",
+      "oops": [
+        "Is that a guard? Or just a neighbour?",
+        "Trace the line from the piece to e5. Is there one?"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Open the book. Start with the king pawn, two squares.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Ruy Lopez"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e4",
+          "uci": "e2e4",
+          "say": "A pawn in the middle. Bold. Some of us recommend it."
+        },
+        {
+          "by": "opponent",
+          "san": "e5",
+          "uci": "e7e5"
+        },
+        {
+          "by": "player",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "ask": "Bring out a knight that attacks e5.",
+          "say": "Attacking a pawn and developing. Two jobs, one horse."
+        },
+        {
+          "by": "opponent",
+          "san": "Nc6",
+          "uci": "b8c6"
+        },
+        {
+          "by": "player",
+          "san": "Bb5",
+          "uci": "f1b5",
+          "ask": "Now lean your bishop on the knight that guards e5.",
+          "say": "There it is. The question has been asked."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d2d4",
+          "san": "d4",
+          "text": "A real move from a different book. The Spanish starts with the pawn in front of your king."
+        },
+        {
+          "uci": "g1f3",
+          "san": "Nf3",
+          "text": "Good horse, early. Put the e-pawn on e4 first, so this opening knows which one it is."
+        },
+        {
+          "uci": "a2a3",
+          "san": "a3",
+          "text": "The a-pawn moves. The middle of the board does not notice, and neither does anyone else."
+        }
+      ],
+      "hints": [
+        "Pawn first, horse second, priest third. I did horse first. Long day.",
+        "Which pawn stands right in front of your king?",
+        "Play e4, then Nf3, then Bb5."
+      ],
+      "success": "e4, Nf3, Bb5. People have been arguing about this position for centuries.",
+      "oops": [
+        "Is that the Spanish? Or something you invented on the stairs?",
+        "Lovely. Wrong book. Try the shelf in the middle."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "Black plays a6 and asks your bishop: well? What is the usual answer?",
+      "board": {
+        "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+        "marks": [
+          {
+            "square": "a6",
+            "color": "blue"
+          },
+          {
+            "square": "b5",
+            "color": "red"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "Ba4: step back and keep watching c6",
+          "correct": true,
+          "reply": "Same diagonal, same stare. You answered a question with a longer one."
+        },
+        {
+          "text": "Castle and ignore the pawn",
+          "correct": false,
+          "reply": "Then the a6 pawn takes your bishop on b5. Ignoring it is very expensive."
+        },
+        {
+          "text": "Bc4: go somewhere quieter",
+          "correct": false,
+          "reply": "Safe, but it stops looking at c6. The knight breathes out and relaxes."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "b5a4",
+        "is": true
+      },
+      "hints": [
+        "The bishop backed up one step and never blinked. I blinked.",
+        "Which retreat keeps the bishop on the same diagonal as c6?",
+        "Ba4."
+      ],
+      "success": "Ba4. A polite step back that takes nothing back.",
+      "oops": [
+        "Does that keep the pressure? Ask the knight.",
+        "The pawn attacks b5. Where can the bishop go and still see c6?"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "The pawn on a6 is waiting for an answer. Keep the pressure on.",
+      "board": {
+        "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Ruy Lopez, main line"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ba4",
+          "uci": "b5a4",
+          "say": "Still looking at c6. Unblinking. Slightly rude."
+        },
+        {
+          "by": "opponent",
+          "san": "Nf6",
+          "uci": "g8f6"
+        },
+        {
+          "by": "player",
+          "san": "O-O",
+          "uci": "e1g1",
+          "ask": "Black attacks e4. Tuck your king away first.",
+          "say": "King safe. The rook has been invited out."
+        },
+        {
+          "by": "opponent",
+          "san": "Be7",
+          "uci": "f8e7"
+        },
+        {
+          "by": "player",
+          "san": "Re1",
+          "uci": "f1e1",
+          "ask": "Now send the rook to stand behind your e-pawn.",
+          "say": "Guarded. Every question so far, answered."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b5c6",
+          "san": "Bxc6",
+          "text": "A real line, but not this one. Grab e5 after dxc6 and Black’s queen comes to d4 to collect."
+        },
+        {
+          "uci": "b5c4",
+          "san": "Bc4",
+          "text": "The bishop is safe and has stopped looking at c6. The question is withdrawn."
+        },
+        {
+          "uci": "e1g1",
+          "san": "O-O",
+          "text": "You castled and left the bishop on b5. The a6 pawn eats it."
+        }
+      ],
+      "hints": [
+        "Stepped back once. Castled. Sent the rook. Nobody thanked me.",
+        "Save the bishop without letting c6 off the hook.",
+        "Ba4, then castle short, then Re1."
+      ],
+      "success": "Ba4, O-O, Re1. The main road of the Ruy Lopez, and you walked it.",
+      "oops": [
+        "And why would you do that? Sorry. It is catching.",
+        "First deal with the pawn poking your bishop."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 2,
+      "prompt": "Your main line is on the board. Tap the piece that guards your e4 pawn.",
+      "board": {
+        "fen": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 b kq - 5 6",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "defenders-of",
+        "square": "e4"
+      },
+      "answer": [
+        "e1"
+      ],
+      "wrongSquares": [
+        {
+          "square": "f3",
+          "text": "The knight on f3 jumps to e5 or d4, but it cannot reach e4 from there."
+        },
+        {
+          "square": "d2",
+          "text": "The d2 pawn guards c3 and e3. It walks right past e4."
+        },
+        {
+          "square": "a4",
+          "text": "The bishop on a4 is staring at c6. It has not looked at e4 all day."
+        }
+      ],
+      "hints": [
+        "Somebody stood behind the pawn. Quietly. For once.",
+        "Look straight down the e-file from e4.",
+        "The rook on e1."
+      ],
+      "success": "The rook. It did not come to e1 for decoration: the knight on f6 was asking about e4.",
+      "oops": [
+        "Is it guarding e4, or just standing nearby looking loyal?",
+        "One piece has a straight, empty line to e4."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "After Ba4, Black asks again with b5. Save your bishop.",
+      "board": {
+        "fen": "r1bqkbnr/2pp1ppp/p1n5/1p2p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5"
+      },
+      "goal": {
+        "kind": "rescue",
+        "piece": "a4",
+        "how": "move"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bb3",
+          "uci": "a4b3",
+          "say": "New diagonal. It has found f7, and it is already staring."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f3e5",
+          "san": "Nxe5",
+          "text": "Black takes your bishop with bxa4. Your knight gets swapped off too, and a pawn is poor pay."
+        },
+        {
+          "uci": "e1g1",
+          "san": "O-O",
+          "text": "Very calm. The b5 pawn takes your bishop, very calmly."
+        },
+        {
+          "uci": "d2d3",
+          "san": "d3",
+          "text": "The bishop on a4 is still attacked. The b5 pawn takes it while you admire d3."
+        }
+      ],
+      "hints": [
+        "Asked twice. Answered once. Lost a bishop.",
+        "Which square can the bishop reach that no black pawn attacks?",
+        "Bb3."
+      ],
+      "success": "Bb3. Out of reach, and now it looks down the long road to f7.",
+      "oops": [
+        "The bishop on a4 is still in trouble. Did you ask it?",
+        "A pawn on b5 is attacking something. What?"
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Why not just take the knight and grab e5? Some players do. Watch what it costs."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Black gets a turn too. I am told this is in the rules. I have lodged a complaint."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Switch sides. White has just snatched your pawn. Ask him a better question."
+        }
+      ],
+      "board": {
+        "fen": "r1bqkbnr/1pp2ppp/p1p5/4N3/4P3/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+        "orientation": "b",
+        "marks": [
+          {
+            "square": "e5",
+            "color": "red"
+          },
+          {
+            "square": "e4",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "White grabbed on e5. Hit two things at once with your queen.",
+      "board": {
+        "fen": "r1bqkbnr/1pp2ppp/p1p5/4N3/4P3/8/PPPP1PPP/RNBQK2R b KQkq - 0 5"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qd4",
+          "uci": "d8d4",
+          "say": "Two threats, one reply. Which one would he like to keep?"
+        }
+      ],
+      "alsoGood": [
+        "d8g5"
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d8d2",
+          "san": "Qxd2+",
+          "text": "Check, and the king simply takes your queen. A very short question."
+        },
+        {
+          "uci": "f7f6",
+          "san": "f6",
+          "text": "Qh5+ arrives first. Block with g6 and the knight takes on g6, with your rook next in line."
+        },
+        {
+          "uci": "g8f6",
+          "san": "Nf6",
+          "text": "A developing move, but the knight on e5 sits there happily and you are still a pawn short."
+        },
+        {
+          "uci": "d8d6",
+          "san": "Qd6",
+          "text": "That only nags the knight. White answers one question easily. Ask two."
+        }
+      ],
+      "hints": [
+        "He took the pawn. She went to the middle. He went pale.",
+        "Find a queen square that sees both e5 and e4.",
+        "Queen from d8 to d4."
+      ],
+      "success": "Two things attacked, one move to save them. The pawn is coming home.",
+      "oops": [
+        "One threat gets one answer. Where can she make two?",
+        "Your d-file is open. Who is at the top of it?"
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Inquisitive Friar",
+    "title": "Answers Only with Questions",
+    "tier": "mini",
+    "look": {
+      "piece": "b",
+      "skin": "rust",
+      "hat": "hood"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "thinking",
+        "text": "Who whispers in my cloister? And why would a pawn ask about my bishop?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "Could you not simply let us pass?"
+      },
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Could you not simply tell me why you wish to?"
+      }
+    ],
+    "taunts": [
+      "Is that so?",
+      "And why would you do that?",
+      "Did you mean to move that one?",
+      "Are you quite sure you read page one?",
+      "Would your pawn say the same?",
+      "Who told you that was a move?"
+    ],
+    "ouches": [
+      "How did you know that?",
+      "Was that... an answer?",
+      "Why are you so certain?",
+      "May I ask you to stop?",
+      "Who has been teaching you?"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "From the very first move, play the Ruy Lopez down to the rook on e1.",
+        "board": {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Ruy Lopez, main line"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "e4",
+            "uci": "e2e4"
+          },
+          {
+            "by": "opponent",
+            "san": "e5",
+            "uci": "e7e5"
+          },
+          {
+            "by": "player",
+            "san": "Nf3",
+            "uci": "g1f3",
+            "ask": "Attack the pawn on e5."
+          },
+          {
+            "by": "opponent",
+            "san": "Nc6",
+            "uci": "b8c6"
+          },
+          {
+            "by": "player",
+            "san": "Bb5",
+            "uci": "f1b5",
+            "ask": "Lean on its guard."
+          },
+          {
+            "by": "opponent",
+            "san": "a6",
+            "uci": "a7a6"
+          },
+          {
+            "by": "player",
+            "san": "Ba4",
+            "uci": "b5a4",
+            "ask": "Answer the pawn, and keep watching c6."
+          },
+          {
+            "by": "opponent",
+            "san": "Nf6",
+            "uci": "g8f6"
+          },
+          {
+            "by": "player",
+            "san": "O-O",
+            "uci": "e1g1",
+            "ask": "Make your king safe."
+          },
+          {
+            "by": "opponent",
+            "san": "Be7",
+            "uci": "f8e7"
+          },
+          {
+            "by": "player",
+            "san": "Re1",
+            "uci": "f1e1",
+            "ask": "Guard e4 with the rook."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d2d4",
+            "san": "d4",
+            "text": "A fine pawn for another book. The Friar asked about the Spanish one."
+          },
+          {
+            "uci": "c2c4",
+            "san": "c4",
+            "text": "That opens the English shelf. You want the pawn in front of your king."
+          },
+          {
+            "uci": "b1c3",
+            "san": "Nc3",
+            "text": "A knight out before any pawn. Start by putting the e-pawn on e4."
+          }
+        ],
+        "hints": [
+          "He asked for all six. I gave four and a shrug.",
+          "Pawn, knight, bishop, step back, castle, rook.",
+          "e4, Nf3, Bb5, Ba4, O-O, Re1."
+        ],
+        "success": "Six moves, no guessing. The Friar has run out of eyebrows to raise.",
+        "oops": [
+          "Is that next in the book, or were you hoping?",
+          "Which step comes now: knight, bishop, castle or rook?"
+        ]
+      },
+      {
+        "type": "quiz",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Bishop took c6, the d-pawn took back, and e5 has no guard. Is it free?",
+        "board": {
+          "fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5"
+        },
+        "options": [
+          {
+            "text": "No: after Nxe5, Qd4 hits the knight and e4",
+            "correct": true,
+            "reply": "You saw the question behind the question. Unbearable, is it not?"
+          },
+          {
+            "text": "Yes: nobody guards it, so take it and keep it",
+            "correct": false,
+            "reply": "Nobody guards it now. Qd4 attacks your knight and e4, and you give the pawn back."
+          },
+          {
+            "text": "No: the pawn on c6 guards e5",
+            "correct": false,
+            "reply": "A black pawn on c6 guards b5 and d5. Its diagonals do not stretch to e5."
+          }
+        ],
+        "claim": {
+          "kind": "defended",
+          "square": "e5",
+          "is": false
+        },
+        "hints": [
+          "It looked free. It had a receipt.",
+          "After you take on e5, which black move attacks two things?",
+          "Picture a black queen arriving on d4."
+        ],
+        "success": "Unguarded is not the same as free. Look one move past the capture.",
+        "oops": [
+          "Have you asked what Black does next?",
+          "The queen on d8 has an open file. Had you noticed?"
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "You are Black. Meet the Spanish, then punish the grab and get your pawn back.",
+        "board": {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Exchange grab and the d4 fork"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "e5",
+            "uci": "e7e5"
+          },
+          {
+            "by": "opponent",
+            "san": "Nf3",
+            "uci": "g1f3"
+          },
+          {
+            "by": "player",
+            "san": "Nc6",
+            "uci": "b8c6",
+            "ask": "Your e5 pawn is attacked. Guard it with a knight."
+          },
+          {
+            "by": "opponent",
+            "san": "Bb5",
+            "uci": "f1b5"
+          },
+          {
+            "by": "player",
+            "san": "a6",
+            "uci": "a7a6",
+            "ask": "Ask the bishop what it wants."
+          },
+          {
+            "by": "opponent",
+            "san": "Bxc6",
+            "uci": "b5c6"
+          },
+          {
+            "by": "player",
+            "san": "dxc6",
+            "uci": "d7c6",
+            "ask": "Take back, and open a road for your queen."
+          },
+          {
+            "by": "opponent",
+            "san": "Nxe5",
+            "uci": "f3e5"
+          },
+          {
+            "by": "player",
+            "san": "Qd4",
+            "uci": "d8d4",
+            "ask": "He grabbed. Hit two things at once."
+          },
+          {
+            "by": "opponent",
+            "san": "Nf3",
+            "uci": "e5f3"
+          },
+          {
+            "by": "player",
+            "san": "Qxe4+",
+            "uci": "d4e4",
+            "ask": "The knight ran home. Collect what it left behind.",
+            "say": "Your pawn, returned with interest. The interest is a check."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c7c5",
+            "san": "c5",
+            "text": "A good opening, shelved elsewhere. Here, meet the pawn head on with e5."
+          },
+          {
+            "uci": "b8c6",
+            "san": "Nc6",
+            "text": "Right knight, early. Play e5 first, then bring him out to guard it."
+          },
+          {
+            "uci": "f7f6",
+            "san": "f6",
+            "text": "That opens the diagonal to your own king and takes a square from your knight."
+          }
+        ],
+        "hints": [
+          "Black gets to ask questions too. Took me years to find out.",
+          "Guard, ask, take back towards the queen, then fork.",
+          "e5, Nc6, a6, dxc6, Qd4, then Qxe4+."
+        ],
+        "success": "Both sides of the Spanish. You asked the last question, and it was check.",
+        "oops": [
+          "Is that how you would answer a friar?",
+          "Where does the queen need an open road? Keep that in mind."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "Is it over? Surely you have one more question for me?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Just one. Would you kindly move?"
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "...Would you think less of me if I did?"
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Shall we try that again? Or had you other plans?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Do we give up? See, I can ask one too. The answer is no."
+      }
+    ]
+  },
+  "recap": [
+    "Ruy Lopez: 1.e4 e5 2.Nf3 Nc6 3.Bb5. The bishop attacks the knight that guards e5.",
+    "After ...a6, Ba4 keeps the pressure. If ...b5 follows, step back to b3.",
+    "Main line goes on ...Nf6, O-O, ...Be7, Re1, and the rook guards e4.",
+    "Grab e5 too soon with Bxc6 and Nxe5, and ...Qd4 wins the pawn back."
+  ]
+}

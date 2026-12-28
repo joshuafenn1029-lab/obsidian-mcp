@@ -1,0 +1,709 @@
+{
+  "schema": 1,
+  "id": "lesson-100",
+  "number": 100,
+  "world": "grandmaster-citadel",
+  "title": "The Sealed Move",
+  "subtitle": "Look at every move. Especially the small ones.",
+  "objectives": [
+    "Use what you learned in all four worlds",
+    "Check every choice before making the obvious one",
+    "Finish the game that was left on the table"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "The summit. The dark Tree, an empty table, one envelope. Nobody touch the envelope yet."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "We go back over the road first. One thing from each place we lit. No tricks. No new ones, anyway."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Look at every move before you choose. Even the small ones. Especially the small ones."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "The Undercroft first. Something black is standing unguarded. Take it.",
+      "board": {
+        "fen": "7r/8/8/8/4k3/8/1B6/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "h8"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxh8",
+          "uci": "b2h8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b2d4",
+          "san": "Bd4",
+          "text": "The king on e4 takes your bishop on d4. The rook in the corner sends its thanks."
+        },
+        {
+          "uci": "g1f1",
+          "san": "Kf1",
+          "text": "A calm king step, while a whole rook waits in the far corner with nobody guarding it."
+        }
+      ],
+      "hints": [
+        "Started small down there. Forgot to look far.",
+        "Follow your bishop's long diagonal to its very end.",
+        "The bishop on b2 takes the rook on h8."
+      ],
+      "success": "The first thing you ever learned: if it is free, and safe, you may have it.",
+      "oops": [
+        "Look along the bishop's line, all the way to the corner.",
+        "The rook on h8 has no friends today."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Now the Broken Lists. King and queen share a rank. Make the king move and collect what is behind him.",
+      "board": {
+        "fen": "8/8/8/q3k3/8/8/8/1K5R w - - 0 1"
+      },
+      "goal": {
+        "kind": "skewer",
+        "front": "e5",
+        "behind": "a5"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rh5+",
+          "uci": "h1h5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "h1e1",
+          "san": "Re1+",
+          "text": "Check, but the queen on a5 looks down that diagonal to e1. She takes your rook."
+        },
+        {
+          "uci": "h1h8",
+          "san": "Rh8",
+          "text": "The rook goes sightseeing. The queen gets a free turn and starts checking you from b6."
+        }
+      ],
+      "hints": [
+        "Two big ones in a row. I only saw the first.",
+        "The black king and queen stand on the fifth rank. Get your rook onto it.",
+        "Rook to h5, check along the rank."
+      ],
+      "success": "A skewer. The king steps aside and the queen is left explaining herself.",
+      "oops": [
+        "King first, queen behind. Attack them from the far side.",
+        "That rank is a queue. Stand at the end of it."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "The Library keeps the shortest game there is. It was lost with two little pawn moves."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "His, not ours. You have Black. Read what those small moves left open."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "White has just made two small pawn moves. Black to move: mate in one.",
+      "board": {
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qh4#",
+          "uci": "d8h4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f8c5",
+          "san": "Bc5",
+          "text": "A sensible developing move, and White gets time to shut the door. There was mate."
+        },
+        {
+          "uci": "d8f6",
+          "san": "Qf6",
+          "text": "The queen came out, but from f6 she does not touch the white king. Look one step further."
+        }
+      ],
+      "hints": [
+        "He called them harmless. Both of them.",
+        "The pawns left a diagonal open towards e1. Who can use it?",
+        "Queen to h4."
+      ],
+      "success": "Two quiet pawn moves opened the whole door. Small moves count, for both sides.",
+      "oops": [
+        "The diagonal from h4 to e1 is wide open.",
+        "Your queen has been waiting since move nothing. Use her."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 2,
+      "prompt": "The Citadel. Tap the three key squares of the white pawn on c4.",
+      "board": {
+        "fen": "6k1/8/8/8/2P5/8/8/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "key-squares",
+        "square": "c4"
+      },
+      "answer": [
+        "b6",
+        "c6",
+        "d6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "c5",
+          "text": "Right in front of the pawn feels safe. Your king there is not far enough ahead to force it through."
+        },
+        {
+          "square": "c8",
+          "text": "That is where the pawn dreams of going. The key squares are where the king must get first."
+        }
+      ],
+      "hints": [
+        "My king walked behind me. Lovely view. Drew.",
+        "A pawn on its own half wants its king two ranks ahead of it.",
+        "Tap b6, c6 and d6."
+      ],
+      "success": "Get the king to any of those and the pawn goes home. The big one walks first for the small one.",
+      "oops": [
+        "Two ranks ahead of the pawn, and one step to either side.",
+        "A king leads. A pawn follows. Count forward from c4."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s3",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "You may have noticed I have been quiet. I am standing on the seventh rank. Metaphorically. Mostly."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "One more before the King. The smallest thing on this board has something to say."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "Three white pieces, one of them a humble pawn. Mate in one.",
+      "board": {
+        "fen": "3B4/8/6pp/7k/8/5K2/6P1/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "g4#",
+          "uci": "g2g4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d8g5",
+          "san": "Bg5",
+          "text": "The king on h5 simply takes the bishop. Bold, brief, and gone."
+        },
+        {
+          "uci": "g2g3",
+          "san": "g3",
+          "text": "One step is not enough. Black answers g5 and gets some air. The pawn can go further."
+        }
+      ],
+      "hints": [
+        "Looked at the bishop all day. Ignored the little one.",
+        "The black king has almost no squares. Which piece can still give check?",
+        "The pawn on g2 moves two squares."
+      ],
+      "success": "A pawn gave mate. The king and bishop held the doors; the small one walked in.",
+      "oops": [
+        "The king is boxed in already. All you need is one check.",
+        "Your smallest piece has a two-step it has been saving."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The King Who Adjourned",
+    "title": "He Knew the Move",
+    "tier": "world",
+    "look": {
+      "piece": "k",
+      "skin": "bone",
+      "hat": "crown",
+      "portrait": "king"
+    },
+    "trait": "hastens",
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "You came all this way. Please, sit. I would offer tea, but I have been holding this envelope."
+      },
+      {
+        "speaker": "boss",
+        "mood": "thinking",
+        "text": "I know what is inside. A pawn's move. I could not bear to be saved by one. You understand."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "I understand. We are still opening it."
+      }
+    ],
+    "taunts": [
+      "Forgive me. That was not the move.",
+      "You looked at the large pieces. So did I.",
+      "Put it back, please. The envelope can wait longer.",
+      "A king does not need help from small things.",
+      "I did warn you, very politely."
+    ],
+    "ouches": [
+      "Oh. That was well seen.",
+      "Such a small move to hurt so much.",
+      "Please. I am not ready to be rescued.",
+      "You are looking at everything. Stop that."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Three black pieces within your queen's reach. Take the one that is safe.",
+        "board": {
+          "fen": "3r2k1/3b1ppp/1p6/2b5/3Q3n/7P/5PP1/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "capture",
+          "target": "h4"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qxh4",
+            "uci": "d4h4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d4c5",
+            "san": "Qxc5",
+            "text": "The pawn on b6 takes your queen. The bishop was bait, politely laid."
+          },
+          {
+            "uci": "d4d7",
+            "san": "Qxd7",
+            "text": "The rook on d8 takes your queen back. A bishop is a poor price for her."
+          }
+        ],
+        "hints": [
+          "Grabbed the nearest. It had a friend.",
+          "Check every black piece for a guard before the queen moves.",
+          "The knight on h4 is alone."
+        ],
+        "success": "Three offers, one honest. You asked who was guarding each before you touched any.",
+        "oops": [
+          "Who takes back? Ask that about all three.",
+          "One of them stands quite alone, at the edge."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "You have the black pieces. Fork the king and queen, then collect.",
+        "board": {
+          "fen": "6k1/5ppp/8/8/3n4/Q7/5PPP/4K3 b - - 0 1"
+        },
+        "goal": {
+          "kind": "capture",
+          "target": "a3"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nc2+",
+            "uci": "d4c2"
+          },
+          {
+            "by": "opponent",
+            "san": "Kd2",
+            "uci": "e1d2"
+          },
+          {
+            "by": "player",
+            "san": "Nxa3",
+            "uci": "c2a3",
+            "ask": "He had to save the king. What did he leave behind?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d4f3",
+            "san": "Nf3+",
+            "text": "Check, but the pawn on g2 takes your knight. One target is not a fork."
+          },
+          {
+            "uci": "d4e6",
+            "san": "Ne6",
+            "text": "A tidy retreat from a square where you could have won a queen."
+          }
+        ],
+        "hints": [
+          "Saw the check. Missed the other half.",
+          "One knight jump can touch e1 and a3 together.",
+          "Knight to c2."
+        ],
+        "success": "One small hop, two large problems. He could only solve the one wearing the crown.",
+        "oops": [
+          "Find the square a knight's jump away from both of them.",
+          "The king must answer a check. The queen will have to wait."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Mate in two. Something precious has to go first.",
+        "board": {
+          "fen": "5r1k/6pp/7N/3Q4/8/8/6PP/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qg8+",
+            "uci": "d5g8",
+            "say": "Yes. All of her."
+          },
+          {
+            "by": "opponent",
+            "san": "Rxg8",
+            "uci": "f8g8"
+          },
+          {
+            "by": "player",
+            "san": "Nf7#",
+            "uci": "h6f7",
+            "ask": "His own rook has shut him in. Finish it."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "h6f7",
+            "san": "Nf7+",
+            "text": "The king slips to g8 and there is no mate yet. Fill that square for him first."
+          },
+          {
+            "uci": "d5c5",
+            "san": "Qc5",
+            "text": "You kept the queen safe and let the mate walk away."
+          }
+        ],
+        "hints": [
+          "Held on to her. Held on a long time.",
+          "The knight would mate if the king could not step to g8.",
+          "Queen to g8, then the knight to f7."
+        ],
+        "success": "You gave the queen so his rook would take the last square. The knight did the rest.",
+        "oops": [
+          "The king has one square. Make his own side stand on it.",
+          "The knight on h6 guards g8. That is an invitation."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-4",
+        "difficulty": 3,
+        "prompt": "One king move keeps the win. The others only draw.",
+        "board": {
+          "fen": "8/4k3/8/3K4/4P3/8/8/8 w - - 0 1"
+        },
+        "goal": {
+          "kind": "hold",
+          "result": "win"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ke5",
+            "uci": "d5e5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e4e5",
+            "san": "e5",
+            "text": "The pawn ran ahead of its king. Black steps to d8 and holds the draw."
+          },
+          {
+            "uci": "d5c5",
+            "san": "Kc5",
+            "text": "A wander to the side. Black steps to d8 and the win is gone."
+          }
+        ],
+        "hints": [
+          "Pushed the pawn. Should have pushed the king.",
+          "Face his king, with one square between you.",
+          "King to e5."
+        ],
+        "success": "Opposition. He must give way, and your king walks the pawn through.",
+        "oops": [
+          "Kings first. The pawn can wait one turn.",
+          "Stand where his king would like you not to."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 3,
+        "prompt": "Mate in one. He has set out stalemate for you. Do not take it.",
+        "board": {
+          "fen": "k7/2K5/8/8/8/8/7Q/8 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qa2#",
+            "uci": "h2a2"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "h2g1",
+            "san": "Qg1",
+            "text": "Stalemate. He has no move and no check, so he walks away with half a point."
+          },
+          {
+            "uci": "h2f2",
+            "san": "Qf2",
+            "text": "Also stalemate. Every square is taken from him, but nothing attacks him."
+          },
+          {
+            "uci": "c7b6",
+            "san": "Kb6",
+            "text": "Your king steps over and he has nothing legal, with no check. Stalemate."
+          }
+        ],
+        "hints": [
+          "So pleased with the cage. Forgot the check.",
+          "Whatever you play must say check. Your queen can cross the whole board.",
+          "Queen to a2, check down the a-file."
+        ],
+        "success": "Check, and nowhere to go. Without the check it was only a very expensive draw.",
+        "oops": [
+          "Before you move, ask: is he in check afterwards?",
+          "A trapped king who is not attacked is a drawn king."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-6",
+        "difficulty": 3,
+        "prompt": "Mate in two. The first move is very quiet.",
+        "board": {
+          "fen": "7k/8/5K2/8/8/8/8/6R1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Kf7",
+            "uci": "f6f7",
+            "say": "One small step. He felt it."
+          },
+          {
+            "by": "opponent",
+            "san": "Kh7",
+            "uci": "h8h7"
+          },
+          {
+            "by": "player",
+            "san": "Rh1#",
+            "uci": "g1h1",
+            "ask": "He had one square. Now close the file."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g1g7",
+            "san": "Rg7",
+            "text": "Stalemate. The rook takes every square he had and gives no check. Draw."
+          },
+          {
+            "uci": "g1g2",
+            "san": "Rg2",
+            "text": "The king finds h7 and then g8. Your king has to do the squeezing."
+          }
+        ],
+        "hints": [
+          "Kept checking. He kept leaving.",
+          "Leave the rook where it is. Which small king step corners him?",
+          "King to f7, then the rook to h1."
+        ],
+        "success": "No check, no capture, just one step. The smallest move on the board decided it.",
+        "oops": [
+          "Not every strong move shouts.",
+          "Let your king take the squares. The rook strikes after."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-7",
+        "difficulty": 3,
+        "prompt": "The Arbiter reads the seal: \"The pawn on g7 steps forward, and chooses.\" Mate in one.",
+        "board": {
+          "fen": "8/4R1P1/5K1k/7q/8/8/8/2n5 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "g8=N#",
+            "uci": "g7g8n"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g7g8q",
+            "san": "g8=Q",
+            "text": "The queen is the obvious choice and only a draw. Black answers Qf3+ and the checks begin."
+          },
+          {
+            "uci": "g7g8r",
+            "san": "g8=R",
+            "text": "The rook loses. Qf3+ starts a run of checks that ends with you a rook short."
+          },
+          {
+            "uci": "g7g8b",
+            "san": "g8=B",
+            "text": "The bishop gives no mate. Qg6+ comes, and then the queen takes it on g8."
+          }
+        ],
+        "hints": [
+          "Chose the biggest. Look at the small ones.",
+          "Try all four choices on g8. Which one actually touches the king on h6?",
+          "Become the piece that jumps."
+        ],
+        "success": "Checkmate. Not the biggest choice. The right one.",
+        "oops": [
+          "Look at every choice before you take the crown.",
+          "Four doors. Open each one in your head."
+        ]
+      }
+    ],
+    "secondPhase": {
+      "name": "Zeitnot",
+      "title": "No Time Left",
+      "lines": [
+        {
+          "speaker": "boss",
+          "mood": "shocked",
+          "text": "ENOUGH. No more tea. No more please. There is no time left and you will NOT finish this!"
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "He is rushing. Let him. You look at every move, exactly as before."
+        }
+      ]
+    },
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "The wax is gone. I am only a king. It was you who saved me, little one. It was always going to be."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Every branch is lit. The sun is up. And I am a knight. Properly, this time. I checked."
+      },
+      {
+        "speaker": "coach",
+        "mood": "happy",
+        "text": "Thank you for looking at the small move. Sit with us, Majesty. There was always room at this table."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "There. It stays sealed. I wish I felt better about that."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "We have waited this long. One more look, at every move. I am not leaving, and neither are you."
+      }
+    ]
+  },
+  "recap": [
+    "Before you take anything, ask what guards it.",
+    "Before the obvious move, look at every check, capture and promotion, including the humble ones.",
+    "A pawn may become a knight, and sometimes only the knight wins."
+  ]
+}

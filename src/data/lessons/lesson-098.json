@@ -1,0 +1,526 @@
+{
+  "schema": 1,
+  "id": "lesson-098",
+  "number": 98,
+  "world": "grandmaster-citadel",
+  "title": "A Draw Stolen at Dawn",
+  "subtitle": "Rob him of the win while he rehearses it",
+  "objectives": [
+    "Spot when your lost position can become stalemate",
+    "Give away your last moving pieces with check",
+    "Check that no pawn or piece can still move"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Shh. Back door of the victory tent. They laid the pastries out before the game finished."
+        },
+        {
+          "speaker": "swindle",
+          "mood": "smug",
+          "text": "Trophy, podium, speech. All very early. I only came for half a point. Small. Fits under a wing."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Stalemate. No legal move and no check, so it is a draw. You lose nothing. He loses his whole morning."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "You are Black, down to one king, and it is your turn. What is this?",
+      "board": {
+        "fen": "k7/8/1Q6/8/8/8/8/6K1 b - - 0 1"
+      },
+      "options": [
+        {
+          "text": "Stalemate, so a draw",
+          "correct": true,
+          "reply": "No move and no check. Half a point, quietly lifted off the table."
+        },
+        {
+          "text": "Checkmate",
+          "correct": false,
+          "reply": "Mate needs a check. Nothing is touching your king. She only guards the doors."
+        },
+        {
+          "text": "Just keep playing",
+          "correct": false,
+          "reply": "With what? a7, b7 and b8 are all covered by the queen. You have no move."
+        }
+      ],
+      "claim": {
+        "kind": "status",
+        "is": "stalemate"
+      },
+      "hints": [
+        "Did nothing all game. Got half a point for it.",
+        "Is the king attacked right now? Then count his squares: a7, b7, b8.",
+        "No check and nowhere to go. That has a name, and it is a draw."
+      ],
+      "success": "Stalemate. He has a queen, a speech and exactly half of what he wanted.",
+      "oops": [
+        "Look for two things: is he in check, and can he move?",
+        "A draw can look very much like being flattened. Check the king."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Your king cannot move. Only the rook is left to get rid of. Force the draw.",
+      "board": {
+        "fen": "7k/7p/8/8/8/6R1/5q2/7K w - - 0 1"
+      },
+      "goal": {
+        "kind": "stalemate"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rg8+",
+          "uci": "g3g8",
+          "say": "He has to take it. That is the loveliest thing a king ever has to do."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g3g7",
+          "san": "Rg7",
+          "text": "The queen checks from h4 first, your king steps aside, and then his king eats the rook."
+        },
+        {
+          "uci": "g3h3",
+          "san": "Rh3",
+          "text": "No check, so he need not touch it. He keeps his queen and picks what happens next."
+        }
+      ],
+      "hints": [
+        "Gave my rook away. Best thing I ever did with it.",
+        "A check he must answer by capturing. Look up the g-file.",
+        "Put the rook on g8, right beside the black king."
+      ],
+      "success": "Only Kxg8 is legal, and then you have no move. A draw, gift wrapped.",
+      "oops": [
+        "The rook is still yours. That is the problem with it.",
+        "Give check somewhere he has no choice but to take."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "swindle",
+          "mood": "happy",
+          "text": "Rule of the trade, dearie. A king who can't move is half the job. Then empty your pockets."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Every piece that can still move is a witness. We do not leave witnesses. We leave them to be captured."
+        }
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Before you give things away, check your king. Tap every square he can still go to.",
+      "board": {
+        "fen": "6k1/8/8/8/8/2q5/8/1K5R w - - 0 1"
+      },
+      "rule": {
+        "kind": "king-escapes"
+      },
+      "answer": [
+        "a2"
+      ],
+      "wrongSquares": [
+        {
+          "square": "a1",
+          "text": "The queen on c3 sees a1 along the diagonal. Not yours."
+        },
+        {
+          "square": "c2",
+          "text": "Right under her nose. The queen covers c2."
+        }
+      ],
+      "hints": [
+        "Thought I was stuck. Found one little step. Ruined everything.",
+        "Check each square beside b1 against the queen: file, rank, diagonals.",
+        "Look at a2. The queen cannot see it."
+      ],
+      "success": "One step left, to a2. So this king is not stuck yet, and there is no stalemate to be had today.",
+      "oops": [
+        "The queen has that one. She has most of them.",
+        "Kings step one square. Count only the safe ones."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are Black and your king is boxed in. Make her disappear, with check.",
+      "board": {
+        "fen": "k7/2Q5/6q1/8/8/8/7P/7K b - - 0 1"
+      },
+      "goal": {
+        "kind": "stalemate"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qg2+",
+          "uci": "g6g2",
+          "say": "Straight into his lap. He cannot even say no."
+        }
+      ],
+      "alsoGood": [
+        "g6g1"
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g6g3",
+          "san": "Qg3",
+          "text": "The queen on c7 takes her down the diagonal. No check, no compulsion, no queen."
+        },
+        {
+          "uci": "g6c6",
+          "san": "Qc6+",
+          "text": "The queen on c7 takes yours. Your king gets b8 back to think about it."
+        }
+      ],
+      "hints": [
+        "She was worth nine points. Alive, she cost me half of one.",
+        "Find a check right next to the white king, where he has only one reply.",
+        "Drop your queen on g2 or g1, touching the king."
+      ],
+      "success": "The king must take, and then your king has no move. Nine points for half a point. Bargain.",
+      "oops": [
+        "A careful queen is a useless queen today.",
+        "Check him from close enough that he has to take her."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Black to move, a mile behind. Find the check that steals the draw.",
+      "board": {
+        "fen": "4r2k/5Q2/8/8/8/8/5PPP/R5K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "stalemate"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Re1+",
+          "uci": "e8e1",
+          "say": "Down the whole board with the swag. Nobody heard a thing."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e8f8",
+          "san": "Rf8",
+          "text": "The queen takes f8 with check. You handed over the rook and she kept the initiative."
+        },
+        {
+          "uci": "e8a8",
+          "san": "Ra8",
+          "text": "The rook on a1 takes a8, and that is mate. The quietest possible disaster."
+        }
+      ],
+      "hints": [
+        "My king had no door. Then I remembered he did not want one.",
+        "His king has three pawns in front of it. Check him along the back rank.",
+        "Send the rook from e8 all the way down to e1."
+      ],
+      "success": "Only the rook on a1 can take on e1. The black king has no move, so it is a draw.",
+      "oops": [
+        "The rook is the only thing you have that can move. Spend it.",
+        "Check the white king where the capture cannot be refused."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "Two rooks, both too healthy. Lose them both, in the right order.",
+      "board": {
+        "fen": "1k5r/ppp5/8/8/8/8/2q5/K2RR3 w - - 0 1"
+      },
+      "goal": {
+        "kind": "stalemate"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Re8+",
+          "uci": "e1e8",
+          "say": "One out of the pocket."
+        },
+        {
+          "by": "opponent",
+          "san": "Rxe8",
+          "uci": "h8e8"
+        },
+        {
+          "by": "player",
+          "san": "Rd8+",
+          "uci": "d1d8",
+          "ask": "One rook still moves. Get him out of your pockets too."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d1d8",
+          "san": "Rd8+",
+          "text": "Black takes on d8. Now Re8 is not even check, because his rook stands in the way."
+        },
+        {
+          "uci": "d1b1",
+          "san": "Rb1",
+          "text": "No check. The queen goes to c3 with check and soon helps herself to a rook."
+        }
+      ],
+      "hints": [
+        "Threw the wrong one first. Had all year to regret it.",
+        "Start with the rook on e1. Both rooks have to check on the back rank.",
+        "First Re8+, and when he takes, Rd8+."
+      ],
+      "success": "Both rooks gone with check, both captures forced, and your king cannot move. Clean job.",
+      "oops": [
+        "A rook left behind is a witness. Both must go, with check.",
+        "Try the other rook, and make it check."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Premature Victor",
+    "title": "Has Already Written the Speech",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "ember",
+      "hat": "crown"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "Friends. Pieces. Pastries. When I began this long and glorious victory..."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "He is on page six. The game is on move thirty."
+      },
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "You may interrupt during the applause. There will be a pause on page nine."
+      }
+    ],
+    "taunts": [
+      "As I say on page six, I never doubted myself.",
+      "Hush. I am rehearsing my humble face.",
+      "That move is not in the speech. Neither is losing.",
+      "I thank my queen, my rooks, and mostly me.",
+      "Hold your applause. No, start it now."
+    ],
+    "ouches": [
+      "A draw? There is no page for a draw!",
+      "I shall have to cross out 'magnificent'.",
+      "My pages! They are out of order!",
+      "Who let the losing side have ideas?"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "White to move. Your queen has one last job. Steal the draw.",
+        "board": {
+          "fen": "K7/P5p1/6kp/5p2/5P2/3Q4/1q6/7n w - - 0 1"
+        },
+        "goal": {
+          "kind": "stalemate"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qxf5+",
+            "uci": "d3f5",
+            "say": "Took a pawn on the way out. Force of habit."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d3g3",
+            "san": "Qg3+",
+            "text": "He simply steps aside and your queen is still on the board. Stalemate needs her gone."
+          },
+          {
+            "uci": "d3d8",
+            "san": "Qd8",
+            "text": "No check. Black may do as he likes, and Qa3 starts hunting your king."
+          }
+        ],
+        "hints": [
+          "My own pawn walled me in. I have never been so grateful.",
+          "Which check lands beside his king, where taking is the only reply?",
+          "Capture the pawn on f5 with your queen."
+        ],
+        "success": "Kxf5 is forced, and your king and both your pawns cannot move. Page six is ruined.",
+        "oops": [
+          "She cannot retire with you. Give her away with check.",
+          "Look for a check the king has no way to step away from."
+        ]
+      },
+      {
+        "type": "quiz",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "White to move. Someone shouts that it is a draw. Is this stalemate?",
+        "board": {
+          "fen": "6k1/5ppp/8/8/8/P7/5q2/7K w - - 0 1"
+        },
+        "options": [
+          {
+            "text": "No, the pawn on a3 can still move",
+            "correct": true,
+            "reply": "One little pawn with one little step, and the whole robbery is off."
+          },
+          {
+            "text": "Yes, the king cannot move",
+            "correct": false,
+            "reply": "The king cannot, but the pawn on a3 can. Stalemate means no legal move at all."
+          },
+          {
+            "text": "No, White is in checkmate",
+            "correct": false,
+            "reply": "Nothing is attacking h1. The queen only stands guard around it."
+          }
+        ],
+        "claim": {
+          "kind": "status",
+          "is": "none"
+        },
+        "hints": [
+          "Checked the king. Forgot the fellow on the far side.",
+          "Stalemate needs every white piece stuck, not only the king.",
+          "Look at the square in front of the a3 pawn."
+        ],
+        "success": "Right. The pawn can go to a4, so White has to move it and play on.",
+        "oops": [
+          "Search the whole board before you celebrate.",
+          "Every piece, not just the important one."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Black to move. Queen and rook must both go. Which leaves first?",
+        "board": {
+          "fen": "1R6/7r/p5q1/k7/7P/1P5K/6P1/8 b - - 0 1"
+        },
+        "goal": {
+          "kind": "stalemate"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rxh4+",
+            "uci": "h7h4",
+            "say": "The rook goes first and drags the king out."
+          },
+          {
+            "by": "opponent",
+            "san": "Kxh4",
+            "uci": "h3h4"
+          },
+          {
+            "by": "player",
+            "san": "Qg4+",
+            "uci": "g6g4",
+            "ask": "He is out in the open now. Hand him the rest."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g6g4",
+            "san": "Qg4+",
+            "text": "The king takes her, but your rook on h7 can still move. No draw, just no queen."
+          },
+          {
+            "uci": "g6g2",
+            "san": "Qxg2+",
+            "text": "The king takes her and your rook is still wandering about. Too much luggage."
+          },
+          {
+            "uci": "h7h8",
+            "san": "Rh8",
+            "text": "The b3 pawn advances with check, your king steps aside, and the rook on h8 is taken."
+          }
+        ],
+        "hints": [
+          "Big things last. Or was it first. It was not last.",
+          "Your king and a6 pawn are stuck. Start by checking with the rook.",
+          "Take on h4 with the rook, then give check with the queen on g4."
+        ],
+        "success": "Rook, then queen, both with check. Black has nothing left that can move.",
+        "oops": [
+          "Two pieces to lose and one order that works. Checks only.",
+          "Make him come out to h4 first."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "But I had a whole paragraph about my mercy..."
+      },
+      {
+        "speaker": "swindle",
+        "mood": "happy",
+        "text": "Half a point, one careless owner. I'll take the pastries too."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "You were losing and you kept looking. Most people stop looking. That was the whole robbery."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "And so, as foreseen on page two, I thank myself."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Let him read. Long speeches make careless players. Again, on tiptoe."
+      }
+    ]
+  },
+  "recap": [
+    "Stalemate: the side to move has no legal move and is not in check. It is a draw.",
+    "When losing, see whether your king is stuck, then lose everything else that can move.",
+    "Use checks they must answer by capturing, and get the order right."
+  ]
+}

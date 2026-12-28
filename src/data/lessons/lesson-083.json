@@ -1,0 +1,639 @@
+{
+  "schema": 1,
+  "id": "lesson-083",
+  "number": 83,
+  "world": "grandmaster-citadel",
+  "title": "Staring Contest",
+  "subtitle": "Two kings, one square between. Who blinks?",
+  "objectives": [
+    "Spot the opposition on files and ranks",
+    "Take the opposition with your king",
+    "See how whose turn it is can change the result"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Welcome to the Staring Court. Two stools, two kings, and four hundred empty bottles of eye drops."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Kings may never touch. So when they face off with one square between, neither can come closer."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "One of them has to look away first. In chess, that means he has to move."
+        }
+      ],
+      "board": {
+        "fen": "8/8/4k3/8/4K3/8/8/8 b - - 0 1",
+        "orientation": "w",
+        "marks": [
+          {
+            "square": "d5",
+            "color": "red"
+          },
+          {
+            "square": "e5",
+            "color": "red"
+          },
+          {
+            "square": "f5",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The black king blinked and must move. Tap every square he can step to.",
+      "board": {
+        "fen": "8/8/4k3/8/4K3/8/8/8 b - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "king-escapes"
+      },
+      "answer": [
+        "d6",
+        "f6",
+        "d7",
+        "e7",
+        "f7"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d5",
+          "text": "The white king on e4 touches d5. Kings do not share. Ever."
+        },
+        {
+          "square": "e5",
+          "text": "Straight into the other king's face. Bold. Illegal."
+        },
+        {
+          "square": "f5",
+          "text": "The king on e4 covers f5. Staring at him does not make him move his elbow."
+        }
+      ],
+      "hints": [
+        "He could go sideways. He could go back. He could not go on. I watched.",
+        "The white king guards every square that touches him. Which of those are next to e6?",
+        "Five squares: the two beside him and the three behind him."
+      ],
+      "success": "Sideways or backwards. Not one step forward. That is the whole cruelty of it.",
+      "oops": [
+        "A king steps one square. Count the ones the other king is not touching.",
+        "The three squares in between belong to nobody. Both kings guard them."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "Kings in one line, one square between. This is the opposition."
+        },
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "The side that does not have to move holds it. The other side must step aside."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "He means whoever blinks, loses ground. Nearly every king and pawn ending turns on it."
+        }
+      ],
+      "board": {
+        "fen": "8/8/4k3/8/4K3/8/8/8 b - - 0 1",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "e4",
+            "to": "e5",
+            "color": "gold"
+          },
+          {
+            "from": "e6",
+            "to": "e5",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Take the opposition: look the black king straight in the eye.",
+      "board": {
+        "fen": "8/8/8/4k3/p7/P7/4K3/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "opposition"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ke3",
+          "uci": "e2e3",
+          "say": "Eye to eye. He has to move, and he hates it."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e2d3",
+          "san": "Kd3",
+          "text": "You are looking at him sideways, from d3 to e5. A sideways glance never made anyone blink."
+        },
+        {
+          "uci": "e2f3",
+          "san": "Kf3",
+          "text": "Kings on f3 and e5 share no file and no rank. He steps to d6 and keeps his dignity."
+        }
+      ],
+      "hints": [
+        "Do not sneak up at an angle. He respects only a straight line.",
+        "His king is on the e-file. Put yours on it too, one square short of touching.",
+        "King to e3. One empty square between you."
+      ],
+      "success": "You did not have to move next. He did. You have the opposition.",
+      "oops": [
+        "Same file, one square between. Nothing fancier than that.",
+        "That is a lovely walk. A staring contest is mostly standing opposite someone."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Black to move. Take the opposition and stop that pawn's parade.",
+      "board": {
+        "fen": "8/8/8/4k3/8/2PK4/8/8 b - - 0 1"
+      },
+      "goal": {
+        "kind": "opposition"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kd5",
+          "uci": "e5d5",
+          "say": "He cannot step past you. That little pawn is going nowhere it likes."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e5d6",
+          "san": "Kd6",
+          "text": "One square too far back. White pushes c4 and, played right, the pawn gets home."
+        },
+        {
+          "uci": "e5e6",
+          "san": "Ke6",
+          "text": "You are facing an empty file. White plays c4 and, with care, wins."
+        },
+        {
+          "uci": "e5f4",
+          "san": "Kf4",
+          "text": "You went to admire the view. White plays c4 and his pawn can no longer be stopped by correct defence."
+        }
+      ],
+      "hints": [
+        "Ran behind the pawn. Should have glared at its boss.",
+        "Which square is on the white king's file, with one square between you?",
+        "King to d5, directly opposite the king on d3."
+      ],
+      "success": "Opposition on the d-file. Played correctly from here, this is a draw.",
+      "oops": [
+        "The white king is the one to stare at. The pawn does not have eyes.",
+        "Get opposite him. Near is not the same as opposite."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "White to move. With perfect play, what is the result?",
+      "board": {
+        "fen": "8/8/8/4k3/8/4K3/4P3/8 w - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Draw",
+          "correct": true,
+          "reply": "White must blink. However the king steps, Black can hold him off."
+        },
+        {
+          "text": "White wins",
+          "correct": false,
+          "reply": "Not while White has to move. Black holds the opposition and can keep it up."
+        },
+        {
+          "text": "Black wins",
+          "correct": false,
+          "reply": "With a lone king? He would need something to win with."
+        }
+      ],
+      "claim": {
+        "kind": "outcome",
+        "is": "draw"
+      },
+      "hints": [
+        "Looked at the pawn. Should have looked at whose turn it was.",
+        "The kings face each other. Which one has to move first?",
+        "White must move, so Black has the opposition and holds."
+      ],
+      "success": "A whole extra pawn, and only a draw. Never volunteer to blink.",
+      "oops": [
+        "An extra pawn is not a signed certificate.",
+        "Check whose turn it is. It is written above the board and on my conscience."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q2",
+      "difficulty": 2,
+      "prompt": "Same squares, but now Black has to move. What is the result?",
+      "board": {
+        "fen": "8/8/8/4k3/8/4K3/4P3/8 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Draw",
+          "correct": false,
+          "reply": "It was, a moment ago. Now Black is the one who must step aside."
+        },
+        {
+          "text": "White wins",
+          "correct": true,
+          "reply": "Black blinks, the white king gets forward, and correct play brings the pawn home."
+        },
+        {
+          "text": "Black wins",
+          "correct": false,
+          "reply": "Black has exactly one king and a lot of optimism."
+        }
+      ],
+      "claim": {
+        "kind": "outcome",
+        "is": "w"
+      },
+      "hints": [
+        "Nothing moved. Everything changed. I needed a sit down.",
+        "Who holds the opposition now that it is Black's turn?",
+        "White holds it, so the black king must give way. White wins."
+      ],
+      "success": "Not one piece moved, and the result flipped. That is the opposition.",
+      "oops": [
+        "Same picture, different blinker.",
+        "Black is on the move. Ask what he would rather be doing. Anything else."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s3",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "It works sideways too. Same rank, one square between, and the same rude rule."
+        },
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "I once held a rank opposition against a mirror. I lost. He was very good."
+        }
+      ],
+      "board": {
+        "fen": "8/8/8/2k1K3/8/8/8/8 b - - 0 1",
+        "orientation": "w",
+        "marks": [
+          {
+            "square": "d4",
+            "color": "red"
+          },
+          {
+            "square": "d5",
+            "color": "red"
+          },
+          {
+            "square": "d6",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Take the opposition sideways, along a rank.",
+      "board": {
+        "fen": "8/8/1k6/4K3/8/p7/P7/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "opposition"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kd6",
+          "uci": "e5d6",
+          "say": "Stared at from the side. The most unsettling kind."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e5d5",
+          "san": "Kd5",
+          "text": "From d5 to b6 is a crooked look. No shared rank, no shared file, no opposition."
+        },
+        {
+          "uci": "e5e6",
+          "san": "Ke6",
+          "text": "Same rank, but c6 and d6 both sit between you. That is not opposition, only squinting."
+        }
+      ],
+      "hints": [
+        "Waited opposite him the usual way. He was looking sideways.",
+        "Get onto the sixth rank and leave exactly one square between the kings.",
+        "King to d6, with c6 empty between you and b6."
+      ],
+      "success": "A rank works just like a file. He must move, and c-file squares are off the menu.",
+      "oops": [
+        "Find his rank first. Then count one empty square.",
+        "One gap. Not none, not two. He is very particular about personal space."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Black to move. Take the opposition along a rank.",
+      "board": {
+        "fen": "8/8/8/2k5/5K2/p7/P7/8 b - - 0 1"
+      },
+      "goal": {
+        "kind": "opposition"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kd4",
+          "uci": "c5d4",
+          "say": "He came to sit and stare. You sat down first."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c5d5",
+          "san": "Kd5",
+          "text": "You are on the fifth rank, he is on the fourth. You are staring over his head."
+        },
+        {
+          "uci": "c5c4",
+          "san": "Kc4",
+          "text": "Right rank, two squares between. Now he has the better of the stare."
+        }
+      ],
+      "hints": [
+        "Came at him from above. He did not even look up.",
+        "His king is on the fourth rank. Join him there, with one square between.",
+        "King to d4. The e4 square stays empty between you."
+      ],
+      "success": "Kings on d4 and f4, and he is the one who has to move. Black has the opposition.",
+      "oops": [
+        "Both colours can stare. The rules are very fair about rudeness.",
+        "Same rank as the king on f4, one square apart."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Unblinking King",
+    "title": "You First",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "ink",
+      "hat": "none"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "I have not blinked since the adjournment. Not once. Ask anyone. Ask them quickly."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "His eyes are the colour of boiled beetroot. Sit down and stare back."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "Take a stool. You first."
+      }
+    ],
+    "taunts": [
+      "You blinked. I heard it.",
+      "My eyes are fine. They are watering with victory.",
+      "Look away again. I insist.",
+      "Is something in my eye? No. Everything is.",
+      "Unblinking! Also unsleeping. Also uncomfortable."
+    ],
+    "ouches": [
+      "I did not blink. I winced with them open.",
+      "Stop looking at me so directly.",
+      "Ow. Dry. So very dry.",
+      "A draught! There was a draught!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Take the opposition. When he steps aside, take it again.",
+        "board": {
+          "fen": "8/8/8/2k4p/7P/8/3K4/8 w - - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Following the opposition"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Kc3",
+            "uci": "d2c3",
+            "say": "There is the stare. Watch him squirm."
+          },
+          {
+            "by": "opponent",
+            "san": "Kd5",
+            "uci": "c5d5"
+          },
+          {
+            "by": "player",
+            "san": "Kd3",
+            "uci": "c3d3",
+            "ask": "He slid sideways. Follow him and stare again.",
+            "say": "Twice. He is running out of places to look."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d2d3",
+            "san": "Kd3",
+            "text": "From d3 to c5 is a slanted look. He steps to b6 and calls it a win."
+          },
+          {
+            "uci": "d2e3",
+            "san": "Ke3",
+            "text": "Same odd angle, wrong side. He is not even facing you."
+          }
+        ],
+        "hints": [
+          "Stare once, he moves. Nobody told me to stare twice.",
+          "Match his file, one square short. Each time he slides, slide with him.",
+          "First c3. When he goes to d5, answer with d3."
+        ],
+        "success": "He moved, you mirrored him, and he has to move again.",
+        "oops": [
+          "Follow his file. Where he goes, your eyes go.",
+          "Keep one square between you and keep it straight."
+        ]
+      },
+      {
+        "type": "quiz",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Black has the pawn now. White to move. With perfect play, what happens?",
+        "board": {
+          "fen": "8/4p3/4k3/8/4K3/8/8/8 w - - 0 1",
+          "orientation": "w"
+        },
+        "options": [
+          {
+            "text": "Black wins",
+            "correct": true,
+            "reply": "White must step aside, so the black king gets forward and escorts the pawn home."
+          },
+          {
+            "text": "Draw",
+            "correct": false,
+            "reply": "Only if Black had to move. White is the one blinking here."
+          },
+          {
+            "text": "White wins",
+            "correct": false,
+            "reply": "White has a king and a fine pair of eyes. No pawn, no win."
+          }
+        ],
+        "claim": {
+          "kind": "outcome",
+          "is": "b"
+        },
+        "hints": [
+          "Same contest, other stool. It was not more comfortable.",
+          "The kings are facing off and White must move. Who holds the opposition?",
+          "Black holds it, and his king is in front of his pawn. Black wins."
+        ],
+        "success": "You read the stare from the losing stool. He hates being understood.",
+        "oops": [
+          "Whose turn is it? That is the whole question.",
+          "The player who must move is the one who blinks."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Black to move. Only one square holds the draw. Stare from it.",
+        "board": {
+          "fen": "8/8/4k3/8/3K4/2P5/8/8 b - - 0 1"
+        },
+        "goal": {
+          "kind": "opposition"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Kd6",
+            "uci": "e6d6",
+            "say": "He has to move first. After all those bottles, he blinks first."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e6e7",
+            "san": "Ke7",
+            "text": "Backing away politely. White plays c4 and, played well, wins."
+          },
+          {
+            "uci": "e6f5",
+            "san": "Kf5",
+            "text": "You slipped round the side. White plays c4 and the pawn is winning."
+          },
+          {
+            "uci": "e6d7",
+            "san": "Kd7",
+            "text": "Right file, two squares between. White plays c4 and keeps the upper hand all the way."
+          }
+        ],
+        "hints": [
+          "Retreated in a dignified manner. Lost in a dignified manner.",
+          "Stand right opposite his king, leaving one empty square between.",
+          "King to d6, facing the king on d4."
+        ],
+        "success": "Only d6 holds. He must give way, and played correctly this is a draw.",
+        "oops": [
+          "Look at the white king, not the pawn.",
+          "Opposite. One square apart. You know this stare."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "I... blinked. Oh. Oh, that is wonderful. Why did nobody tell me?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "You held the gaze. He is having a nice lie down with a wet cloth."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Unbeaten. Unblinking. Kindly point me to my stool, I cannot see it."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Check whose turn it is before you admire the view. Again."
+      }
+    ]
+  },
+  "recap": [
+    "Kings on one file or rank with one square between them are in opposition.",
+    "The side that does not have to move has the opposition. The other king must step aside.",
+    "In king and pawn endings, whose turn it is can decide between a win and a draw."
+  ]
+}

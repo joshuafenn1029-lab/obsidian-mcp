@@ -1,0 +1,593 @@
+{
+  "schema": 1,
+  "id": "lesson-051",
+  "number": 51,
+  "world": "opening-wizard",
+  "title": "Stand in the Middle",
+  "subtitle": "Everyone wants the middle seat. Take it.",
+  "objectives": [
+    "Name the four centre squares",
+    "Open the game with a safe centre pawn",
+    "See why pieces in the middle reach further"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Welcome to the Library. Ten thousand books, and every one of them opens in the middle."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Four gold squares: d4, e4, d5 and e5. That is the centre. From there a piece reaches further."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Everyone wants the middle seat. For once, in the whole history of seats, they are right."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "marks": [
+          {
+            "square": "d4",
+            "color": "gold"
+          },
+          {
+            "square": "e4",
+            "color": "gold"
+          },
+          {
+            "square": "d5",
+            "color": "gold"
+          },
+          {
+            "square": "e5",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "Which four squares make up the centre?",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "options": [
+        {
+          "text": "d4, e4, d5 and e5",
+          "correct": true,
+          "reply": "The four in the very middle. You may now point at them with great authority."
+        },
+        {
+          "text": "a1, h1, a8 and h8",
+          "correct": false,
+          "reply": "Those are the corners. As far from the middle as a square can get without leaving."
+        },
+        {
+          "text": "a4, a5, h4 and h5",
+          "correct": false,
+          "reply": "Halfway up, but against the wall. Middle height is not the middle."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "d4, e4, d5 and e5 are the four central squares of a chessboard."
+      },
+      "hints": [
+        "They glowed gold a moment ago. I looked at my feet.",
+        "Not the corners, not the sides. Where the d and e files cross ranks 4 and 5."
+      ],
+      "success": "Correct. Four squares, and both armies want all of them.",
+      "oops": [
+        "Picture the board folded in half, then in half again. Look at the crease.",
+        "The centre is in the centre. I did research."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Open the game: put a pawn on one of the gold squares.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "marks": [
+          {
+            "square": "d4",
+            "color": "gold"
+          },
+          {
+            "square": "e4",
+            "color": "gold"
+          },
+          {
+            "square": "d5",
+            "color": "gold"
+          },
+          {
+            "square": "e5",
+            "color": "gold"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "center"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e4",
+          "uci": "e2e4"
+        }
+      ],
+      "alsoGood": [
+        "d2d4"
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a2a4",
+          "san": "a4",
+          "text": "A pawn at the far edge. It claims no centre square and lets no bishop out. It did get some air."
+        },
+        {
+          "uci": "h2h4",
+          "san": "h4",
+          "text": "The h-pawn marches up the wall. d4, e4, d5 and e5 have not noticed."
+        },
+        {
+          "uci": "e2e3",
+          "san": "e3",
+          "text": "Right pawn, half a step. It stops short of the middle and boxes in your bishop on c1's cousin."
+        }
+      ],
+      "hints": [
+        "I pushed a side pawn first. The side was very pleased. Nobody else.",
+        "Look at the two pawns standing in front of your king and queen.",
+        "Push the e-pawn or the d-pawn two squares."
+      ],
+      "success": "A seat in the middle, and a door opened behind it for your pieces.",
+      "oops": [
+        "That one stays out of the middle. Try a pawn from the d or e file.",
+        "The gold squares are still empty, and feeling it."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q2",
+      "difficulty": 1,
+      "prompt": "You played e4 and Black answered e5. Which of your pieces did your pawn let out?",
+      "board": {
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+      },
+      "options": [
+        {
+          "text": "The f1 bishop and the queen",
+          "correct": true,
+          "reply": "Two doors for one pawn. The bishop can already reach c4, the queen h5."
+        },
+        {
+          "text": "The two rooks",
+          "correct": false,
+          "reply": "The rooks are still wedged in their corners behind unmoved pawns."
+        },
+        {
+          "text": "Only the c1 bishop",
+          "correct": false,
+          "reply": "The c1 bishop waits for the d-pawn. It is still staring at d2."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "f1c4",
+        "is": true
+      },
+      "hints": [
+        "My pawn left e2 and somebody behind me sighed with relief.",
+        "Which pieces look through e2? Follow both diagonals."
+      ],
+      "success": "A centre pawn claims space and opens lines at the same time. Very efficient. Unlike me.",
+      "oops": [
+        "Look for diagonals that now run through e2.",
+        "The pawn left a gap. See who can use it."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "This knight chose a corner. Tap every square it can jump to.",
+      "board": {
+        "fen": "6k1/8/8/8/8/8/8/1K5N w - - 0 1"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "h1"
+      },
+      "answer": [
+        "f2",
+        "g3"
+      ],
+      "wrongSquares": [
+        {
+          "square": "g2",
+          "text": "One step diagonally is not a knight jump. Two one way, then one to the side."
+        }
+      ],
+      "hints": [
+        "It was quiet in the corner. It was also very short.",
+        "Two squares one way, one square sideways. Most of those fall off the board."
+      ],
+      "success": "Two squares. That is the whole social life of a corner knight.",
+      "oops": [
+        "A knight moves in an L. The board ends sooner than you think.",
+        "Not there. The corner leaves it very little."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "Same knight, middle seat. Tap every square it can jump to.",
+      "board": {
+        "fen": "6k1/8/8/8/3N4/8/8/1K6 w - - 0 1"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "d4"
+      },
+      "answer": [
+        "b3",
+        "b5",
+        "c2",
+        "c6",
+        "e2",
+        "e6",
+        "f3",
+        "f5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d6",
+          "text": "Straight ahead is for rooks. The knight insists on a bend."
+        }
+      ],
+      "hints": [
+        "In the middle I counted and ran out of fingers. I have no fingers.",
+        "Go all the way round him: two up, two down, two left, two right."
+      ],
+      "success": "Eight squares against two. Same knight, better seat.",
+      "oops": [
+        "That is not an L from d4. Keep circling.",
+        "There are more of them than you expect. Good problem."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Black wants that seat too. You do not sit politely by the wall while White takes all of it."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "So fight back with your own centre pawn. Check first that it will not be taken for nothing."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+        "orientation": "b",
+        "arrows": [
+          {
+            "from": "d4",
+            "to": "e5",
+            "color": "red"
+          },
+          {
+            "from": "d4",
+            "to": "c5",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are Black. White played d4. Claim your share of the centre, safely.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "center"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d5",
+          "uci": "d7d5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e7e5",
+          "san": "e5",
+          "text": "The pawn on d4 takes it, and nothing of yours can take back at once. That was a gift, not a claim."
+        },
+        {
+          "uci": "a7a5",
+          "san": "a5",
+          "text": "The a-pawn bravely secures the far wall. White still has the middle to itself."
+        },
+        {
+          "uci": "h7h5",
+          "san": "h5",
+          "text": "An edge pawn. It does nothing about d4 or e4, and e4 is White's next wish."
+        }
+      ],
+      "hints": [
+        "I ran to e5. White was waiting on d4. Short visit.",
+        "Which centre square is yours with a friend behind it?",
+        "Push the d-pawn to d5, where your queen guards it."
+      ],
+      "success": "d5. Your queen guards it, and e4 is now much harder for White to take.",
+      "oops": [
+        "Meet White in the middle, on a square you can defend.",
+        "Quiet, but the centre is still all White's."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Both sides have a pawn and a knight out. Claim one more centre square.",
+      "board": {
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+      },
+      "goal": {
+        "kind": "center"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d4",
+          "uci": "d2d4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d2d3",
+          "san": "d3",
+          "text": "Sturdy and shy. It guards e4 but stops a square short of the middle."
+        },
+        {
+          "uci": "h2h3",
+          "san": "h3",
+          "text": "You have prepared thoroughly for an attack on the g4 square. The centre was over there."
+        },
+        {
+          "uci": "a2a3",
+          "san": "a3",
+          "text": "The a-pawn takes one brave step. Nothing on d4, e4, d5 or e5 is any different."
+        }
+      ],
+      "hints": [
+        "One pawn in the middle is a visitor. I never sent for the other.",
+        "Your e-pawn is already there. Which pawn can stand beside it?",
+        "Play the d-pawn two squares, to d4. Your knight and queen back it up."
+      ],
+      "success": "Two pawns side by side. If Black takes on d4, your knight takes back and sits in the middle.",
+      "oops": [
+        "There is a square next to e4 with your name on it.",
+        "Good chess is happening somewhere. Not on that square."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Wallflower",
+    "title": "Prefers the Edge",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "moonlit",
+      "hat": "hood"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Oh. A visitor. Could we talk over by the wall? The middle of this room is so exposed."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "He has stood on the a-file for a thousand years. Take the middle and he will want to go home."
+      }
+    ],
+    "taunts": [
+      "Lovely. Stay near the wall with me.",
+      "The edge is cosy. Nobody looks at the edge.",
+      "See? The centre is far too much attention.",
+      "I knew you were an a-file sort of person.",
+      "We could push h-pawns together. Quietly."
+    ],
+    "ouches": [
+      "Right in the middle? Everyone can see you!",
+      "I feel a draught. From the centre.",
+      "Must you stand there? So openly?",
+      "I would like to go home now."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. White played c3 to prepare d4. Strike in the centre first.",
+        "board": {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 3"
+        },
+        "goal": {
+          "kind": "center"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "d5",
+            "uci": "d7d5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f7f5",
+            "san": "f5",
+            "text": "The pawn on e4 takes it for nothing. Brave, brief, and not even in the centre."
+          },
+          {
+            "uci": "a7a6",
+            "san": "a6",
+            "text": "The a-pawn hides by the wall. The Wallflower is delighted, which should worry you."
+          },
+          {
+            "uci": "h7h6",
+            "san": "h6",
+            "text": "You secured g5 against visitors. White will secure d4 instead."
+          }
+        ],
+        "hints": [
+          "White's knight lost its seat on c3. I noticed this far too late.",
+          "There is a centre square your queen can see straight down to.",
+          "Push d7 to d5. If White takes, your queen takes back."
+        ],
+        "success": "d5 at once. If White takes it your queen takes back, and no knight can hop to c3 to chase her.",
+        "oops": [
+          "White is about to build. Get to the middle first.",
+          "That leaves d4 for White on a plate."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Your knight holds the middle on d5. Tap every black piece it can take.",
+        "board": {
+          "fen": "6k1/4n3/1r1p4/2pN4/5b2/8/8/7K w - - 0 1"
+        },
+        "rule": {
+          "kind": "captures-from",
+          "square": "d5"
+        },
+        "answer": [
+          "b6",
+          "e7",
+          "f4"
+        ],
+        "wrongSquares": [
+          {
+            "square": "d6",
+            "text": "Right next door is out of reach. A knight never takes the piece directly in front."
+          },
+          {
+            "square": "c5",
+            "text": "The pawn on c5 is beside the knight. Knights jump past neighbours."
+          }
+        ],
+        "hints": [
+          "From the middle it reached three of them. They did not enjoy it.",
+          "Trace all eight L-shaped jumps from d5 and see who is standing there."
+        ],
+        "success": "A rook, a knight and a bishop, all within one jump. That is what the middle does.",
+        "oops": [
+          "Near is not the same as reachable. Think in L-shapes.",
+          "Count the jumps, not the distance."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Your c3 pawn has been waiting for this. Make your big centre move.",
+        "board": {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5"
+        },
+        "goal": {
+          "kind": "center"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "d4",
+            "uci": "d2d4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d2d3",
+            "san": "d3",
+            "text": "Safe and modest. The bishop on c5 keeps its fine view, and you only get half the centre."
+          },
+          {
+            "uci": "b2b4",
+            "san": "b4",
+            "text": "It chases the bishop to b6, but it is an edge-side errand. d4 is still unclaimed."
+          },
+          {
+            "uci": "h2h3",
+            "san": "h3",
+            "text": "The knight on f6 takes your e4 pawn while you tidy the h-file."
+          }
+        ],
+        "hints": [
+          "He put a pawn on c3 and then forgot why. It was me. I forgot.",
+          "Which centre square does your c3 pawn support?",
+          "Play d4. It hits the bishop on c5, and c3 takes back."
+        ],
+        "success": "d4 hits the bishop, and if the e5 pawn takes it, your c3 pawn takes back. Two pawns, middle seats.",
+        "oops": [
+          "You built the support on c3. Now use it.",
+          "The Wallflower approves of that move. Think again."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "All of you. Looking at me. From the middle. I shall be by the wall if anyone does not need me."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "He means it kindly. You took the middle and you kept it. That is how a game should start."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "You drifted to the edge. How nice. Would you like to see my favourite corner?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "No corner tours. Back to the middle. I will save you a seat."
+      }
+    ]
+  },
+  "recap": [
+    "The centre is d4, e4, d5 and e5. Pieces near it reach further.",
+    "Start with a centre pawn: it claims space and opens lines for a bishop and the queen.",
+    "Black fights for the centre too. Check that your pawn will not be lost for nothing."
+  ]
+}

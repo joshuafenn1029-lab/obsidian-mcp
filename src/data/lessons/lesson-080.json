@@ -1,0 +1,738 @@
+{
+ "schema": 1,
+ "id": "lesson-080",
+ "number": 80,
+ "world": "grandmaster-citadel",
+ "title": "The Shrinking Room",
+ "subtitle": "One wall, one shove, and nowhere left to stand.",
+ "objectives": [
+  "Build a wall with one rook",
+  "Push the enemy king to the edge with your own king",
+  "Play a quiet waiting move that forces mate"
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "id": "s1",
+   "lines": [
+    {
+     "speaker": "coach",
+     "mood": "happy",
+     "text": "The Margrave built this ballroom for four hundred dancers. The walls have since had other ideas."
+    },
+    {
+     "speaker": "coach",
+     "mood": "sad",
+     "text": "Sorry. Excuse me. No, after you. They creep in a little more every night."
+    },
+    {
+     "speaker": "coach",
+     "mood": "thinking",
+     "text": "A rook is a wall too. Nothing strolls across his line. Your king does the pushing from the other side."
+    }
+   ],
+   "board": {
+    "fen": "8/8/3k4/R7/8/8/8/4K3 w - - 0 1",
+    "arrows": [
+     {
+      "from": "a5",
+      "to": "h5",
+      "color": "gold"
+     }
+    ]
+   }
+  },
+  {
+   "type": "tap",
+   "id": "t1",
+   "difficulty": 1,
+   "prompt": "The rook has made a wall. Tap every square the black king can still go to.",
+   "board": {
+    "fen": "8/8/3k4/R7/8/8/8/4K3 b - - 0 1",
+    "orientation": "w"
+   },
+   "rule": {
+    "kind": "king-escapes"
+   },
+   "answer": [
+    "c6",
+    "e6",
+    "c7",
+    "d7",
+    "e7"
+   ],
+   "wrongSquares": [
+    {
+     "square": "d5",
+     "text": "That is inside the wall. The rook on a5 watches the whole fifth rank, all the way across."
+    },
+    {
+     "square": "c5",
+     "text": "The rook on a5 reaches c5. Walking into a wall is frowned upon, even by the wall."
+    }
+   ],
+   "hints": [
+    "The wall is the whole row, not just the brick you can see.",
+    "He steps one square any way he likes, except onto the fifth rank.",
+    "Sideways along rank six, or back to rank seven. Five squares."
+   ],
+   "success": "Five squares, all on his side. The fifth rank is shut to him while the rook holds it.",
+   "oops": [
+    "Sorry, wall. They did not mean it.",
+    "Follow the rook along his row. Anything on it is shut."
+   ]
+  },
+  {
+   "type": "puzzle",
+   "id": "p1",
+   "difficulty": 1,
+   "prompt": "The kings stand face to face. Give check and make him step back.",
+   "board": {
+    "fen": "8/8/2k5/8/2K5/8/8/7R w - - 0 1"
+   },
+   "goal": {
+    "kind": "check"
+   },
+   "line": [
+    {
+     "by": "player",
+     "san": "Rh6+",
+     "uci": "h1h6",
+     "say": "Back he goes. The wall has moved up a row. Sorry, wall. Good work, wall."
+    }
+   ],
+   "wrongMoves": [
+    {
+     "uci": "h1h5",
+     "san": "Rh5",
+     "text": "That builds a wall under him but gives no check. He can stroll along rank six and stay put."
+    },
+    {
+     "uci": "c4d4",
+     "san": "Kd4",
+     "text": "Your king left the staring contest. The black king gets a free step and no pushing happens."
+    },
+    {
+     "uci": "h1h7",
+     "san": "Rh7",
+     "text": "The wall went up one row too high. No check, and he can wander along rank six as he pleases."
+    }
+   ],
+   "hints": [
+    "Stare at him first. Then knock. I knocked first and he simply left.",
+    "Your king already covers the three squares in front of him. What covers his own row?",
+    "Slide the rook from h1 up to h6."
+   ],
+   "success": "Check. Your king holds rank five, the rook takes rank six. He can only back away.",
+   "oops": [
+    "No check, no shove. Look at the row he is standing on.",
+    "The kings are nose to nose. That is the moment. Use the rook."
+   ]
+  },
+  {
+   "type": "puzzle",
+   "id": "p2",
+   "difficulty": 1,
+   "prompt": "He has run out of room behind him. Mate in one.",
+   "board": {
+    "fen": "6k1/8/6K1/8/8/8/8/R7 w - - 0 1"
+   },
+   "goal": {
+    "kind": "checkmate",
+    "in": 1
+   },
+   "line": [
+    {
+     "by": "player",
+     "san": "Ra8#",
+     "uci": "a1a8"
+    }
+   ],
+   "wrongMoves": [
+    {
+     "uci": "a1a7",
+     "san": "Ra7",
+     "text": "The rook stopped one row short. No check, and he slips off to f8."
+    },
+    {
+     "uci": "g6f6",
+     "san": "Kf6",
+     "text": "Your king stepped aside and h7 opened. It still wins later, but he gets to breathe."
+    },
+    {
+     "uci": "a1e1",
+     "san": "Re1",
+     "text": "A fine wall down the e-file. It does not touch him, and this was supposed to be the end."
+    }
+   ],
+   "hints": [
+    "Same face-off as before. Only now there is no behind.",
+    "Your king covers f7, g7 and h7. Which row is still open to him?",
+    "Send the rook all the way to a8."
+   ],
+   "success": "Mate. The top of the board is the best wall of all, and it never asked for an apology.",
+   "oops": [
+    "He is pinned against the back of the room. Check him along it.",
+    "Look how far a rook can travel in one move. Farther than that."
+   ]
+  },
+  {
+   "type": "puzzle",
+   "id": "p3",
+   "difficulty": 2,
+   "prompt": "A different wall of the room. Mate in one.",
+   "board": {
+    "fen": "8/8/8/8/k1K5/8/8/7R w - - 0 1"
+   },
+   "goal": {
+    "kind": "checkmate",
+    "in": 1
+   },
+   "line": [
+    {
+     "by": "player",
+     "san": "Ra1#",
+     "uci": "h1a1",
+     "say": "Sideways works too. Walls do not care which way is up."
+    }
+   ],
+   "wrongMoves": [
+    {
+     "uci": "h1h4",
+     "san": "Rh4",
+     "text": "Your own king on c4 blocks that row, so there is no check. He strolls up to a5."
+    },
+    {
+     "uci": "h1b1",
+     "san": "Rb1",
+     "text": "You shut the b-file but never checked him. He wanders to a5, unbothered."
+    },
+    {
+     "uci": "c4c3",
+     "san": "Kc3",
+     "text": "Your king left the face-off and b5 came free. He takes it at once."
+    }
+   ],
+   "hints": [
+    "Turn your head sideways. I did, and it has stayed there.",
+    "Your king covers all of the b-file beside him. Which line does he still stand on?",
+    "Swing the rook across to a1."
+   ],
+   "success": "Mate down the a-file. Your king took the b-file, the rook took the a-file.",
+   "oops": [
+    "The wall he is leaning on is on the left.",
+    "Three squares beside him are already yours. Now check him on his own file."
+   ]
+  },
+  {
+   "type": "story",
+   "id": "s2",
+   "lines": [
+    {
+     "speaker": "arbiter",
+     "mood": "thinking",
+     "text": "A player must move. This includes a king who would much prefer not to."
+    },
+    {
+     "speaker": "coach",
+     "mood": "smug",
+     "text": "So sometimes you nudge the rook along its own wall and wait. That is not dawdling. That is technique."
+    },
+    {
+     "speaker": "coach",
+     "mood": "thinking",
+     "text": "He has to move. If he has only one place to go, you can be ready for it."
+    }
+   ]
+  },
+  {
+   "type": "puzzle",
+   "id": "p4",
+   "difficulty": 2,
+   "prompt": "Checking now lets him slip away. Make a quiet move and mate in two.",
+   "board": {
+    "fen": "3k4/8/2K5/8/8/8/5R2/8 w - - 0 1"
+   },
+   "goal": {
+    "kind": "checkmate",
+    "in": 2
+   },
+   "line": [
+    {
+     "by": "player",
+     "san": "Re2",
+     "uci": "f2e2",
+     "say": "Nothing happened. Beautifully. Now he has to do something."
+    },
+    {
+     "by": "opponent",
+     "san": "Kc8",
+     "uci": "d8c8"
+    },
+    {
+     "by": "player",
+     "san": "Re8#",
+     "uci": "e2e8",
+     "ask": "He had one move and he made it. Finish him."
+    }
+   ],
+   "wrongMoves": [
+    {
+     "uci": "f2f8",
+     "san": "Rf8+",
+     "text": "A check that lets him out. He walks to e7, right beside your rook."
+    },
+    {
+     "uci": "f2d2",
+     "san": "Rd2+",
+     "text": "He leaves down the e-file side. You pushed him out of the corner you wanted him in."
+    },
+    {
+     "uci": "c6b7",
+     "san": "Kb7",
+     "text": "Your king went on a tour. The black king takes the hint and runs to e7."
+    }
+   ],
+   "hints": [
+    "He has one door. Do not slam it. Lock the other.",
+    "Keep him shut in on the right. Move the rook one file and let him choose. He cannot.",
+    "Play Re2. His only move is to c8."
+   ],
+   "success": "A waiting move. He had to step to c8, into a face-off, and the rook did the rest.",
+   "oops": [
+    "Checking is loud. Loud is not the same as good.",
+    "He has few squares already. Which quiet rook move keeps it that way?"
+   ]
+  },
+  {
+   "type": "puzzle",
+   "id": "p5",
+   "difficulty": 3,
+   "prompt": "The right wall now. One quiet move, then mate.",
+   "board": {
+    "fen": "8/8/8/7k/5K2/8/8/R7 w - - 0 1"
+   },
+   "goal": {
+    "kind": "checkmate",
+    "in": 2
+   },
+   "line": [
+    {
+     "by": "player",
+     "san": "Ra6",
+     "uci": "a1a6",
+     "say": "You built the wall and then simply stood there. Magnificent."
+    },
+    {
+     "by": "opponent",
+     "san": "Kh4",
+     "uci": "h5h4"
+    },
+    {
+     "by": "player",
+     "san": "Rh6#",
+     "uci": "a6h6",
+     "ask": "He stepped down to face your king. Now what?"
+    }
+   ],
+   "wrongMoves": [
+    {
+     "uci": "a1h1",
+     "san": "Rh1+",
+     "text": "He steps off to g6 and the whole board opens up behind him."
+    },
+    {
+     "uci": "a1a5",
+     "san": "Ra5+",
+     "text": "Check along the fifth, and he goes up to g6. The push went the wrong way."
+    },
+    {
+     "uci": "f4f5",
+     "san": "Kf5",
+     "text": "Still winning, but he retreats to h6 and mate takes longer than two."
+    }
+   ],
+   "hints": [
+    "Do not chase him. He is very good at being chased.",
+    "Fence off rank six first, then see where he is forced to step.",
+    "Play Ra6. He must go to h4, opposite your king."
+   ],
+   "success": "He had to walk into the face-off himself. Waiting made him do your work.",
+   "oops": [
+    "Every check here lets him upstairs. Shut the stairs.",
+    "Find the rook move that leaves him exactly one square."
+   ]
+  },
+  {
+   "type": "duel",
+   "id": "d1",
+   "difficulty": 2,
+   "prompt": "The whole room is yours. Checkmate him with king and rook within 18 moves.",
+   "board": {
+    "fen": "8/3k4/8/3K4/8/8/8/R7 w - - 0 1"
+   },
+   "objective": "checkmate",
+   "maxMoves": 18,
+   "botLevel": 2,
+   "hints": [
+    "Wall first. Manners second. I had it the other way round.",
+    "Check him back when the kings face each other. Otherwise walk your king closer.",
+    "If the kings are not quite facing, move the rook a little along its wall and wait."
+   ],
+   "success": "Row by row until the room ran out. I apologised to every one of them.",
+   "oops": [
+    "Out of moves. The room is still a room. Again, and keep the rook far from his feet.",
+    "If he comes for your rook, send it to the far end of the same row. The wall still stands.",
+    "Watch for no check and no legal move. That is a draw, and the walls will talk."
+   ]
+  }
+ ],
+ "boss": {
+  "name": "Lord Elbowroom",
+  "title": "Of the Shrinking Room",
+  "tier": "elite",
+  "look": {
+   "piece": "k",
+   "skin": "wax",
+   "hat": "monocle"
+  },
+  "trait": "hastens",
+  "windup": 42,
+  "intro": [
+   {
+    "speaker": "boss",
+    "mood": "proud",
+    "text": "I require nine paces of clear floor on every side. I had them on Monday."
+   },
+   {
+    "speaker": "coach",
+    "mood": "happy",
+    "text": "Pardon us. Sorry. We have brought a rook. He takes up a whole row, I am afraid."
+   },
+   {
+    "speaker": "boss",
+    "mood": "shocked",
+    "text": "A whole ROW? Of MY floor?"
+   }
+  ],
+  "taunts": [
+   "Back! You are breathing my share.",
+   "Ha! An entire square to myself!",
+   "You left a gap. I shall live in it.",
+   "Kindly stand somewhere else. Further. Further.",
+   "Observe. I can stretch both arms."
+  ],
+  "ouches": [
+   "Too close! Far too close!",
+   "That was my good elbow!",
+   "The wall touched me. Somebody saw.",
+   "I was using that row!",
+   "Your king is in my personal file!"
+  ],
+  "rounds": [
+   {
+    "type": "puzzle",
+    "id": "boss-1",
+    "difficulty": 2,
+    "prompt": "You are Black. His king is backed against the wall. Mate in one.",
+    "board": {
+     "fen": "7r/8/8/8/8/3k4/8/3K4 b - - 0 1"
+    },
+    "goal": {
+     "kind": "checkmate",
+     "in": 1
+    },
+    "line": [
+     {
+      "by": "player",
+      "san": "Rh1#",
+      "uci": "h8h1"
+     }
+    ],
+    "wrongMoves": [
+     {
+      "uci": "h8h2",
+      "san": "Rh2",
+      "text": "No check. His king slides to e1 and finds room."
+     },
+     {
+      "uci": "h8d8",
+      "san": "Rd8",
+      "text": "Your own king stands in the way, so this is no check. He sidesteps to e1."
+     }
+    ],
+    "hints": [
+     "Upside down now. The floor is still a wall.",
+     "Your king covers the second row near him. Which row does he stand on?",
+     "Drop the rook from h8 to h1."
+    ],
+    "success": "Mate along the first rank. His Lordship has precisely no paces.",
+    "oops": [
+     "The kings already face each other. Knock.",
+     "Check him along the row he is standing on."
+    ]
+   },
+   {
+    "type": "tap",
+    "id": "boss-2",
+    "difficulty": 2,
+    "prompt": "Two walls now: the rook and your king. Tap every square his king can still use.",
+    "board": {
+     "fen": "8/8/8/4k3/8/4K3/8/3R4 b - - 0 1",
+     "orientation": "w"
+    },
+    "rule": {
+     "kind": "king-escapes"
+    },
+    "answer": [
+     "e6",
+     "f5",
+     "f6"
+    ],
+    "wrongSquares": [
+     {
+      "square": "d6",
+      "text": "The rook on d1 sees all the way up the d-file. That floor is taken."
+     },
+     {
+      "square": "f4",
+      "text": "Your king on e3 touches f4. Kings may never stand side by side. Manners."
+     },
+     {
+      "square": "e4",
+      "text": "Right under your king's nose. He is not allowed that close."
+     }
+    ],
+    "hints": [
+     "Count what is left, not what is gone. I lost count of the gone.",
+     "Cross off the d-file, then everything touching your king.",
+     "Three squares: one above him and two to the right."
+    ],
+    "success": "Three squares. He used to have eight. He is taking it personally.",
+    "oops": [
+     "Check the file beside him and the squares beside your king.",
+     "His room is smaller than it looks. Look again."
+    ]
+   },
+   {
+    "type": "puzzle",
+    "id": "boss-3",
+    "difficulty": 2,
+    "prompt": "He is hugging the left wall. Mate in two.",
+    "board": {
+     "fen": "8/2R5/8/k7/2K5/8/8/8 w - - 0 1"
+    },
+    "goal": {
+     "kind": "checkmate",
+     "in": 2
+    },
+    "line": [
+     {
+      "by": "player",
+      "san": "Rc6",
+      "uci": "c7c6"
+     },
+     {
+      "by": "opponent",
+      "san": "Ka4",
+      "uci": "a5a4"
+     },
+     {
+      "by": "player",
+      "san": "Ra6#",
+      "uci": "c6a6",
+      "ask": "He stepped opposite your king. Close the wall."
+     }
+    ],
+    "wrongMoves": [
+     {
+      "uci": "c7a7",
+      "san": "Ra7+",
+      "text": "He steps to b6, right beside your rook, and the room gets bigger."
+     },
+     {
+      "uci": "c4c5",
+      "san": "Kc5",
+      "text": "Your king moves and he simply drops to a4. No mate next move."
+     },
+     {
+      "uci": "c7b7",
+      "san": "Rb7",
+      "text": "He goes to a6 and leans on your rook. It was standing much too close."
+     }
+    ],
+    "hints": [
+     "He cannot stand still. You can. Sort of.",
+     "Slide the rook down one square and leave him a single move.",
+     "Play Rc6, then meet Ka4 with a check on the a-file."
+    ],
+    "success": "One quiet step of the rook, and he had to move where you wanted him.",
+    "oops": [
+     "A loud check gives him floor. A quiet move takes it.",
+     "Count his squares after your move. You want exactly one."
+    ]
+   },
+   {
+    "type": "puzzle",
+    "id": "boss-4",
+    "difficulty": 3,
+    "prompt": "You are Black. This time your king does the pushing. Mate in two.",
+    "board": {
+     "fen": "8/8/8/8/8/2k4r/8/K7 b - - 0 1"
+    },
+    "goal": {
+     "kind": "checkmate",
+     "in": 2
+    },
+    "line": [
+     {
+      "by": "player",
+      "san": "Kb3",
+      "uci": "c3b3",
+      "say": "The king walks up. No check, no noise, no room."
+     },
+     {
+      "by": "opponent",
+      "san": "Kb1",
+      "uci": "a1b1"
+     },
+     {
+      "by": "player",
+      "san": "Rh1#",
+      "uci": "h3h1",
+      "ask": "He has stepped in front of your king. Knock."
+     }
+    ],
+    "wrongMoves": [
+     {
+      "uci": "h3h1",
+      "san": "Rh1+",
+      "text": "He steps up to a2 and the corner is empty. Check came too early."
+     },
+     {
+      "uci": "c3c2",
+      "san": "Kc2",
+      "text": "Still winning, but he gets a2 and then more shuffling. Not mate in two."
+     },
+     {
+      "uci": "h3h2",
+      "san": "Rh2",
+      "text": "The rook moved and your king did not. He has b1, and no mate follows."
+     }
+    ],
+    "hints": [
+     "Walls wait. Kings walk. Mind which is which.",
+     "Your rook already holds the third row. Bring your king to face the corner.",
+     "Play Kb3. He must go to b1, and the rook drops to h1."
+    ],
+    "success": "The king shoved, he had one square, and the rook finished. That is the whole method.",
+    "oops": [
+     "The piece that needs to move is wearing the crown.",
+     "Leave the rook where it is. Who else can take squares away?"
+    ]
+   },
+   {
+    "type": "puzzle",
+    "id": "boss-5",
+    "difficulty": 3,
+    "prompt": "The room is one row deep and he is being very brave. Mate in two.",
+    "board": {
+     "fen": "8/8/8/8/5R2/2K5/8/3k4 w - - 0 1"
+    },
+    "goal": {
+     "kind": "checkmate",
+     "in": 2
+    },
+    "line": [
+     {
+      "by": "player",
+      "san": "Re4",
+      "uci": "f4e4"
+     },
+     {
+      "by": "opponent",
+      "san": "Kc1",
+      "uci": "d1c1"
+     },
+     {
+      "by": "player",
+      "san": "Re1#",
+      "uci": "e4e1",
+      "ask": "He is face to face with your king. End it."
+     }
+    ],
+    "wrongMoves": [
+     {
+      "uci": "f4f1",
+      "san": "Rf1+",
+      "text": "He steps to e2, right next to your rook, and escapes the bottom row."
+     },
+     {
+      "uci": "f4d4",
+      "san": "Rd4+",
+      "text": "He leaves by the e2 side. All that pushing, undone."
+     },
+     {
+      "uci": "c3d3",
+      "san": "Kd3",
+      "text": "Still winning, but he shuffles to e1 and it takes more than two moves."
+     }
+    ],
+    "hints": [
+     "He looked brave. He only had one place to go.",
+     "Wait with the rook. Keep e1 and e2 out of his reach.",
+     "Play Re4. He must go to c1, and then the rook drops to e1."
+    ],
+    "success": "He was forced to step in front of your king. The last pace is gone.",
+    "oops": [
+     "Do not check yet. Make him move first.",
+     "Which rook move leaves him only the square opposite your king?"
+    ]
+   }
+  ],
+  "secondPhase": {
+   "title": "Of the One-Square Width",
+   "lines": [
+    {
+     "speaker": "boss",
+     "mood": "determined",
+     "text": "The room is now one square wide. I am FINE. I have always wanted to be tall."
+    },
+    {
+     "speaker": "coach",
+     "mood": "sad",
+     "text": "He is being extremely brave. I shall apologise to him as well, just in case."
+    }
+   ]
+  },
+  "victory": [
+   {
+    "speaker": "boss",
+    "mood": "sad",
+    "text": "Cornered. Would you... stay a moment? It has been rather a lot of space, all these years."
+   },
+   {
+    "speaker": "coach",
+    "mood": "proud",
+    "text": "Shove over, then. Sorry, wall."
+   }
+  ],
+  "defeat": [
+   {
+    "speaker": "boss",
+    "mood": "smug",
+    "text": "Room to breathe! I shall walk in a circle to celebrate."
+   },
+   {
+    "speaker": "coach",
+    "mood": "determined",
+    "text": "Let him. Small circles. Rook makes the wall, king does the push. Again."
+   }
+  ]
+ },
+ "recap": [
+  "The rook makes a wall along a rank or file. Your king pushes the enemy king from the other side.",
+  "When the kings face each other, check with the rook and he must step back. On the edge, it is mate.",
+  "If the check is not ready, make a quiet waiting move with the rook. He has to move."
+ ]
+}

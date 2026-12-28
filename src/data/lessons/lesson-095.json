@@ -1,0 +1,818 @@
+{
+  "schema": 1,
+  "id": "lesson-095",
+  "number": 95,
+  "world": "grandmaster-citadel",
+  "title": "Building a Bridge",
+  "subtitle": "The Lucena position, with incoming rocks",
+  "objectives": [
+    "Check the enemy king away from your pawn",
+    "Lift your rook to the fourth rank",
+    "Walk your king out and block the last check"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Welcome to Plank Gorge. A sign says DAYS WITHOUT A ROCK: 0. Somebody keeps repainting it."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Your pawn is one step from queening. Your king is in the doorway, and every way out is watched."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Builders call this the Lucena position. We build a roof, walk out under it, and the pawn goes home."
+        }
+      ],
+      "board": {
+        "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+        "marks": [
+          {
+            "square": "b7",
+            "color": "gold"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "b7",
+            "to": "b8",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Site inspection. Tap the pawn that is one step from becoming a queen.",
+      "board": {
+        "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1"
+      },
+      "rule": {
+        "kind": "pieces",
+        "color": "w",
+        "piece": "p"
+      },
+      "answer": [
+        "b7"
+      ],
+      "wrongSquares": [
+        {
+          "square": "b8",
+          "text": "That is your king, standing exactly where the pawn wants to go. Lovely man. In the way."
+        }
+      ],
+      "hints": [
+        "Small chap. One step to go. King parked on the doorstep.",
+        "Look for your only pawn.",
+        "It is the pawn on b7."
+      ],
+      "success": "Found it. It only needs b8, and your king is sitting on b8 eating lunch.",
+      "oops": [
+        "That one is not a pawn. I am a pawn. I would know.",
+        "Smaller. Rounder. Full of ambition."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Throw the first rock yourself: check the black king down the d-file.",
+      "board": {
+        "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Lucena: push him away"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rd1+",
+          "uci": "c1d1",
+          "say": "Off he goes. Every step he takes away from your pawn is a step he cannot take back in a hurry."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c1c8",
+          "san": "Rc8+",
+          "text": "A check, but from the wrong side. He steps to d7 and starts bothering your rook."
+        },
+        {
+          "uci": "c1c2",
+          "san": "Rc2",
+          "text": "The rook on a2 takes it. You have donated your only building material."
+        },
+        {
+          "uci": "c1h1",
+          "san": "Rh1",
+          "text": "No check, so he stays on d8, right beside your building site."
+        }
+      ],
+      "hints": [
+        "Shoo him first. I started building with him watching. Never again.",
+        "Your rook can reach the d-file, where he is standing.",
+        "Slide the rook from c1 to d1."
+      ],
+      "success": "Check. He has to move off the d-file, further from your pawn. Now there is room to work.",
+      "oops": [
+        "He is still loitering. Give him a reason to move.",
+        "Build later. Shoo first."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "He is on e7. Now lift the first plank: put your rook on the fourth rank.",
+      "board": {
+        "fen": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Lucena: the lift"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rd4",
+          "uci": "d1d4",
+          "say": "It looks like nothing. It is a whole roof, waiting."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b8c7",
+          "san": "Kc7",
+          "text": "Out before the roof is up. Rc2+ and you are ducking rocks with nothing overhead."
+        },
+        {
+          "uci": "d1d6",
+          "san": "Rd6",
+          "text": "The king on e7 takes it. You lifted the plank straight into his hands."
+        },
+        {
+          "uci": "d1d5",
+          "san": "Rd5",
+          "text": "That is the fifth rank. This roof goes on the fourth. Count from your own end."
+        }
+      ],
+      "hints": [
+        "Put the plank up early. I fetched mine during the rocks. Ow.",
+        "Count up from the bottom of the board to four, on the rook's own file.",
+        "Move the rook from d1 to d4."
+      ],
+      "success": "Rook on d4. It does nothing yet, which is what all good roofs do until it rains.",
+      "oops": [
+        "A plank left on the ground keeps nobody dry.",
+        "Fourth rank. The one with a four painted beside it."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 1,
+      "prompt": "Skip ahead: you walked out and the last rock is flying. Block the check with your rook.",
+      "board": {
+        "fen": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 0 1"
+      },
+      "goal": {
+        "kind": "escape-check",
+        "how": "block"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rb4",
+          "uci": "d4b4",
+          "say": "Clang. That is what the plank was for."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b5c5",
+          "san": "Kc5",
+          "text": "You ran off the job. The rook on b1 takes your pawn on b7."
+        },
+        {
+          "uci": "b5a5",
+          "san": "Ka5",
+          "text": "The rook on b1 now takes your pawn on b7. All that building, for a goat path."
+        },
+        {
+          "uci": "b5c6",
+          "san": "Kc6",
+          "text": "Back under the rocks you go. He can simply keep checking. Use the plank."
+        }
+      ],
+      "hints": [
+        "Hold the plank over your head. Do not run. I ran.",
+        "Something of yours can step between the rook on b1 and your king.",
+        "Slide the rook from d4 to b4."
+      ],
+      "success": "Blocked. Your king guards the rook, the rocks are finished, and the pawn has a clear road.",
+      "oops": [
+        "Your king has done enough walking. Let the rook earn its lunch.",
+        "The rook on d4 has been waiting all shift for this."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Now the whole job. Walk your king out from the doorway and finish the bridge.",
+      "board": {
+        "fen": "1K6/1P2k3/8/8/3R4/8/8/r7 w - - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Lucena: walk and block"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kc7",
+          "uci": "b8c7",
+          "say": "Out the door. Hard hat on."
+        },
+        {
+          "by": "opponent",
+          "san": "Rc1+",
+          "uci": "a1c1"
+        },
+        {
+          "by": "player",
+          "san": "Kb6",
+          "uci": "c7b6",
+          "ask": "A rock from c1. Step down one rank, staying next to your pawn."
+        },
+        {
+          "by": "opponent",
+          "san": "Rb1+",
+          "uci": "c1b1"
+        },
+        {
+          "by": "player",
+          "san": "Kc6",
+          "uci": "b6c6",
+          "ask": "Another, from b1. Stay on the sixth rank and step back to the c-file."
+        },
+        {
+          "by": "opponent",
+          "san": "Rc1+",
+          "uci": "b1c1"
+        },
+        {
+          "by": "player",
+          "san": "Kb5",
+          "uci": "c6b5",
+          "ask": "Again. Now go down to b5, right where your plank can reach you."
+        },
+        {
+          "by": "opponent",
+          "san": "Rb1+",
+          "uci": "c1b1"
+        },
+        {
+          "by": "player",
+          "san": "Rb4",
+          "uci": "d4b4",
+          "ask": "One last rock. You brought a roof. Use it.",
+          "say": "Bridge built. I would cry, but the helmet rusts."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b8c8",
+          "san": "Kc8",
+          "text": "Rc1+ and you shuffle straight back into the doorway. Leave by the c7 side."
+        },
+        {
+          "uci": "d4b4",
+          "san": "Rb4",
+          "text": "The plank is up with nobody under it. Walk out first, then block."
+        },
+        {
+          "uci": "d4d5",
+          "san": "Rd5",
+          "text": "The plank was already on the fourth rank, doing fine. Now walk the king."
+        }
+      ],
+      "hints": [
+        "Door first, rocks after. Stay close to the pawn on the way down.",
+        "The king goes c7, then zigzags down towards your rook's rank.",
+        "Play Kc7, Kb6, Kc6, Kb5, then block with Rb4."
+      ],
+      "success": "Out, down, down, and a roof at the end. He ran out of rocks before you ran out of bridge.",
+      "oops": [
+        "Do not wander. Each step goes down towards the plank.",
+        "Stay near the pawn. It gets lonely and then it gets eaten."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "Black can swap rooks on b4. Should the builder be worried?",
+      "board": {
+        "fen": "8/1P2k3/8/1K6/1R6/8/8/1r6 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "No. The king takes back and the pawn queens",
+          "correct": true,
+          "reply": "Yes. The black king on e7 is too far away to stop the pawn. Put the kettle on."
+        },
+        {
+          "text": "Yes. The rook on b4 is unguarded",
+          "correct": false,
+          "reply": "Your king on b5 is right behind it, holding it like a ladder."
+        },
+        {
+          "text": "Yes. Without rooks it is a draw",
+          "correct": false,
+          "reply": "You still have a pawn one step from queening, and he cannot reach it. That is not a draw."
+        }
+      ],
+      "claim": {
+        "kind": "defended",
+        "square": "b4",
+        "is": true
+      },
+      "hints": [
+        "Swapped my last plank once. Kept the pawn. Kept smiling.",
+        "After the rooks leave, who is left near b8?",
+        "Your king takes back on b4, and the black king is too far to help."
+      ],
+      "success": "Right. A swap is fine. The bridge only had to last until the pawn got across.",
+      "oops": [
+        "Picture b4 after both rooks are gone. Who can stop the pawn?",
+        "Count how far e7 is from b8."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "Check him away. Lift to the fourth rank. Walk out. Block. It works on other files, and it works for Black."
+        },
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "From the top of the scaffold you can see a king, far up. He is holding an envelope. Nobody asks him."
+        },
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "Do not look up, Nona. Look out. Rocks."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "You are Black, on the g-file side. Check him away, then lift your plank.",
+      "board": {
+        "fen": "5r2/7R/8/8/8/8/6p1/4K1k1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Lucena for Black"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Re8+",
+          "uci": "f8e8",
+          "say": "Same shooing motion, other end of the gorge."
+        },
+        {
+          "by": "opponent",
+          "san": "Kd2",
+          "uci": "e1d2"
+        },
+        {
+          "by": "player",
+          "san": "Re5",
+          "uci": "e8e5",
+          "ask": "He is gone to d2. Lift the plank: your fourth rank, counting from your side.",
+          "say": "For Black, the fourth rank is the one numbered five. The paint crew was lazy."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f8d8",
+          "san": "Rd8",
+          "text": "No check. He slides to e2 and stands even closer to your pawn."
+        },
+        {
+          "uci": "f8f1",
+          "san": "Rf1+",
+          "text": "A check from the back rank. He slips to d2 and your rook still has no roof to make."
+        },
+        {
+          "uci": "f8a8",
+          "san": "Ra8",
+          "text": "A polite move. He stays on e1, right next to the works."
+        }
+      ],
+      "hints": [
+        "Upside down, same job. I did not flip my drawings.",
+        "First a check on the e-file. Then raise the rook to Black's fourth rank.",
+        "Play Re8+, then Re5."
+      ],
+      "success": "Check, then lift. Black builds bridges too, and complains about the rocks just as loudly.",
+      "oops": [
+        "Same plan, seen from the far bank.",
+        "He has to leave the e-file before anyone starts hammering."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Bridgewright",
+    "title": "Has Never Finished One",
+    "tier": "elite",
+    "look": {
+      "piece": "r",
+      "skin": "moonlit",
+      "hat": "bucket-helm"
+    },
+    "trait": "hastens",
+    "windup": 42,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Bridge four hundred and one. This one is going very well, thank you. Do not lean on it."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "He has four hundred half bridges and one very tired goat. We are going to finish ours."
+      }
+    ],
+    "taunts": [
+      "Leave it half done. It has more character.",
+      "I said lift, you heard drop. Classic bridge work.",
+      "Splendid. Now yours is unfinished too.",
+      "Rock! I should have shouted sooner.",
+      "We will call that one bridge four hundred and two."
+    ],
+    "ouches": [
+      "That is dangerously close to complete.",
+      "Stop it. It reaches the OTHER SIDE.",
+      "My bridge never does that.",
+      "You read the drawings? All the way down?"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "A new span on the e-file. Check the black king down the g-file.",
+        "board": {
+          "fen": "4K1k1/4P3/8/8/8/8/r7/5R2 w - - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Lucena: push him away"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rg1+",
+            "uci": "f1g1"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f1f8",
+            "san": "Rf8+",
+            "text": "A check, but from the back rank. He steps to h7 and your rook is in the wrong place to build."
+          },
+          {
+            "uci": "f1f4",
+            "san": "Rf4",
+            "text": "The roof before the shooing. He stays on g8, close enough to hold your ladder."
+          },
+          {
+            "uci": "e8d7",
+            "san": "Kd7",
+            "text": "Out too soon. The pawn on e7 and your king will both hear about it from a2."
+          }
+        ],
+        "hints": [
+          "He was too close. I offered him a sandwich. Mistake.",
+          "The black king stands on g8. Your rook can get onto that file.",
+          "Move the rook from f1 to g1."
+        ],
+        "success": "Shooed. He has to leave the g-file and your site just got quieter.",
+        "oops": [
+          "He is still on the scaffolding. Move him.",
+          "One check first. Then we build."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Another pillar. He has gone to f7. Lift your plank to the fourth rank.",
+        "board": {
+          "fen": "2K5/2P2k2/8/8/8/8/r7/4R3 w - - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Lucena: the lift"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Re4",
+            "uci": "e1e4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c8d7",
+            "san": "Kd7",
+            "text": "Rd2+ and your king is back to dodging. Raise the roof first."
+          },
+          {
+            "uci": "e1e6",
+            "san": "Re6",
+            "text": "The king on f7 takes it. He thanks you for the lumber."
+          },
+          {
+            "uci": "e1e5",
+            "san": "Re5",
+            "text": "One floor too high. The plank belongs on the fourth rank."
+          }
+        ],
+        "hints": [
+          "Fourth shelf up. I used the fifth and argued with everyone.",
+          "Keep the rook on its file and raise it to the fourth rank.",
+          "Play the rook from e1 to e4."
+        ],
+        "success": "Up it goes. He watches it closely, having never got this far.",
+        "oops": [
+          "Roof first, walk second. It is in the drawings.",
+          "Count the ranks from your own side."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-3",
+        "difficulty": 2,
+        "prompt": "You are Black, mid-walk, with a rock coming down the c-file. Tap every square your king can go to.",
+        "board": {
+          "fen": "2R5/8/8/3r4/8/8/1pk1K3/8 b - - 0 1"
+        },
+        "rule": {
+          "kind": "king-escapes"
+        },
+        "answer": [
+          "b1",
+          "b3"
+        ],
+        "wrongSquares": [
+          {
+            "square": "c3",
+            "text": "Still on the c-file. The rook on c8 can see you there too."
+          },
+          {
+            "square": "d2",
+            "text": "The white king on e2 is standing right beside it. Kings keep a square apart."
+          }
+        ],
+        "hints": [
+          "Ducking sideways works. Ducking along the rock does not.",
+          "Rule out the c-file, then everything touching the white king.",
+          "Only two squares, both on the b-file."
+        ],
+        "success": "Two ways out, and b3 is the one that walks toward your plank.",
+        "oops": [
+          "Check the rock's file, then check the other king.",
+          "A builder looks both ways. Left is where the answer is."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-4",
+        "difficulty": 2,
+        "prompt": "Black again, and the far rock is flying. Block the check with your rook.",
+        "board": {
+          "fen": "1R6/8/8/3r4/1k6/8/1p2K3/8 b - - 0 1"
+        },
+        "goal": {
+          "kind": "escape-check",
+          "how": "block"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rb5",
+            "uci": "d5b5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "b4c3",
+            "san": "Kc3",
+            "text": "The pawn is still guarded, but you left your roof behind and the rocks start again."
+          },
+          {
+            "uci": "b4a3",
+            "san": "Ka3",
+            "text": "A fine stroll. You are still in the open, and your rook on d5 has blocked nothing."
+          },
+          {
+            "uci": "b4c4",
+            "san": "Kc4",
+            "text": "The rook on b8 takes b2. The bridge now leads to nothing at all."
+          }
+        ],
+        "hints": [
+          "Roof, not legs. My legs are very short and it showed.",
+          "Put something between b8 and your king.",
+          "Slide the rook from d5 to b5."
+        ],
+        "success": "Blocked from b5, and your own king holds the plank steady.",
+        "oops": [
+          "Running leaves the pawn behind. Stay and block.",
+          "You carried that rook all this way for a reason."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 3,
+        "prompt": "The final span, d-file, start to finish. Check, lift, walk and block.",
+        "board": {
+          "fen": "3K4/3P1k2/8/8/8/8/r7/4R3 w - - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Lucena: the whole bridge"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rf1+",
+            "uci": "e1f1"
+          },
+          {
+            "by": "opponent",
+            "san": "Kg7",
+            "uci": "f7g7"
+          },
+          {
+            "by": "player",
+            "san": "Rf4",
+            "uci": "f1f4",
+            "ask": "He has moved to g7. Raise the plank."
+          },
+          {
+            "by": "opponent",
+            "san": "Ra1",
+            "uci": "a2a1"
+          },
+          {
+            "by": "player",
+            "san": "Ke7",
+            "uci": "d8e7",
+            "ask": "The roof is ready. Step out of the doorway, to the side nearer your rook."
+          },
+          {
+            "by": "opponent",
+            "san": "Re1+",
+            "uci": "a1e1"
+          },
+          {
+            "by": "player",
+            "san": "Kd6",
+            "uci": "e7d6",
+            "ask": "Rock from e1. Come down a rank, next to your pawn."
+          },
+          {
+            "by": "opponent",
+            "san": "Rd1+",
+            "uci": "e1d1"
+          },
+          {
+            "by": "player",
+            "san": "Ke6",
+            "uci": "d6e6",
+            "ask": "Rock from d1. Stay on the sixth rank, back to the e-file."
+          },
+          {
+            "by": "opponent",
+            "san": "Re1+",
+            "uci": "d1e1"
+          },
+          {
+            "by": "player",
+            "san": "Kd5",
+            "uci": "e6d5",
+            "ask": "Again. Down to d5, within reach of the plank."
+          },
+          {
+            "by": "opponent",
+            "san": "Rd1+",
+            "uci": "e1d1"
+          },
+          {
+            "by": "player",
+            "san": "Rd4",
+            "uci": "f4d4",
+            "ask": "The last rock. You know what the plank is for."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e1e2",
+            "san": "Re2",
+            "text": "The rook on a2 takes it. That was the only timber on site."
+          },
+          {
+            "uci": "d8c7",
+            "san": "Kc7",
+            "text": "Rc2+ and the rocks start before you have shooed anyone or raised anything."
+          },
+          {
+            "uci": "e1e4",
+            "san": "Re4",
+            "text": "Shoo him first. With the king still on f7 the works are too crowded."
+          }
+        ],
+        "hints": [
+          "Shoo, lift, stroll, roof. In that order. I tried the others.",
+          "Start with a check on the f-file, then raise the rook to the fourth rank.",
+          "Rf1+, Rf4, then walk Ke7, Kd6, Ke6, Kd5 and block with Rd4."
+        ],
+        "success": "Both banks joined. A finished bridge, in this gorge. The goat has crossed it twice.",
+        "oops": [
+          "The order matters. Check, lift, walk, block.",
+          "Walk down towards your rook's rank, hugging the pawn."
+        ]
+      }
+    ],
+    "secondPhase": {
+      "title": "Builds While It Falls",
+      "lines": [
+        {
+          "speaker": "boss",
+          "mood": "shocked",
+          "text": "The far end has started to fall. This is normal. Keep hammering."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Ignore him. Your end is nailed down. Finish the walk."
+        }
+      ]
+    },
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "It goes... all the way across. What am I supposed to do with the other side?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Visit it. Take the goat. You have earned a view you did not have to imagine."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Unfinished. Welcome to the firm."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He drops one bridge a day. We drop one and learn where the plank goes. Again."
+      }
+    ]
+  },
+  "recap": [
+    "Lucena: pawn on the seventh, not on the edge, your king in front of it. Build the bridge and win.",
+    "First a check to drive their king further away, then put your rook on your fourth rank.",
+    "Walk your king out towards the rook, and block the final check with it."
+  ]
+}

@@ -1,0 +1,574 @@
+{
+  "schema": 1,
+  "id": "lesson-074",
+  "number": 74,
+  "world": "opening-wizard",
+  "title": "Stuck in the Doorway",
+  "subtitle": "In or out. You are letting the cold in.",
+  "objectives": [
+    "Spot a king stuck in the middle with open lines around him",
+    "Open the e-file and put a rook on it",
+    "Use pins and checks to keep the king where he is"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "A tower as tall as a thunderstorm, and one door wide open. All that grandeur, and there is a draught."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "A king who stays in the middle is standing in a doorway. Not in, not out, catching every draught."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "The draught is the e-file. Empty it, put a rook on it, and watch him shiver."
+        }
+      ],
+      "board": {
+        "fen": "4k3/pp1p1ppp/8/8/8/8/PPP2PPP/3R2K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "d1",
+            "to": "e1",
+            "color": "blue"
+          },
+          {
+            "from": "e1",
+            "to": "e8",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "e8",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap the black piece that is pinned to its king.",
+      "board": {
+        "fen": "4k3/pp1pbppp/8/8/8/8/PPP2PPP/4R1K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "pinned-pieces",
+        "color": "b"
+      },
+      "answer": [
+        "e7"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d7",
+          "text": "That pawn is off the e-file. It can stroll forward whenever it likes."
+        },
+        {
+          "square": "e8",
+          "text": "That is the king himself. The pinned one is standing in front of him, holding the draught."
+        }
+      ],
+      "hints": [
+        "Somebody was holding the door for His Majesty. He could not let go.",
+        "Follow the rook on e1 straight up the file. Who is in the way?",
+        "The bishop on e7. If it leaves, the king is in check."
+      ],
+      "success": "The bishop on e7 may not leave the file. It is a doorstop with a mitre.",
+      "oops": [
+        "Look for a piece that stands between the rook and the king.",
+        "That one can come and go as it pleases. Try the e-file."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "The queen is standing in front of her king. Pin her there.",
+      "board": {
+        "fen": "4k3/pp1p1ppp/4q3/8/8/5N2/PPP2PPP/5RK1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "pin",
+        "pinned": "e6",
+        "behind": "e8"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Re1",
+          "uci": "f1e1"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f3g5",
+          "san": "Ng5",
+          "text": "You poked her and she left. On her way out the queen helps herself to the pawn on a2."
+        },
+        {
+          "uci": "f3d4",
+          "san": "Nd4",
+          "text": "The queen slides over to a2 for a snack. The e-file is still waiting for a rook."
+        },
+        {
+          "uci": "f1d1",
+          "san": "Rd1",
+          "text": "One door along. The queen lives on the e-file, so she ignores you and eats the pawn on a2."
+        }
+      ],
+      "hints": [
+        "She stood in front of him. I brought flowers. Bring a rook.",
+        "Queen and king share a file. One rook can speak to both of them.",
+        "Slide the rook from f1 to e1. The knight on f3 guards it."
+      ],
+      "success": "She cannot step aside and leave him in the draught. A rook for a queen is coming.",
+      "oops": [
+        "The queen thanks you for the free time. Look at what stands behind her.",
+        "Neither in nor out, and you have let her wander off to think about it."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "Black is in check from e1. Tap every square the king can step to.",
+      "board": {
+        "fen": "4k2r/pppp1ppp/8/8/8/8/PPP2PPP/4R1K1 b k - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "king-escapes"
+      },
+      "answer": [
+        "d8",
+        "f8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e7",
+          "text": "Still on the e-file. That is moving further into the draught."
+        }
+      ],
+      "hints": [
+        "He tried one step forward. Same wind.",
+        "Leave the e-file, and do not land on your own pawns.",
+        "One square left or one square right: d8 and f8."
+      ],
+      "success": "Either way he has walked, so he never castles. One check, and he lives in the hallway now.",
+      "oops": [
+        "His own pawns are furniture. He cannot step on them.",
+        "Anywhere on the e-file is still in the rook's view."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "The knight is pinned and cannot leave. Send something cheap after it.",
+      "board": {
+        "fen": "4k3/ppp2ppp/3p4/4n3/8/8/PPPP2PP/4R1K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d4",
+          "uci": "d2d4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e1e5",
+          "san": "Rxe5+",
+          "text": "The pawn on d6 takes your rook. You paid full price for a knight that could not run."
+        },
+        {
+          "uci": "e1d1",
+          "san": "Rd1",
+          "text": "You shut the draught off yourself. The pin is gone and the knight can walk out."
+        },
+        {
+          "uci": "h2h3",
+          "san": "h3",
+          "text": "A lovely breath of air for h3. Black plays c5 and keeps your pawns off d4."
+        }
+      ],
+      "hints": [
+        "It could not move. I did not hurry. Somebody propped it up.",
+        "A pinned piece cannot dodge. Which pawn can reach it?",
+        "Push the d-pawn two squares, to d4."
+      ],
+      "success": "Pinned things cannot duck. The pawn arrives, and a knight for a pawn is a fine trade.",
+      "oops": [
+        "The knight is stuck in the doorway. You may as well charge it something.",
+        "Rooks hold the door. Pawns do the collecting."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Your own pawn is blocking the draught. Open the e-file and win material.",
+      "board": {
+        "fen": "4k3/ppr2ppp/3p4/4P3/8/8/PPP2PPP/4R1K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 5
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "exd6+",
+          "uci": "e5d6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e5e6",
+          "san": "e6",
+          "text": "The pawn moved and stayed in the doorway. The file is still shut, and c2 falls to the rook."
+        },
+        {
+          "uci": "e1e4",
+          "san": "Re4",
+          "text": "The pawn on e5 still blocks your rook. Meanwhile the black rook takes on c2."
+        },
+        {
+          "uci": "e1d1",
+          "san": "Rd1",
+          "text": "You took the rook off the file, and the pawn on d6 takes yours on e5. Now it is just cold."
+        }
+      ],
+      "hints": [
+        "I was the pawn in the way. I stayed. Nothing happened.",
+        "Leave the file by capturing. Can the pawn also hit something when it lands?",
+        "Take on d6. The rook checks from e1 and the pawn attacks c7."
+      ],
+      "success": "One step aside: check from behind, and the pawn pokes the rook. He can only answer one.",
+      "oops": [
+        "The rook on e1 has a fine view of the back of your own pawn.",
+        "Open the door and let the weather in. Take something on your way."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Every check that stops him castling is worth a lot. A king who has to walk rarely gets to sit down."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "And when a piece steps off the file, the rook behind it speaks up. Two voices, one very cold king."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "Move the knight off the file with menace. Mate in two.",
+      "board": {
+        "fen": "3rkb2/1p1n1pp1/8/4N1Q1/8/8/6PP/4R1K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nc6+",
+          "uci": "e5c6",
+          "say": "The door bangs open behind the knight."
+        },
+        {
+          "by": "opponent",
+          "san": "Be7",
+          "uci": "f8e7"
+        },
+        {
+          "by": "player",
+          "san": "Qxe7#",
+          "uci": "g5e7",
+          "ask": "The bishop came to shut the door. It is pinned. Finish him."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e5d7",
+          "san": "Nxd7+",
+          "text": "The king takes your knight on d7 and steps out of the file. You opened the door for him."
+        },
+        {
+          "uci": "g5d8",
+          "san": "Qxd8+",
+          "text": "The king takes your queen. A grand exit, but it was yours."
+        },
+        {
+          "uci": "e5g6",
+          "san": "Ng6+",
+          "text": "Check, but the knight on d7 hops to e5 and plugs the draught."
+        }
+      ],
+      "hints": [
+        "The knight was the curtain. I never pulled it.",
+        "Any knight move gives check from e1. Find the one that also watches d8.",
+        "Knight to c6. When something blocks on e7, take it with the queen."
+      ],
+      "success": "Mate. The knight opened the file, the bishop got pinned, and the king got no say.",
+      "oops": [
+        "That leaves him time to go in, out, and have a biscuit. Check him.",
+        "The rook is breathing down the knight's neck. Move the knight somewhere rude."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The King in the Doorway",
+    "title": "Neither In nor Out",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "stone",
+      "hat": "candles"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "thinking",
+        "text": "I am going in. No. Out. Do not touch that door. I have not finished considering it."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "Snow on one shoulder, candle wax on the other. He has been deciding for nine hundred candles."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "Nine hundred and two. And whoever shuts it on me will hear about it."
+      }
+    ],
+    "taunts": [
+      "Ha! The door stays exactly as undecided as before.",
+      "You see? Some of us take our time on the step.",
+      "I may go in now. I may not. You cannot stop me either way.",
+      "Was that meant to close something? How sweet.",
+      "I felt no draught whatsoever. Possibly."
+    ],
+    "ouches": [
+      "Who opened that? I mean, who opened it MORE?",
+      "I was just about to go in!",
+      "My candles! You are letting the wind at my candles!",
+      "Fine. Out. No, not that way out."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You have Black. The king on e1 has a queen in front of him. Pin her.",
+        "board": {
+          "fen": "5rk1/5ppp/5n2/8/8/4Q3/3P1PPP/4K3 b - - 0 1"
+        },
+        "goal": {
+          "kind": "pin",
+          "pinned": "e3",
+          "behind": "e1"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Re8",
+            "uci": "f8e8"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f6g4",
+            "san": "Ng4",
+            "text": "The queen shuffles to f4. She was not pinned yet, so off she went."
+          },
+          {
+            "uci": "f6d5",
+            "san": "Nd5",
+            "text": "The queen steps to d4. You chased her out before shutting the way."
+          },
+          {
+            "uci": "h7h6",
+            "san": "h6",
+            "text": "A tidy pawn move. The king slips to f1 and the queen is free again."
+          }
+        ],
+        "hints": [
+          "Same draught, other end of the hall. I caught it in the back.",
+          "White's king and queen share a file. Which of your pieces belongs on it?",
+          "Rook to e8. The knight on f6 guards it."
+        ],
+        "success": "She is stuck in front of him. Your rook will be traded for her, and gladly.",
+        "oops": [
+          "The e-file is open and your rook is loitering beside it.",
+          "Do not chase her. Nail her to the spot."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Step the knight off the e-file and come away with the queen.",
+        "board": {
+          "fen": "4k3/pp3ppp/8/1q6/4N3/8/PPP2PPP/4R1K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 6
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nd6+",
+            "uci": "e4d6"
+          }
+        ],
+        "alsoGood": [
+          "e4c3"
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e4f6",
+            "san": "Nf6+",
+            "text": "Check, but the knight never looks at the queen. The king walks to d8 and she is fine."
+          },
+          {
+            "uci": "e4c5",
+            "san": "Nc5+",
+            "text": "Check from the rook, but c5 does not attack b5. The king slips to f8."
+          },
+          {
+            "uci": "a2a4",
+            "san": "a4",
+            "text": "A brave little poke. She takes the pawn on b2 and leaves you standing in the doorway."
+          }
+        ],
+        "hints": [
+          "I moved the horse politely. She stayed. Be impolite.",
+          "Moving the knight gives check. Where can it land and also attack b5?",
+          "Knight to d6: check, and the queen is under attack."
+        ],
+        "success": "He had to deal with the check, and nobody was left to mind the queen.",
+        "oops": [
+          "The knight is a door. Swing it at somebody.",
+          "Look for one move that does two jobs: check the king, hit the queen."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "A famous old finish. Mate in two, and be generous.",
+        "board": {
+          "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 1 16"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qb8+",
+            "uci": "b3b8",
+            "say": "The whole queen. Out into the cold."
+          },
+          {
+            "by": "opponent",
+            "san": "Nxb8",
+            "uci": "d7b8"
+          },
+          {
+            "by": "player",
+            "san": "Rd8#",
+            "uci": "d1d8",
+            "ask": "The knight left its post. What does the d-file look like now?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d1d7",
+            "san": "Rxd7",
+            "text": "The king takes your rook on d7 and leaves the doorway with a souvenir."
+          },
+          {
+            "uci": "b3e6",
+            "san": "Qxe6+",
+            "text": "The pawn on f7 takes her. A swap of queens, and the mate you had is gone."
+          },
+          {
+            "uci": "d1d6",
+            "san": "Rd6",
+            "text": "Black takes your queen on b3. You get some furniture back, not enough."
+          }
+        ],
+        "hints": [
+          "I kept my queen. I have it still. I do not have the door.",
+          "The knight on d7 is all that guards d8. Drag it away, whatever it costs.",
+          "Queen to b8 with check. The knight must take her, then the rook goes to d8."
+        ],
+        "success": "Queen given, knight dragged off, rook on d8, bishop holding it. Shut.",
+        "oops": [
+          "He is one piece away from mate. Which piece is minding d8?",
+          "Stingy. This one wants a present through the letterbox."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "It shut. I am... inside? It is rather warm. Why did nobody mention warm?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "You shut a door on a king. Very politely too. Well, the rook was polite."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Still on the step. Undefeated and undecided."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He cannot choose, but you can. Find the open file and have another go."
+      }
+    ]
+  },
+  "recap": [
+    "A king in the middle with open lines around him is in trouble. Open the e-file and use a rook.",
+    "A pinned piece cannot run: attack it again with something cheaper.",
+    "Moving a piece off the file can give check and attack something else at once.",
+    "A check that forces the king to move costs him castling."
+  ]
+}

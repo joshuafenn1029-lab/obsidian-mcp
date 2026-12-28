@@ -1,0 +1,628 @@
+{
+  "schema": 1,
+  "id": "lesson-084",
+  "number": 84,
+  "world": "grandmaster-citadel",
+  "title": "Push Past Him",
+  "subtitle": "He is not in the way. He would like that noted.",
+  "objectives": [
+    "Lead with the king and let the pawn follow",
+    "Take the opposition, then step past the enemy king",
+    "Push the pawn only when the path stays yours"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "The Laundry Passage. One flagstone wide, sheets dripping, and a gentleman in the middle of it."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "He says he is not in the way. So we send the king first. A pawn who goes first just gets stopped."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Face him with one square between. If it is his turn, he has to step aside. That is the opposition."
+        }
+      ],
+      "board": {
+        "fen": "4k3/8/4K3/8/4P3/8/8/8 b - - 0 1",
+        "orientation": "w",
+        "marks": [
+          {
+            "square": "e7",
+            "color": "gold"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "e6",
+            "to": "e7",
+            "color": "blue"
+          },
+          {
+            "from": "e8",
+            "to": "e7",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Your king faces him, and it is his move. Tap every square he can still step to.",
+      "board": {
+        "fen": "4k3/8/4K3/8/4P3/8/8/8 b - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "king-escapes"
+      },
+      "answer": [
+        "d8",
+        "f8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e7",
+          "text": "Your king guards e7. That is the whole point of standing there looking at him."
+        },
+        {
+          "square": "d7",
+          "text": "Your king on e6 guards d7. He may complain, but he may not stand on it."
+        },
+        {
+          "square": "f7",
+          "text": "f7 touches your king. Two kings never stand shoulder to shoulder, however narrow the passage."
+        }
+      ],
+      "hints": [
+        "He had to move. He hated it. I took notes.",
+        "Kings may not step next to each other. Rule out every square yours touches.",
+        "Only the two squares beside him on the back row are left."
+      ],
+      "success": "Only sideways. Whichever way he squeezes, he opens a gap on the other side.",
+      "oops": [
+        "He is wide, but not that wide. Check what your king guards.",
+        "One step, and never beside your king. Look again."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Take the opposition: put your king face to face with his, one square between.",
+      "board": {
+        "fen": "8/8/3k4/8/8/3KP3/8/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "win"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kd4",
+          "uci": "d3d4",
+          "say": "Nose to nose. His turn. He has to shuffle."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e3e4",
+          "san": "e4",
+          "text": "The pawn went first. The black king gets to squat in its way, and it is a draw."
+        },
+        {
+          "uci": "d3c4",
+          "san": "Kc4",
+          "text": "You sidled off. The black king steps to e5, right in front of your pawn, and holds the draw."
+        },
+        {
+          "uci": "d3e4",
+          "san": "Ke4",
+          "text": "Close, but not facing him. The black king steps to e6 and faces YOU. Draw."
+        }
+      ],
+      "hints": [
+        "Sent the pawn first. He sat on it.",
+        "Your king goes ahead of the pawn. Which square puts him straight across from the black king?",
+        "King to d4, one empty square below his."
+      ],
+      "success": "King in front, pawn behind, gentleman obliged to move. Impeccable laundry manners.",
+      "oops": [
+        "The pawn stays put for now. Kings go first in corridors.",
+        "Look for the square directly facing him."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "He has leaned to one side. Walk your king past on the other.",
+      "board": {
+        "fen": "8/8/2k5/8/3KP3/8/8/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "win"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ke5",
+          "uci": "d4e5",
+          "say": "Excuse us. Coming through. Mind the sheets."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e4e5",
+          "san": "e5",
+          "text": "The pawn barged ahead. The black king slides to d7, gets in front of it, and you only draw."
+        },
+        {
+          "uci": "d4c4",
+          "san": "Kc4",
+          "text": "You drifted toward him. The black king slides to d6, keeps you out, and it is a draw."
+        },
+        {
+          "uci": "d4e3",
+          "san": "Ke3",
+          "text": "Backing away from a man standing still. He sidles to d6 and the win is gone."
+        }
+      ],
+      "hints": [
+        "He leaned left. I apologised. Should have gone right.",
+        "Don't argue with him. Find the forward square on the side he left empty.",
+        "King to e5, ahead of your pawn and past his shoulder."
+      ],
+      "success": "Past him. He will maintain to his dying day that he let you.",
+      "oops": [
+        "The gap is on the right. Your king has not noticed.",
+        "King forward, not pawn, and not backwards."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "The pawn may move when the king already holds the door. Or when no one is left to stand in it."
+        },
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "What the small ghost said. Push too soon and you are just bringing him something to block."
+        }
+      ],
+      "board": {
+        "fen": "8/8/4k3/8/4K3/8/4P3/8 w - - 0 1",
+        "arrows": [
+          {
+            "from": "e4",
+            "to": "f4",
+            "color": "green"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Your king is out to one side. Get the opposition before touching that pawn.",
+      "board": {
+        "fen": "8/5k2/8/6K1/8/4P3/8/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "win"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kf5",
+          "uci": "g5f5",
+          "say": "Now he must budge, and your pawn has not spent a step."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e3e4",
+          "san": "e4",
+          "text": "Too eager. The black king steps to e7 and camps in front of the pawn. Draw."
+        },
+        {
+          "uci": "g5f4",
+          "san": "Kf4",
+          "text": "One row too shy. The black king steps to f6, faces you, and nobody gets past. Draw."
+        },
+        {
+          "uci": "g5g4",
+          "san": "Kg4",
+          "text": "The black king answers with g6 and takes the opposition off you. Draw."
+        }
+      ],
+      "hints": [
+        "Stood one row back. He thanked me for it.",
+        "Find the square facing the black king, with one square between.",
+        "King to f5, straight below him."
+      ],
+      "success": "Opposition first, pawn later. He steps aside and grumbles about drafts.",
+      "oops": [
+        "Leave the washing where it is. Move the king.",
+        "He is on the f-file. Where does your king look him in the eye?"
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "Here the pawn marched out ahead of its own king. White to move. Best play on both sides?",
+      "board": {
+        "fen": "8/4k3/8/4P3/4K3/8/8/8 w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "Draw",
+          "correct": true,
+          "reply": "Yes. The black king is in front and your king is stuck behind your own pawn."
+        },
+        {
+          "text": "White wins",
+          "correct": false,
+          "reply": "Push e6 and he stays in front of it. Move the king and he keeps you out. No way past."
+        },
+        {
+          "text": "Black wins",
+          "correct": false,
+          "reply": "With one round man and no pawns? He can block all day, but he cannot win."
+        }
+      ],
+      "claim": {
+        "kind": "outcome",
+        "is": "draw"
+      },
+      "hints": [
+        "Let the little one go first. Big mistake. Very big.",
+        "Ask who stands in front of the pawn, and whether your king can get ahead of it.",
+        "Your king trails behind. The black king can block for ever."
+      ],
+      "success": "A draw. The corridor is full, and it is your own pawn holding your king up.",
+      "oops": [
+        "Look at the order of the queue: him, your pawn, your king.",
+        "Which king is in front of that pawn?"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Your king is level with the pawn and the way is opening. Make a queen.",
+      "board": {
+        "fen": "4k3/8/3KP3/8/8/8/8/8 w - - 2 2"
+      },
+      "goal": {
+        "kind": "promote",
+        "to": "q"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e7",
+          "uci": "e6e7",
+          "say": "NOW you push. Your king guards the doorway."
+        },
+        {
+          "by": "opponent",
+          "san": "Kf7",
+          "uci": "e8f7"
+        },
+        {
+          "by": "player",
+          "san": "Kd7",
+          "uci": "d6d7",
+          "ask": "He is nibbling at your pawn. Hold the door open for it.",
+          "say": "e8 is guarded. He cannot touch it."
+        },
+        {
+          "by": "opponent",
+          "san": "Kg6",
+          "uci": "f7g6"
+        },
+        {
+          "by": "player",
+          "san": "e8=Q+",
+          "uci": "e7e8q",
+          "ask": "Nobody is in the way. Officially or otherwise.",
+          "say": "A queen, with check. The laundry is delighted."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d6c6",
+          "san": "Kc6",
+          "text": "The black king steps to e7 and stands in the doorway. Only a draw now."
+        },
+        {
+          "uci": "d6e5",
+          "san": "Ke5",
+          "text": "Your king wandered back. The black king moves to e7, in front of the pawn, and it is a draw."
+        }
+      ],
+      "hints": [
+        "Kept waiting for a better moment. That was it.",
+        "Your king already watches d7 and e7. Who can use that?",
+        "Push the pawn to e7, then keep your king beside it."
+      ],
+      "success": "Pushed at the right time, guarded all the way. That is how a pawn gets through.",
+      "oops": [
+        "This time the pawn really may move.",
+        "Check that your king still guards the queening square."
+      ]
+    },
+    {
+      "type": "duel",
+      "id": "d1",
+      "difficulty": 3,
+      "prompt": "The whole passage, start to finish. King first, and get your pawn to the end within 18 moves.",
+      "board": {
+        "fen": "4k3/8/8/4K3/8/8/4P3/8 w - - 0 1"
+      },
+      "objective": "promote",
+      "maxMoves": 18,
+      "botLevel": 3,
+      "hints": [
+        "Rushed it. Met him at the door. Stayed there.",
+        "Keep your king ahead of the pawn. Spare pawn moves are for winning back the opposition.",
+        "Start by facing him with your king. When he steps aside, go past on the other side."
+      ],
+      "success": "All the way through. He is still saying he was never in the way.",
+      "oops": [
+        "He kept the doorway. King ahead of the pawn, and face him when you can.",
+        "If your king trails the pawn, he only has to stand there. He is very good at standing there.",
+        "So close. Save a pawn move for when he faces you."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Doorstop",
+    "title": "Heavy, Round and in the Way",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "wax",
+      "hat": "bucket-helm"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "I am not in the way. I am merely where you wish to go. Heavily."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He fills the passage wall to wall. Good thing walls do not have the opposition."
+      }
+    ],
+    "taunts": [
+      "I am not blocking. I am resting, widely.",
+      "Go round! There is no round. I checked.",
+      "Forty stone of pure not-in-your-way.",
+      "Professional obstruction. I have a certificate.",
+      "Push all you like. I am bottom-heavy."
+    ],
+    "ouches": [
+      "I have been... nudged!",
+      "Sideways? I do not DO sideways!",
+      "Someone has got past my middle.",
+      "That was my good standing spot."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You have the black pieces. Take the opposition and keep your pawn's path.",
+        "board": {
+          "fen": "8/8/2p5/6k1/8/5K2/8/8 b - - 0 1"
+        },
+        "goal": {
+          "kind": "hold",
+          "result": "win"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Kf5",
+            "uci": "g5f5",
+            "say": "Face to face, upside down. Still counts."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c6c5",
+            "san": "c5",
+            "text": "The pawn set off alone. The white king comes to e4 and you only draw."
+          },
+          {
+            "uci": "g5f6",
+            "san": "Kf6",
+            "text": "A polite step back. The white king comes to e4 and the win has gone."
+          }
+        ],
+        "hints": [
+          "Black goes down the board. So did my hopes.",
+          "Face the white king with one square between, before the pawn moves.",
+          "King to f5."
+        ],
+        "success": "He must move, and you pick the side to pass on.",
+        "oops": [
+          "The pawn can wait. The king cannot.",
+          "Stand straight across from the white king."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Black again. The white king is off to one side. Get your king past him.",
+        "board": {
+          "fen": "8/8/8/5p2/3k4/8/8/5K2 b - - 0 1"
+        },
+        "goal": {
+          "kind": "hold",
+          "result": "win"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ke3",
+            "uci": "d4e3",
+            "say": "Right past him, and ahead of your pawn."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f5f4",
+            "san": "f4",
+            "text": "The pawn ran ahead. The white king steps to f2, in front of it, and holds the draw."
+          },
+          {
+            "uci": "d4e4",
+            "san": "Ke4",
+            "text": "The white king gets to e2 and faces you. Draw."
+          },
+          {
+            "uci": "d4c3",
+            "san": "Kc3",
+            "text": "You went the long way round, away from your pawn. The white king moves to e2 and draws."
+          }
+        ],
+        "hints": [
+          "Waited for him to shift. He never volunteers.",
+          "Your king should go downward, ahead of the pawn, before his can close the gap.",
+          "King to e3."
+        ],
+        "success": "Your king is through, and the pawn can stroll in behind him.",
+        "oops": [
+          "Forward is down for you. Use it.",
+          "Lead with the king, and take the square he wants."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "The full shuffle: take the opposition, then work your way past him.",
+        "board": {
+          "fen": "8/8/8/3k4/8/1KP5/8/8 w - - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Opposition, then step past"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Kb4",
+            "uci": "b3b4",
+            "say": "King first. The pawn waits its turn."
+          },
+          {
+            "by": "opponent",
+            "san": "Kd6",
+            "uci": "d5d6"
+          },
+          {
+            "by": "player",
+            "san": "Kb5",
+            "uci": "b4b5",
+            "ask": "He backed off to d6. Which way past?"
+          },
+          {
+            "by": "opponent",
+            "san": "Kc7",
+            "uci": "d6c7"
+          },
+          {
+            "by": "player",
+            "san": "Kc5",
+            "uci": "b5c5",
+            "ask": "He is back in front. Make him move again.",
+            "say": "Opposition again. He is running out of passage."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c3c4",
+            "san": "c4+",
+            "text": "A check, and a mistake. The black king settles in front of your pawn and draws."
+          },
+          {
+            "uci": "b3a4",
+            "san": "Ka4",
+            "text": "Too far out. The black king heads in front of your pawn and it is a draw."
+          },
+          {
+            "uci": "b3c2",
+            "san": "Kc2",
+            "text": "Retreating behind your own pawn. He comes forward and the win is gone."
+          }
+        ],
+        "hints": [
+          "Tried once, gave up. Try three times.",
+          "King ahead of the pawn each time. When he steps aside, advance; when he blocks, face him.",
+          "Start with Kb4, then Kb5, then face him again from c5."
+        ],
+        "success": "Three steps, not one push. He has been politely removed from his own corridor.",
+        "oops": [
+          "Still no pawn moves needed. King work.",
+          "Think about which square leaves him nowhere good to stand."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "You went past. I was in the way so well, for so long. Who am I in the way of now?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "happy",
+        "text": "There is a broom cupboard that has had it far too easy. Ask there."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "excited",
+        "text": "Still here! Still round! Still, I insist, not in the way."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "King first, pawn after. Back in we go. Breathe in if it helps."
+      }
+    ]
+  },
+  "recap": [
+    "In king and pawn endings, lead with the king and let the pawn follow.",
+    "Take the opposition; when he steps aside, step past on the other side.",
+    "Push the pawn only when your king holds the path or nothing can block it."
+  ]
+}

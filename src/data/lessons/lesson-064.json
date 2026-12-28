@@ -1,0 +1,704 @@
+{
+  "schema": 1,
+  "id": "lesson-064",
+  "number": 64,
+  "world": "opening-wizard",
+  "title": "The Sensible Setup",
+  "subtitle": "One bag, packed in one order, for every trip",
+  "objectives": [
+    "Open with d4 and Bf4 against almost anything",
+    "Get the dark-squared bishop out before playing e3",
+    "Build the c3, d4, e3 pyramid and finish developing"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "The library cloakroom. I have packed a bag for the climb. I pack the same bag for the kitchen."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "It is called the London System. A pawn to d4, a bishop to f4, and then everything else in its usual pocket."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Black may do all sorts of things. You will barely notice. You have packed."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "arrows": [
+          {
+            "from": "d2",
+            "to": "d4",
+            "color": "gold"
+          },
+          {
+            "from": "c1",
+            "to": "f4",
+            "color": "green"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The d-pawn has moved. Tap every square the bishop on c1 can reach.",
+      "board": {
+        "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "c1"
+      },
+      "answer": [
+        "d2",
+        "e3",
+        "f4",
+        "g5",
+        "h6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "b2",
+          "text": "Your own pawn is on b2. The bishop will not share a square, even with family."
+        },
+        {
+          "square": "a3",
+          "text": "The pawn on b2 is in the way. Bishops do not climb over luggage."
+        }
+      ],
+      "hints": [
+        "The door was open when I passed. I left it open. Good pawn, me.",
+        "Follow the diagonal from c1 up and to the right until the board stops.",
+        "There are five: d2, e3, f4, g5 and h6."
+      ],
+      "success": "Five squares, all from one pawn move. Our favourite is f4, where the view is lovely.",
+      "oops": [
+        "Bishops travel on slants. Start at c1 and follow one.",
+        "He is a dark-squared bishop. A light square is not on his itinerary."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Start the bag: queen pawn two squares, then the bishop out, then close up behind him.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "London System"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d4",
+          "uci": "d2d4",
+          "say": "Item one. It goes in first because it is heaviest."
+        },
+        {
+          "by": "opponent",
+          "san": "d5",
+          "uci": "d7d5"
+        },
+        {
+          "by": "player",
+          "san": "Bf4",
+          "uci": "c1f4",
+          "ask": "Item two: the bishop on c1. Send him to f4 while the door is open.",
+          "say": "Out before the door shuts. He thanks you."
+        },
+        {
+          "by": "opponent",
+          "san": "Nf6",
+          "uci": "g8f6"
+        },
+        {
+          "by": "player",
+          "san": "e3",
+          "uci": "e2e3",
+          "ask": "Now close the door behind him: the e-pawn, one square.",
+          "say": "Bishop outside, pawn behind. Nothing crushed."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e2e3",
+          "san": "e3",
+          "text": "Now the e3 pawn stands between your c1 bishop and f4. You packed him under the boots."
+        },
+        {
+          "uci": "e2e4",
+          "san": "e4",
+          "text": "A fine move for another traveller. Our bag starts with the pawn in front of the queen."
+        },
+        {
+          "uci": "c2c4",
+          "san": "c4",
+          "text": "The bishop is still at home. That is a different trip with a different bag."
+        }
+      ],
+      "hints": [
+        "Pawn, bishop, pawn. I wrote it on my hand. I have no hands.",
+        "The first pawn is the one standing in front of your queen.",
+        "d4, then Bf4, then e3."
+      ],
+      "success": "d4, Bf4, e3. The bishop is out in the fresh air and the pawns have his back.",
+      "oops": [
+        "That is not on the packing list. Check the order.",
+        "Same bag, same order. That was some other person’s sock."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "Here someone played e3 first. Tap every square the bishop on c1 can reach now.",
+      "board": {
+        "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/4P3/PPP2PPP/RNBQKBNR w KQkq - 1 3"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "c1"
+      },
+      "answer": [
+        "d2"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e3",
+          "text": "A pawn is sitting on e3. It is the very pawn that did this."
+        },
+        {
+          "square": "f4",
+          "text": "He would love f4. The pawn on e3 is in the way, and he cannot jump."
+        }
+      ],
+      "hints": [
+        "I shut the lid with the bishop still inside. He has not forgiven me.",
+        "The e3 pawn cuts his long diagonal. What is left in front of it?",
+        "Only d2."
+      ],
+      "success": "One square. That is why the bishop leaves first and the e-pawn moves second.",
+      "oops": [
+        "The long road is blocked. Look for what comes before the block.",
+        "Less than you hope. That is the whole lesson of this square."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Finish packing: a knight, a pawn, the other knight, and a small step back for the bishop.",
+      "board": {
+        "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 0 4"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "London System"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "say": "The king’s knight takes his usual pocket."
+        },
+        {
+          "by": "opponent",
+          "san": "c5",
+          "uci": "c7c5"
+        },
+        {
+          "by": "player",
+          "san": "c3",
+          "uci": "c2c3",
+          "ask": "Black pokes at d4 with the c-pawn. Prop it up: c-pawn one square.",
+          "say": "Three pawns in a little pyramid."
+        },
+        {
+          "by": "opponent",
+          "san": "Nc6",
+          "uci": "b8c6"
+        },
+        {
+          "by": "player",
+          "san": "Nbd2",
+          "uci": "b1d2",
+          "ask": "The queen’s knight comes out behind the pyramid, to d2.",
+          "say": "On d2, not c3. The pawn had that seat."
+        },
+        {
+          "by": "opponent",
+          "san": "Bd6",
+          "uci": "f8d6"
+        },
+        {
+          "by": "player",
+          "san": "Bg3",
+          "uci": "f4g3",
+          "ask": "Black offers to swap bishops. Step yours back one square along his diagonal, to g3.",
+          "say": "If he takes now, the h-pawn takes back and your rook gets an open file."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b1c3",
+          "san": "Nc3",
+          "text": "The knight is now standing where the c-pawn wants to go. The pyramid is missing a corner."
+        },
+        {
+          "uci": "f1b5",
+          "san": "Bb5+",
+          "text": "Black answers c6, which blocks the check and chases your bishop away. A short visit."
+        },
+        {
+          "uci": "f4g5",
+          "san": "Bg5",
+          "text": "The bishop was comfortable on f4. Unpacking him to repack him is how trips run late."
+        }
+      ],
+      "hints": [
+        "Knights get pockets too. Read the labels. I did not.",
+        "Start with the knight on g1. It goes toward the middle.",
+        "Nf3, c3, Nbd2, then Bg3."
+      ],
+      "success": "Fully packed. Against most setups you could do this half asleep, with the lantern out.",
+      "oops": [
+        "Not from this bag. Knight, pawn, knight, bishop.",
+        "That item goes in later, or stays on the shelf."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "Behold the pyramid: c3, d4, e3. Small, sturdy, and it has never once been mistaken for a wonder."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "The point at the top is d4. The other two pawns guard it, and the knight on f3 helps."
+        }
+      ],
+      "board": {
+        "fen": "r1bqk2r/pp3ppp/2nbpn2/2pp4/3P4/2P1PNB1/PP1N1PPP/R2QKB1R b KQkq - 4 7",
+        "marks": [
+          {
+            "square": "c3",
+            "color": "gold"
+          },
+          {
+            "square": "d4",
+            "color": "gold"
+          },
+          {
+            "square": "e3",
+            "color": "gold"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "c3",
+            "to": "d4",
+            "color": "green"
+          },
+          {
+            "from": "e3",
+            "to": "d4",
+            "color": "green"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "The bag is nearly shut. Tuck your king away.",
+      "board": {
+        "fen": "rnbqk2r/pp2bppp/4pn2/2pp4/3P1B2/3BPN2/PPP2PPP/RN1QK2R w KQkq - 0 6"
+      },
+      "goal": {
+        "kind": "castle",
+        "side": "king"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "O-O",
+          "uci": "e1g1"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e1f1",
+          "san": "Kf1",
+          "text": "The king walked one step and lost the right to castle. The rook on h1 is stuck behind him."
+        },
+        {
+          "uci": "h1g1",
+          "san": "Rg1",
+          "text": "Move that rook and you can never castle on this side. It was the other half of the plan."
+        },
+        {
+          "uci": "d3h7",
+          "san": "Bxh7",
+          "text": "The knight on f6 simply takes your bishop. That is a whole coat given away for one pawn."
+        }
+      ],
+      "hints": [
+        "Never leave the king by the coat hooks. He gets hung up. Nobody checked.",
+        "Nothing stands between your king and the rook on h1.",
+        "Castle short: move the king two squares toward h1."
+      ],
+      "success": "King on g1, rook on f1. Both folded neatly, neither creased.",
+      "oops": [
+        "The king is still in the middle, holding his own luggage.",
+        "One move puts king and rook away together. That was not it."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "One minor piece is still in its wrapping. Get it out.",
+      "board": {
+        "fen": "r2q1rk1/pbpn1ppp/1p1bpn2/3p4/3P4/P1PBPNB1/1P3PPP/RN1QK2R w KQ - 1 9"
+      },
+      "goal": {
+        "kind": "develop"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nbd2",
+          "uci": "b1d2"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d3h7",
+          "san": "Bxh7+",
+          "text": "The king just takes it. You have given away a bishop to say hello."
+        },
+        {
+          "uci": "e3e4",
+          "san": "e4",
+          "text": "The d5 pawn takes on e4. A bold thing to do with a knight still at home on b1."
+        },
+        {
+          "uci": "e1g1",
+          "san": "O-O",
+          "text": "A sensible move, but not the question. The knight on b1 is still wrapped in paper."
+        }
+      ],
+      "hints": [
+        "Something rattled at the bottom of the bag all the way here.",
+        "Look on the back row, left side. Who has not moved?",
+        "The knight on b1 goes to d2."
+      ],
+      "success": "Nbd2. Last item out, and it supports e4 for later.",
+      "oops": [
+        "That one was already unpacked.",
+        "Count the minor pieces still on your back row. There is exactly one."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "A black visitor has wandered into your half with nobody guarding him. Collect him.",
+      "board": {
+        "fen": "rnbq1rk1/ppp2ppp/4pn2/3p4/1b1P1B2/2PBPN2/PP3PPP/RN1QK2R w KQ - 3 7"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 3
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "cxb4",
+          "uci": "c3b4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e1g1",
+          "san": "O-O",
+          "text": "Very tidy. Black’s bishop slips back to a5 and lives to be annoying."
+        },
+        {
+          "uci": "f4g5",
+          "san": "Bg5",
+          "text": "You ignored the gift on b4. The bishop retreats to a5, probably laughing."
+        },
+        {
+          "uci": "a2a3",
+          "san": "a3",
+          "text": "You asked him to leave, so he goes to a5. The c3 pawn could simply have taken him."
+        }
+      ],
+      "hints": [
+        "A bishop sat on my pyramid once. I was too polite to mention it.",
+        "Which black piece stands next to your c3 pawn, diagonally?",
+        "Take on b4 with the c3 pawn."
+      ],
+      "success": "A whole bishop for nothing. The pyramid bites.",
+      "oops": [
+        "He is still sitting there, unguarded, with his feet up.",
+        "Check every black piece in your half. One has no bodyguard."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Overpacker",
+    "title": "Same Bag, Every Journey",
+    "tier": "mini",
+    "look": {
+      "piece": "r",
+      "skin": "rust",
+      "hat": "bandana"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "Three coats for one duel. A rain coat, a snow coat, and a coat in case of another coat."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "He is standing in a cloakroom wearing all of them. Steam is involved."
+      }
+    ],
+    "taunts": [
+      "Should have brought a spare!",
+      "I have a coat for that mistake.",
+      "Never travel light. Light things blow away.",
+      "You forgot something. I never do. I cannot lift it, but I never do."
+    ],
+    "ouches": [
+      "Not through all three coats!",
+      "That was in my good pocket.",
+      "I packed for everything except that.",
+      "My second-best scarf is ruined."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "A black knight has hopped into your camp with no guard. Take it.",
+        "board": {
+          "fen": "rnbqk2r/ppp1ppbp/3p2p1/8/3PnB2/4PN2/PPPN1PPP/R2QKB1R w KQkq - 4 6"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 3
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nxe4",
+            "uci": "d2e4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f1d3",
+            "san": "Bd3",
+            "text": "Black trades the visitor for your knight on d2. You could have had it for free."
+          },
+          {
+            "uci": "c2c3",
+            "san": "c3",
+            "text": "The pyramid can wait. The knight takes on d2 and you only get an even swap."
+          },
+          {
+            "uci": "d2b3",
+            "san": "Nb3",
+            "text": "Your knight ran from a piece nobody was guarding. It hops home to f6, unharmed."
+          }
+        ],
+        "hints": [
+          "Guests who arrive alone rarely leave with anyone.",
+          "Look at e4. Which black piece is protecting that knight? Exactly.",
+          "Take it with the knight from d2."
+        ],
+        "success": "Gone. He did not even have a second coat.",
+        "oops": [
+          "The knight on e4 is still there, rummaging in your things.",
+          "Something of yours already reaches e4."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Show him the bag is strapped down. Tap every white piece guarding d4.",
+        "board": {
+          "fen": "r1bqk2r/pp3ppp/2nbpn2/2pp4/3P1B2/2P1PN2/PP1N1PPP/R2QKB1R w KQkq - 3 7"
+        },
+        "rule": {
+          "kind": "defenders-of",
+          "square": "d4"
+        },
+        "answer": [
+          "c3",
+          "e3",
+          "f3"
+        ],
+        "wrongSquares": [
+          {
+            "square": "d1",
+            "text": "The queen on d1 is staring at the back of her own knight on d2."
+          },
+          {
+            "square": "d2",
+            "text": "A knight on d2 reaches b3, c4, e4 and f3, among others. Never d4."
+          },
+          {
+            "square": "f4",
+            "text": "The bishop on f4 is level with d4, and bishops do not move sideways."
+          }
+        ],
+        "hints": [
+          "Count the straps, not the buckles. I counted the buckles.",
+          "Check both pawns beside d4, then look for a knight.",
+          "The pawns on c3 and e3, and the knight on f3."
+        ],
+        "success": "Three guards on one pawn. That is luggage nobody walks off with.",
+        "oops": [
+          "A guard must be able to take back on d4.",
+          "Pawns guard forward and sideways by one. Knights jump in an L."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Black builds something quite different. Pack the same bag anyway, from the very first move.",
+        "board": {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "London System"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "d4",
+            "uci": "d2d4"
+          },
+          {
+            "by": "opponent",
+            "san": "Nf6",
+            "uci": "g8f6"
+          },
+          {
+            "by": "player",
+            "san": "Bf4",
+            "uci": "c1f4",
+            "ask": "Item two: the dark-squared bishop, to its favourite seat on f4."
+          },
+          {
+            "by": "opponent",
+            "san": "g6",
+            "uci": "g7g6"
+          },
+          {
+            "by": "player",
+            "san": "e3",
+            "uci": "e2e3",
+            "ask": "Now the e-pawn, one step, to close up behind the bishop."
+          },
+          {
+            "by": "opponent",
+            "san": "Bg7",
+            "uci": "f8g7"
+          },
+          {
+            "by": "player",
+            "san": "Nf3",
+            "uci": "g1f3",
+            "ask": "Then the king’s knight, to its usual pocket on f3."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e2e3",
+            "san": "e3",
+            "text": "Lid shut, bishop still inside. The e3 pawn now blocks the way from c1 to f4."
+          },
+          {
+            "uci": "e2e4",
+            "san": "e4",
+            "text": "The knight has not even arrived yet and you have brought the wrong pawn. Queen’s side first."
+          },
+          {
+            "uci": "g1f3",
+            "san": "Nf3",
+            "text": "A fair move, but the list says the d-pawn goes in first."
+          }
+        ],
+        "hints": [
+          "Nothing new to learn here. That was rather the point. Sorry.",
+          "The same order as before: pawn, bishop, pawn, knight.",
+          "d4, Bf4, e3, Nf3."
+        ],
+        "success": "He packed for a different journey. You packed the same as ever, and it fit.",
+        "oops": [
+          "Do not look at what he packed. Look at your list.",
+          "Same bag. Same order. Even for this."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "All these coats... and I was never once cold in the right one."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Pack light, pack in order. You may borrow my bag. It contains a butter knife."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "You forgot something. I could lend you a coat. I have it somewhere under the other coats."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Dry off. The list has not changed, and that is the best thing about it."
+      }
+    ]
+  },
+  "recap": [
+    "Start the London with d4, then Bf4, against almost anything.",
+    "Move the c1 bishop out before e3, or the pawn locks him inside.",
+    "Pawns on c3, d4 and e3 make a small pyramid that holds d4 firm.",
+    "Then develop the rest, castle, and take any loose piece on offer."
+  ]
+}

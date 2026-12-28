@@ -1,0 +1,701 @@
+{
+  "schema": 1,
+  "id": "lesson-068",
+  "number": 68,
+  "world": "opening-wizard",
+  "title": "Lend Them the Centre",
+  "subtitle": "Let him have the middle. It is only a loan.",
+  "objectives": [
+    "Set up the King's Indian as Black, ending with the e5 strike",
+    "See why the pawn on e5 is safe after the queens come off",
+    "Open the long diagonal for your bishop on g7"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "The Library lawn. It was for everyone. Somebody has planted hedges right across the middle."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Today we let White have that middle. All of it. We will be back for it on Tuesday."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "This is the King's Indian. Knight, little pawn, bishop, little pawn, castle. Then we kick."
+        }
+      ],
+      "board": {
+        "fen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+        "arrows": [
+          {
+            "from": "g7",
+            "to": "d4",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "c4",
+            "color": "red"
+          },
+          {
+            "square": "d4",
+            "color": "red"
+          },
+          {
+            "square": "e4",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Admire the loan. Tap the three White pawns on c4, d4 and e4.",
+      "board": {
+        "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP2BPPP/R1BQK2R b KQ - 3 6"
+      },
+      "rule": {
+        "kind": "squares"
+      },
+      "answer": [
+        "c4",
+        "d4",
+        "e4"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d6",
+          "text": "That pawn is yours. Modest, patient, and holding the door for its friend on e7."
+        },
+        {
+          "square": "g7",
+          "text": "That is your bishop, the star of the show. He is not part of the loan."
+        }
+      ],
+      "hints": [
+        "Three of them, side by side, very pleased. I counted twice.",
+        "Look at the fourth rank. The pawns, not the pieces.",
+        "Tap c4, then d4, then e4."
+      ],
+      "success": "A huge centre. Big things are very easy to aim at, and your king is already indoors.",
+      "oops": [
+        "Only the three big pawns in the middle. The rest are staff.",
+        "He owns something broader than that. Try the pawns standing in a row."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "White played d4. Build the start: knight out, make room, bishop to g7.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "King's Indian setup"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "say": "The knight keeps an eye on e4. A polite eye. For now."
+        },
+        {
+          "by": "opponent",
+          "san": "c4",
+          "uci": "c2c4"
+        },
+        {
+          "by": "player",
+          "san": "g6",
+          "uci": "g7g6",
+          "ask": "Make a little house for the bishop. Move the pawn beside it up one square.",
+          "say": "One small step, and a window seat appears on g7."
+        },
+        {
+          "by": "opponent",
+          "san": "Nc3",
+          "uci": "b1c3"
+        },
+        {
+          "by": "player",
+          "san": "Bg7",
+          "uci": "f8g7",
+          "ask": "Now seat the bishop in the house you made.",
+          "say": "There he is. Looking down the long diagonal like he has read it."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e7e5",
+          "san": "e5",
+          "text": "He takes it with dxe5 and you are a pawn down. The kick comes after you castle, not before breakfast."
+        },
+        {
+          "uci": "d7d5",
+          "san": "d5",
+          "text": "A real move from another book. This one lets him build the middle first and argues later."
+        },
+        {
+          "uci": "e7e6",
+          "san": "e6",
+          "text": "That opens the other bishop door. Ours wants to live on g7. Begin with the knight."
+        }
+      ],
+      "hints": [
+        "I started with the horse. The horse did not mind.",
+        "Which piece on the kingside can jump out and watch e4?",
+        "Knight to f6, pawn to g6, then bishop to g7."
+      ],
+      "success": "Knight, pawn, bishop. Three moves, and your king is nearly ready to go to bed.",
+      "oops": [
+        "Tidy, but not the recipe. It begins on the kingside.",
+        "The bishop on f8 is waiting for a house. Think about who builds it."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "He now has three pawns in a row. Finish the setup and strike.",
+      "board": {
+        "fen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "King's Indian with e5"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d6",
+          "uci": "d7d6",
+          "say": "This guards e5, so his e4 pawn cannot march there for free."
+        },
+        {
+          "by": "opponent",
+          "san": "Nf3",
+          "uci": "g1f3"
+        },
+        {
+          "by": "player",
+          "san": "O-O",
+          "uci": "e8g8",
+          "ask": "Put your king to bed before the noise starts.",
+          "say": "King tucked in. Rook awake. Excellent parenting."
+        },
+        {
+          "by": "opponent",
+          "san": "Be2",
+          "uci": "f1e2"
+        },
+        {
+          "by": "player",
+          "san": "e5",
+          "uci": "e7e5",
+          "ask": "It is Tuesday. Kick the middle with your e-pawn.",
+          "say": "Knock knock. We have come about our centre."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f6e4",
+          "san": "Nxe4",
+          "text": "The knight on c3 takes yours at once. A whole knight for one pawn. He keeps the receipt."
+        },
+        {
+          "uci": "e7e5",
+          "san": "e5",
+          "text": "Too soon. dxe5 wins the pawn, because your d-pawn is still at home and cannot take back."
+        },
+        {
+          "uci": "e8g8",
+          "san": "O-O",
+          "text": "Castling is coming, but it leaves him free to push e5 at your knight. Move the d-pawn first."
+        }
+      ],
+      "hints": [
+        "Do not kick yet. I kicked. I lost a slipper and a pawn.",
+        "One small pawn move first, so your e-pawn will have a friend. Then the king.",
+        "Pawn to d6, castle, then pawn to e5."
+      ],
+      "success": "The full set: knight, bishop's house, bishop, friend, bed, kick. His grand middle has a problem.",
+      "oops": [
+        "Patience has an order to it. Friend for the e-pawn, then bed, then the kick.",
+        "A fine move for some other evening. Follow the recipe."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "He may take on e5, swap queens, and grab e5 again with his knight. It looks like theft."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "It is only borrowing. Remember who sits on g7, waiting for your knight to get out of the way."
+        }
+      ],
+      "board": {
+        "fen": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N2N2/PP2BPPP/R1BQK2R w KQ - 0 7",
+        "arrows": [
+          {
+            "from": "d4",
+            "to": "e5",
+            "color": "red"
+          },
+          {
+            "from": "f3",
+            "to": "e5",
+            "color": "red"
+          }
+        ],
+        "marks": [
+          {
+            "square": "e4",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 3,
+      "prompt": "He swapped queens and helped himself on e5 with a knight. Win it all back.",
+      "board": {
+        "fen": "rnbr2k1/ppp2pbp/5np1/4N3/2P1P3/2N5/PP2BPPP/R1B1K2R b KQ - 0 9"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nxe4",
+          "uci": "f6e4",
+          "say": "The knight leaves f6, and the bishop on g7 suddenly sees e5."
+        },
+        {
+          "by": "opponent",
+          "san": "Nxe4",
+          "uci": "c3e4"
+        },
+        {
+          "by": "player",
+          "san": "Bxe5",
+          "uci": "g7e5",
+          "ask": "He took your knight. Who is now staring straight at his knight on e5?",
+          "say": "All square again. His beautiful centre is a memory with a c-pawn."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d8e8",
+          "san": "Re8",
+          "text": "He props up the knight with f4, and the pawn on e4 you could have had stays his."
+        },
+        {
+          "uci": "f6e8",
+          "san": "Ne8",
+          "text": "Your knight goes back to sit down. You never get that pawn back, and e4 sends its thanks."
+        },
+        {
+          "uci": "f6d7",
+          "san": "Nfd7",
+          "text": "He can trade on d7 and everything gets swapped. You end up a pawn short."
+        }
+      ],
+      "hints": [
+        "My knight stood in front of the bishop all day. Nobody told me.",
+        "Move the knight off f6 and take something while you are at it.",
+        "Knight takes e4. If he takes back, your bishop takes e5."
+      ],
+      "success": "Knight takes e4, bishop takes e5. The pawns are level, and the bishop on g7 did the heavy work.",
+      "oops": [
+        "The bishop on g7 is pressed against your own knight. Let him breathe.",
+        "Look at the pawn on e4, then at who is waiting behind your knight."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "The dust has settled. Who has more material?",
+      "board": {
+        "fen": "rnbr2k1/ppp2p1p/6p1/4b3/2P1N3/8/PP2BPPP/R1B1K2R w KQ - 0 11",
+        "orientation": "b"
+      },
+      "options": [
+        {
+          "text": "Level",
+          "correct": true,
+          "reply": "Level. He borrowed a pawn and you collected it, with a very fine view from e5."
+        },
+        {
+          "text": "White is a pawn up",
+          "correct": false,
+          "reply": "Count again. Your knight carried off his e-pawn, and it never came home."
+        },
+        {
+          "text": "Black is a piece up",
+          "correct": false,
+          "reply": "Sadly no. A knight each was traded, and the pawns balance too."
+        }
+      ],
+      "claim": {
+        "kind": "material",
+        "leader": "even"
+      },
+      "hints": [
+        "I counted on my fingers. I have none. Count the board.",
+        "Compare knights, bishops, rooks, then pawns. One side at a time.",
+        "Both sides have the same pieces and the same number of pawns."
+      ],
+      "success": "Correct. e5 was never free. It only looked that way from the hedge.",
+      "oops": [
+        "Count both sides slowly. The centre tells lies, the sums do not.",
+        "Every piece has a twin on the other side. Look again."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 2,
+      "prompt": "The knight has left f6. Tap every square your bishop on g7 attacks or guards.",
+      "board": {
+        "fen": "6k1/5pbp/6p1/8/4n3/8/8/R5K1 b - - 0 1"
+      },
+      "rule": {
+        "kind": "attacked-by",
+        "square": "g7"
+      },
+      "answer": [
+        "f6",
+        "e5",
+        "d4",
+        "c3",
+        "b2",
+        "a1",
+        "h6",
+        "f8",
+        "h8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "h7",
+          "text": "That is along the rank. Bishops only travel on the slant."
+        },
+        {
+          "square": "g6",
+          "text": "Straight down the file is rook work. Your bishop would need retraining."
+        }
+      ],
+      "hints": [
+        "He sees all the way to the far corner. I did not warn the rook.",
+        "Four short diagonals leave g7. One of them is very long indeed.",
+        "Go from f6 to a1, then add h6, f8 and h8."
+      ],
+      "success": "Nine squares, ending on the rook on a1. That is what an open long diagonal is for.",
+      "oops": [
+        "Stick to the slants from g7, and follow each one to the end.",
+        "The long one does not stop in the middle. Nothing is in its way."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Open the long diagonal with a knight move that bites two things at once.",
+      "board": {
+        "fen": "5rk1/5pbp/5np1/8/4P3/8/P1PQ4/R5K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "discovered-attack",
+        "attacker": "g7",
+        "target": "a1"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nxe4",
+          "uci": "f6e4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f6g4",
+          "san": "Ng4",
+          "text": "The diagonal opens, but nothing else is hit, so he simply walks the rook to b1."
+        },
+        {
+          "uci": "f6d5",
+          "san": "Nd5",
+          "text": "Open, yes. But the rook slips to b1 and there was a queen waiting to be bothered."
+        },
+        {
+          "uci": "g7h6",
+          "san": "Bh6",
+          "text": "The queen on d2 takes your bishop. He had only just moved in."
+        }
+      ],
+      "hints": [
+        "One jump, two complaints. I only managed one.",
+        "Move the knight off f6 to a square where it attacks the queen.",
+        "Knight takes e4: it hits d2, and the bishop hits a1."
+      ],
+      "success": "The knight hits the queen, the bishop hits the rook. He cannot save both properly.",
+      "oops": [
+        "The knight is the curtain. Open it somewhere noisy.",
+        "His rook on a1 is at the end of your diagonal. Give him a second worry."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Smug Landowner",
+    "title": "All of This Is Mine",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "ember",
+      "hat": "laurel"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Welcome. All of this is mine. The middle, the hedges, the hedge shaped like me."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "Lovely. We will borrow none of it today and collect all of it later."
+      },
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "Do admire the hedges. I insist. I have been insisting since before they were shrubs."
+      }
+    ],
+    "taunts": [
+      "You tread on my verge!",
+      "That hedge is older than your whole family.",
+      "Small move. Small lawn, I expect.",
+      "I have the middle. I have a certificate.",
+      "You may look at the centre. Not touch."
+    ],
+    "ouches": [
+      "My middle! It had such nice borders!",
+      "That was a load-bearing hedge!",
+      "Who let a bishop look across my garden?",
+      "Wait. Who exactly was lending to whom?"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "His knight and bishop are on his lawn. Hit both with one pawn.",
+        "board": {
+          "fen": "5rk1/4ppbp/6p1/8/3N1B2/2P5/5PPP/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "fork",
+          "targets": [
+            "d4",
+            "f4"
+          ]
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "e5",
+            "uci": "e7e5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g7d4",
+            "san": "Bxd4",
+            "text": "The pawn on c3 takes back. A fair trade, and you could have had much more than fair."
+          },
+          {
+            "uci": "g6g5",
+            "san": "g5",
+            "text": "His bishop takes g5. You take on d4, he takes back, and you finish a pawn poorer."
+          },
+          {
+            "uci": "e7e6",
+            "san": "e6",
+            "text": "One square short. The knight hops to b5 and the bishop stays comfortable."
+          }
+        ],
+        "hints": [
+          "Two guests on one lawn. One small shoe could reach both.",
+          "A pawn attacks the two squares diagonally ahead. Find the square between d4 and f4.",
+          "Push the e-pawn two squares to e5."
+        ],
+        "success": "One pawn, two landlords annoyed, and the bishop on g7 guarding the pawn.",
+        "oops": [
+          "His knight and bishop stand one square apart. A pawn loves that.",
+          "Look at the e-pawn. It has been waiting its whole life."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Your own pawn blocks your bishop. Move it with a bite.",
+        "board": {
+          "fen": "5rk1/5pbp/6p1/4p3/8/2R2N2/5PPP/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "discovered-attack",
+          "attacker": "g7",
+          "target": "c3"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "e4",
+            "uci": "e5e4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f8c8",
+            "san": "Rc8",
+            "text": "His rook takes yours with check, and then the knight helps itself to e5."
+          },
+          {
+            "uci": "f7f5",
+            "san": "f5",
+            "text": "Sturdy, but your diagonal is still shut. His rook strolls to e3 at leisure."
+          },
+          {
+            "uci": "f8d8",
+            "san": "Rd8",
+            "text": "No threat yet. The rook steps to e3 and the chance has left the garden."
+          }
+        ],
+        "hints": [
+          "The pawn stood in his own bishop's way. I was the pawn. Sorry.",
+          "Push something on the diagonal so it attacks as it leaves.",
+          "Push the pawn from e5 to e4."
+        ],
+        "success": "The pawn hits the knight and the bishop hits the rook. One move, two repossessions.",
+        "oops": [
+          "The bishop on g7 can almost see the rook. Something of yours is in the way.",
+          "His knight on f3 is in range of a small, angry pawn."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "His queen is at the far end of your diagonal. Open it with check, then take her.",
+        "board": {
+          "fen": "5rk1/5pbp/6p1/8/3n4/8/1Q3PPP/4R1K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 6
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nf3+",
+            "uci": "d4f3",
+            "say": "Check, and the bishop is now glaring at her majesty."
+          },
+          {
+            "by": "opponent",
+            "san": "gxf3",
+            "uci": "g2f3"
+          },
+          {
+            "by": "player",
+            "san": "Bxb2",
+            "uci": "g7b2",
+            "ask": "He had to deal with the check. Collect what is waiting.",
+            "say": "A queen for a knight. The hedges are inconsolable."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d4c6",
+            "san": "Nc6",
+            "text": "No check, so the queen has time to leave. Her whole garden party escapes."
+          },
+          {
+            "uci": "d4e2",
+            "san": "Ne2+",
+            "text": "Check, but his queen simply takes the knight. She was not busy enough."
+          },
+          {
+            "uci": "g7h6",
+            "san": "Bh6",
+            "text": "The queen takes your knight on d4. You left it standing on the lawn."
+          }
+        ],
+        "hints": [
+          "He must answer a check first. The queen can wait. She hates that.",
+          "Move the knight off d4 with check, to a square only a pawn can reach.",
+          "Knight to f3, check. Then the bishop takes b2."
+        ],
+        "success": "He had to answer the check, so the queen was left alone with your bishop.",
+        "oops": [
+          "The knight is the only thing between your bishop and his queen. Make it shout.",
+          "Find a knight move he is not allowed to ignore."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "You may have the middle. Please water the hedge shaped like me."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "We lent it to him. We came back for it. That is the King's Indian, and you did it."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Still mine. Come and admire it again whenever you like. Bring shears."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He can keep the hedges a little longer. Bishop, diagonal, patience. Once more."
+      }
+    ]
+  },
+  "recap": [
+    "King's Indian setup: Nf6, g6, Bg7, d6, castle, then strike with e5.",
+    "Let White build the centre, keep your king safe, then attack the pawns.",
+    "The bishop on g7 is the star: move whatever blocks its long diagonal, ideally with a threat."
+  ]
+}

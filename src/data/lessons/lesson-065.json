@@ -1,0 +1,786 @@
+{
+  "schema": 1,
+  "id": "lesson-065",
+  "number": 65,
+  "world": "opening-wizard",
+  "title": "The Dragon's Spine",
+  "subtitle": "Come at the centre sideways, then breathe fire",
+  "objectives": [
+    "Answer 1.e4 with 1...c5 and trade a wing pawn for a centre pawn",
+    "Set up the Dragon with the bishop on g7",
+    "Open the long diagonal to hit two things at once"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "The paper store. A mountain of blank pages, one candle, and on the top shelf, a dragon folded out of pawns."
+        },
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "From the front it is terrifying. From the left it is stationery. Do not go round to the left, it gets upset."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "White has opened with e4. We will not copy him. We come at the centre sideways, like the dragon on a narrow shelf."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "arrows": [
+          {
+            "from": "c7",
+            "to": "c5",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "d4",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "White played e4. Answer from the side: push your c-pawn two squares.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Sicilian Defence"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "c5",
+          "uci": "c7c5",
+          "say": "The Sicilian Defence. You have just picked a fight without standing in front of anyone."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e7e5",
+          "san": "e5",
+          "text": "A fine old move, but it copies White. Today we come in from the side."
+        },
+        {
+          "uci": "d7d5",
+          "san": "d5",
+          "text": "White takes it, and if your queen takes back, a knight comes to c3 and shoos her about."
+        },
+        {
+          "uci": "f7f6",
+          "san": "f6",
+          "text": "That pawn does not fight for d4 at all, and it opens a draught straight to your king."
+        }
+      ],
+      "hints": [
+        "Did not copy him. Went round the side. Lived longer.",
+        "Look at the pawn next to the queen's bishop. It wants to watch d4.",
+        "Move the pawn from c7 to c5."
+      ],
+      "success": "Your pawn on c5 guards d4. White cannot have the whole centre without asking you.",
+      "oops": [
+        "Legal, but the dragon rustles with disappointment.",
+        "Think sideways. The c-pawn is the one with ambitions."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap both squares your pawn on c5 attacks.",
+      "board": {
+        "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+        "orientation": "b"
+      },
+      "rule": {
+        "kind": "attacked-by",
+        "square": "c5"
+      },
+      "answer": [
+        "b4",
+        "d4"
+      ],
+      "wrongSquares": [
+        {
+          "square": "c4",
+          "text": "Straight ahead is where a pawn walks, not where it bites."
+        },
+        {
+          "square": "d6",
+          "text": "That is behind it. Pawns do not look back. It is their one rule."
+        }
+      ],
+      "hints": [
+        "Bites corners. Never the middle. I learned by being bitten.",
+        "Black pawns attack diagonally down the board, one square each way.",
+        "One square is d4. The other is its mirror, on the b-file."
+      ],
+      "success": "b4 and d4. The d4 square is the one that matters: White wants it and you have a claim.",
+      "oops": [
+        "A pawn attacks one step diagonally forward. Forward for Black is down.",
+        "Two squares, both diagonal. No paper folding required."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "When White pushes d4, we take it. Our pawn from the c-file goes, and their pawn from the d-file goes with it."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "A side pawn for a centre pawn. I would trade a left boot for a throne any day."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Then the Dragon: pawn to g6, bishop to g7. From there it breathes down the whole long diagonal."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+        "arrows": [
+          {
+            "from": "c5",
+            "to": "d4",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Fold the whole Dragon from the start. Your first fold: challenge e4 from the side.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Sicilian Defence, Dragon Variation"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "c5",
+          "uci": "c7c5"
+        },
+        {
+          "by": "opponent",
+          "san": "Nf3",
+          "uci": "g1f3"
+        },
+        {
+          "by": "player",
+          "san": "d6",
+          "uci": "d7d6",
+          "ask": "Step your d-pawn one square, so it backs up c5 and keeps a pawn off e5."
+        },
+        {
+          "by": "opponent",
+          "san": "d4",
+          "uci": "d2d4"
+        },
+        {
+          "by": "player",
+          "san": "cxd4",
+          "uci": "c5d4",
+          "ask": "White offers the trade. Take on d4 with your c-pawn.",
+          "say": "Side pawn for centre pawn. Lovely business."
+        },
+        {
+          "by": "opponent",
+          "san": "Nxd4",
+          "uci": "f3d4"
+        },
+        {
+          "by": "player",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "ask": "Bring out the kingside knight so it attacks e4."
+        },
+        {
+          "by": "opponent",
+          "san": "Nc3",
+          "uci": "b1c3"
+        },
+        {
+          "by": "player",
+          "san": "g6",
+          "uci": "g7g6",
+          "ask": "Make room for the dragon: move the g-pawn one square."
+        },
+        {
+          "by": "opponent",
+          "san": "Be3",
+          "uci": "c1e3"
+        },
+        {
+          "by": "player",
+          "san": "Bg7",
+          "uci": "f8g7",
+          "ask": "Put the bishop in its lair on g7.",
+          "say": "There it is. Spine, wing and one very long nose."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g8f6",
+          "san": "Nf6",
+          "text": "Not yet. White can push to e5 and your knight has to move again. Pawn to the side first."
+        },
+        {
+          "uci": "e7e5",
+          "san": "e5",
+          "text": "That meets White head on. A sound book, but it is not the one with the dragon in it."
+        },
+        {
+          "uci": "g7g6",
+          "san": "g6",
+          "text": "The dragon arrives before its fight does. Claim d4 first, with the c-pawn."
+        }
+      ],
+      "hints": [
+        "Side first. Then little step. Then bite. Then folding.",
+        "Start where you started before: the pawn that watches d4.",
+        "c5, d6, take on d4, then the knight, the g-pawn and the bishop."
+      ],
+      "success": "c5, d6, cxd4, Nf6, g6, Bg7. That is a Dragon, and nobody got a paper cut.",
+      "oops": [
+        "Wrong fold. The dragon now looks like a hat.",
+        "Read the request again. One piece or pawn, one crease at a time."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "The knight has stepped aside. Tap every square the g7 bishop attacks or guards.",
+      "board": {
+        "fen": "6k1/5pbp/6p1/8/8/1P5P/P4PP1/6K1 b - - 0 1"
+      },
+      "rule": {
+        "kind": "attacked-by",
+        "square": "g7"
+      },
+      "answer": [
+        "a1",
+        "b2",
+        "c3",
+        "d4",
+        "e5",
+        "f6",
+        "h6",
+        "f8",
+        "h8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "g6",
+          "text": "A bishop moves on diagonals. That pawn is directly underneath it."
+        }
+      ],
+      "hints": [
+        "Followed the slant to the far corner. It goes on. It really goes on.",
+        "There are four short roads from g7, and one of them is very long.",
+        "Run from g7 down to a1, then add f8, h8 and h6."
+      ],
+      "success": "From g7 to a1 in one breath. That is why the bishop lives there.",
+      "oops": [
+        "Diagonals only. Follow each one until the board or a pawn stops it.",
+        "The dragon can see further than that."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Your knight is in the bishop's way. Move it so the queen has a very bad day.",
+      "board": {
+        "fen": "6k1/5pbp/5np1/8/8/2Q5/6PK/8 b - - 0 1"
+      },
+      "goal": {
+        "kind": "discovered-attack",
+        "attacker": "g7",
+        "target": "c3"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ng4+",
+          "uci": "f6g4",
+          "say": "The knight says check. The bishop says nothing. It just looks at the queen."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f6e4",
+          "san": "Ne4",
+          "text": "The diagonal opens, but with no check the queen simply steps to b4."
+        },
+        {
+          "uci": "f6h5",
+          "san": "Nh5",
+          "text": "She is looked at, but not rushed. The queen moves to b4 and carries on being a queen."
+        },
+        {
+          "uci": "f6d5",
+          "san": "Nd5",
+          "text": "That attacks her, but blocks nothing and hurries nobody. She slides to a5."
+        }
+      ],
+      "hints": [
+        "Moved the knight politely. She moved politely too. Be rude.",
+        "Find the knight move that opens the diagonal and checks the king at once.",
+        "Jump from f6 to g4."
+      ],
+      "success": "Check and discovery together. White must save the king, so the queen on c3 is yours.",
+      "oops": [
+        "The knight is the curtain. Pull it, and shout while you do.",
+        "Both pieces can attack at once. Find the jump that does it."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "You are White now. Black's knight leapt to g4 too early. Make him regret it.",
+      "board": {
+        "fen": "rnbqkb1r/pp2pp1p/3p2p1/8/3NP1n1/2N1B3/PPP2PPP/R2QKB1R w KQkq - 2 7"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 3
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bb5+",
+          "uci": "f1b5",
+          "say": "A check from the side. Note which bishop he will now need to block with."
+        },
+        {
+          "by": "opponent",
+          "san": "Bd7",
+          "uci": "c8d7"
+        },
+        {
+          "by": "player",
+          "san": "Qxg4",
+          "uci": "d1g4",
+          "ask": "The d7 bishop is now pinned to its king. What can you collect?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d1g4",
+          "san": "Qxg4",
+          "text": "Too soon. The bishop on c8 guards g4 and takes your queen. Give the check first."
+        },
+        {
+          "uci": "c3d5",
+          "san": "Nd5",
+          "text": "A handsome square, but the knight on g4 takes your bishop on e3 and you have only traded."
+        },
+        {
+          "uci": "f1e2",
+          "san": "Be2",
+          "text": "Black takes your bishop on e3, you take back, and the chance has quietly left the room."
+        }
+      ],
+      "hints": [
+        "Grabbed it with the queen at once. A bishop objected.",
+        "Check the black king from b5 and see what has to step in the way.",
+        "Play the bishop from f1 to b5, then take the knight on g4."
+      ],
+      "success": "The check dragged his bishop into a pin, and the knight on g4 lost its bodyguard.",
+      "oops": [
+        "That leaves the knight guarded. Look for a check first.",
+        "Your light-squared bishop has been waiting its whole life for this."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 3,
+      "prompt": "White's knight on d4 has no guard. Open the diagonal and come out a pawn ahead in this trade.",
+      "board": {
+        "fen": "6k1/5pbp/5np1/8/3NP3/2N5/5PPP/6K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nxe4",
+          "uci": "f6e4",
+          "say": "You took a pawn and opened the window. There is a draught on d4."
+        },
+        {
+          "by": "opponent",
+          "san": "Nxe4",
+          "uci": "c3e4"
+        },
+        {
+          "by": "player",
+          "san": "Bxd4",
+          "uci": "g7d4",
+          "ask": "He took your knight. What did the bishop get to see?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f6d5",
+          "san": "Nd5",
+          "text": "The pawn takes your knight, your bishop takes theirs. An even swap, and a free pawn left behind."
+        },
+        {
+          "uci": "f6g4",
+          "san": "Ng4",
+          "text": "White's other knight hops to b5 and guards d4. A swap there wins you nothing."
+        },
+        {
+          "uci": "f6h5",
+          "san": "Nh5",
+          "text": "White has time for Nb5, which guards d4. The knight on h5 gets to admire it."
+        }
+      ],
+      "hints": [
+        "My knight took something on the way out. Best exit I ever saw.",
+        "Which knight move clears the diagonal and takes something with it?",
+        "Take the e4 pawn with the knight. When he takes back, take on d4."
+      ],
+      "success": "You gave a knight, took back a knight, and kept the pawn. The dragon calls that lunch.",
+      "oops": [
+        "Moving the knight is half of it. It can also eat on the way.",
+        "Look at e4, then look through f6 to d4."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Paper Dragon",
+    "title": "Made Entirely of Pawns",
+    "tier": "elite",
+    "look": {
+      "piece": "p",
+      "skin": "ink",
+      "hat": "horns"
+    },
+    "trait": "mends",
+    "windup": 42,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "Behold my spine! Two hundred pawns, each folded by hand. Is that a candle? Why have you brought a candle?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "happy",
+        "text": "It is for reading. He is a very flammable subject."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "I am a DRAGON. Kindly fear me from the front, and from a dry distance."
+      }
+    ],
+    "taunts": [
+      "Ha! Crisp as the day I was folded.",
+      "You move like a drip. I hate drips.",
+      "I mend! A little paste, a spare pawn, and behold.",
+      "Was that a sharp remark? It missed me.",
+      "No rain today. No hope for you either."
+    ],
+    "ouches": [
+      "My crease! That was a load-bearing crease!",
+      "Careful, I tear along the dotted line.",
+      "Is it raining? Something got me. Tell me it is not raining.",
+      "That remark was very sharp. I felt the edge."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Two white rooks. Move the knight so it hits one while your bishop hits the other.",
+        "board": {
+          "fen": "8/5pbk/5npp/2R5/8/8/5PPP/R5K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ne4",
+            "uci": "f6e4"
+          }
+        ],
+        "alsoGood": [
+          "f6d7"
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f6h5",
+            "san": "Nh5",
+            "text": "The diagonal opens onto a1, but the rook just steps to b1. The other one is not troubled at all."
+          },
+          {
+            "uci": "f6g4",
+            "san": "Ng4",
+            "text": "The rook on a1 slips to b1, and your knight has nothing bigger than a pawn to bother."
+          },
+          {
+            "uci": "g7h8",
+            "san": "Bh8",
+            "text": "You folded the dragon into the corner. Nothing is uncovered and nothing is attacked."
+          }
+        ],
+        "hints": [
+          "Two towers, one sneeze. Got one of them.",
+          "The bishop will see a1 once the knight leaves. Which jumps also touch c5?",
+          "Jump the knight from f6 to e4."
+        ],
+        "success": "Knight on one rook, bishop on the other. He can only carry one to safety.",
+        "oops": [
+          "One attack is a chore for White. Two is a problem.",
+          "Look for a jump that also touches the rook on c5."
+        ]
+      },
+      {
+        "type": "quiz",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "White's queen just landed on g4. Can your d7 bishop take her?",
+        "board": {
+          "fen": "rn1qkb1r/pp1bpp1p/3p2p1/1B6/3NP1Q1/2N1B3/PPP2PPP/R3K2R b KQkq - 0 8"
+        },
+        "options": [
+          {
+            "text": "No, the bishop is pinned to the king",
+            "correct": true,
+            "reply": "The bishop on b5 looks through d7 at your king. The bishop must stay."
+          },
+          {
+            "text": "Yes, it is on the same diagonal",
+            "correct": false,
+            "reply": "It is, but moving it off d7 would open b5 straight to your king. Not allowed."
+          },
+          {
+            "text": "Yes, because queens cannot capture knights",
+            "correct": false,
+            "reply": "They can, they did, and they seemed to enjoy it."
+          }
+        ],
+        "claim": {
+          "kind": "legal",
+          "uci": "d7g4",
+          "is": false
+        },
+        "hints": [
+          "Wanted to hit her. Something was holding my sleeve.",
+          "Follow the diagonal from b5 past d7. Who is at the end?",
+          "The d7 bishop is pinned, so it cannot leave that line."
+        ],
+        "success": "Pinned. That is why the knight should never have gone to g4.",
+        "oops": [
+          "Before any capture, check what stands behind the capturer.",
+          "Look at b5, then d7, then your king."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-3",
+        "difficulty": 2,
+        "prompt": "The dragon wakes in a real game. Tap every square the g7 bishop attacks or guards.",
+        "board": {
+          "fen": "r3r1k1/pp2ppbp/3p2p1/8/3N4/2N5/PPP2PPP/R4RK1 b - - 0 1"
+        },
+        "rule": {
+          "kind": "attacked-by",
+          "square": "g7"
+        },
+        "answer": [
+          "d4",
+          "e5",
+          "f6",
+          "h6",
+          "f8",
+          "h8"
+        ],
+        "wrongSquares": [
+          {
+            "square": "c3",
+            "text": "The knight on d4 is in the way. A bishop's breath stops at the first thing it meets."
+          }
+        ],
+        "hints": [
+          "Saw as far as the first horse. No further.",
+          "Trace each diagonal from g7 and stop at the first piece on it.",
+          "Down to d4 and no further, plus f8, h6 and h8."
+        ],
+        "success": "It stops at d4. Move or take that knight and the fire carries on to c3.",
+        "oops": [
+          "Stop at the first occupied square, but count that square.",
+          "Four directions from g7. Do not forget the short ones."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-4",
+        "difficulty": 2,
+        "prompt": "You are White. Black blocked the b5 check with a knight this time. What is unguarded now?",
+        "board": {
+          "fen": "r1bqkb1r/pp1npp1p/3p2p1/1B6/3NP1n1/2N1B3/PPP2PPP/R2QK2R w KQkq - 4 8"
+        },
+        "goal": {
+          "kind": "capture",
+          "target": "g4"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qxg4",
+            "uci": "d1g4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "b5d7",
+            "san": "Bxd7+",
+            "text": "The bishop on c8 takes back, and now it guards g4 again. You have only swapped pieces."
+          },
+          {
+            "uci": "b5e2",
+            "san": "Be2",
+            "text": "The knight on g4 takes your bishop on e3. You take back, and the free knight is gone."
+          }
+        ],
+        "hints": [
+          "His block was also a curtain. Read behind it.",
+          "The new knight on d7 stands between the c8 bishop and g4.",
+          "Take the g4 knight with your queen."
+        ],
+        "success": "His own knight on d7 shut the door on his bishop. You helped yourself.",
+        "oops": [
+          "Something black has just lost its only guard.",
+          "Look along the diagonal from c8. It is blocked."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 3,
+        "prompt": "Two knight checks uncover the bishop. Only one wins a whole rook. Choose.",
+        "board": {
+          "fen": "6k1/5pbp/5np1/8/8/2R2PK1/8/3Q4 b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 5
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nh5+",
+            "uci": "f6h5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f6e4",
+            "san": "Ne4+",
+            "text": "The pawn on f3 takes your knight. You still get the rook, but you paid a knight for it."
+          },
+          {
+            "uci": "f6d5",
+            "san": "Nd5",
+            "text": "No check, so White strikes first: the rook checks on c8 and then the queen takes your knight."
+          },
+          {
+            "uci": "g6g5",
+            "san": "g5",
+            "text": "The knight still blocks the bishop. White checks on d8 and your knight gets eaten defending."
+          }
+        ],
+        "hints": [
+          "Picked the check near the pawn. The pawn was pleased.",
+          "Both checks open the diagonal. Which landing square can a white piece reach?",
+          "Check from h5, where the f3 pawn cannot touch you."
+        ],
+        "success": "Check from a safe square. The king must run, and the rook on c3 is yours.",
+        "oops": [
+          "A check that drops the knight is only half a bargain.",
+          "Give check, and land where nothing can take you."
+        ]
+      }
+    ],
+    "secondPhase": {
+      "title": "Refolded, Slightly Crooked",
+      "lines": [
+        {
+          "speaker": "boss",
+          "mood": "excited",
+          "text": "I refold! Larger! Grander! With one wing on upside down, on purpose!"
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "He used the instructions from the other side of the page."
+        }
+      ]
+    },
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Unfolded... I am a very long list of pawns. Please do not leave me near the window."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "We will put you on a high shelf. You were a fine dragon from the front."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Flattened, and by paper. Tell no one. Or tell everyone, I would like that."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He is folded, you are not. Check the long diagonal and go again."
+      }
+    ]
+  },
+  "recap": [
+    "1.e4 c5 is the Sicilian: Black fights for d4 from the side.",
+    "Black swaps the c-pawn for White's d-pawn, a wing pawn for a centre pawn.",
+    "In the Dragon the bishop goes to g7 and rules the long diagonal.",
+    "Move the piece in front of your bishop with check or a threat, and two things are attacked."
+  ]
+}

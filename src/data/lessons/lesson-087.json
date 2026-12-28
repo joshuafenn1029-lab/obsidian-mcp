@@ -1,0 +1,558 @@
+{
+  "schema": 1,
+  "id": "lesson-087",
+  "number": 87,
+  "world": "grandmaster-citadel",
+  "title": "The Edge of the World",
+  "subtitle": "Last square before nothing. Please wipe your feet.",
+  "objectives": [
+    "Draw by reaching the corner against a rook pawn",
+    "Shut the enemy king out of the corner to win",
+    "Trap a king in front of his own rook pawn"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "Behold h8, the very last square of the world. Past it there is nothing. Before it there is a doormat."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Someone lives here. He took the corner long ago, put the kettle on, and has not been shifted since."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Edge pawns, on the a and h files, march at corners like this. They are not like other pawns."
+        }
+      ],
+      "board": {
+        "fen": "7k/8/8/8/8/8/7P/K7 w - - 0 1",
+        "marks": [
+          {
+            "square": "h8",
+            "color": "gold"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "h2",
+            "to": "h8",
+            "color": "blue"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The black king lives on h8. Tap every square he can step to.",
+      "board": {
+        "fen": "7k/8/8/8/8/8/8/K7 b - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "king-escapes"
+      },
+      "answer": [
+        "g8",
+        "g7",
+        "h7"
+      ],
+      "hints": [
+        "Looked for an i-file. There isn't one. Saved myself the walk.",
+        "Look only at the squares touching h8. The board stops on two sides.",
+        "Tap g8, g7 and h7."
+      ],
+      "success": "Three doors. A king in the middle has eight. Out here the other five were never built.",
+      "oops": [
+        "He can only step one square, and his slippers are not fast.",
+        "That square is not next door. Try the ones touching him."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "White's a-pawn wants to queen. Get your king to the corner in time.",
+      "board": {
+        "fen": "3k4/8/1K6/P7/8/8/8/8 b - - 0 1",
+        "orientation": "w"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "draw"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kc8",
+          "uci": "d8c8",
+          "say": "Heading for the doorstep. From there nobody can move you."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d8d7",
+          "san": "Kd7",
+          "text": "You stayed near the middle. The pawn runs to a6 and the corner is shut to you for good."
+        },
+        {
+          "uci": "d8e8",
+          "san": "Ke8",
+          "text": "You walked away from the corner. The pawn steps to a6 and nothing of yours can catch it."
+        }
+      ],
+      "hints": [
+        "Ran the wrong way once. Had lots of time to think about it afterwards.",
+        "The pawn is heading for a8. Your king wants to be on or beside that corner.",
+        "Step to c8, next door to the corner."
+      ],
+      "success": "Safe. From c8 you reach b8 or b7, and the pawn can never push him out.",
+      "oops": [
+        "The corner is the only house on this street worth visiting.",
+        "Your king took the scenic route. The pawn did not."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "Black to move. The pawn has arrived on h7. What is this?",
+      "board": {
+        "fen": "7k/7P/6K1/8/8/8/8/8 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Stalemate, so a draw",
+          "correct": true,
+          "reply": "No legal move and no check. He is not trapped. He is at home."
+        },
+        {
+          "text": "Checkmate",
+          "correct": false,
+          "reply": "Nothing is attacking h8. A pawn hits diagonally, at g8."
+        },
+        {
+          "text": "Black must give up the corner",
+          "correct": false,
+          "reply": "There is nowhere to give it up to. g8, g7 and h7 are all covered."
+        }
+      ],
+      "claim": {
+        "kind": "status",
+        "is": "stalemate"
+      },
+      "hints": [
+        "Waited for him to step aside. Still waiting.",
+        "Is h8 attacked? Then count the squares he can legally reach.",
+        "He is not in check and has no legal move."
+      ],
+      "success": "Stalemate. There is no room on the far side to squeeze him into.",
+      "oops": [
+        "Check first, then moves. He has neither.",
+        "The pawn looks very pleased. It has achieved half a point."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "A pawn in the middle has two sides. You can go round it. A pawn on the edge only has one."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "She is the ninth pawn and does not exist. Annoyingly, she is right. Compare the next two boards."
+        }
+      ],
+      "board": {
+        "fen": "k7/8/1K6/P7/8/8/8/8 w - - 0 1",
+        "marks": [
+          {
+            "square": "a8",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "quiz",
+      "id": "q2",
+      "difficulty": 2,
+      "prompt": "White to move with an a-pawn. With best play by both, who wins?",
+      "board": {
+        "fen": "k7/8/1K6/P7/8/8/8/8 w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "Nobody. It is a draw",
+          "correct": true,
+          "reply": "He shuffles a8 and b8 until White's patience or pawn runs out."
+        },
+        {
+          "text": "White",
+          "correct": false,
+          "reply": "Push to a7 with Black on a8 and it is stalemate. There is no other side to come round."
+        },
+        {
+          "text": "Black",
+          "correct": false,
+          "reply": "Black has a king and a kettle. Neither can give checkmate."
+        }
+      ],
+      "claim": {
+        "kind": "outcome",
+        "is": "draw"
+      },
+      "hints": [
+        "My king was in front. My pawn was behind. Our guest was delighted.",
+        "Imagine the pawn reaching a7 while Black sits in the corner.",
+        "The corner king can't be forced out. It's a draw."
+      ],
+      "success": "A draw, despite White's lovely king. The edge takes away half his room to work.",
+      "oops": [
+        "Picture the corner. Then picture trying to make him leave it.",
+        "An extra pawn is not an eviction notice."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q3",
+      "difficulty": 2,
+      "prompt": "Everything has moved one file over. White to move. Who wins now?",
+      "board": {
+        "fen": "1k6/8/2K5/1P6/8/8/8/8 w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "White",
+          "correct": true,
+          "reply": "Kb6 first. Now there is an a-file beside the pawn, and the defender runs out of answers."
+        },
+        {
+          "text": "Nobody. It is a draw",
+          "correct": false,
+          "reply": "Not this time. One extra file of room is all White needed."
+        },
+        {
+          "text": "Black",
+          "correct": false,
+          "reply": "Black still has only a king. The most he can hope for is half."
+        }
+      ],
+      "claim": {
+        "kind": "outcome",
+        "is": "w"
+      },
+      "hints": [
+        "One file made all the difference. I was on the other one.",
+        "This is a b-pawn. There is now a file on both sides of it.",
+        "The b-pawn has room around it, so White wins."
+      ],
+      "success": "White wins. Same shape, one file in, and the corner stops being a fortress.",
+      "oops": [
+        "Look which file the pawn is on now. It is not the edge.",
+        "One step from the wall changes everything. Ask any wardrobe."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Your turn with the a-pawn. Keep him out of the corner: only one move wins.",
+      "board": {
+        "fen": "8/8/8/P2k4/K7/8/8/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "win"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kb5",
+          "uci": "a4b5",
+          "say": "Shoulder first, pawn second. He cannot get past you."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a5a6",
+          "san": "a6",
+          "text": "Too eager. Black plays Kc6 and strolls home to the corner behind your pawn."
+        },
+        {
+          "uci": "a4b4",
+          "san": "Kb4",
+          "text": "You stood back politely. Kc6 lets him through towards a8, and then it is a draw."
+        }
+      ],
+      "hints": [
+        "Pushed first. He thanked me and went indoors.",
+        "His route to the corner goes through c6. Your king can guard that square.",
+        "Move your king to b5."
+      ],
+      "success": "He is locked out on the step. Now the pawn may walk up at its leisure.",
+      "oops": [
+        "The pawn can wait. The door cannot be left open.",
+        "If he reaches the corner, you have knocked for nothing."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Black's h-pawn is nearly home. His own king is in front. Keep it that way.",
+      "board": {
+        "fen": "8/8/8/8/8/5K2/7p/7k w - - 0 1"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "draw"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kf2",
+          "uci": "f3f2",
+          "say": "Stalemate. His own pawn is standing on his foot."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f3g3",
+          "san": "Kg3",
+          "text": "You opened the door. The king steps to g1 and the pawn reaches h1 behind him."
+        },
+        {
+          "uci": "f3e2",
+          "san": "Ke2",
+          "text": "Too far from g2. The king comes out there, and the pawn gets h1 to itself."
+        }
+      ],
+      "hints": [
+        "Let him out of his own hallway. Do not let him out.",
+        "The black king can only leave by g1 or g2. One white square covers both.",
+        "Move your king to f2."
+      ],
+      "success": "Trapped behind his own pawn. Even your own king can get stuck in front of yours, so mind it.",
+      "oops": [
+        "Both of his exits are on the g-file. Guard the pair.",
+        "He was stuck in his own doorway and you held the door open."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Corner Hermit",
+    "title": "Cannot Be Evicted",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "moonlit",
+      "hat": "hood"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "I have moved into the corner. I have hung a curtain. I am not leaving."
+      },
+      {
+        "speaker": "boss",
+        "mood": "thinking",
+        "text": "Many have come with pawns. They stand on the step, I boil the kettle, we all go home equal."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He is very hard to evict. So learn when to lock him out, and when to move in yourself."
+      }
+    ],
+    "taunts": [
+      "Still here. Still snug.",
+      "The kettle has boiled and you have achieved nothing.",
+      "No room behind me, dear. That is the beauty of it.",
+      "Wipe your feet before you lose.",
+      "I have been squeezed by experts. Look at me. Unsqueezed."
+    ],
+    "ouches": [
+      "Mind the kettle!",
+      "That was my doorstep!",
+      "You cannot lock ME out. I live here!",
+      "My curtain! My lovely curtain!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Black's h-pawn is coming. Only one first step reaches the corner in time.",
+        "board": {
+          "fen": "8/8/8/8/6kp/3K4/8/8 w - - 0 1"
+        },
+        "goal": {
+          "kind": "hold",
+          "result": "draw"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ke2",
+            "uci": "d3e2",
+            "say": "Backwards, then round to the corner. Very dignified."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d3e3",
+            "san": "Ke3",
+            "text": "Black plays Kg3, shields the pawn, and you never get anywhere near h1."
+          },
+          {
+            "uci": "d3e4",
+            "san": "Ke4",
+            "text": "The pawn goes to h3 and leaves you behind. Chasing it from here is only exercise."
+          }
+        ],
+        "hints": [
+          "Chased the pawn. Should have gone where it was going.",
+          "Aim for h1, by way of f1 or g2. Which first step gets you there?",
+          "Step back to e2."
+        ],
+        "success": "From e2 the road to f1 and h1 is open. Once you are in, you stay in.",
+        "oops": [
+          "The pawn is not the address. h1 is.",
+          "He has put the kettle on and you are still out in the road."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 3,
+        "prompt": "Now you hold the h-pawn. Shut him out of the far corner.",
+        "board": {
+          "fen": "8/4k3/7K/7P/8/8/8/8 w - - 0 1"
+        },
+        "goal": {
+          "kind": "hold",
+          "result": "win"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Kg7",
+            "uci": "h6g7",
+            "say": "You took the porch. h8 belongs to your pawn now."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "h6g6",
+            "san": "Kg6",
+            "text": "He answers Kf8 and reaches the corner in time. Your king guarded the wrong door."
+          },
+          {
+            "uci": "h6h7",
+            "san": "Kh7",
+            "text": "Now your own king blocks the pawn, and Kf7 keeps you stuck by the edge."
+          }
+        ],
+        "hints": [
+          "Stood in front of my own pawn. We are both still there.",
+          "His way to h8 runs through f8. Keep your king off the h-file and cover it.",
+          "Move your king to g7."
+        ],
+        "success": "From g7 you guard f8 and h8. The pawn has a clear path and he has a cold walk.",
+        "oops": [
+          "Your king must clear the h-file and still block the door.",
+          "One square covers f8 and h8 together. Find it."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "You are Black, a pawn down. White's king sits before his own a-pawn. Keep him there.",
+        "board": {
+          "fen": "K7/P1k5/8/8/8/8/8/8 b - - 0 1",
+          "orientation": "w"
+        },
+        "goal": {
+          "kind": "hold",
+          "result": "draw"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Kc8",
+            "uci": "c7c8",
+            "say": "Now he is the one who cannot get out. Offer him tea."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c7c6",
+            "san": "Kc6",
+            "text": "You let him out. Kb8 comes next and the pawn reaches a8."
+          },
+          {
+            "uci": "c7d7",
+            "san": "Kd7",
+            "text": "He slips out to b7, and the pawn has the corner all to itself."
+          }
+        ],
+        "hints": [
+          "Gave him one step of room. He took the whole world.",
+          "His only exits are b7 and b8. Stay where you can cover both.",
+          "Move your king to c8."
+        ],
+        "success": "Stalemate. A king stuck in front of his own pawn is a lodger, not a winner.",
+        "oops": [
+          "b7 and b8. Watch both or lose the house.",
+          "He wants out. Do not be helpful."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Evicted by a pawn. I shall take the kettle. You may keep the draught."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Get to the corner when you are behind. Keep him out of it when you are ahead. Beautifully done."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Another guest sent home with half a point or none. Milk, next time, if you are coming back."
+      },
+      {
+        "speaker": "coach",
+        "mood": "happy",
+        "text": "He has one trick, and it is a corner. You will know the way to it now. Knock again."
+      }
+    ]
+  },
+  "recap": [
+    "A king in the corner in front of an a- or h-pawn cannot be forced out: it is a draw.",
+    "To win with a rook pawn, use your king to keep theirs away from the corner.",
+    "A king stuck in front of his own rook pawn can be penned in, ending in stalemate."
+  ]
+}

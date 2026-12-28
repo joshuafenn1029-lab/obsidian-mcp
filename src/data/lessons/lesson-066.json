@@ -1,0 +1,653 @@
+{
+  "schema": 1,
+  "id": "lesson-066",
+  "number": 66,
+  "world": "opening-wizard",
+  "title": "The Stubborn Wall",
+  "subtitle": "The French Defence: build it, then kick theirs.",
+  "objectives": [
+    "Play the French Defence up to Qb6",
+    "Attack the base of a locked pawn chain",
+    "Find a way out for the bishop on c8"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Welcome to the east wing. Behind that very thick wall, a meeting is in progress. It began before the wall."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "White has opened the meeting with e4. You will reply with the French Defence: a wall first, arguments after."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Item one: build the wall. Item two: invite White to come and look. There are four hundred items."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "orientation": "b",
+        "marks": [
+          {
+            "square": "e4",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "You are Black. Start the wall: nudge the pawn in front of your king one square.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "French Defence, Advance Variation"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e6",
+          "uci": "e7e6",
+          "say": "One modest brick. The committee approves."
+        },
+        {
+          "by": "opponent",
+          "san": "d4",
+          "uci": "d2d4"
+        },
+        {
+          "by": "player",
+          "san": "d5",
+          "uci": "d7d5",
+          "ask": "White has two pawns in the middle. Challenge the one on e4, with your e6 pawn as backup.",
+          "say": "There is your wall. White is invited to come and look."
+        },
+        {
+          "by": "opponent",
+          "san": "e5",
+          "uci": "e4e5"
+        },
+        {
+          "by": "player",
+          "san": "c5",
+          "uci": "c7c5",
+          "ask": "The pawns are locked. Strike the foot of White's chain, the d4 pawn, from the side.",
+          "say": "A crowbar, politely applied."
+        },
+        {
+          "by": "opponent",
+          "san": "c3",
+          "uci": "c2c3"
+        },
+        {
+          "by": "player",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "ask": "White propped up d4 with c3. Bring your queenside knight to lean on d4 as well.",
+          "say": "A second voice at the table, also against d4."
+        },
+        {
+          "by": "opponent",
+          "san": "Nf3",
+          "uci": "g1f3"
+        },
+        {
+          "by": "player",
+          "san": "Qb6",
+          "uci": "d8b6",
+          "ask": "Last item: send your queen to line up behind the c5 pawn, facing d4.",
+          "say": "The French wall, fully staffed. The d4 pawn would like to go home."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e7e5",
+          "san": "e5",
+          "text": "A fine move for a different meeting. Today the e-pawn goes one square, then the d-pawn joins it."
+        },
+        {
+          "uci": "d7d5",
+          "san": "d5",
+          "text": "Too soon. White takes on d5 and your queen has to come out to fetch it. Build the support first."
+        },
+        {
+          "uci": "g7g5",
+          "san": "g5",
+          "text": "That is not a wall, it is a loose brick near your own king."
+        }
+      ],
+      "hints": [
+        "Built mine one brick back. Slept very well.",
+        "The wall begins with the pawn that stands in front of your king.",
+        "Move the e7 pawn to e6."
+      ],
+      "success": "e6, d5, c5, Nc6, Qb6. You built a wall, then spent the whole meeting pushing on White's.",
+      "oops": [
+        "Not on the agenda. The French goes brick by brick.",
+        "The minutes will show that you wandered off. Back to d4."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "After e5 nobody in the middle can budge. White's pawns on d4 and e5 form a chain, leaning on each other."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "d4 holds up e5. So you do not argue with the top of a chain. You kick the bottom."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "That is what c5 is for. I once kicked the top of a chain. It is still a sore subject."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+        "orientation": "b",
+        "arrows": [
+          {
+            "from": "d4",
+            "to": "e5",
+            "color": "blue"
+          },
+          {
+            "from": "c7",
+            "to": "c5",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "d4",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap every black piece attacking the pawn on d4 right now.",
+      "board": {
+        "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6",
+        "orientation": "b"
+      },
+      "rule": {
+        "kind": "attackers-of",
+        "square": "d4",
+        "by": "b"
+      },
+      "answer": [
+        "c5",
+        "c6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "b6",
+          "text": "The queen on b6 is queuing. The c5 pawn stands in her way until it moves or captures."
+        },
+        {
+          "square": "d5",
+          "text": "The pawn on d5 faces down the board and guards c4 and e4. d4 is straight ahead of it."
+        }
+      ],
+      "hints": [
+        "Counted three. One was only waiting in line.",
+        "One attacker is a pawn and one jumps. The queen is still behind someone.",
+        "Tap the pawn on c5 and the knight on c6."
+      ],
+      "success": "Pawn and knight hit d4 now, and the queen on b6 waits behind them. All that fuss for one pawn.",
+      "oops": [
+        "That one is attending the meeting, but it is not attacking d4.",
+        "Ask each piece whether it could capture on d4 this very move."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "White has pawns on d4 and e5. Which one is the base of the chain?",
+      "board": {
+        "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+        "orientation": "b",
+        "marks": [
+          {
+            "square": "d4",
+            "color": "blue"
+          },
+          {
+            "square": "e5",
+            "color": "blue"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "The pawn on d4",
+          "correct": true,
+          "reply": "Yes. It guards e5, and no White pawn guards it from behind here."
+        },
+        {
+          "text": "The pawn on e5",
+          "correct": false,
+          "reply": "That is the tip. It leans on d4. Knock out d4 and e5 has to fend for itself."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "d4 is the rear pawn of the d4-e5 chain: it defends e5."
+      },
+      "hints": [
+        "Pushed the top one for ages. Nothing.",
+        "The base is the pawn doing the holding up, not the one being held.",
+        "White pawns guard upward. Which of the two guards the other?"
+      ],
+      "success": "The base is d4. Every plan in this meeting has its name on it.",
+      "oops": [
+        "Think of a stack of chairs. Which one do you pull to upset the lot?",
+        "One pawn is protecting the other. You want the protector."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "White has only one pawn able to hold d4, or so he thinks. Win it.",
+      "board": {
+        "fen": "2r1k3/5ppp/4p3/2ppP3/3P4/2P5/5PPP/2K3N1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "cxd4",
+          "uci": "c5d4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c5c4",
+          "san": "c4",
+          "text": "Your pawn marched past to c4. Now d4 sits there, perfectly comfortable, for the rest of the meeting."
+        },
+        {
+          "uci": "f7f6",
+          "san": "f6",
+          "text": "You hit the far end. White takes on f6, and your free win on d4 becomes a mere swapping of pawns."
+        },
+        {
+          "uci": "e8d7",
+          "san": "Kd7",
+          "text": "White takes on c5 first. You can take back, but the chance to win the d4 pawn has gone."
+        }
+      ],
+      "hints": [
+        "His bodyguard could not move. Nobody told him.",
+        "Look up the c-file. What stands behind the pawn on c3, and who is at the far end?",
+        "Take on d4 with the c5 pawn. Then c3 cannot take back."
+      ],
+      "success": "Once c5 leaves, the c3 pawn cannot take back: it would open the rook's path to the king on c1.",
+      "oops": [
+        "The d4 pawn thanks you for your interest.",
+        "Your rook and c5 pawn had prepared a whole presentation. Check what happens on d4."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s3",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "sad",
+          "text": "Now the bill. Every wall has a price, and yours is a bishop on c8, stuck behind his own side."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "He travels on light squares. So do your pawns on e6 and d5. You see the difficulty."
+        }
+      ],
+      "board": {
+        "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 1",
+        "marks": [
+          {
+            "square": "c8",
+            "color": "red"
+          },
+          {
+            "square": "e6",
+            "color": "blue"
+          },
+          {
+            "square": "d5",
+            "color": "blue"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "Tap every square the bishop on c8 can move to. This will not take long.",
+      "board": {
+        "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 1"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "c8"
+      },
+      "answer": [
+        "d7"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e6",
+          "text": "That is your own pawn on e6. The wall does not open for staff."
+        },
+        {
+          "square": "b7",
+          "text": "Your pawn lives on b7. No vacancy."
+        }
+      ],
+      "hints": [
+        "Asked him out. He had one place to go.",
+        "Follow both diagonals from c8 until something of yours is in the way.",
+        "Only d7 is free."
+      ],
+      "success": "One square. That is the French bishop's whole social life.",
+      "oops": [
+        "He cannot get there. He has checked, repeatedly.",
+        "Bishops go diagonally and cannot jump. Start at c8 and stop at the first piece."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "The b-pawn has stepped aside. Trade your stuck bishop for White's good one.",
+      "board": {
+        "fen": "rnb1k3/p4ppp/1p2p3/3pP3/3P4/3B4/5PPP/4K3 b - - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Swapping off the French bishop"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ba6",
+          "uci": "c8a6",
+          "say": "Out the side door, straight at White's bishop."
+        },
+        {
+          "by": "opponent",
+          "san": "Bxa6",
+          "uci": "d3a6"
+        },
+        {
+          "by": "player",
+          "san": "Nxa6",
+          "uci": "b8a6",
+          "ask": "White took your bishop. Finish the swap.",
+          "say": "Even trade. You have lost a problem and White has lost a helper."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c8d7",
+          "san": "Bd7",
+          "text": "He moved one square and is still behind the wall. Meanwhile White's bishop helps itself to h7."
+        },
+        {
+          "uci": "c8b7",
+          "san": "Bb7",
+          "text": "On b7 he stares at your own pawn on d5. White's bishop takes h7 while he does."
+        },
+        {
+          "uci": "b8c6",
+          "san": "Nc6",
+          "text": "A sensible knight, but the h7 pawn was waiting for attention. White's bishop takes it."
+        }
+      ],
+      "hints": [
+        "There was a side door. Took me ages.",
+        "The b6 pawn has left b7 open. Which diagonal leads the bishop towards d3?",
+        "Play the bishop to a6, then take back with the knight."
+      ],
+      "success": "Your worst piece for one of White's best. That is the finest paperwork in the French.",
+      "oops": [
+        "He is still stuck, and now he knows you saw the door.",
+        "Look for the path through b7 to the far side."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Bad Bishop",
+    "title": "Not Evil, Just Stuck",
+    "tier": "mini",
+    "look": {
+      "piece": "b",
+      "skin": "stone",
+      "hat": "bandana"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Please do not call me the bad bishop. I am not evil. I am just stuck."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "I have been behind this wall so long that the moss has elected me treasurer."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "It is hurtful and also accurate. Sit down, your excellency. Well. Stay where you are."
+      }
+    ],
+    "taunts": [
+      "See? It is not so easy to get anywhere in here.",
+      "Now you are stuck too. Welcome. There are biscuits, I cannot reach them.",
+      "Not evil. Just watching you, from behind a pawn.",
+      "Call me bad again. Go on. I have nowhere to go.",
+      "I would gloat, but the e6 pawn is in the way."
+    ],
+    "ouches": [
+      "That was hurtful. Also accurate.",
+      "I am not a villain! I am a logistics problem!",
+      "You could have just asked me to move. I could not have.",
+      "Ow. That is the most I have travelled all season."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "White has castled and left d4 short of friends. Win a pawn.",
+        "board": {
+          "fen": "r3kbnr/pp1b1ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQ1RK1 b kq - 1 8"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nxd4",
+            "uci": "c6d4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c6e5",
+            "san": "Nxe5",
+            "text": "That is the top of the chain. The d4 pawn takes your knight, which is what bases are for."
+          },
+          {
+            "uci": "b6d4",
+            "san": "Qxd4",
+            "text": "Queen first is backwards. The knight on f3 takes her. Send somebody cheaper in ahead."
+          },
+          {
+            "uci": "f8b4",
+            "san": "Bb4",
+            "text": "White answers Be3 and d4 has a second guard. The chance has left the room."
+          }
+        ],
+        "hints": [
+          "Knight first, queen after. Learned that the loud way.",
+          "Count d4: your knight and queen against the knight on f3 alone.",
+          "Capture on d4 with the knight from c6."
+        ],
+        "success": "Knight takes, knight takes back, queen takes again. One White pawn fewer.",
+        "oops": [
+          "The base of the chain is still standing and looking pleased.",
+          "Two of yours look at d4. Count how many of White's look back."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Know your enemy. Tap every White piece guarding the pawn on d4.",
+        "board": {
+          "fen": "6k1/pp3ppp/2n1p3/3pP3/3P4/2P1BN2/4NPPP/3R2K1 b - - 0 1"
+        },
+        "rule": {
+          "kind": "defenders-of",
+          "square": "d4"
+        },
+        "answer": [
+          "c3",
+          "d1",
+          "e2",
+          "e3",
+          "f3"
+        ],
+        "wrongSquares": [
+          {
+            "square": "e5",
+            "text": "The e5 pawn guards d6 and f6, ahead of it. d4 holds up e5, never the other way round."
+          },
+          {
+            "square": "g1",
+            "text": "The king on g1 is a long walk from d4 and has no plans to make it."
+          }
+        ],
+        "hints": [
+          "Five of them showed up. For one pawn.",
+          "Check the pawn, the rook, the bishop and both knights. Leave out the top of the chain.",
+          "Tap c3, d1, e2, e3 and f3."
+        ],
+        "success": "Five guards, no e5 among them. A chain only protects forwards.",
+        "oops": [
+          "Not a guard. Ask whether it could take back on d4.",
+          "Somebody in the White delegation is still unaccounted for."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Let the bishop out with a skewer: hit one White piece with another behind it.",
+        "board": {
+          "fen": "rnb3k1/p4pp1/1p2p2p/3pP3/3P4/3Q4/5PPP/5RK1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "skewer",
+          "front": "d3",
+          "behind": "f1"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ba6",
+            "uci": "c8a6"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c8d7",
+            "san": "Bd7",
+            "text": "A small shuffle behind the same wall. White moves the rook to e1 and the chance is gone."
+          },
+          {
+            "uci": "c8b7",
+            "san": "Bb7",
+            "text": "He now inspects your own d5 pawn. White moves the rook to e1, out of the line of fire."
+          },
+          {
+            "uci": "b8c6",
+            "san": "Nc6",
+            "text": "The knight gets an outing and the bishop gets nothing. White tidies the rook away from f1."
+          }
+        ],
+        "hints": [
+          "Saw those two standing in a row. Did nothing. Still think about it.",
+          "The queen on d3 and the rook on f1 share a diagonal. Who can reach the other end of it?",
+          "Play the bishop from c8 to a6."
+        ],
+        "success": "The queen is attacked and the rook on f1 is stuck behind her. The bishop is out, and useful.",
+        "oops": [
+          "Still stuck. He is being very brave about it.",
+          "Draw a line through the queen on d3 and the rook on f1. Where does it lead?"
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "I am out. It is very large out here. Is that a draught?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "You handled a chain, a wall and a committee. Somebody get that bishop a window."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "You may stay. We are on item seven. We have always been on item seven."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Up you get. Walls have bottoms, and we know how to find one."
+      }
+    ]
+  },
+  "recap": [
+    "The French Defence starts 1.e4 e6 2.d4 d5. Black meets the centre head on.",
+    "After 3.e5 the pawns lock. Hit the base of White's chain at d4 with c5, Nc6 and Qb6.",
+    "The price is the bishop on c8. Trade it or find it a way out, for example through a6."
+  ]
+}

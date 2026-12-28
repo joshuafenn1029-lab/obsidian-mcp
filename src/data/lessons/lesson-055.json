@@ -1,0 +1,776 @@
+{
+  "schema": 1,
+  "id": "lesson-055",
+  "number": 55,
+  "world": "opening-wizard",
+  "title": "Home Before Dark",
+  "subtitle": "The door is open and someone is in socks",
+  "objectives": [
+    "Castle early, before grabbing things",
+    "Keep the three pawns in front of your castled king at home",
+    "Open the middle when the other king is still in it"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Dusk on the library porch. The great door is open. In it stands a king, in his socks."
+        },
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "Your Majesty. It is getting dark, something is howling, and those socks were clean."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Castle within about ten moves. The king gets a wall, and the rook gets out of the corner."
+        }
+      ],
+      "board": {
+        "fen": "4k3/5ppp/8/8/8/8/5PPP/4K2R w K - 0 1",
+        "arrows": [
+          {
+            "from": "e1",
+            "to": "g1",
+            "color": "gold"
+          },
+          {
+            "from": "h1",
+            "to": "f1",
+            "color": "blue"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Get him indoors. Castle.",
+      "board": {
+        "fen": "4k3/5ppp/8/8/8/8/5PPP/4K2R w K - 0 1"
+      },
+      "goal": {
+        "kind": "castle",
+        "side": "king"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "O-O",
+          "uci": "e1g1"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e1f1",
+          "san": "Kf1",
+          "text": "He shuffled one step. Now he may never castle, and the rook on h1 is shut in behind him."
+        },
+        {
+          "uci": "h1f1",
+          "san": "Rf1",
+          "text": "The rook left without him. Once it has moved, there is no castling on this side."
+        },
+        {
+          "uci": "e1e2",
+          "san": "Ke2",
+          "text": "Straight out into the middle of the floor. In socks. And castling is gone for good."
+        }
+      ],
+      "hints": [
+        "He kept meaning to go in. He kept meaning to for years.",
+        "One move brings the king and the rook on h1 together.",
+        "Move the king two squares to the right, from e1 to g1."
+      ],
+      "success": "Indoors. And look at the rook on f1, awake and blinking. Two jobs, one move.",
+      "oops": [
+        "He is still in the doorway. You can hear his teeth.",
+        "A move was made. No door was shut."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap the three pawns that form the wall in front of your castled king.",
+      "board": {
+        "fen": "4k3/5ppp/8/8/8/8/5PPP/5RK1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "pieces",
+        "color": "w",
+        "piece": "p"
+      },
+      "answer": [
+        "f2",
+        "g2",
+        "h2"
+      ],
+      "wrongSquares": [
+        {
+          "square": "f1",
+          "text": "That is the rook. Very useful, not a pawn, and offended."
+        },
+        {
+          "square": "g1",
+          "text": "That is the king. He is what the wall is for."
+        }
+      ],
+      "hints": [
+        "Three small ones stood by the fire. I was the draughty one.",
+        "Look at the row directly in front of the king and rook.",
+        "Tap f2, g2 and h2."
+      ],
+      "success": "Those three are his walls now. Leave them where they are unless you have a very good reason.",
+      "oops": [
+        "The wall is made of small people standing in front of him.",
+        "Not that one. Find the pawns on the king's side of the board."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 1,
+      "prompt": "A fresh game. Push the king's pawn two squares and start packing him off to bed.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Castling in the Italian opening"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e4",
+          "uci": "e2e4"
+        },
+        {
+          "by": "opponent",
+          "san": "e5",
+          "uci": "e7e5"
+        },
+        {
+          "by": "player",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "ask": "Bring out the king's knight and attack the pawn on e5."
+        },
+        {
+          "by": "opponent",
+          "san": "Nc6",
+          "uci": "b8c6"
+        },
+        {
+          "by": "player",
+          "san": "Bc4",
+          "uci": "f1c4",
+          "ask": "Clear the last square between king and rook. Send the bishop to c4."
+        },
+        {
+          "by": "opponent",
+          "san": "Bc5",
+          "uci": "f8c5"
+        },
+        {
+          "by": "player",
+          "san": "O-O",
+          "uci": "e1g1",
+          "ask": "The path is clear. Shut the front door: castle.",
+          "say": "Four moves and he is in. The candles are barely warm."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f2f3",
+          "san": "f3",
+          "text": "That opens no door for your pieces and takes the knight's best square. Try the pawn next door."
+        },
+        {
+          "uci": "g2g4",
+          "san": "g4",
+          "text": "You knocked down the wall before the king moved in. Builders weep."
+        },
+        {
+          "uci": "a2a4",
+          "san": "a4",
+          "text": "The edge pawn frees nothing near the king. He is still standing there, and now he is sighing."
+        }
+      ],
+      "hints": [
+        "Middle first. Bed second. I did it the other way and slept in a hedge.",
+        "Start with the pawn standing in front of your king.",
+        "Play the pawn from e2 to e4."
+      ],
+      "success": "Pawn, knight, bishop, castle. The king is home and nobody had to fetch his slippers.",
+      "oops": [
+        "A fine move for some other evening. Tonight we are getting him indoors.",
+        "Follow the plan: clear the squares between the king and the rook on h1."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Once he is in, do not push f, g or h for fun. A pawn never walks back to plug the hole."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "And if the other king is still out on the step, open the middle. Let the weather find him."
+        }
+      ],
+      "board": {
+        "fen": "r2qk2r/ppp2ppp/3p1n2/4p3/4P3/2P2N2/PP1P1PPP/R1BQ1RK1 w kq - 0 1",
+        "marks": [
+          {
+            "square": "f2",
+            "color": "green"
+          },
+          {
+            "square": "g2",
+            "color": "green"
+          },
+          {
+            "square": "h2",
+            "color": "green"
+          },
+          {
+            "square": "e8",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "You are Black. A pawn on f2 is calling you outside. Get your king indoors instead.",
+      "board": {
+        "fen": "4k2r/pppp1ppp/5n2/2b5/8/2N4P/PPP2PP1/R4RK1 b k - 0 1"
+      },
+      "goal": {
+        "kind": "castle",
+        "side": "king"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "O-O",
+          "uci": "e8g8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c5f2",
+          "san": "Bxf2+",
+          "text": "White takes the bishop back. You paid a whole bishop for one pawn."
+        },
+        {
+          "uci": "f6g4",
+          "san": "Ng4",
+          "text": "The pawn on h3 takes your knight. It was waiting on the porch for exactly that."
+        },
+        {
+          "uci": "e8e7",
+          "san": "Ke7",
+          "text": "He stepped into the hall and stopped. Castling is gone and the rook on h8 is stuck."
+        }
+      ],
+      "hints": [
+        "I went out for one little pawn. Came back without my bishop.",
+        "Check what takes back on f2. Then look at your king and your rook on h8.",
+        "Castle: the king goes from e8 to g8."
+      ],
+      "success": "Indoors, rook awake on f8, and the bishop still yours. The pawn can sulk.",
+      "oops": [
+        "Still on the step, still in socks. Think of the socks.",
+        "Anything can wait one move. A king in a doorway cannot."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "A bishop is peering through one of your two doors. Castle through the other.",
+      "board": {
+        "fen": "4k3/5ppp/b7/8/8/8/PPP3PP/R3K2R w KQ - 0 1"
+      },
+      "goal": {
+        "kind": "castle",
+        "side": "queen"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "O-O-O",
+          "uci": "e1c1"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e1d2",
+          "san": "Kd2",
+          "text": "He wandered out of the doorway and into the hall. Now he cannot castle on either side."
+        },
+        {
+          "uci": "e1f2",
+          "san": "Kf2",
+          "text": "A walk past the bishop's window. Castling is gone for good, and the floor is cold."
+        },
+        {
+          "uci": "a1d1",
+          "san": "Rd1",
+          "text": "The rook went for a stroll on the only side that was open. That door is now shut."
+        }
+      ],
+      "hints": [
+        "Front door had a bishop in it. Lived here long enough to find the back.",
+        "The bishop on a6 watches f1. What is on the other side of your king?",
+        "Castle long: the king goes from e1 to c1."
+      ],
+      "success": "Round the other side, and the rook lands on d1 with a whole open line to look down.",
+      "oops": [
+        "The king's side is watched. Try the side with more floor.",
+        "Look left. There is a rook there who has not been spoken to in ages."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "You are home. Black's king is not. Open the middle with a pawn.",
+      "board": {
+        "fen": "r2qk2r/ppp2ppp/3p1n2/4p3/4P3/2P2N2/PP1P1PPP/R1BQ1RK1 w kq - 0 1"
+      },
+      "goal": {
+        "kind": "center"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d4",
+          "uci": "d2d4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d2d3",
+          "san": "d3",
+          "text": "Very polite. The middle stays shut and Black's king stays dry. Go one square further."
+        },
+        {
+          "uci": "f3e5",
+          "san": "Nxe5",
+          "text": "The pawn on d6 takes your knight. You swapped a horse for a doormat."
+        },
+        {
+          "uci": "h2h3",
+          "san": "h3",
+          "text": "That pawn was part of your own wall. Nothing opened, except a small draught."
+        }
+      ],
+      "hints": [
+        "His door is in the middle. Kick there. I kicked the side and hurt my foot.",
+        "Which of your pawns can march up and challenge the pawn on e5?",
+        "Push the pawn from d2 to d4."
+      ],
+      "success": "Now lines start opening towards e8. Your king watches from indoors with a blanket.",
+      "oops": [
+        "His king is in the middle. That is where the draught should go.",
+        "Look for a pawn that can step up beside your pawn on e4."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Shivering King",
+    "title": "Left the Front Door Open",
+    "tier": "elite",
+    "look": {
+      "piece": "k",
+      "skin": "moonlit",
+      "hat": "crown"
+    },
+    "trait": "dims",
+    "windup": 40,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "C-cold. Dreadful weather. A thousand years of it, blowing in from absolutely nowhere."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "Your door is open, Sire. It is right behind you. There are leaves in the hall."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "That is an archway with ambitions. Now stand in it with me and freeze."
+      }
+    ],
+    "taunts": [
+      "Feel that? That is weather. Nothing to do with doors.",
+      "Stay out a little longer. One grows used to it. One doesn't.",
+      "My toes have been blue since the third candle.",
+      "Never castle. Castles are draughty. I assume.",
+      "I would shut it, but I am a king, not a porter!"
+    ],
+    "ouches": [
+      "You slammed something! I felt the warmth!",
+      "Stop that. You are letting the cold out.",
+      "Indoors? Already? Show-off.",
+      "My nose has gone numb. More numb."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "A pawn on e5 looks free. Your king looks chilly. Do the sensible one.",
+        "board": {
+          "fen": "4k3/ppp2ppp/3p4/4p3/8/5N2/PPP2PPP/4K2R w K - 0 1"
+        },
+        "goal": {
+          "kind": "castle",
+          "side": "king"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "O-O",
+            "uci": "e1g1"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f3e5",
+            "san": "Nxe5",
+            "text": "The pawn on d6 takes your knight. It was not free. It was bait in a nightgown."
+          },
+          {
+            "uci": "h1f1",
+            "san": "Rf1",
+            "text": "The rook moved first, so no castling. Your king is now the Shivering King's flatmate."
+          },
+          {
+            "uci": "e1f1",
+            "san": "Kf1",
+            "text": "One small step, and the rook on h1 is walled into the corner behind him."
+          }
+        ],
+        "hints": [
+          "Free pawn, it said on the sign. The sign was lying.",
+          "Is e5 guarded? Then look after your own king.",
+          "Castle: move the king from e1 to g1."
+        ],
+        "success": "Home, warm, and still in possession of one horse.",
+        "oops": [
+          "He approves. That should worry you.",
+          "Still outside. The wind sends its regards."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Tap every square your king can legally move to, castling included.",
+        "board": {
+          "fen": "4k3/8/8/2b5/8/8/PPPPP1PP/R3K2R w KQ - 0 1"
+        },
+        "rule": {
+          "kind": "moves-from",
+          "square": "e1"
+        },
+        "answer": [
+          "c1",
+          "d1",
+          "f1"
+        ],
+        "wrongSquares": [
+          {
+            "square": "g1",
+            "text": "The bishop on c5 looks through f2 all the way to g1. That door stays shut."
+          },
+          {
+            "square": "f2",
+            "text": "The bishop on c5 is staring at f2. He would be caught in the draught."
+          },
+          {
+            "square": "e2",
+            "text": "Your own pawn lives there and is not moving over."
+          }
+        ],
+        "hints": [
+          "Count the doors. Then count who is looking through them.",
+          "Follow the bishop on c5 down towards your side. Then check both castling squares.",
+          "Two single steps, on d1 and f1, and the long castle to c1."
+        ],
+        "success": "The short door is watched, the long one is open. c1 is your way home.",
+        "oops": [
+          "Trace the bishop's diagonal before you trust a square.",
+          "One side of the house is open. The other has a bishop at the window."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 2,
+        "prompt": "You are Black and White has played e4. Answer in the middle, then get home.",
+        "board": {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Black castles early in the Italian opening"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "e5",
+            "uci": "e7e5"
+          },
+          {
+            "by": "opponent",
+            "san": "Nf3",
+            "uci": "g1f3"
+          },
+          {
+            "by": "player",
+            "san": "Nc6",
+            "uci": "b8c6",
+            "ask": "Your e5 pawn is attacked. Guard it with the queen's knight."
+          },
+          {
+            "by": "opponent",
+            "san": "Bc4",
+            "uci": "f1c4"
+          },
+          {
+            "by": "player",
+            "san": "Nf6",
+            "uci": "g8f6",
+            "ask": "Clear your own side: bring out the king's knight and poke the pawn on e4."
+          },
+          {
+            "by": "opponent",
+            "san": "d3",
+            "uci": "d2d3"
+          },
+          {
+            "by": "player",
+            "san": "Be7",
+            "uci": "f8e7",
+            "ask": "One piece still stands between king and rook. Put the bishop on e7."
+          },
+          {
+            "by": "opponent",
+            "san": "O-O",
+            "uci": "e1g1"
+          },
+          {
+            "by": "player",
+            "san": "O-O",
+            "uci": "e8g8",
+            "ask": "White has gone indoors. Your turn.",
+            "say": "Both kings in bed. This one is furious about it."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f7f6",
+            "san": "f6",
+            "text": "That takes your knight's square and opens a hole beside your king's future bed."
+          },
+          {
+            "uci": "h7h5",
+            "san": "h5",
+            "text": "You are redecorating a wall your king has not even moved behind yet."
+          },
+          {
+            "uci": "a7a6",
+            "san": "a6",
+            "text": "A tidy little move by the far window. The middle and your king are still waiting."
+          }
+        ],
+        "hints": [
+          "Met him in the middle, then ran home. Best evening I had.",
+          "Start by putting a pawn of your own in the middle, facing his.",
+          "Play the pawn from e7 to e5."
+        ],
+        "success": "Pawn, knight, knight, bishop, castle. Five moves and not one cold toe.",
+        "oops": [
+          "Every move should either fight for the middle or clear the way to castle.",
+          "He is delighted you are taking your time. Do not delight him."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-4",
+        "difficulty": 3,
+        "prompt": "His king never went in. Pin something against it on the open line.",
+        "board": {
+          "fen": "4k2r/4qppp/8/8/8/5N2/5PPP/5RK1 w k - 0 1"
+        },
+        "goal": {
+          "kind": "pin",
+          "pinned": "e7",
+          "behind": "e8"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Re1",
+            "uci": "f1e1"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f3e5",
+            "san": "Ne5",
+            "text": "The queen on e7 simply eats the knight. You posted him a warm dinner."
+          },
+          {
+            "uci": "f3g5",
+            "san": "Ng5",
+            "text": "The queen takes the knight on g5. A long walk to be eaten."
+          },
+          {
+            "uci": "h2h3",
+            "san": "h3",
+            "text": "A wall pawn moved for no reason, and his queen still has time to step aside."
+          }
+        ],
+        "hints": [
+          "Saw his king through the open door. Had a rook. Forgot the rook.",
+          "The queen on e7 stands right in front of the king. Which of your pieces likes straight lines?",
+          "Move the rook from f1 to e1."
+        ],
+        "success": "Pinned. If the queen takes the rook, your knight takes the queen. He should have gone to bed.",
+        "oops": [
+          "His king is on the e-file with one queen for a curtain.",
+          "The rook on f1 is one step from the best line on the board."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 3,
+        "prompt": "Shut your door so hard that you win his rook.",
+        "board": {
+          "fen": "8/3k4/8/8/8/8/1r3PPP/R3K2R w KQ - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 5
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "O-O-O+",
+            "uci": "e1c1",
+            "say": "Castled with check. Listen to that door."
+          },
+          {
+            "by": "opponent",
+            "san": "Ke6",
+            "uci": "d7e6"
+          },
+          {
+            "by": "player",
+            "san": "Kxb2",
+            "uci": "c1b2",
+            "ask": "His king ran from your rook. Look what yours is standing next to."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e1g1",
+            "san": "O-O",
+            "text": "Safe on that side, but his rook just slides away along the second rank. A whole rook, gone for a walk."
+          },
+          {
+            "uci": "a1d1",
+            "san": "Rd1+",
+            "text": "Check, but your king stays on e1, nowhere near the rook on b2. His king steps aside."
+          },
+          {
+            "uci": "a1a7",
+            "san": "Ra7+",
+            "text": "A loud check that wins nothing. His king shuffles off and keeps the rook."
+          }
+        ],
+        "hints": [
+          "One slam, two problems for him. Heard it from the cellar.",
+          "Castling long puts a rook on the d-file and your king right beside b2.",
+          "Castle long with check, then take the rook on b2 with your king."
+        ],
+        "success": "The rook gave check, the king collected the other rook. The finest door ever closed.",
+        "oops": [
+          "His rook on b2 is loose, and his king shares a file with a door you could use.",
+          "Think about where both of your pieces land when you castle long."
+        ]
+      }
+    ],
+    "secondPhase": {
+      "title": "Now Cold and in the Dark",
+      "lines": [
+        {
+          "speaker": "boss",
+          "mood": "shocked",
+          "text": "The wind! It has blown out my last candle. I was saving that for a warm occasion."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "It came through the door, Sire. Stay close, you. We can find ours in the dark."
+        }
+      ]
+    },
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "Click. What was that click? Is this... is this what a room feels like?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "That was the door, Sire. Sit by the fire. I will toast your socks on Doom."
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "So it was never the weather. I shall blame it anyway."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Stay. There is room in the doorway for two, if neither of us breathes out."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "You were nearly in. King first, snacks later. Once more, and shut it behind you."
+      }
+    ]
+  },
+  "recap": [
+    "Castle within about ten moves: your king gets safe and a rook comes to life.",
+    "After castling, leave the three pawns in front of your king where they are.",
+    "If the enemy king is still in the middle, open the middle with a pawn and aim a rook at him."
+  ]
+}

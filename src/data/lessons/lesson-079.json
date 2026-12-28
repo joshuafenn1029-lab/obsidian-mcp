@@ -1,0 +1,631 @@
+{
+  "schema": 1,
+  "id": "lesson-079",
+  "number": 79,
+  "world": "grandmaster-citadel",
+  "title": "Box Him In",
+  "subtitle": "He escapes every box. This one has a queen on top.",
+  "objectives": [
+    "Shrink the king's box with a queen a knight's jump away",
+    "Bring your own king to finish the job",
+    "Spot stalemate before you cause it"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Welcome to the Crate Yard. Every box ever built to hold one slippery king. All empty."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Iron trunks, roped chests, a barrel with a very good lock. He left them all. Ours has a queen on top."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Put her a knight's jump from him. No check, no fuss. The squares she covers are the walls."
+        }
+      ],
+      "board": {
+        "fen": "8/6k1/4Q3/8/8/8/8/K7 w - - 0 1",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "e6",
+            "to": "e7",
+            "color": "blue"
+          },
+          {
+            "from": "e7",
+            "to": "g7",
+            "color": "blue"
+          }
+        ],
+        "marks": [
+          {
+            "square": "e6",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The queen is a knight's jump away. Tap every square the black king can still use.",
+      "board": {
+        "fen": "8/6k1/4Q3/8/8/8/8/K7 b - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "king-escapes"
+      },
+      "answer": [
+        "h7",
+        "f8",
+        "h8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "f7",
+          "text": "The queen looks diagonally straight at f7. That wall is solid."
+        },
+        {
+          "square": "f6",
+          "text": "f6 is on the queen's rank. He would walk right into her."
+        },
+        {
+          "square": "g8",
+          "text": "Follow the diagonal from e6 through f7. It ends on g8."
+        }
+      ],
+      "hints": [
+        "Counted his exits. Ran out of fingers. Do not have fingers.",
+        "Cross off every square on the queen's rank, file and diagonals.",
+        "Three squares are left: one beside him on h7 and two on the back row."
+      ],
+      "success": "Three squares. He had sixty-four to choose from this morning.",
+      "oops": [
+        "The queen can see that square. She can see most things.",
+        "A king moves one step. Check the neighbours one at a time."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Build the box: put your queen a knight's jump from the black king.",
+      "board": {
+        "fen": "8/8/4k3/8/8/8/8/5Q1K w - - 0 1"
+      },
+      "goal": {
+        "kind": "reach",
+        "piece": "q",
+        "square": "f4"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qf4",
+          "uci": "f1f4",
+          "say": "Lid on. He has d5, d7 and e7. That is the whole house now."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f1f5",
+          "san": "Qf5+",
+          "text": "Too close. The king on e6 simply takes her. A lid should not sit inside the box."
+        },
+        {
+          "uci": "f1e2",
+          "san": "Qe2+",
+          "text": "A check from far off. He strolls to d7 and the box was never built."
+        },
+        {
+          "uci": "f1a6",
+          "san": "Qa6+",
+          "text": "Very loud. He steps to d7 and waves. Checks are not walls."
+        }
+      ],
+      "hints": [
+        "Kept shouting check. He kept leaving. Try whispering.",
+        "Count from e6: two squares one way, then one to the side.",
+        "Slide the queen up the f-file to f4."
+      ],
+      "success": "No check, and still he lost most of his floor. When he steps, you step the same way.",
+      "oops": [
+        "That is not a knight's jump from him. Two along, one across.",
+        "The queen has moved. The box has not shrunk to speak of."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "She can push him to the edge alone. She cannot finish him alone. Kings can take a lonely queen."
+        },
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "So once he is on the edge, stop squeezing. Walk your king over. He is the second half of the lid."
+        }
+      ],
+      "board": {
+        "fen": "4k3/7Q/4K3/8/8/8/8/8 w - - 0 1",
+        "arrows": [
+          {
+            "from": "e6",
+            "to": "e7",
+            "color": "green"
+          }
+        ],
+        "marks": [
+          {
+            "square": "e8",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 1,
+      "prompt": "Your king has arrived. Shut the lid: mate in one.",
+      "board": {
+        "fen": "4k3/7Q/4K3/8/8/8/8/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qe7#",
+          "uci": "h7e7"
+        }
+      ],
+      "alsoGood": [
+        "h7g8",
+        "h7h8"
+      ],
+      "wrongMoves": [
+        {
+          "uci": "h7f7",
+          "san": "Qf7+",
+          "text": "Check, but the d8 square is still open and he pops out through it."
+        },
+        {
+          "uci": "h7c7",
+          "san": "Qc7",
+          "text": "No check at all. He slides to f8 and asks if that was the box."
+        },
+        {
+          "uci": "h7h4",
+          "san": "Qh4",
+          "text": "She stepped back to admire him. He used the time to reach f8."
+        }
+      ],
+      "hints": [
+        "Had him on the edge. Forgot to shut it. Do not forget to shut it.",
+        "Your king covers d7, e7 and f7. The queen only needs to reach the back row.",
+        "Plant the queen on e7, right under his chin. Your king guards her."
+      ],
+      "success": "Mate. She covers, your king backs her up, and there is no seam to wriggle through.",
+      "oops": [
+        "He is still breathing in there. Give a check he cannot walk away from.",
+        "Your king holds the front wall. Attack him along the back."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "He is in the corner. Mate in one, and do not squeeze him into a draw.",
+      "board": {
+        "fen": "8/8/8/8/1Q6/8/8/5K1k w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qh4#",
+          "uci": "b4h4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b4d2",
+          "san": "Qd2",
+          "text": "Stalemate. No check, no legal move, so it is a draw. He escaped by sitting still."
+        },
+        {
+          "uci": "b4f4",
+          "san": "Qf4",
+          "text": "Stalemate. He is not attacked and cannot move. The game ends level. He bows."
+        },
+        {
+          "uci": "b4e4",
+          "san": "Qe4+",
+          "text": "Check, but h2 is still open and he steps out into it."
+        }
+      ],
+      "hints": [
+        "Made the box so small he could not move. Judges called it a draw.",
+        "Your finishing move must say check. Which line into h1 also covers h2?",
+        "Slide the queen along the fourth rank to h4."
+      ],
+      "success": "Check, and nowhere to go. That second part without the first is only a draw.",
+      "oops": [
+        "Before a quiet move, ask: can he still move afterwards? Then ask if it was mate.",
+        "The king in the corner needs to be in check for it to count."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "Black to move. What has happened in this box?",
+      "board": {
+        "fen": "8/8/8/8/8/6K1/2Q5/k7 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Checkmate",
+          "correct": false,
+          "reply": "Nothing attacks a1. No check means no checkmate, however smug the queen looks."
+        },
+        {
+          "text": "Stalemate: a draw",
+          "correct": true,
+          "reply": "Yes. He is not in check and a2, b1 and b2 are all covered."
+        },
+        {
+          "text": "White wins, Black cannot move",
+          "correct": false,
+          "reply": "Being stuck is not losing. Without check it is half a point each."
+        }
+      ],
+      "claim": {
+        "kind": "status",
+        "is": "stalemate"
+      },
+      "hints": [
+        "Celebrated early. Very early. There was confetti.",
+        "Is anything attacking a1? Then check where he could step.",
+        "No check and no legal move. The word for that starts with stale."
+      ],
+      "success": "Stalemate. The one box he loves: you built it too well and forgot to knock.",
+      "oops": [
+        "Look for check first. Then look for moves.",
+        "Trace the queen's lines from c2 and see whether any reaches him."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "He is on the edge, your king is close. Mate in two.",
+      "board": {
+        "fen": "4k3/Q7/8/4K3/8/8/8/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ke6",
+          "uci": "e5e6",
+          "say": "The second half of the lid has arrived."
+        },
+        {
+          "by": "opponent",
+          "san": "Kd8",
+          "uci": "e8d8"
+        },
+        {
+          "by": "player",
+          "san": "Qd7#",
+          "uci": "a7d7",
+          "ask": "He shuffled to d8. Close the box."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a7e7",
+          "san": "Qe7+",
+          "text": "Your king is two steps away, so nothing guards e7. He eats the lid."
+        },
+        {
+          "uci": "a7c7",
+          "san": "Qc7",
+          "text": "He goes to f8 and there is no mate next move. The queen did enough. Fetch your king."
+        },
+        {
+          "uci": "e5d6",
+          "san": "Kd6",
+          "text": "Close, but he runs to f8, away from your king, and the mate takes longer."
+        }
+      ],
+      "hints": [
+        "My queen did all the work. My king sent a postcard.",
+        "The queen already holds the whole seventh rank. Which piece is still travelling?",
+        "Step your king to e6, facing him."
+      ],
+      "success": "A quiet king step, then the lid. He could go left or right. Both ran into a wall.",
+      "oops": [
+        "The queen is doing fine where she is. Look at your king.",
+        "Your king has been standing about on e5. Give him a job."
+      ]
+    },
+    {
+      "type": "duel",
+      "id": "d1",
+      "difficulty": 3,
+      "prompt": "The whole job: trap the king with queen and king. Checkmate within 20 moves.",
+      "board": {
+        "fen": "8/8/8/3k4/8/8/8/Q3K3 w - - 0 1"
+      },
+      "objective": "checkmate",
+      "maxMoves": 20,
+      "botLevel": 2,
+      "hints": [
+        "Followed him like a knight's shadow. Then remembered I had a king.",
+        "Keep the queen a knight's jump away until he is on an edge. Then leave her and walk your king up.",
+        "When he has two squares on the edge, stop moving the queen. Bring the king, then mate next to it."
+      ],
+      "success": "Boxed. Twenty moves of patience and not one drawn by accident.",
+      "oops": [
+        "Out of moves, or out of luck. Jump-shadow him to the edge, then march the king.",
+        "If he has no move and no check, it is a draw. Always leave him a square until the last blow."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Escape Artist",
+    "title": "Slips Every Box but One",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "ink",
+      "hat": "eyepatch"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Behold! Forty chains, nine padlocks, one trunk. I left them all before my tea cooled."
+      },
+      {
+        "speaker": "boss",
+        "mood": "excited",
+        "text": "Rope me. Nail me in. No box has ever held me twice, or once."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "No rope today. Just a queen, a king and some counting. Has he ever tried escaping counting?"
+      }
+    ],
+    "taunts": [
+      "Your knots are sloppy. Your queen is sloppier.",
+      "I once escaped a trunk at the bottom of a lake. This is a paddle.",
+      "Ta-da! Did anyone see? Anyone at all?",
+      "You left a gap. I live in gaps.",
+      "Chains, I understand. What is this counting you keep doing?"
+    ],
+    "ouches": [
+      "There is no lock to pick. Why is there no lock?",
+      "I cannot wriggle out of a number!",
+      "My shoulder is dislocated and it did not help.",
+      "Somebody shut the other side!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black now. The white king hides in the corner: mate in one.",
+        "board": {
+          "fen": "K7/2k5/8/8/8/8/4q3/8 b - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qa6#",
+            "uci": "e2a6"
+          }
+        ],
+        "alsoGood": [
+          "e2a2"
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e2e3",
+            "san": "Qe3",
+            "text": "Stalemate. White is not in check and cannot move. He slipped out as a draw."
+          },
+          {
+            "uci": "e2f2",
+            "san": "Qf2",
+            "text": "Stalemate. No check, no square, no win. The boss takes a bow."
+          },
+          {
+            "uci": "e2e8",
+            "san": "Qe8+",
+            "text": "Check, but a7 is still open and he steps into it."
+          }
+        ],
+        "hints": [
+          "Silence nearly cost me. Make some noise at the end.",
+          "Your king covers b7 and b8. Check along the a-file.",
+          "Drop the queen to a6 and attack straight up the a-file."
+        ],
+        "success": "The corner is shut and it says check. Both halves of the lid, fitted.",
+        "oops": [
+          "He is still loose. A finishing move must attack a8.",
+          "Your king on c7 already holds two exits. Take the last one, with check."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Queen and king are both on the job. Tap every square the black king can still use.",
+        "board": {
+          "fen": "8/8/K7/8/1k6/3Q4/8/8 b - - 0 1",
+          "orientation": "w"
+        },
+        "rule": {
+          "kind": "king-escapes"
+        },
+        "answer": [
+          "a4",
+          "c5"
+        ],
+        "wrongSquares": [
+          {
+            "square": "a5",
+            "text": "Your king on a6 stands next to a5. Kings keep other kings out."
+          },
+          {
+            "square": "b5",
+            "text": "The queen on d3 sees b5 along the diagonal, and your king guards it too."
+          },
+          {
+            "square": "c4",
+            "text": "c4 is one diagonal step from the queen on d3. No room there."
+          }
+        ],
+        "hints": [
+          "Counted the queen's walls. Forgot my own king was one.",
+          "Check two guards for each square: the queen's lines, then the squares around your king.",
+          "Only two exits remain: one straight left, one up and to the right."
+        ],
+        "success": "Two squares. Your king bricked up a side without moving a muscle.",
+        "oops": [
+          "Somebody is watching that square. Both of your pieces count.",
+          "He has eight neighbours. Question each of them."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "His final trunk. Mate in two, and leave him no draw.",
+        "board": {
+          "fen": "7k/1Q6/8/5K2/8/8/8/8 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Kg6",
+            "uci": "f5g6",
+            "say": "Quiet. He still has g8, so no draw yet."
+          },
+          {
+            "by": "opponent",
+            "san": "Kg8",
+            "uci": "h8g8"
+          },
+          {
+            "by": "player",
+            "san": "Qg7#",
+            "uci": "b7g7",
+            "ask": "He crawled to g8. Seal it."
+          }
+        ],
+        "alsoGood": [
+          "f5f6"
+        ],
+        "wrongMoves": [
+          {
+            "uci": "b7f7",
+            "san": "Qf7",
+            "text": "Stalemate. He is not in check and has no move. The greatest escape of his career."
+          },
+          {
+            "uci": "b7g7",
+            "san": "Qg7+",
+            "text": "Your king is too far to guard g7. He takes the queen and keeps the hat."
+          },
+          {
+            "uci": "b7b8",
+            "san": "Qb8+",
+            "text": "He steps out to g7 and the box falls apart. There was a mate waiting."
+          }
+        ],
+        "hints": [
+          "The queen has done enough. More squeezing and he goes free.",
+          "Which of your pieces is too far away to help? Leave him one square while it walks.",
+          "March the king to g6. He must go to g8, and the queen lands on g7."
+        ],
+        "success": "You left him one square on purpose, then took it. Nobody picks that lock.",
+        "oops": [
+          "Make sure he keeps a move until the final blow.",
+          "Bring the king closer. She cannot do the last part alone."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "Held. I am held. By two pieces and a sum."
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Do not let me out. I have never stayed anywhere long enough to see the view."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Knight's jump, king walk, check him properly. Put that in a box and keep it."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "And I am gone! Well, I am still here. But gone in spirit."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He found a gap. We will find it first next time. Again."
+      }
+    ]
+  },
+  "recap": [
+    "Keep the queen a knight's jump from the king and follow him as the box shrinks.",
+    "Once he is on the edge, bring your own king. The queen cannot mate alone.",
+    "Before a quiet move, check he can still move. No check and no move is stalemate, a draw."
+  ]
+}

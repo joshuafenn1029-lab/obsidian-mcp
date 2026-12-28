@@ -255,7 +255,7 @@
       "title": "Heavy, Round and in the Way",
       "look": {
         "piece": "p",
-        "skin": "stone",
+        "skin": "wax",
         "hat": "bucket-helm"
       },
       "obsession": "Heavy, round and in the way, professionally."
@@ -337,7 +337,7 @@
       "title": "Cannot Be Evicted",
       "look": {
         "piece": "k",
-        "skin": "bone",
+        "skin": "moonlit",
         "hat": "hood"
       },
       "obsession": "Moved into the corner and cannot be evicted. Has a kettle."
@@ -390,7 +390,7 @@
       "title": "No, Please, After You",
       "look": {
         "piece": "b",
-        "skin": "moonlit",
+        "skin": "verdigris",
         "hat": "top-hat"
       },
       "obsession": "The perfect host. Always lets you go first, especially when you would rather not."
@@ -664,7 +664,7 @@
       "title": "One Step from Glory",
       "look": {
         "piece": "p",
-        "skin": "moonlit",
+        "skin": "wax",
         "hat": "crown"
       },
       "obsession": "One step from glory for a thousand years. Not vain, just very tired of almost."

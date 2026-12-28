@@ -1,0 +1,608 @@
+{
+  "schema": 1,
+  "id": "lesson-089",
+  "number": 89,
+  "world": "grandmaster-citadel",
+  "title": "Your Turn, Unfortunately",
+  "subtitle": "Going first is not always a kindness.",
+  "objectives": [
+    "Spot positions where every move makes things worse",
+    "Spend a waiting move to hand your opponent the turn",
+    "Avoid being the one who is forced to step aside"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Welcome to the guest porch. That doorman has held this door so long there are icicles on his elbow."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "He is waiting for someone else to go first. In chess you cannot wait. On your turn, you must move."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Usually that is a treat. Today we give it to the other fellow."
+        }
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Black has to move. Tap every square his king can go to.",
+      "board": {
+        "fen": "1k6/8/1K6/8/8/8/2R5/8 b - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "king-escapes"
+      },
+      "answer": [
+        "a8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "c8",
+          "text": "The rook on c2 looks all the way up the c-file. Nobody is standing on c8 today."
+        },
+        {
+          "square": "a7",
+          "text": "Your king on b6 touches a7. Kings are not allowed to get that close."
+        }
+      ],
+      "hints": [
+        "I wanted to stay where I was. That was not on the menu.",
+        "Check the squares beside him and below him. Your king and rook cover almost all.",
+        "Only the corner square, a8, is left."
+      ],
+      "success": "One square, and it is the corner. He is not in check. He would love to stay put. He may not.",
+      "oops": [
+        "He cannot go there. Someone of yours is watching it.",
+        "A generous guess. The board is not that generous to him."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 2,
+      "prompt": "Same pieces, but it is your turn. Mate in two.",
+      "board": {
+        "fen": "1k6/8/1K6/8/8/8/8/2R5 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rc2",
+          "uci": "c1c2",
+          "say": "You did almost nothing. Magnificently. Now he has to do something."
+        },
+        {
+          "by": "opponent",
+          "san": "Ka8",
+          "uci": "b8a8"
+        },
+        {
+          "by": "player",
+          "san": "Rc8#",
+          "uci": "c2c8",
+          "ask": "He took his one square. Show him what is at the end of it."
+        }
+      ],
+      "alsoGood": [
+        "c1c3",
+        "c1c4",
+        "c1c5",
+        "c1c6",
+        "c1c7",
+        "b6a6"
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c1c8",
+          "san": "Rc8+",
+          "text": "The king takes the rook. It is check for about one second, and then you have no rook."
+        },
+        {
+          "uci": "c1h1",
+          "san": "Rh1",
+          "text": "You left the c-file, so the king slips out to c8. The door was shut and you opened it."
+        },
+        {
+          "uci": "b6c6",
+          "san": "Kc6",
+          "text": "Your king stepped back, and a7 is free again. He strolls out that way."
+        }
+      ],
+      "hints": [
+        "Nothing to attack yet. I attacked anyway. Do not.",
+        "His only move is to the corner. Make a quiet move that changes nothing, so he must take it.",
+        "Slide the rook one square up the c-file, then mate on c8."
+      ],
+      "success": "A waiting move. The position barely changed, but now it was his turn, and that finished him.",
+      "oops": [
+        "Too busy. Find a move that keeps every door exactly as shut as it is.",
+        "Keep the rook on the c-file, or find a king step that still guards a7."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "One little pawn. Make it his turn in the worst way: keep the win.",
+      "board": {
+        "fen": "8/8/3k4/8/3K4/8/2P5/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "win"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "c3",
+          "uci": "c2c3"
+        }
+      ],
+      "alsoGood": [
+        "d4c4"
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c2c4",
+          "san": "c4",
+          "text": "Two squares at once. Black steps to c7, holds you off, and the game is a draw."
+        },
+        {
+          "uci": "d4e4",
+          "san": "Ke4",
+          "text": "The king wanders away from its pawn. Black steps to c7 and draws."
+        },
+        {
+          "uci": "d4d3",
+          "san": "Kd3",
+          "text": "Backing away gives Black room. From c7 he can hold the draw."
+        }
+      ],
+      "hints": [
+        "The kings stared at each other. Whoever blinked had to move.",
+        "You wish it were his turn instead. Is there a quiet step that changes little?",
+        "Nudge the pawn a single square, to c3."
+      ],
+      "success": "His turn now, and whatever he picks, your king gets past. You were very polite about it.",
+      "oops": [
+        "That lets him breathe. The game is only a draw now.",
+        "Hand him the turn without giving up any ground."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "You are Black now. One king move saves the draw. Make White be the one stuck.",
+      "board": {
+        "fen": "8/8/8/4k3/8/4PK2/8/8 b - - 0 1"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "draw"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kf5",
+          "uci": "e5f5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e5d5",
+          "san": "Kd5",
+          "text": "White pushes to e4 with check. Your king has to give way, and White wins."
+        },
+        {
+          "uci": "e5e6",
+          "san": "Ke6",
+          "text": "White plays e4, and it is your turn with nothing good to do. That ending is lost."
+        },
+        {
+          "uci": "e5f6",
+          "san": "Kf6",
+          "text": "Too polite. White plays e4, and your king has no good answer. That loses."
+        }
+      ],
+      "hints": [
+        "I stepped back to be safe. It was not safe. It was back.",
+        "Stand where the White king cannot walk forward: face to face.",
+        "Go to f5, directly facing the king on f3."
+      ],
+      "success": "Kings face to face, and it is his turn. Nothing White does gets anywhere. You passed the problem along.",
+      "oops": [
+        "That gives White the turn and a smile. Stand your ground.",
+        "Look at the White king, then stand right in front of it, one square apart."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "What you have been doing has a name. Zugzwang. You are compelled to move, and every move harms you."
+        },
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "There is no passing. I have had requests."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "It is German for your turn, no really, we insist. Roughly. I have not checked."
+        }
+      ],
+      "board": {
+        "fen": "8/8/8/3pK3/2kP4/8/8/8 w - - 0 1",
+        "marks": [
+          {
+            "square": "d4",
+            "color": "gold"
+          },
+          {
+            "square": "d5",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "Each king is attacking a pawn and guarding its own. It is White to move. What happens?",
+      "board": {
+        "fen": "8/8/8/3pK3/2kP4/8/8/8 w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "White must leave d4 unguarded, and loses it",
+          "correct": true,
+          "reply": "Every square the king can reach is too far from d4. Having to move is the whole problem."
+        },
+        {
+          "text": "White takes the pawn on d5",
+          "correct": false,
+          "reply": "The black king on c4 guards d5. A king may not step onto a guarded square."
+        },
+        {
+          "text": "White waits until Black moves first",
+          "correct": false,
+          "reply": "Lovely idea. There is no waiting. It is your turn and the doorman is staring."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "Every legal white king move from e5 (d6, e6, f6, f5, f4) stops guarding d4, and Kxd5 is illegal because c4 guards d5."
+      },
+      "hints": [
+        "Nobody was in check. I still had to leave. That was the worst of it.",
+        "List the squares the White king can go to. Do any of them still touch d4?",
+        "None do. Whoever must move here loses a pawn."
+      ],
+      "success": "Zugzwang. If Black had to move instead, Black would lose the d5 pawn. The turn is the poison.",
+      "oops": [
+        "Picture each king move, then look back at d4.",
+        "There is no skipping. White has to touch something."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "Same standoff, but you own a spare pawn move. Use it, then collect.",
+      "board": {
+        "fen": "8/8/8/3pK3/2kP3p/8/7P/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "h3",
+          "uci": "h2h3",
+          "say": "The smallest move on the board. He is now extremely unhappy."
+        },
+        {
+          "by": "opponent",
+          "san": "Kb4",
+          "uci": "c4b4"
+        },
+        {
+          "by": "player",
+          "san": "Kxd5",
+          "uci": "e5d5",
+          "ask": "He had to step away. What did he stop guarding?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e5f5",
+          "san": "Kf5",
+          "text": "Your king let go of d4. Black takes it, and the best you get back is the pawn on h4."
+        },
+        {
+          "uci": "e5e6",
+          "san": "Ke6",
+          "text": "Now nobody guards d4, and the black king helps himself."
+        },
+        {
+          "uci": "e5d6",
+          "san": "Kd6",
+          "text": "You moved first in the standoff. The black king takes d4 and thanks you."
+        }
+      ],
+      "hints": [
+        "I had one quiet move left. I did not know it was treasure.",
+        "Keep your king exactly where it is. Something far from the fight can move instead.",
+        "Push the h-pawn one square, then take on d5."
+      ],
+      "success": "One quiet pawn step, and he had to abandon d5. A spare move can be worth more than a piece.",
+      "oops": [
+        "Do not budge the king. It is doing its job just by standing there.",
+        "Look on the edge of the board for a move that changes nothing in the middle."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Patient Host",
+    "title": "No, Please, After You",
+    "tier": "mini",
+    "look": {
+      "piece": "b",
+      "skin": "verdigris",
+      "hat": "top-hat"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "A guest! Come in, come in. I have saved you the very first move."
+      },
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "No, I insist. I have insisted on guests who are still standing there."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Take the move, smile, and give it straight back to him."
+      }
+    ],
+    "taunts": [
+      "Oh, you go again. Please. I enjoy watching.",
+      "No rush. But you do have to choose something.",
+      "Another move? How generous of you to make it.",
+      "Do take your turn. Take it right over there."
+    ],
+    "ouches": [
+      "My turn? MINE? I am the host!",
+      "But I offered you that move. You cannot give it back.",
+      "I would rather not. Is that permitted? It is not.",
+      "How rude. How correct."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Pin first. Then he has to move, and his knight cannot. Win it.",
+        "board": {
+          "fen": "8/7k/5K1n/8/4R3/8/8/8 w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 3
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rh4",
+            "uci": "e4h4",
+            "say": "The knight is pinned. Only the king may answer the door."
+          },
+          {
+            "by": "opponent",
+            "san": "Kh8",
+            "uci": "h7h8"
+          },
+          {
+            "by": "player",
+            "san": "Rxh6+",
+            "uci": "h4h6",
+            "ask": "He stepped back from his knight. Help yourself."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e4g4",
+            "san": "Rg4",
+            "text": "The knight on h6 jumps on g4 and takes your rook, with check."
+          },
+          {
+            "uci": "e4e7",
+            "san": "Re7+",
+            "text": "The king slides to g8 and keeps looking after his knight. Check was too much noise."
+          },
+          {
+            "uci": "e4e8",
+            "san": "Re8",
+            "text": "The knight goes to g8 with check and blocks your rook. It leaves very happy."
+          }
+        ],
+        "hints": [
+          "A guest who cannot leave the table makes someone else get up.",
+          "Put the rook on the same file as the king and the knight.",
+          "Rh4 pins the knight to the king."
+        ],
+        "success": "The knight could not move, the king had to, and the knight was left without company.",
+        "oops": [
+          "His knight can still hop away. Stop that first.",
+          "Look at the h-file. Two black pieces are queueing on it."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "He offers you the move. Keep the win.",
+        "board": {
+          "fen": "1k6/8/1K6/8/2P5/8/8/8 w - - 0 1"
+        },
+        "goal": {
+          "kind": "hold",
+          "result": "win"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "c5",
+            "uci": "c4c5"
+          }
+        ],
+        "alsoGood": [
+          "b6c6"
+        ],
+        "wrongMoves": [
+          {
+            "uci": "b6c5",
+            "san": "Kc5",
+            "text": "The black king steps to c7 and stands in your way. It is only a draw."
+          },
+          {
+            "uci": "b6b5",
+            "san": "Kb5",
+            "text": "Stepping back lets Black come to c7, and he holds the draw."
+          },
+          {
+            "uci": "b6a6",
+            "san": "Ka6",
+            "text": "You went to the side. Black plays Kc7 and there is no win left."
+          }
+        ],
+        "hints": [
+          "I retreated to think. He used the thinking time to stand in my way.",
+          "Do not give up ground. Move forward, or keep your king level and in front.",
+          "Push the pawn to c5."
+        ],
+        "success": "You answered without giving an inch, and now he has to step somewhere.",
+        "oops": [
+          "That invites him forward. He accepts.",
+          "Your king must not retreat. Find the move that keeps him squeezed."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "The grand dinner. One quiet rook move, and every reply is fatal. Mate in two.",
+        "board": {
+          "fen": "kbK5/pp6/1P6/8/8/8/8/R7 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ra6",
+            "uci": "a1a6",
+            "say": "You left a whole rook on the table. He has to do something about it."
+          },
+          {
+            "by": "opponent",
+            "san": "bxa6",
+            "uci": "b7a6"
+          },
+          {
+            "by": "player",
+            "san": "b7#",
+            "uci": "b6b7",
+            "ask": "He took the rook. What did his pawn stop blocking?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "a1a7",
+            "san": "Rxa7+",
+            "text": "The bishop on b8 takes your rook. Loud, quick and expensive."
+          },
+          {
+            "uci": "b6a7",
+            "san": "bxa7",
+            "text": "The bishop takes that pawn back, and the mate is gone."
+          },
+          {
+            "uci": "a1a2",
+            "san": "Ra2",
+            "text": "Too far away. Black plays a6 and finds some breathing room."
+          }
+        ],
+        "hints": [
+          "The best thing I ever served him, he had to eat.",
+          "Every Black move gives something up. Put the rook where the b7 pawn is tempted.",
+          "Ra6. If he takes it, push to b7. If the bishop moves, take on a7."
+        ],
+        "success": "No check, no threat you could shout about. He simply had to move, and every move lost.",
+        "oops": [
+          "Too loud. The winning move does not even say check.",
+          "He must not be given time to relax. Aim something at a7."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Every guest I ever had, I let go first. Nobody has ever let ME."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "You gave him the move and he could not bear it. Zugzwang. Terrible manners at dinner. Superb on a board."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Leaving already? No, please. After you."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Next time we keep a spare move in our pocket. Back in we go."
+      }
+    ]
+  },
+  "recap": [
+    "Zugzwang: you must move, and every move you have makes things worse.",
+    "A waiting move keeps your position and hands the problem to your opponent.",
+    "Before spending a spare pawn move, ask whether you will need it later."
+  ]
+}

@@ -1,0 +1,804 @@
+{
+  "schema": 1,
+  "id": "lesson-075",
+  "number": 75,
+  "world": "opening-wizard",
+  "title": "The Unfinished Book",
+  "subtitle": "Every chapter one, and at last an ending",
+  "objectives": [
+    "Claim the centre and develop with a threat",
+    "Keep your king safe and check what they threaten",
+    "Punish early queens and kings left in the middle"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "An academy that slid into a lake. Ten thousand books, all of them stopping after chapter one."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "I asked one, gently, why. It said it was still setting up. It has grown a crystal."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "So today we revisit every chapter one. Centre, pieces, king, and what are they threatening?"
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "marks": [
+          {
+            "square": "d4",
+            "color": "gold"
+          },
+          {
+            "square": "e4",
+            "color": "gold"
+          },
+          {
+            "square": "d5",
+            "color": "gold"
+          },
+          {
+            "square": "e5",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Revisiting the centre: tap d4, e4, d5 and e5, the squares every opening fights over.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "rule": {
+        "kind": "squares"
+      },
+      "answer": [
+        "d4",
+        "e4",
+        "d5",
+        "e5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "a4",
+          "text": "The edge. A fine place to leave an umbrella, not to run a game from."
+        },
+        {
+          "square": "e3",
+          "text": "Close. One more step forward and you are standing where the arguments happen."
+        }
+      ],
+      "hints": [
+        "The middle. It was always the middle. I went left.",
+        "Look at the d and e files, halfway up the board.",
+        "They form one small square: two on row four, two on row five."
+      ],
+      "success": "Four squares. Pieces that stand near them see more of the board and get there sooner.",
+      "oops": [
+        "That square is out in the reeds. Come back toward the middle.",
+        "Imagine the board folded twice. Tap near the crease."
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c1",
+      "difficulty": 1,
+      "prompt": "Revisiting development: hop the knight toward the middle and grab all three stars.",
+      "board": {
+        "fen": "6k1/8/8/8/8/8/8/6NK w - - 0 1"
+      },
+      "piece": "g1",
+      "stars": [
+        "f3",
+        "d4",
+        "c6"
+      ],
+      "maxMoves": 3,
+      "route": [
+        "g1f3",
+        "f3d4",
+        "d4c6"
+      ],
+      "hints": [
+        "Stayed home. Read about knights. Learned nothing.",
+        "Start with the star nearest the knight on g1.",
+        "Jump to f3, then d4, then c6."
+      ],
+      "success": "Three hops and the knight is in the thick of it. Back on g1 he had three choices. In the middle, eight.",
+      "oops": [
+        "The knight has toured the shallows. The stars are inland.",
+        "Two squares one way, one the other. He insists."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 2,
+      "prompt": "Revisiting threats: tap every white piece attacking the pawn on f7.",
+      "board": {
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3"
+      },
+      "rule": {
+        "kind": "attackers-of",
+        "square": "f7",
+        "by": "w"
+      },
+      "answer": [
+        "c4",
+        "h5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e4",
+          "text": "The pawn on e4 attacks d5 and f5. It has never looked as far as f7."
+        },
+        {
+          "square": "g1",
+          "text": "Still in bed. A knight on g1 threatens nobody, except perhaps with a yawn."
+        }
+      ],
+      "hints": [
+        "Two visitors. I greeted one.",
+        "Follow the diagonals that end on f7.",
+        "The queen on h5 and the bishop on c4."
+      ],
+      "success": "Two attackers, and only your king guards f7. Ask what they threaten before you admire your own plan.",
+      "oops": [
+        "That one is not looking at f7. Trace its path.",
+        "An attacker must be able to capture there next move."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Revisiting the early queen: she has just snatched something on e5. Make her pay.",
+      "board": {
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4Q3/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 0 3"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "e5"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nxe5",
+          "uci": "c6e5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d8e7",
+          "san": "Qe7",
+          "text": "That swaps queens. She took a guarded pawn and you let her leave at an even price."
+        },
+        {
+          "uci": "g8e7",
+          "san": "Nge7",
+          "text": "The queen is still on e5, and now she just steps back to f4. You had her in your hand."
+        },
+        {
+          "uci": "f8e7",
+          "san": "Be7",
+          "text": "The queen leaves e5 to eat your pawn on g7. The bishop blocked the check and nothing else."
+        }
+      ],
+      "hints": [
+        "She came alone. She took a pawn. Nobody checked who guarded it.",
+        "Which black piece can already reach e5?",
+        "Take the queen with the knight on c6."
+      ],
+      "success": "A queen for a pawn. The knight was on duty the whole time and she did not read the sign.",
+      "oops": [
+        "The queen is standing on e5, admiring the view. Is anyone able to take her?",
+        "Before blocking a check, see whether you can simply capture the checker."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Revisiting king safety: get your king out of the middle before the doors open.",
+      "board": {
+        "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 0 5"
+      },
+      "goal": {
+        "kind": "castle",
+        "side": "king"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "O-O",
+          "uci": "e8g8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e8e7",
+          "san": "Ke7",
+          "text": "The king walked, so he can never castle now, and he is still in the middle. Also in your queen's way."
+        },
+        {
+          "uci": "h8f8",
+          "san": "Rf8",
+          "text": "The rook shuffled over and the king stayed put. You have also given up castling on that side."
+        }
+      ],
+      "hints": [
+        "Mine stayed to finish a chapter. Do not.",
+        "The squares between your king and the h8 rook are empty.",
+        "Castle kingside: the king goes from e8 to g8."
+      ],
+      "success": "Tucked behind three pawns, and the rook comes toward the middle for free.",
+      "oops": [
+        "A fine move for later. The king would like to move house first.",
+        "The king is on e8 with a clear path. One move does two jobs."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "Revisiting castling: a white bishop sits on a3. May Black castle right now?",
+      "board": {
+        "fen": "rnbqk2r/pppp1ppp/5n2/4p3/4P3/B7/P1PP1PPP/RN1QKBNR b KQkq - 0 5"
+      },
+      "options": [
+        {
+          "text": "No, the king would pass through an attack",
+          "correct": true,
+          "reply": "Right. The bishop on a3 sees f8, and a king may not cross a watched square."
+        },
+        {
+          "text": "Yes, the squares between are empty",
+          "correct": false,
+          "reply": "Empty is not enough. The bishop on a3 is watching f8 from the far side of the board."
+        },
+        {
+          "text": "No, because the king is in check",
+          "correct": false,
+          "reply": "He is not in check. The bishop on a3 aims at f8, one square beside him."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "e8g8",
+        "is": false
+      },
+      "hints": [
+        "The door looked open. There was a draught.",
+        "Follow the bishop from a3 up its long diagonal.",
+        "The bishop attacks f8, and the king must cross f8 to castle."
+      ],
+      "success": "A king may not castle out of, through, or into an attack. Develop early, before the windows are manned.",
+      "oops": [
+        "Check every square the king would cross, not just where he lands.",
+        "That bishop on a3 did not come all this way to decorate."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Revisiting pins: the queen wandered in front of her own king. Collect.",
+      "board": {
+        "fen": "rnb1kbnr/ppp1pppp/2q5/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 4"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 6
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bb5",
+          "uci": "f1b5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c3d5",
+          "san": "Nd5",
+          "text": "The queen on c6 simply takes your knight on d5. She was bored and you brought a snack."
+        },
+        {
+          "uci": "d2d4",
+          "san": "d4",
+          "text": "A good centre move, but it lets the queen step to d7 and out of trouble."
+        },
+        {
+          "uci": "g1f3",
+          "san": "Nf3",
+          "text": "Develops nicely, and gives her time to slip away to d7. The chance does not wait."
+        }
+      ],
+      "hints": [
+        "Her Majesty stood between a bishop's lantern and the king. Briefly.",
+        "Look along the diagonal from e8 through the queen on c6.",
+        "Put your bishop on b5. The knight on c3 guards it."
+      ],
+      "success": "Pinned to her king. She may take the bishop, the knight takes back, and that is a queen for a bishop.",
+      "oops": [
+        "She is in line with her own king. One of your pieces can use that.",
+        "A developing move that also pins. Those are the books people reread."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Centre. Pieces. King. And before every move: what are they threatening? Four bookmarks."
+        },
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "You know chapter one by heart. Behind that candlelit door lives someone who knows only chapter one."
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Magister Incipit",
+    "title": "The Opening Wizard",
+    "tier": "world",
+    "look": {
+      "piece": "b",
+      "skin": "moonlit",
+      "hat": "pointed-hat",
+      "portrait": "incipit"
+    },
+    "trait": "dims",
+    "windup": 40,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Ah, a beginning! Sit. No, stand. Beginnings are best standing. Let me tell you of the first pawn..."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "Magister, gently. Every book in here stops after chapter one. Why?"
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "Because chapter one is PERFECT. Nothing has been lost yet. Shall I begin again? I shall."
+      }
+    ],
+    "taunts": [
+      "Splendid! A mistake means we may start over.",
+      "Once more from the first page. I insist.",
+      "I have nine hundred footnotes on the first move alone.",
+      "Do not finish your sentence. Or your game.",
+      "You see? Nothing ends while I am talking."
+    ],
+    "ouches": [
+      "That was not in the introduction!",
+      "You turned a page. Put it back!",
+      "My loose pages! Mind the order!",
+      "No, no, we are still beginning..."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Chapter one, page one. Plant a pawn in the centre.",
+        "board": {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+        },
+        "goal": {
+          "kind": "center"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "e4",
+            "uci": "e2e4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g1f3",
+            "san": "Nf3",
+            "text": "A decent book, a different chapter. The centre is still empty and he is delighted to wait."
+          },
+          {
+            "uci": "e2e3",
+            "san": "e3",
+            "text": "One timid step. The pawn stops short of the middle and opens a smaller door."
+          }
+        ],
+        "hints": [
+          "Page one. I read it upside down.",
+          "The pawns in front of your king and queen can go two squares.",
+          "Play e4 or d4."
+        ],
+        "success": "A pawn in the middle, lines open for your pieces. Even he nods, at length.",
+        "oops": [
+          "Lovely, but not central. Page one is about the middle.",
+          "He asked for a beginning. That was a footnote."
+        ],
+        "alsoGood": [
+          "d2d4"
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Chapter two. Bring out a new piece and attack his queen while you do.",
+        "board": {
+          "fen": "r3kbnr/ppp2ppp/2n1p3/3q4/6b1/P4N2/1PPPBPPP/RNBQK2R w KQkq - 1 6"
+        },
+        "goal": {
+          "kind": "develop"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nc3",
+            "uci": "b1c3",
+            "say": "She has to move. You got a free turn and a knight."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d2d4",
+            "san": "d4",
+            "text": "A central pawn, but no new piece comes out, and the queen on d5 stays comfortably where she is."
+          },
+          {
+            "uci": "e1g1",
+            "san": "O-O",
+            "text": "Castling can wait one move. The queen on d5 was asking to be chased by a newcomer."
+          }
+        ],
+        "hints": [
+          "One knight never left the stable. He had a view of a queen.",
+          "Which of your minor pieces is still on its starting square and free to move?",
+          "Knight from b1 to c3."
+        ],
+        "success": "A piece developed and a queen shooed. Two chapters for the price of one.",
+        "oops": [
+          "Bring someone new to the party. Preferably someone rude to queens.",
+          "The knight on b1 has been waiting since the shelves were dry."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 2,
+        "prompt": "Chapter three. Her Majesty has moved to a5. Now make your king safe.",
+        "board": {
+          "fen": "r3kbnr/ppp2ppp/2n1p3/q7/6b1/P1N2N2/1PPPBPPP/R1BQK2R w KQkq - 1 7"
+        },
+        "goal": {
+          "kind": "castle",
+          "side": "king"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "O-O",
+            "uci": "e1g1"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e1f1",
+            "san": "Kf1",
+            "text": "The king walks one step and loses the right to castle. His rook on h1 is now stuck in the cupboard."
+          },
+          {
+            "uci": "h1f1",
+            "san": "Rf1",
+            "text": "The rook moves, the king stays in the middle, and castling on this side is gone."
+          },
+          {
+            "uci": "d2d3",
+            "san": "d3",
+            "text": "Sensible, but the king is still in the middle. You could have moved him out in one go."
+          }
+        ],
+        "hints": [
+          "Stayed central. Very scenic. Very brief.",
+          "Nothing stands between your king and the rook on h1.",
+          "Castle kingside: king from e1 to g1."
+        ],
+        "success": "King tucked away, rook on duty. He has four thousand books on this page and none on what comes next.",
+        "oops": [
+          "The king is still standing in the doorway. Get him indoors.",
+          "Both squares beside him are empty. Think about what that allows."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-4",
+        "difficulty": 2,
+        "prompt": "Another volume, you are Black. His queen and bishop eye f7. Stop the mate.",
+        "board": {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3"
+        },
+        "goal": {
+          "kind": "rescue",
+          "piece": "f7"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "g6",
+            "uci": "g7g6",
+            "say": "Guarded, and his queen is told to leave."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g8f6",
+            "san": "Nf6",
+            "text": "It attacks the queen, but too late: she takes on f7 first and it is mate."
+          },
+          {
+            "uci": "d7d6",
+            "san": "d6",
+            "text": "Calm and solid, and the queen takes on f7. That is mate. The book closes."
+          },
+          {
+            "uci": "c6d4",
+            "san": "Nd4",
+            "text": "Bold. The queen takes on f7 with the bishop behind her, and that is mate."
+          }
+        ],
+        "hints": [
+          "Four moves. I counted three.",
+          "Two white pieces hit f7. Either block the queen's path or add a guard.",
+          "Push the g-pawn to g6."
+        ],
+        "success": "No four-move mate today. The oldest trick in the library, returned unread.",
+        "oops": [
+          "f7 is still on fire. Guard it or cut a line.",
+          "He threatens something. Answer it first, then be clever."
+        ],
+        "alsoGood": [
+          "d8e7",
+          "d8f6",
+          "g8h6"
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 3,
+        "prompt": "His queen came out early and lingered on e3. Punish her.",
+        "board": {
+          "fen": "r1bqkbnr/pppp1ppp/8/8/1n2P3/4Q2P/PPP2PP1/RNB1KBNR b KQkq - 0 5"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 7
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nxc2+",
+            "uci": "b4c2",
+            "say": "Check, and look who else the knight is touching."
+          },
+          {
+            "by": "opponent",
+            "san": "Kd1",
+            "uci": "e1d1"
+          },
+          {
+            "by": "player",
+            "san": "Nxe3+",
+            "uci": "c2e3",
+            "ask": "The king has stepped aside. Collect what he left behind."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f8c5",
+            "san": "Bc5",
+            "text": "The queen simply takes the bishop on c5. She was not as lost as you hoped."
+          },
+          {
+            "uci": "d7d5",
+            "san": "d5",
+            "text": "His pawn takes on d5, with the queen behind it giving check. You have opened her window."
+          },
+          {
+            "uci": "b4c6",
+            "san": "Nc6",
+            "text": "You took the attacker home. The knight was one hop from the best fork in the building."
+          }
+        ],
+        "hints": [
+          "Queen, king, one horse. I was not the horse.",
+          "Find a knight check that also touches the queen on e3.",
+          "Take the pawn on c2 with your knight."
+        ],
+        "success": "A family fork: king, queen and a rook. She should have stayed in chapter one.",
+        "oops": [
+          "The knight on b4 has an appointment and you keep cancelling it.",
+          "Look for checks first. One of them comes with a queen attached."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-6",
+        "difficulty": 2,
+        "prompt": "His king never left the middle. Pin something precious to it and win it.",
+        "board": {
+          "fen": "r1b1kb1r/ppppqppp/2n2n2/8/8/2N2N2/PPPP1PPP/R1BQ1RK1 w kq - 0 7"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 4
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Re1",
+            "uci": "f1e1"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d1e2",
+            "san": "Qe2",
+            "text": "The queens come off one for one. You swapped where you could have robbed."
+          },
+          {
+            "uci": "c3d5",
+            "san": "Nd5",
+            "text": "The knight on f6 takes your knight. The queen on e7 was the thing to aim at."
+          },
+          {
+            "uci": "d2d4",
+            "san": "d4",
+            "text": "The centre is nice, but the black queen now has time to leave the file."
+          }
+        ],
+        "hints": [
+          "An open file, an indoor king. Someone had a rook.",
+          "The black queen on e7 stands directly in front of her king.",
+          "Move the rook from f1 to e1."
+        ],
+        "success": "The queen cannot leave the file. She can take the rook, but your knight takes back: queen for rook.",
+        "oops": [
+          "Look down the e-file. Two royals in a queue.",
+          "Your castled rook is bored. Find it a corridor."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-7",
+        "difficulty": 3,
+        "prompt": "The last page. Mate him in two.",
+        "board": {
+          "fen": "r1b1k2r/ppppbppp/8/7Q/2B5/8/PPP2PPP/4R1K1 w kq - 0 10"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qxf7+",
+            "uci": "h5f7",
+            "say": "Check. He has one square, and no book about it."
+          },
+          {
+            "by": "opponent",
+            "san": "Kd8",
+            "uci": "e8d8"
+          },
+          {
+            "by": "player",
+            "san": "Qxe7#",
+            "uci": "f7e7",
+            "ask": "The bishop on e7 has lost its bodyguard. Write the ending."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e1e7",
+            "san": "Rxe7+",
+            "text": "The king takes your rook on e7, and the quick mate goes with it."
+          },
+          {
+            "uci": "c4f7",
+            "san": "Bxf7+",
+            "text": "The king slides to f8 and the chase goes on. Let the bigger piece knock first."
+          },
+          {
+            "uci": "h5e5",
+            "san": "Qe5",
+            "text": "Black can castle and leave the middle. You had him indoors and held the door."
+          }
+        ],
+        "hints": [
+          "The ending exists. I saw it once, from the floor.",
+          "Start on f7, where your bishop already points.",
+          "Queen takes f7 with check, then queen takes e7."
+        ],
+        "success": "Checkmate. Someone in this library has finally reached the last page.",
+        "oops": [
+          "He is wobbling. Look for a check that leaves him one square.",
+          "The pawn on f7 is guarded only by the king. Start there."
+        ]
+      }
+    ],
+    "secondPhase": {
+      "name": "Incipit, Past Move Ten",
+      "title": "Beyond the Last Page",
+      "lines": [
+        {
+          "speaker": "boss",
+          "mood": "shocked",
+          "text": "Move ten. I have never been this far. The pages out here are blank."
+        },
+        {
+          "speaker": "boss",
+          "mood": "sad",
+          "text": "A candle has gone out. Then another. Keep talking, Incipit. Keep talking. In the beginning..."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Blank pages are just the ones nobody has played yet. Hold my butter knife."
+        }
+      ]
+    },
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "My last candle... Tell me, small knight. How does it end?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Come and see."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "And so we return to the beginning. My favourite place. Our favourite place. Stay."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He only wins if we stop reading. Turn the page. Again, from chapter one, and further."
+      }
+    ]
+  },
+  "recap": [
+    "Put pawns in the centre and bring out knights and bishops, with a threat if you can.",
+    "Castle early. You cannot castle out of, through, or into an attack.",
+    "Before every move, ask what they threaten. f7 is the first place to look.",
+    "An early queen or a king left in the middle can be forked, pinned or mated."
+  ]
+}

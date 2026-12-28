@@ -1,0 +1,607 @@
+{
+  "schema": 1,
+  "id": "lesson-081",
+  "number": 81,
+  "world": "grandmaster-citadel",
+  "title": "Don't Spill the Win",
+  "subtitle": "A full cup, a long hall and a king with nowhere to go",
+  "objectives": [
+    "Spot stalemate before you cause it",
+    "Check or leave a square when you are far ahead",
+    "Pick a smaller promotion when a queen would draw"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "This is the Long Hall. I am carrying the victory cup to the far table. It is full to the very brim."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "When you are miles ahead, he cannot beat you. You can only spill it. The spill is called stalemate."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Stalemate: he has no legal move and he is not in check. Game drawn. Cup on floor."
+        }
+      ],
+      "board": {
+        "fen": "k7/8/8/2Q5/8/8/8/4K3 b - - 0 1",
+        "orientation": "w"
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Black to move. Tap every square his king can still go to.",
+      "board": {
+        "fen": "k7/8/8/2Q5/8/8/8/4K3 b - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "king-escapes"
+      },
+      "answer": [
+        "b7",
+        "b8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "a7",
+          "text": "The queen on c5 sees a7 through b6. A long diagonal look, but a look."
+        }
+      ],
+      "hints": [
+        "Count his doors before you shut any. I counted after.",
+        "Check the three squares touching a8. Which ones can the queen not see?",
+        "Both open squares are on the b-file: b8 and b7."
+      ],
+      "success": "Two squares. He can still move, so nothing has spilled. Keep walking.",
+      "oops": [
+        "The king steps one square. Stay close to a8.",
+        "Ask the queen which squares she is staring at. Skip those."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "The queen took one step to b6. Black to move. What is this?",
+      "board": {
+        "fen": "k7/8/1Q6/8/8/8/8/4K3 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Stalemate",
+          "correct": true,
+          "reply": "No check, and a7, b7 and b8 are all covered. Draw. That was the whole cup."
+        },
+        {
+          "text": "Checkmate",
+          "correct": false,
+          "reply": "Nothing is attacking a8. No check, no mate. Just a very quiet disaster."
+        },
+        {
+          "text": "Nothing yet, play goes on",
+          "correct": false,
+          "reply": "Play what? He has no move. a7, b7 and b8 all belong to your queen."
+        }
+      ],
+      "claim": {
+        "kind": "status",
+        "is": "stalemate"
+      },
+      "hints": [
+        "Looked winning. Was drawn. Mopped for a week.",
+        "First: is a8 attacked? Then: has he any square at all?",
+        "He is not in check, and all three squares beside him are covered."
+      ],
+      "success": "Stalemate. Nine points ahead and you get exactly half a game.",
+      "oops": [
+        "Ask two things: is he in check, and can he move?",
+        "Look at a7, b7 and b8 one at a time."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q2",
+      "difficulty": 1,
+      "prompt": "Same hall, queen on b5 instead. Black to move. What is this?",
+      "board": {
+        "fen": "k7/8/8/1Q6/8/8/8/4K3 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Stalemate",
+          "correct": false,
+          "reply": "Not quite. a7 is still open, so he has a move and the game goes on."
+        },
+        {
+          "text": "Checkmate",
+          "correct": false,
+          "reply": "a8 is not attacked. The queen is only hogging the b-file."
+        },
+        {
+          "text": "Nothing yet: he can still go to a7",
+          "correct": true,
+          "reply": "Yes. One square is all it takes. One dry square."
+        }
+      ],
+      "claim": {
+        "kind": "status",
+        "is": "none"
+      },
+      "hints": [
+        "One row lower. All the difference in the world.",
+        "Test a7. Does the queen on b5 see it?",
+        "She does not. He can play Ka7."
+      ],
+      "success": "One square of queen, the difference between a draw and a game still being won.",
+      "oops": [
+        "Spot the open square before you name anything.",
+        "b8 and b7 are covered. There is a third neighbour."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "Before every quiet move, ask one question. Does he have a legal move?"
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Check is allowed to leave him nothing. That is called mate. A quiet move that leaves him nothing is soup on the floor."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "So near the end, either give check or leave him a square. Queens are clumsy waiters. Watch their elbows."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Mate in one. Mind the queen's elbows.",
+      "board": {
+        "fen": "7k/8/5K2/8/8/8/6Q1/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qg7#",
+          "uci": "g2g7"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g2g6",
+          "san": "Qg6",
+          "text": "Stalemate. He is not in check, and g8, g7 and h7 are all covered. The cup is now a puddle."
+        },
+        {
+          "uci": "g2a8",
+          "san": "Qa8+",
+          "text": "Check, so nothing spills, but he walks to h7. The mate was closer than that."
+        },
+        {
+          "uci": "g2g3",
+          "san": "Qg3",
+          "text": "He still has h7, so it is safe. It is also not mate. A very careful stroll."
+        }
+      ],
+      "hints": [
+        "I stopped one square short. Do not stop short.",
+        "A check that he cannot answer. Your king on f6 can guard the queen.",
+        "Put the queen right next to him, on g7."
+      ],
+      "success": "Check and no way out. The king on f6 holds the queen's hand.",
+      "oops": [
+        "If it is not check, ask what he can still do.",
+        "Get the queen close, with your king behind her."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "A rook this time. Mate in one, and do not merely wait.",
+      "board": {
+        "fen": "5k2/5P2/5K2/8/8/8/8/R7 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ra8#",
+          "uci": "a1a8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a1a7",
+          "san": "Ra7",
+          "text": "Stalemate. No check, and your pawn and king cover every square he had. So tidy. So drawn."
+        },
+        {
+          "uci": "a1b1",
+          "san": "Rb1",
+          "text": "Stalemate. A little shuffle along the back row and the whole cup goes over."
+        },
+        {
+          "uci": "f6g6",
+          "san": "Kg6",
+          "text": "He gets e7 and runs. Nothing spilled, but now you carry this cup all afternoon."
+        }
+      ],
+      "hints": [
+        "I made a nice waiting move. He waited too. Forever.",
+        "He has no moves right now. So your next one had better be check.",
+        "Run the rook all the way up the a-file."
+      ],
+      "success": "Check along the top row. When he has nowhere to go, say check out loud.",
+      "oops": [
+        "A quiet move here needs him to have an answer. Does he?",
+        "The f7 pawn guards e8 and g8. Now use the top row."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 3,
+      "prompt": "Your pawn is at the door. Promote and mate in two. Choose the right size.",
+      "board": {
+        "fen": "8/k1P5/2K5/8/8/8/8/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "c8=R",
+          "uci": "c7c8r",
+          "say": "A rook. Smaller jug, no spill. He has one square left: a6."
+        },
+        {
+          "by": "opponent",
+          "san": "Ka6",
+          "uci": "a7a6"
+        },
+        {
+          "by": "player",
+          "san": "Ra8#",
+          "uci": "c8a8",
+          "ask": "He stepped to a6. Finish it."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c7c8q",
+          "san": "c8=Q",
+          "text": "Stalemate. The new queen covers a6 and b8 at once. Too much cup for this table."
+        },
+        {
+          "uci": "c7c8b",
+          "san": "c8=B",
+          "text": "He steps to b8, and a king with one bishop can never mate him. Drawn."
+        },
+        {
+          "uci": "c7c8n",
+          "san": "c8=N+",
+          "text": "Check, then he steps to b8. A king and one knight cannot mate him. Drawn."
+        }
+      ],
+      "hints": [
+        "Bigger is not better. Ask my mop.",
+        "A queen would cover every square. Which piece leaves him one?",
+        "Make a rook, then bring it to the a-file."
+      ],
+      "success": "A rook left him a6, and a6 was a trap. Humble promotion, grand finish.",
+      "oops": [
+        "Before you crown anything, check what squares it takes from him.",
+        "The new piece must leave him a move and still be able to mate."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "Ten points up and one sneeze from a draw. Mate in two.",
+      "board": {
+        "fen": "k7/P7/8/2K5/8/Q7/8/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qa5",
+          "uci": "a3a5",
+          "say": "Quiet, but he still has b7. The cup did not even ripple."
+        },
+        {
+          "by": "opponent",
+          "san": "Kb7",
+          "uci": "a8b7"
+        },
+        {
+          "by": "player",
+          "san": "a8=Q#",
+          "uci": "a7a8q",
+          "ask": "He came out to b7. Your little pawn has an idea."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c5b6",
+          "san": "Kb6",
+          "text": "Stalemate. He is not in check and cannot move. You walked straight into the table."
+        },
+        {
+          "uci": "a3a6",
+          "san": "Qa6",
+          "text": "Stalemate. The queen covers b7 and your pawn covers b8. Every door shut, nobody knocking."
+        },
+        {
+          "uci": "c5c6",
+          "san": "Kc6",
+          "text": "Stalemate. Your king takes b7, your pawn takes b8, and the game takes your win."
+        }
+      ],
+      "hints": [
+        "Leave him one square. Just one. I left none.",
+        "A quiet queen move that lets him play Kb7. Think about the a-file.",
+        "Play Qa5, then promote with the queen behind the pawn."
+      ],
+      "success": "You gave him a step, and he stepped into it. Two queens and a dry floor.",
+      "oops": [
+        "Count his moves after yours. Zero and no check means draw.",
+        "b7 is the only square to leave open. Which queen move leaves it?"
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Sleeping King",
+    "title": "Loses Nothing by Lying Still",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "bone",
+      "hat": "moustache"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "I am lying on the high table. I have not moved. Notice how I am not losing."
+      },
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Come, tuck me in. Cover every square around me. Gently. Without any check."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He wants a blanket. He gets a check or he gets a pillow he can leave."
+      }
+    ],
+    "taunts": [
+      "Mmm. Tuck in that corner too.",
+      "Still lying here. Still not beaten.",
+      "Such a soft blanket of pieces. So very drawn.",
+      "Do not wake me. Checks wake me.",
+      "Spill it on the sheets. I do not mind."
+    ],
+    "ouches": [
+      "That was a check! I was comfortable!",
+      "You left me a square. I hate getting up.",
+      "My moustache is soaked in your victory."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black now, and far ahead. Mate in one.",
+        "board": {
+          "fen": "8/8/8/8/1p6/1P4k1/3r4/7K b - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rd1#",
+            "uci": "d2d1"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d2g2",
+            "san": "Rg2",
+            "text": "Stalemate. The rook takes g1, your king takes g2 and h2, and his pawn is stuck."
+          },
+          {
+            "uci": "d2f2",
+            "san": "Rf2",
+            "text": "He still has g1, so no spill. No mate either. He rolls over and snores."
+          },
+          {
+            "uci": "d2h2",
+            "san": "Rh2+",
+            "text": "Check, but he slips to g1. You have only moved him to a different pillow."
+          }
+        ],
+        "hints": [
+          "His pawn is stuck fast. So the king is all he has.",
+          "Your king already covers g2 and h2. Which check also covers g1?",
+          "Drop the rook to d1."
+        ],
+        "success": "Check along the bottom row, with g2 and h2 held by your king. Lights out.",
+        "oops": [
+          "His pawn cannot move. Leave him no king move only with a check.",
+          "Think about the bottom row."
+        ]
+      },
+      {
+        "type": "quiz",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "He swears it is a draw. Black to move. What is this?",
+        "board": {
+          "fen": "7k/5Q2/7p/8/8/8/8/6K1 b - - 0 1",
+          "orientation": "w"
+        },
+        "options": [
+          {
+            "text": "Stalemate",
+            "correct": false,
+            "reply": "His king is stuck, but the pawn can go to h5. A legal move is a legal move."
+          },
+          {
+            "text": "Neither: he still has a legal move",
+            "correct": true,
+            "reply": "The pawn must walk to h5. Stalemate counts every piece, not just the king."
+          },
+          {
+            "text": "Checkmate",
+            "correct": false,
+            "reply": "Nothing attacks h8. The queen is near him, not on him."
+          }
+        ],
+        "claim": {
+          "kind": "status",
+          "is": "none"
+        },
+        "hints": [
+          "I mopped for nothing. Somebody else could still walk.",
+          "The king has no square. Does he own anything else?",
+          "Look at the pawn on h6."
+        ],
+        "success": "Not stalemate. The pawn is awake, even if he is not.",
+        "oops": [
+          "Check every black piece, not only the king.",
+          "One small black thing can still step forward."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Tuck him in with a check, not a blanket. Mate in two.",
+        "board": {
+          "fen": "4k3/8/4K3/8/7B/8/8/5R2 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bg3",
+            "uci": "h4g3",
+            "say": "A tiptoe. He still has d8, and only d8."
+          },
+          {
+            "by": "opponent",
+            "san": "Kd8",
+            "uci": "e8d8"
+          },
+          {
+            "by": "player",
+            "san": "Rf8#",
+            "uci": "f1f8",
+            "ask": "He got up. Wake him properly."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f1f7",
+            "san": "Rf7",
+            "text": "Stalemate. d8 belongs to the bishop, the rest to your rook and king. He sighs happily."
+          },
+          {
+            "uci": "h4g5",
+            "san": "Bg5",
+            "text": "Stalemate. The bishop covers d8, the rook covers f8 and your king has the rest."
+          },
+          {
+            "uci": "e6d6",
+            "san": "Kd6",
+            "text": "Stalemate. The king left e7 to the bishop and took d7. Tucked in perfectly."
+          }
+        ],
+        "hints": [
+          "The best move did almost nothing. Very carefully.",
+          "Keep d8 open for him. Move the bishop to where it no longer covers it.",
+          "Play Bg3, and when he goes to d8, the rook checks on f8."
+        ],
+        "success": "One small step, one forced reply, then the check that ends his nap.",
+        "oops": [
+          "After your move, find his legal move. If there is none, give check.",
+          "The bishop is covering d8. Should it be?"
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "Mated. Lying down. I did not even have to get up for it."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "The cup is on the table. Not one drop on the floor. I would like that written somewhere."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Zzz. Half a point each. My favourite size."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Mop up. Next time, before every quiet move, ask what he can still do."
+      }
+    ]
+  },
+  "recap": [
+    "Stalemate: the side to move has no legal move and is not in check. It is a draw.",
+    "When far ahead, before every quiet move ask: does he still have a legal move?",
+    "Queens stalemate cornered kings easily. Give check, or leave a square.",
+    "If a new queen would stalemate, a rook may win."
+  ]
+}

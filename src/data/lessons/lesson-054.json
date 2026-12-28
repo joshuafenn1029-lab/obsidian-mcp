@@ -1,0 +1,536 @@
+{
+  "schema": 1,
+  "id": "lesson-054",
+  "number": 54,
+  "world": "opening-wizard",
+  "title": "Every Move Costs",
+  "subtitle": "A move is money. Spend each one on someone new.",
+  "objectives": [
+    "Count who has developed and who is still at home",
+    "Bring out each piece once before moving one twice",
+    "Develop with a threat to gain a tempo"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "The lending desk of the Unfinished Library. Ten thousand overdue books, all of them on chapter one."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "The fines are paid in tempo. A tempo is one move's worth of time. I owe nine hundred."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "In the opening, spend one on each piece before you spend two on any. Move everybody once."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Better still, arrive with a threat. They must pay a move to answer it."
+        }
+      ],
+      "board": {
+        "fen": "4k3/8/8/1b1q4/8/2N5/8/4K3 b - - 0 1",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "b1",
+            "to": "c3",
+            "color": "gold"
+          },
+          {
+            "from": "c3",
+            "to": "d5",
+            "color": "red"
+          },
+          {
+            "from": "c3",
+            "to": "b5",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The knight just arrived. Tap both black pieces it is threatening.",
+      "board": {
+        "fen": "4k3/8/8/1b1q4/8/2N5/8/4K3 b - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "captures-from",
+        "square": "c3"
+      },
+      "answer": [
+        "b5",
+        "d5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e8",
+          "text": "The king is out of reach. He is relieved, in a royal sort of way."
+        },
+        {
+          "square": "c3",
+          "text": "That is your knight. Threatening yourself is a very advanced form of dawdling."
+        }
+      ],
+      "hints": [
+        "Knights bite in an L. I learned this with my ankle.",
+        "From c3, go two squares one way and one square sideways.",
+        "Tap the queen on d5 and the bishop on b5."
+      ],
+      "success": "Two threats for one move. Whatever Black planned to do next has been postponed.",
+      "oops": [
+        "The knight does not care about that square. Count two and one from c3.",
+        "Look for black pieces exactly one L-shaped hop from the knight."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "Count knights and bishops that have left home. How many for each side?",
+      "board": {
+        "fen": "r1bqkbnr/pppp1ppp/8/n3p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 1 6",
+        "marks": [
+          {
+            "square": "a5",
+            "color": "red"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "White 3, Black 1",
+          "correct": true,
+          "reply": "Three of yours are out. Black has one, on a5, who has seen a great deal of carpet."
+        },
+        {
+          "text": "White 3, Black 3",
+          "correct": false,
+          "reply": "Black's bishops and the knight on g8 are still at home. One knight doing laps is still one."
+        },
+        {
+          "text": "White 2, Black 1",
+          "correct": false,
+          "reply": "Recount yours: the bishop on c4 and both knights, on c3 and f3."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "White's Bc4, Nc3 and Nf3 are off their home squares (3); only Black's knight on a5 is (1)."
+      },
+      "hints": [
+        "Count bodies, not moves. I counted moves and got very excited.",
+        "Check b1, c1, f1, g1, then b8, c8, f8, g8. Who is missing?",
+        "White has c3, c4 and f3. Black has only the knight on a5."
+      ],
+      "success": "Three against one. That knight made four moves and Black has one piece to show for it.",
+      "oops": [
+        "Only knights and bishops count here. Pawns and empty squares are not pieces out.",
+        "Look at Black's back row. Most of them have not even found their shoes."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Bring out the b1 knight and make Black's queen pay for it.",
+      "board": {
+        "fen": "rnb1kbnr/ppp2ppp/8/3qp3/8/P4N2/1PPPPPPP/RNBQKB1R w KQkq - 0 4"
+      },
+      "goal": {
+        "kind": "develop"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "say": "Out of bed and already rude. She has to move."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f3e5",
+          "san": "Nxe5",
+          "text": "The queen on d5 guards e5. She takes your knight, and you have paid a piece for a pawn."
+        },
+        {
+          "uci": "f3g5",
+          "san": "Ng5",
+          "text": "That knight had already left home. Second trip, no threat on the queen, one tempo gone."
+        },
+        {
+          "uci": "d2d3",
+          "san": "d3",
+          "text": "A quiet pawn move. The queen on d5 was not even asked to get up."
+        }
+      ],
+      "hints": [
+        "She came out early. Charge her for it. I only waved.",
+        "Which knight is still at home, and what could it attack?",
+        "Play the knight from b1 to c3. It hits the queen on d5."
+      ],
+      "success": "One move, two jobs: a new piece is out, and the queen must spend a move running.",
+      "oops": [
+        "The queen on d5 is loitering in the open. Somebody should mention it, with a knight.",
+        "That move collects no fine. A knight is still sitting at home on b1."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "You brought out a knight, and she had to run. That is a tempo gained."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Early queens make excellent customers. Everything smaller than her can send her a bill."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You have Black. Develop the knight with a threat.",
+      "board": {
+        "fen": "4k1n1/4pppp/8/7Q/8/8/5PPP/2B1K3 b - - 0 1"
+      },
+      "goal": {
+        "kind": "develop"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "say": "Get up, your majesty. That seat is taken."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g8h6",
+          "san": "Nh6",
+          "text": "It does not touch the queen, and the bishop on c1 takes it from right across the shop."
+        },
+        {
+          "uci": "g7g6",
+          "san": "g6",
+          "text": "It asks the queen to leave, but she takes the pawn on h7 first. No knight came out."
+        },
+        {
+          "uci": "e7e6",
+          "san": "e6",
+          "text": "The queen is not threatened, so she stays and checks you from b5."
+        }
+      ],
+      "hints": [
+        "Her Majesty parks badly. Knock from a safe doorway.",
+        "The knight on g8 has a square that attacks h5 and has pawns behind it.",
+        "Play the knight to f6, where it hits the queen."
+      ],
+      "success": "The knight comes out, the pawns on e7 and g7 guard it, and the queen has to move again.",
+      "oops": [
+        "The queen on h5 is still comfortable. Make her less comfortable.",
+        "A move with no threat lets White do whatever White likes. White likes a lot of things."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Black spent move after move on one knight. Collect the late fee.",
+      "board": {
+        "fen": "r1bqkbnr/pppp1ppp/8/4p3/n1P1P3/5N2/PP1P1PPP/RNBQK2R w KQkq - 0 5"
+      },
+      "goal": {
+        "kind": "capture",
+        "target": "a4"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qxa4",
+          "uci": "d1a4",
+          "say": "Paid in full. With one knight."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f3e5",
+          "san": "Nxe5",
+          "text": "A pawn is nice, but the knight on a4 slips back to b6 and keeps his whole self."
+        },
+        {
+          "uci": "b1c3",
+          "san": "Nc3",
+          "text": "Developing, yes, but he trades his wandering knight for this fresh one. A free piece was on offer."
+        },
+        {
+          "uci": "e1g1",
+          "san": "O-O",
+          "text": "Very safe. So is the knight now: it retreats to b6 before you finish admiring your king."
+        }
+      ],
+      "hints": [
+        "He went far. Nobody went with him. I checked, eventually.",
+        "Which black piece has no defender, and who can see it on a diagonal?",
+        "The queen runs from d1 through c2 and b3 to a4. Take the knight."
+      ],
+      "success": "A whole knight, unguarded and far from home. That is what dawdling costs.",
+      "oops": [
+        "The knight on a4 has no friends within reach. Introduce yourself.",
+        "Follow your queen's diagonal to the left. It ends somewhere profitable."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s3",
+      "lines": [
+        {
+          "speaker": "swindle",
+          "mood": "smug",
+          "text": "Why are my coins called tempo, dear? Because people throw them away and then come to me for more."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Spend each one on someone new. Or on a threat. Never on a knight pacing about in a bandana."
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Dawdler",
+    "title": "Same Piece, Again",
+    "tier": "mini",
+    "look": {
+      "piece": "n",
+      "skin": "stone",
+      "hat": "bandana"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "thinking",
+        "text": "Do not rush me. I am developing. I have been developing this one knight since these books were new."
+      },
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "Out. Back. Out. A little to the side. I am nearly ready."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "His friends are still in their boxes. Let us get everyone else out and send him the bill."
+      }
+    ],
+    "taunts": [
+      "Lovely. Now move that same one again.",
+      "No hurry. I will just adjust my knight.",
+      "Again! Go on, the first hop felt lonely.",
+      "I am nearly ready. I am nearly nearly.",
+      "Your other pieces can wait. Mine do."
+    ],
+    "ouches": [
+      "You used a different piece? Is that allowed?",
+      "I had to answer that! I was busy!",
+      "My knight was not finished!",
+      "That is my spare move. Give it back."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You have Black. Develop with a threat on the queen.",
+        "board": {
+          "fen": "rnbqkb1r/1p1ppppp/p4n2/8/3QP3/8/PPP2PPP/RNB1KBNR b KQkq - 0 4"
+        },
+        "goal": {
+          "kind": "develop"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nc6",
+            "uci": "b8c6",
+            "say": "She has been asked to leave the table."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f6g4",
+            "san": "Ng4",
+            "text": "The same knight again, and the queen on d4 is not attacked. He is so proud of you."
+          },
+          {
+            "uci": "e7e5",
+            "san": "e5",
+            "text": "The queen takes that pawn with check. You wanted her to leave, not to move in."
+          },
+          {
+            "uci": "f6e4",
+            "san": "Nxe4",
+            "text": "The queen on d4 takes your knight. It was a second trip and a one-way ticket."
+          }
+        ],
+        "hints": [
+          "Middle of the room, big crown, no chair. Ask her to move.",
+          "One knight has not left home. What can it see from its first hop?",
+          "Play the knight from b8 to c6. It hits the queen on d4."
+        ],
+        "success": "A new knight and a threat at once. White must spend a move on your idea.",
+        "oops": [
+          "The queen on d4 is still sitting there, smiling. Develop something at her.",
+          "Someone on b8 has been waiting very politely for a job."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "He kept moving and forgot to look. Tap every black piece White could win now.",
+        "board": {
+          "fen": "r1b1kbnr/pppp1ppp/8/4q3/n3P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 6"
+        },
+        "rule": {
+          "kind": "hanging-pieces",
+          "color": "b"
+        },
+        "answer": [
+          "a4",
+          "e5"
+        ],
+        "wrongSquares": [
+          {
+            "square": "a8",
+            "text": "The rook on a8 is dozing, but nothing of yours can reach it."
+          },
+          {
+            "square": "g8",
+            "text": "Still at home and perfectly safe. It is the only calm one in the family."
+          }
+        ],
+        "hints": [
+          "They wander in pairs. I only spotted one.",
+          "Ask each of your knights what it can take.",
+          "Tap the knight on a4 and the queen on e5."
+        ],
+        "success": "A knight and a queen, both within reach of your knights. He calls this a formation.",
+        "oops": [
+          "Only pieces you can actually capture for profit count.",
+          "Both of your knights have something to say. Listen to each."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "His bishop took a second trip to eat your queen. Mate in two.",
+        "board": {
+          "fen": "r2qkbnr/ppp2ppp/2np4/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bxf7+",
+            "uci": "c4f7",
+            "say": "Never mind the queen. Knock on the king."
+          },
+          {
+            "by": "opponent",
+            "san": "Ke7",
+            "uci": "e8e7"
+          },
+          {
+            "by": "player",
+            "san": "Nd5#",
+            "uci": "c3d5",
+            "ask": "He stepped to e7. One of your knights has not spoken yet."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c3d1",
+            "san": "Nxd1",
+            "text": "You take the bishop back, and the pawn on d6 takes your knight. A mate was waiting."
+          },
+          {
+            "uci": "e1d1",
+            "san": "Kxd1",
+            "text": "The king collects the bishop, then the pawn on d6 takes the knight on e5. You missed a mate."
+          },
+          {
+            "uci": "c3d5",
+            "san": "Nd5",
+            "text": "Right square, one move too soon. The knight on c6 takes your knight on e5."
+          }
+        ],
+        "hints": [
+          "Lost the queen here. Did not mind, in the end. Look at f7.",
+          "Your pieces are all out and his king never left. Which check comes first?",
+          "Take on f7 with the bishop, then bring the c3 knight to d5."
+        ],
+        "success": "Mate. He won a queen with a second trip and lost the game to three pieces that each had a job.",
+        "oops": [
+          "Do not mourn the queen. His king is stuck at home and yours is not the problem.",
+          "The pawn on f7 is guarded only by the king. That is a very thin door."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "But I was nearly ready. One more hop and I would have been magnificent."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Everybody once, then think about seconds. You paid attention. I only paid the fines."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "I win. I shall celebrate by moving my knight back to where it was."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He is slow and he is stone. Bring out somebody new each move and we have him."
+      }
+    ]
+  },
+  "recap": [
+    "A tempo is one move's worth of time.",
+    "In the opening, move each piece once before moving any piece twice.",
+    "Develop with a threat: your opponent must spend a move answering it.",
+    "A piece that wanders alone can be lost, while your whole team gets to work."
+  ]
+}

@@ -1,0 +1,750 @@
+{
+  "schema": 1,
+  "id": "lesson-069",
+  "number": 69,
+  "world": "opening-wizard",
+  "title": "The Fried Liver",
+  "subtitle": "A dinner nobody has ever finished",
+  "objectives": [
+    "Attack f7 twice with Ng5",
+    "Sacrifice on f7 and hunt the king",
+    "Defend as Black by chasing the bishop with Na5"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "The Library canteen, one table laid. Tonight's special: the Fried Liver Attack."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Every cookbook in here describes the starter. Nobody has ever finished the dinner."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "The kitchen is on f7. Only the black king guards that pawn. Kings are terrible cooks."
+        }
+      ],
+      "board": {
+        "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "g5",
+            "to": "f7",
+            "color": "gold"
+          },
+          {
+            "from": "c4",
+            "to": "f7",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "f7",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap both white pieces attacking the pawn on f7.",
+      "board": {
+        "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "attackers-of",
+        "square": "f7",
+        "by": "w"
+      },
+      "answer": [
+        "c4",
+        "g5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e4",
+          "text": "The e4 pawn attacks d5 and f5. It is not invited to f7."
+        },
+        {
+          "square": "d1",
+          "text": "The queen is still at home, reading the menu. She cannot see f7 yet."
+        }
+      ],
+      "hints": [
+        "Two of them came for dinner. I only counted the horse.",
+        "One jumps and one slides along a diagonal. Both end at f7.",
+        "Tap the bishop on c4 and the knight on g5."
+      ],
+      "success": "Two guests, one plate. The king is the only one guarding it.",
+      "oops": [
+        "That piece is nowhere near the kitchen.",
+        "Follow the lines into f7. Whoever arrives is your answer."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Set the table from the start: e-pawn, king's knight, bishop to c4, then knight to g5.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Fried Liver Attack"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e4",
+          "uci": "e2e4"
+        },
+        {
+          "by": "opponent",
+          "san": "e5",
+          "uci": "e7e5"
+        },
+        {
+          "by": "player",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "ask": "Bring out the king's knight and attack the pawn on e5."
+        },
+        {
+          "by": "opponent",
+          "san": "Nc6",
+          "uci": "b8c6"
+        },
+        {
+          "by": "player",
+          "san": "Bc4",
+          "uci": "f1c4",
+          "ask": "Develop your bishop to c4, eyeing f7."
+        },
+        {
+          "by": "opponent",
+          "san": "Nf6",
+          "uci": "g8f6"
+        },
+        {
+          "by": "player",
+          "san": "Ng5",
+          "uci": "f3g5",
+          "ask": "Send the f3 knight to join the bishop against f7.",
+          "say": "Same knight, second trip. The books frown. The waiter does not."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g1f3",
+          "san": "Nf3",
+          "text": "A fine move, served too early. Tonight the e-pawn goes to e4 first."
+        },
+        {
+          "uci": "d2d4",
+          "san": "d4",
+          "text": "A respectable pawn. Wrong restaurant. We start with the king's pawn."
+        },
+        {
+          "uci": "f2f3",
+          "san": "f3",
+          "text": "That takes your knight's best chair and opens a draught next to your king."
+        }
+      ],
+      "hints": [
+        "Pawn first. I led with the napkin. Do not.",
+        "The pawn in front of your king goes two squares.",
+        "Play e4, Nf3, Bc4, then Ng5."
+      ],
+      "success": "Four moves and f7 is stared at twice. Black now has to do something.",
+      "oops": [
+        "Not on tonight's menu. Check which course we are on.",
+        "The recipe is pawn, knight, bishop, knight again."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Black blocks the bishop with a pawn on d5. Sensible. Somebody over there has eaten here before."
+        },
+        {
+          "speaker": "swindle",
+          "mood": "smug",
+          "text": "I took back with the knight once. Paid for that dinner with my whole evening."
+        }
+      ],
+      "board": {
+        "fen": "r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+        "arrows": [
+          {
+            "from": "c4",
+            "to": "d5",
+            "color": "blue"
+          }
+        ],
+        "marks": [
+          {
+            "square": "d5",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 1,
+      "prompt": "Black's pawn on d5 is in your bishop's way. Take it with your pawn.",
+      "board": {
+        "fen": "r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Fried Liver Attack"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "exd5",
+          "uci": "e4d5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c4d5",
+          "san": "Bxd5",
+          "text": "It trades off the bishop, and the bishop is half of this recipe."
+        },
+        {
+          "uci": "g5f7",
+          "san": "Nxf7",
+          "text": "Too early. The king just takes, and the d5 pawn still blocks your bishop from f7."
+        },
+        {
+          "uci": "c4b3",
+          "san": "Bb3",
+          "text": "The knight on f6 takes your e4 pawn, and after the trades you are a pawn short."
+        }
+      ],
+      "hints": [
+        "Clear the table before serving. I learned this on the floor.",
+        "Two of your pieces can take on d5. Use the cheaper one.",
+        "Pawn on e4 takes on d5."
+      ],
+      "success": "Now the knight on f6 is tempted to take back. Please, sir, help yourself.",
+      "oops": [
+        "The pawn on d5 is still sitting there, uneaten.",
+        "Deal with d5 first. Your smallest piece can do it."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "The knight took back on d5. Give up your knight to drag the king out.",
+      "board": {
+        "fen": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Fried Liver Attack"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nxf7",
+          "uci": "g5f7",
+          "say": "The main course. It costs a whole knight."
+        },
+        {
+          "by": "opponent",
+          "san": "Kxf7",
+          "uci": "e8f7"
+        },
+        {
+          "by": "player",
+          "san": "Qf3+",
+          "uci": "d1f3",
+          "ask": "Bring your queen out with check, watching d5 too.",
+          "say": "Check, and a second look at d5. The king will have to walk out to e6 to guard that knight."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g5h7",
+          "san": "Nxh7",
+          "text": "The rook on h8 takes your knight. You have ordered from the wrong end of the table."
+        },
+        {
+          "uci": "c4d5",
+          "san": "Bxd5",
+          "text": "The queen on d8 answers by taking your knight on g5. The trades leave nothing on your plate."
+        },
+        {
+          "uci": "g5f3",
+          "san": "Nf3",
+          "text": "The knight goes home hungry. The king never has to leave his chair."
+        }
+      ],
+      "hints": [
+        "It looks far too expensive. I did not order it. I regret that.",
+        "Your knight can capture a pawn that only the king guards.",
+        "Play Nxf7, then Qf3 with check."
+      ],
+      "success": "A knight for a pawn, and a king standing in the open. That is the Fried Liver.",
+      "oops": [
+        "Polite, but the king is still at home. Knock on f7.",
+        "The pawn next to the king is the door. Break it."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "The king went to e6 to guard his knight on d5. Can that knight now hop to f4?",
+      "board": {
+        "fen": "r1bq1b1r/ppp3pp/2n1k3/3np3/2B5/5Q2/PPPP1PPP/RNB1K2R b KQ - 2 8",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "c4",
+            "to": "e6",
+            "color": "red"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "No, it is pinned to the king",
+          "correct": true,
+          "reply": "Move it and the bishop on c4 sees the king on e6. It stays for dinner."
+        },
+        {
+          "text": "Yes, knights jump over everything",
+          "correct": false,
+          "reply": "It can jump pieces. It cannot leave its own king in check."
+        },
+        {
+          "text": "No, f4 is occupied",
+          "correct": false,
+          "reply": "f4 is empty. The trouble is behind the knight, not in front of it."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "d5f4",
+        "is": false
+      },
+      "hints": [
+        "He tried to leave. The bishop had other plans for him.",
+        "Draw the diagonal from c4 through d5. Who sits at the end?",
+        "The black king is behind the knight, so the knight may not move."
+      ],
+      "success": "Pinned. A knight that cannot move is just a very surprised side dish.",
+      "oops": [
+        "Look past the knight along the bishop's diagonal.",
+        "Ask what happens to the king if the knight leaves."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "The knight on d5 is stuck. Bring one more attacker to it.",
+      "board": {
+        "fen": "r1bq1b1r/ppp3pp/2n1k3/3np3/2B5/5Q2/PPPP1PPP/RNB1K2R w KQ - 2 8"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Fried Liver Attack"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nc3",
+          "uci": "b1c3"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c4d5",
+          "san": "Bxd5+",
+          "text": "The queen takes back. The swaps take the queens off, and you are still behind with no attack."
+        },
+        {
+          "uci": "e1g1",
+          "san": "O-O",
+          "text": "Very safe. Black plays Ne7 and finds the knight on d5 a second helper."
+        },
+        {
+          "uci": "d2d3",
+          "san": "d3",
+          "text": "Slow cooking. Black gets Ne7 in, and the pinned knight has more company."
+        }
+      ],
+      "hints": [
+        "A pinned piece cannot run. Send more guests. I sent a note.",
+        "One of your knights has not left home. It can reach a square that touches d5.",
+        "Play Nc3."
+      ],
+      "success": "Queen, bishop and knight all point at d5. The king has lost his appetite.",
+      "oops": [
+        "The knight on d5 is not going anywhere. Add pressure, not decoration.",
+        "Count what attacks d5, then add one."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "Now you are Black. Do not take on d5. Chase the bishop away with your knight.",
+      "board": {
+        "fen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Fried Liver: the Na5 defence"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Na5",
+          "uci": "c6a5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f6d5",
+          "san": "Nxd5",
+          "text": "You get the pawn back and White gets Nxf7, dragging your king into the open. You have seen the bill."
+        },
+        {
+          "uci": "d8e7",
+          "san": "Qe7",
+          "text": "Your knight on c6 is left on the plate. White takes it, then has a go at f7."
+        },
+        {
+          "uci": "h7h6",
+          "san": "h6",
+          "text": "White takes on f7 anyway. After your king recaptures, dxc6 comes with check from the bishop."
+        }
+      ],
+      "hints": [
+        "Do not argue with the chef. Remove his spoon. The bishop.",
+        "Which black knight can attack the bishop on c4?",
+        "Move the c6 knight to a5."
+      ],
+      "success": "Na5 asks the bishop to leave before the main course. The safe choice.",
+      "oops": [
+        "The bishop on c4 is still aimed at your kitchen.",
+        "Leave d5 alone for now. Bother the bishop."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Queasy King",
+    "title": "Regrets the Menu",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "ember",
+      "hat": "candles"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "I ordered the special. I am a king of fine taste and I will not ask what is in it."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "Your Majesty, you are standing near f7. You are what is in it."
+      }
+    ],
+    "taunts": [
+      "Ha! My liver lives another course!",
+      "Waiter! This guest cannot follow a recipe.",
+      "I regret the special less already.",
+      "Send it back! Send your whole move back!"
+    ],
+    "ouches": [
+      "I should have ordered the soup.",
+      "Why is everyone looking at me and holding cutlery?",
+      "I am not on the menu! Am I on the menu?",
+      "Something I ate. Or something eating me."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black after 1.e4. Play the Two Knights and escape with your dinner intact.",
+        "board": {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Fried Liver: the Na5 defence"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "e5",
+            "uci": "e7e5"
+          },
+          {
+            "by": "opponent",
+            "san": "Nf3",
+            "uci": "g1f3"
+          },
+          {
+            "by": "player",
+            "san": "Nc6",
+            "uci": "b8c6",
+            "ask": "Guard your e5 pawn with a knight."
+          },
+          {
+            "by": "opponent",
+            "san": "Bc4",
+            "uci": "f1c4"
+          },
+          {
+            "by": "player",
+            "san": "Nf6",
+            "uci": "g8f6",
+            "ask": "Bring out the other knight and attack e4."
+          },
+          {
+            "by": "opponent",
+            "san": "Ng5",
+            "uci": "f3g5"
+          },
+          {
+            "by": "player",
+            "san": "d5",
+            "uci": "d7d5",
+            "ask": "f7 is attacked twice. Block the bishop with a pawn."
+          },
+          {
+            "by": "opponent",
+            "san": "exd5",
+            "uci": "e4d5"
+          },
+          {
+            "by": "player",
+            "san": "Na5",
+            "uci": "c6a5",
+            "ask": "Do not take back. Chase the bishop."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c7c5",
+            "san": "c5",
+            "text": "A good defence, for another evening. Tonight answer the king's pawn with yours."
+          },
+          {
+            "uci": "e7e6",
+            "san": "e6",
+            "text": "A sturdy kitchen door, but not this recipe. Send the e-pawn two squares."
+          },
+          {
+            "uci": "d7d5",
+            "san": "d5",
+            "text": "Bold, and a different meal. Start by copying White's king pawn."
+          }
+        ],
+        "hints": [
+          "I mirrored him first. It was the last thing I did well.",
+          "Pawn, knight, knight, then a pawn to block the bishop.",
+          "Play e5, Nc6, Nf6, d5, then Na5."
+        ],
+        "success": "Every course dodged. The bishop is being shown the door.",
+        "oops": [
+          "That is not in the defence. Think about what f7 needs.",
+          "Develop the knights, block the bishop, then chase it."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The knight on d5 is pinned. Tap every white piece attacking it.",
+        "board": {
+          "fen": "r1bq1b1r/ppp3pp/2n1k3/3np3/2B5/2N2Q2/PPPP1PPP/R1B1K2R b KQ - 3 8",
+          "orientation": "w"
+        },
+        "rule": {
+          "kind": "attackers-of",
+          "square": "d5",
+          "by": "w"
+        },
+        "answer": [
+          "c3",
+          "f3",
+          "c4"
+        ],
+        "wrongSquares": [
+          {
+            "square": "d2",
+            "text": "Pawns attack diagonally. This one looks at c3 and e3, not up at d5."
+          },
+          {
+            "square": "c1",
+            "text": "The c1 bishop is still behind its own pawns, waiting to be seated."
+          }
+        ],
+        "hints": [
+          "I counted two. There were more. There are always more.",
+          "One jumps, one slides, and one looks past an empty e4.",
+          "Tap c3, c4 and f3."
+        ],
+        "success": "Three diners, one knight, and it cannot leave. The king has gone very quiet.",
+        "oops": [
+          "Count again. Somebody is reaching across the table.",
+          "Trace every line that ends on d5."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Black just brought a knight to f6. Cook the whole dinner, from Ng5 to the final attacker.",
+        "board": {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Fried Liver Attack"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ng5",
+            "uci": "f3g5"
+          },
+          {
+            "by": "opponent",
+            "san": "d5",
+            "uci": "d7d5"
+          },
+          {
+            "by": "player",
+            "san": "exd5",
+            "uci": "e4d5",
+            "ask": "Black blocked your bishop. Take the blocker with your pawn."
+          },
+          {
+            "by": "opponent",
+            "san": "Nxd5",
+            "uci": "f6d5"
+          },
+          {
+            "by": "player",
+            "san": "Nxf7",
+            "uci": "g5f7",
+            "ask": "The king alone guards f7. Serve it."
+          },
+          {
+            "by": "opponent",
+            "san": "Kxf7",
+            "uci": "e8f7"
+          },
+          {
+            "by": "player",
+            "san": "Qf3+",
+            "uci": "d1f3",
+            "ask": "Check him and watch d5 at once."
+          },
+          {
+            "by": "opponent",
+            "san": "Ke6",
+            "uci": "f7e6"
+          },
+          {
+            "by": "player",
+            "san": "Nc3",
+            "uci": "b1c3",
+            "ask": "Add a third attacker to the pinned knight.",
+            "say": "Dinner is served. He is it."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c4f7",
+            "san": "Bxf7+",
+            "text": "The king simply takes your bishop. One guest at f7 is a snack. Bring two."
+          },
+          {
+            "uci": "d2d3",
+            "san": "d3",
+            "text": "A quiet side dish. It guards e4 and leaves the king in his chair."
+          },
+          {
+            "uci": "e1g1",
+            "san": "O-O",
+            "text": "The knight on f6 helps itself to your e4 pawn while you tuck your king in."
+          }
+        ],
+        "hints": [
+          "Order of courses matters. I had pudding first and was captured.",
+          "Knight to g5, take on d5, then the knight goes to f7 and the queen follows.",
+          "Play Ng5, exd5, Nxf7, Qf3 and Nc3."
+        ],
+        "success": "Every course in order. Somebody has finally nearly finished the dinner.",
+        "oops": [
+          "The courses are out of order. Start by ganging up on f7.",
+          "A knight, then a queen, then another knight. In that order."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "I was the special. All along. Nobody even finished me."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Nobody ever does. There is always one more course. Well cooked, though."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "The kitchen is closed! My liver and I retire undefeated, and slightly green."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He is still queasy. Sharpen your fork and we order again."
+      }
+    ]
+  },
+  "recap": [
+    "After 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6, the move 4.Ng5 attacks f7 twice.",
+    "If Black plays 4...d5 5.exd5 Nxd5, then 6.Nxf7 Kxf7 7.Qf3+ drags the king out.",
+    "After 7...Ke6, play 8.Nc3 and pile onto the pinned knight on d5.",
+    "As Black, prefer 5...Na5: chase the bishop before it can feast on f7."
+  ]
+}

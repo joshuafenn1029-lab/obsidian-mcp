@@ -1,0 +1,568 @@
+{
+  "schema": 1,
+  "id": "lesson-093",
+  "number": 93,
+  "world": "grandmaster-citadel",
+  "title": "Push From Behind",
+  "subtitle": "Small driver in front. Large passenger in the back.",
+  "objectives": [
+    "Put your rook behind your own passed pawn",
+    "Get your rook behind their passed pawn too",
+    "Escort a passed pawn to the last rank"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Welcome to the Porters' Ramp. Pawns haul the carts up. Rooks ride in the back and give directions."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "No enemy pawn can block or catch a passed pawn. It is a very small driver with somewhere to be."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "And the rook belongs behind it. Huge, comfortable, and it can see the whole road."
+        }
+      ],
+      "board": {
+        "fen": "8/6k1/P7/8/8/8/6K1/R7 w - - 0 1",
+        "arrows": [
+          {
+            "from": "a1",
+            "to": "a5",
+            "color": "blue"
+          },
+          {
+            "from": "a6",
+            "to": "a8",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p0",
+      "difficulty": 1,
+      "prompt": "Seat the passenger: move your rook behind your passed pawn on b4.",
+      "board": {
+        "fen": "8/6k1/8/8/1P6/8/6K1/7R w - - 0 1"
+      },
+      "goal": {
+        "kind": "reach",
+        "piece": "r",
+        "square": "b1"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rb1",
+          "uci": "h1b1"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b4b5",
+          "san": "b5",
+          "text": "The driver has set off without the passenger. The rook is still over on h1, shouting."
+        },
+        {
+          "uci": "h1h7",
+          "san": "Rh7+",
+          "text": "The king on g7 takes the rook. The passenger has been eaten before boarding."
+        }
+      ],
+      "hints": [
+        "Back seat. Same file as the driver. I sat on his lap, which was wrong.",
+        "Behind means on the b-file, on the side the pawn has already left.",
+        "Slide the rook from h1 along the bottom rank to b1."
+      ],
+      "success": "Seated. Now the rook looks up the whole b-file, straight through to wherever the pawn goes.",
+      "oops": [
+        "That is a fine place for a rook to be, if you hate the pawn.",
+        "The back seat is on the b-file. You are still on the pavement."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The pawn has reached a6. Tap every square your rook on a1 can move to.",
+      "board": {
+        "fen": "8/6k1/P7/8/8/8/8/RK6 w - - 0 1"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "a1"
+      },
+      "answer": [
+        "a2",
+        "a3",
+        "a4",
+        "a5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "a7",
+          "text": "That is in front of the pawn. Your rook would need to climb over the driver."
+        },
+        {
+          "square": "a8",
+          "text": "The destination, not the back seat. Your rook cannot jump the pawn to get there."
+        }
+      ],
+      "hints": [
+        "Each mile he walks, you get more legroom. I measured it in my own shins.",
+        "Start just above the rook and stop just below the pawn.",
+        "Tap a2, a3, a4 and a5."
+      ],
+      "success": "Four squares of legroom. On a4 you had two. Every step the pawn takes gives the rook one more.",
+      "oops": [
+        "Your king is leaning on one side. Look up the road instead.",
+        "Count from the rook upward and stop when you bump into the driver."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 2,
+      "prompt": "Black's rook wants the good seat. Put your own rook behind your a-pawn.",
+      "board": {
+        "fen": "8/5pk1/6p1/P7/8/1r4P1/5PK1/3R4 w - - 0 1"
+      },
+      "goal": {
+        "kind": "reach",
+        "piece": "r",
+        "square": "a1"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ra1",
+          "uci": "d1a1",
+          "say": "In you get. Mind the pawn. He is doing his best."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a5a6",
+          "san": "a6",
+          "text": "Too keen. Black plays Ra3, and his rook takes the back seat behind your own pawn."
+        },
+        {
+          "uci": "d1d5",
+          "san": "Rd5",
+          "text": "A side seat. It guards a5 along the rank until the pawn steps to a6, then waves goodbye."
+        },
+        {
+          "uci": "d1b1",
+          "san": "Rb1",
+          "text": "The rook on b3 takes it through the empty b2. You have ordered a cart for the other side."
+        }
+      ],
+      "hints": [
+        "Do not push yet. Load first. I pushed yet.",
+        "Which square on the a-file is underneath the pawn and easy for your rook to reach?",
+        "Slide the rook from d1 to a1."
+      ],
+      "success": "Behind the pawn. It can march while the rook minds it from a1, and Black must find someone to stop it.",
+      "oops": [
+        "The a-pawn is your best passenger. Well. Driver. Put the rook at its back.",
+        "Your rook is free to go anywhere. It should go behind the a-pawn."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are Black, and White's b-pawn is running. Get your rook behind it.",
+      "board": {
+        "fen": "8/5pk1/6p1/1P6/7r/8/5PP1/3R2K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "reach",
+        "piece": "r",
+        "square": "b4"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rb4",
+          "uci": "h4b4",
+          "say": "Back seat of somebody else's cart. Rude, and correct."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "h4h5",
+          "san": "Rh5",
+          "text": "From the side you attack b5 only until it steps to b6. Then your rook is staring at nothing."
+        },
+        {
+          "uci": "h4h8",
+          "san": "Rh8",
+          "text": "Off to stand in front of it. A rook parked in the road gets shoved about and cannot leave."
+        }
+      ],
+      "hints": [
+        "Their carts have back seats too. Climbed in one. Nobody noticed.",
+        "White's pawn walks up the board, so behind it is below it, on the b-file.",
+        "Slide your rook from h4 to b4."
+      ],
+      "success": "Now you push him along from behind, unwelcome. If the pawn runs, your rook still sees it.",
+      "oops": [
+        "Chasing from the front or the side never ends. Get below the pawn.",
+        "The b-file, under the pawn. There is room for a whole rook."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "White's rook stands in front of its own pawn. What is wrong?",
+      "board": {
+        "fen": "R7/P5k1/8/8/8/8/6K1/r7 w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "If the rook leaves a8, the rook on a1 takes the pawn",
+          "correct": true,
+          "reply": "Yes. The rook is a cork in a bottle. Pull it out and the pawn is gone."
+        },
+        {
+          "text": "Nothing: the pawn is one square from queening",
+          "correct": false,
+          "reply": "One square, with a rook sitting on it. That is the longest square in chess."
+        },
+        {
+          "text": "The rook can check from g8 and then queen",
+          "correct": false,
+          "reply": "The king on g7 simply takes a rook on g8. Then nobody is checking anybody."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "The a1 rook attacks a7 up the open a-file and only the a8 rook guards it, so leaving a8 loses the pawn."
+      },
+      "hints": [
+        "Sat in front of the driver. Could not get out. Still there, spiritually.",
+        "Imagine any move by the rook on a8, then look down the a-file.",
+        "The rook on a1 is aiming at a7. Only the rook on a8 is holding it."
+      ],
+      "success": "A cork. It cannot move, the pawn cannot move, and Black is perfectly happy. Ride behind instead.",
+      "oops": [
+        "Look down the a-file from a7. Somebody at the bottom is waiting.",
+        "Ask what guards a7 once the rook drives off."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Your rook is already in the back seat. Walk the a-pawn all the way to a8.",
+      "board": {
+        "fen": "8/8/3k4/P7/8/8/6K1/R7 w - - 0 1"
+      },
+      "goal": {
+        "kind": "promote",
+        "to": "q"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "a6",
+          "uci": "a5a6",
+          "say": "Off he goes. The back seat says nothing, for once."
+        },
+        {
+          "by": "opponent",
+          "san": "Kc7",
+          "uci": "d6c7"
+        },
+        {
+          "by": "player",
+          "san": "a7",
+          "uci": "a6a7",
+          "ask": "Their king is coming. Keep walking.",
+          "say": "Let their king come close. The passenger is watching the whole file."
+        },
+        {
+          "by": "opponent",
+          "san": "Kb7",
+          "uci": "c7b7"
+        },
+        {
+          "by": "player",
+          "san": "a8=Q+",
+          "uci": "a7a8q",
+          "ask": "One step left."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a1d1",
+          "san": "Rd1+",
+          "text": "A check, and the back seat is now empty. The black king strolls over towards your pawn."
+        },
+        {
+          "uci": "g2f3",
+          "san": "Kf3",
+          "text": "Your king takes a little walk while theirs hurries over. The pawn taps its foot."
+        },
+        {
+          "uci": "a1a4",
+          "san": "Ra4",
+          "text": "Still behind, so no harm. But the passenger was never the one who needed the exercise."
+        }
+      ],
+      "hints": [
+        "He walked, I rode, we arrived. Should have been the other way round, apparently.",
+        "The rook already guards the road behind him. So the pawn only has to walk.",
+        "Push a6, then a7, then a8 and ask for a queen."
+      ],
+      "success": "A queen, and the king cannot touch her: the rook on a1 looks straight up the empty file.",
+      "oops": [
+        "The rook is in place. The driver is the one who has to move.",
+        "Forward. It is the only direction a pawn knows."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Backseat Rook",
+    "title": "Would Have Turned Left",
+    "tier": "mini",
+    "look": {
+      "piece": "r",
+      "skin": "verdigris",
+      "hat": "moustache"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "You call that driving? I would have turned left."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "He has ridden this ramp since the moss was young. He has never once held the handles."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "I would have held them beautifully. Sooner, too."
+      }
+    ],
+    "taunts": [
+      "I would have turned left.",
+      "I would have pushed sooner.",
+      "Not that way. I have never been that way, but not that way.",
+      "You're holding the handles wrong. I assume.",
+      "I did say. I say a great many things, and that was one."
+    ],
+    "ouches": [
+      "I was about to suggest exactly that!",
+      "Who taught you to park behind things?",
+      "That was my left. You stole my left."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "The other side of the road. Put your rook behind your h-pawn.",
+        "board": {
+          "fen": "1k6/2p5/1p6/7P/8/1P6/1KP3r1/4R3 w - - 0 1"
+        },
+        "goal": {
+          "kind": "reach",
+          "piece": "r",
+          "square": "h1"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rh1",
+            "uci": "e1h1"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "h5h6",
+            "san": "h6",
+            "text": "Pushed early. Black plays Rh2 and climbs into the seat behind your pawn."
+          },
+          {
+            "uci": "e1e5",
+            "san": "Re5",
+            "text": "From the side it guards h5 only until the pawn steps to h6. Then it guards a memory."
+          },
+          {
+            "uci": "e1g1",
+            "san": "Rg1",
+            "text": "The rook on g2 takes it. That was not a parking space."
+          }
+        ],
+        "hints": [
+          "Right-hand lane this time. Same seat. He argued anyway.",
+          "Behind the h-pawn means down at the foot of the h-file.",
+          "Move the rook from e1 to h1."
+        ],
+        "success": "Behind again. The pawn can now walk without anyone breathing on it from the back.",
+        "oops": [
+          "The h-file is empty under your pawn. Fill it with something large.",
+          "He would have turned left. You should turn right."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "His c-pawn is rolling downhill. Put your rook behind it.",
+        "board": {
+          "fen": "6k1/5p1p/R5p1/8/8/2p5/5PPP/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "reach",
+          "piece": "r",
+          "square": "c6"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rc6",
+            "uci": "a6c6"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "a6a1",
+            "san": "Ra1",
+            "text": "The pawn steps to c2, and your rook must scramble round to stand in front of it on c1."
+          },
+          {
+            "uci": "a6a8",
+            "san": "Ra8+",
+            "text": "The king steps to g7. You have made a noise and you are still not behind anything."
+          }
+        ],
+        "hints": [
+          "Downhill cart? Sit uphill of it. Took me two falls.",
+          "A black pawn heads for the first rank. Find the square on its file above it, one rook move away.",
+          "Slide the rook from a6 across to c6."
+        ],
+        "success": "Behind a black pawn means above it. If it steps to c2, your rook simply follows and takes it.",
+        "oops": [
+          "Behind their pawn is where it came from, not where it is going.",
+          "Look for the c-file, somewhere above the pawn."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "You are Black. Your rook rides behind the g-pawn. Drive it home to a new queen.",
+        "board": {
+          "fen": "6r1/1k6/8/8/6p1/8/8/3K4 b - - 0 1"
+        },
+        "goal": {
+          "kind": "promote",
+          "to": "q"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "g3",
+            "uci": "g4g3"
+          },
+          {
+            "by": "opponent",
+            "san": "Ke2",
+            "uci": "d1e2"
+          },
+          {
+            "by": "player",
+            "san": "g2",
+            "uci": "g3g2",
+            "ask": "Their king is chasing the cart. What now?"
+          },
+          {
+            "by": "opponent",
+            "san": "Kf2",
+            "uci": "e2f2"
+          },
+          {
+            "by": "player",
+            "san": "g1=Q+",
+            "uci": "g2g1q",
+            "ask": "He has reached the cart. Does it matter?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g8d8",
+            "san": "Rd8+",
+            "text": "The check is loud, but your rook leaves the g-file and the pawn loses its escort."
+          },
+          {
+            "uci": "b7c6",
+            "san": "Kc6",
+            "text": "Your king sets off on foot. Theirs gets a free move towards the cart."
+          },
+          {
+            "uci": "g8g5",
+            "san": "Rg5",
+            "text": "Still behind, still doing nothing new. The pawn is the one who has to travel."
+          }
+        ],
+        "hints": [
+          "Never stopped at the king. The big one behind me glared at him.",
+          "Your rook guards every square the pawn leaves open behind it. Keep pushing.",
+          "Push g3, then g2, then g1 and take a queen."
+        ],
+        "success": "The king cannot take her: your rook on g8 sees all the way down. Delivered, with passenger.",
+        "oops": [
+          "The passenger is seated. Stop fussing with him and walk.",
+          "One direction, three steps. Even he could not get lost."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "You got there. By my route. Which I had not mentioned. Because I did not know it."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Big one behind, small one in front. He can keep the advice. You keep the rook back there."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "As I said. Left. You should have gone left."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "There is no left on a file. Catch your breath and we push again, from behind."
+      }
+    ]
+  },
+  "recap": [
+    "Put your rook behind your own passed pawn: each step forward gives the rook more room.",
+    "Put your rook behind the enemy passed pawn too.",
+    "A rook in front of its own pawn is a cork: it cannot leave without losing the pawn."
+  ]
+}

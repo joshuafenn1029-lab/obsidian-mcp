@@ -1,0 +1,556 @@
+{
+  "schema": 1,
+  "id": "lesson-097",
+  "number": 97,
+  "world": "grandmaster-citadel",
+  "title": "Not a Queen, Thank You",
+  "subtitle": "A casual question. A dropped butter knife.",
+  "objectives": [
+    "Promote to a knight for an instant check, fork or mate",
+    "Choose a rook or bishop when a queen would give stalemate",
+    "Check what each new piece attacks before you pick it"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "The Last Breakfast Room. One square short of the end, and they serve toast. I am buttering mine with Doom."
+        },
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "Pass the salt, dear. And what will you be, when you get there?"
+        },
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "Be? Me? What a... who asked... I have dropped my knife. Entirely on purpose."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "A pawn may become a queen, rook, bishop or knight. Most grab the queen. Let us discuss those OTHER pawns."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Crown the pawn as something that hits the king and queen at once.",
+      "board": {
+        "fen": "8/2k1P1q1/8/8/8/8/6PP/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "promote",
+        "to": "n"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e8=N+",
+          "uci": "e7e8n"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e7e8q",
+          "san": "e8=Q",
+          "text": "Not check, so Black's queen lives and moves next. You had a free queen on offer and took a fair fight."
+        },
+        {
+          "uci": "e7e8r",
+          "san": "e8=R",
+          "text": "A rook there checks nobody. Black keeps his queen, and a rook is a poor thing to argue with her."
+        },
+        {
+          "uci": "g1f2",
+          "san": "Kf2",
+          "text": "The queen on g7 takes your pawn on e7. She did not even have to stand up."
+        }
+      ],
+      "hints": [
+        "Tried the big hat first. Should have tried the horse.",
+        "From e8, which piece can touch both c7 and g7?",
+        "Make a knight on e8. It checks the king and eyes the queen."
+      ],
+      "success": "A knight, born mid-fork. The king must move, and then the queen on g7 is yours.",
+      "oops": [
+        "That leaves his queen very comfortable. Look at the pawn on e7.",
+        "A queen cannot jump. Somebody else can."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "A newborn knight stands on d8. Tap every square it attacks.",
+      "board": {
+        "fen": "3N4/7k/8/8/8/8/8/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "attacked-by",
+        "square": "d8"
+      },
+      "answer": [
+        "b7",
+        "c6",
+        "e6",
+        "f7"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d7",
+          "text": "A queen would reach that. This is not a queen, and has never claimed to be."
+        },
+        {
+          "square": "c7",
+          "text": "One step diagonally is bishop business. The knight goes two, then one."
+        }
+      ],
+      "hints": [
+        "Count the jumps before you choose the hat. I counted after.",
+        "Two squares one way, then one to the side. The edge of the board eats half of them.",
+        "Look at b7, c6, e6 and f7."
+      ],
+      "success": "Four squares no queen could reach from d8. That is the whole reason to ask for a horse.",
+      "oops": [
+        "That is a lovely square. The knight has never heard of it.",
+        "Two along, one across. Not the other way of thinking about it, which is wrong."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Choose the piece that gives checkmate on the spot.",
+      "board": {
+        "fen": "7b/5Ppk/7p/8/8/1B6/6PP/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "promote",
+        "to": "n"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "f8=N#",
+          "uci": "f7f8n"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f7f8q",
+          "san": "f8=Q",
+          "text": "Magnificent, and not even check. The king on h7 carries on living while everyone admires her."
+        },
+        {
+          "uci": "f7f8r",
+          "san": "f8=R",
+          "text": "No check. A rook on f8 does not look at h7, so the game goes on."
+        },
+        {
+          "uci": "g1f2",
+          "san": "Kf2",
+          "text": "A stroll. The pawn on f7 was one step from ending the whole argument."
+        }
+      ],
+      "hints": [
+        "Bigger is not nearer. Ask what can reach h7 from f8.",
+        "When the pawn leaves f7, look where the bishop on b3 can suddenly see.",
+        "A knight on f8 checks h7, and the bishop takes care of g8."
+      ],
+      "success": "Mate by a knight one second old. The bishop on b3 held the back door.",
+      "oops": [
+        "He is still breathing. From f8, only one kind of piece bothers him.",
+        "A queen there would be very tall and completely beside the point."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "Sometimes a queen is too much, dear. She takes every square, and then nobody can move."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "No move and no check is stalemate, a draw. I am saying this from under the table, where my knife is."
+        },
+        {
+          "speaker": "nona",
+          "mood": "happy",
+          "text": "A rook leaves a little room. And what were you going to be?"
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "LOOK. A board."
+        }
+      ],
+      "board": {
+        "fen": "8/5P1k/5K2/8/8/8/8/8 w - - 0 1"
+      }
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "Some other pawn crowned a queen on b8. Black to move. What happened?",
+      "board": {
+        "fen": "1Q6/8/k7/8/K7/8/8/8 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Stalemate: a draw",
+          "correct": true,
+          "reply": "Not in check, and not one legal square. A whole new queen, spent on half a point."
+        },
+        {
+          "text": "Checkmate",
+          "correct": false,
+          "reply": "Look again. Nothing is attacking a6. Mate needs a check first."
+        },
+        {
+          "text": "White is winning easily",
+          "correct": false,
+          "reply": "White has a queen and nothing to show for it. The game is over, and drawn."
+        }
+      ],
+      "claim": {
+        "kind": "status",
+        "is": "stalemate"
+      },
+      "hints": [
+        "Very proud of her. Briefly.",
+        "Is the king on a6 attacked? Then count where he could go.",
+        "He is not in check, and a7, b7, b6, b5 and a5 are all covered."
+      ],
+      "success": "Stalemate. The queen guarded everything except the one square he was already standing on.",
+      "oops": [
+        "Ask two things: is he in check, and can he move?",
+        "The king on a6 has no check and no options. There is a word for that."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Promote now. Win, without leaving him stalemated.",
+      "board": {
+        "fen": "8/5P1k/5K2/8/8/8/8/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "promote",
+        "to": "r"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "f8=R",
+          "uci": "f7f8r"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f7f8q",
+          "san": "f8=Q",
+          "text": "Stalemate. The queen covers g7, g8, h8 and h6, and the king on h7 is not in check. Draw."
+        },
+        {
+          "uci": "f7f8n",
+          "san": "f8=N+",
+          "text": "Check, then nothing. King and knight cannot force mate, so that is a draw with extra hopping."
+        },
+        {
+          "uci": "f7f8b",
+          "san": "f8=B",
+          "text": "King and bishop alone can never give mate. You promoted straight into a draw."
+        }
+      ],
+      "hints": [
+        "Left him no room at all. He thanked me for the draw.",
+        "From f8 the tall one takes h6 away. Which big piece does not?",
+        "Choose the rook. He still has h6, and very little else."
+      ],
+      "success": "A rook. He gets exactly one square, h6, and will not enjoy it.",
+      "oops": [
+        "The king needs one legal square, and you need enough to mate him. Both.",
+        "Too much or too little. There is a middle-sized piece."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "Promote now. This time the queen AND the rook would both be stalemate.",
+      "board": {
+        "fen": "K7/1P6/k7/1p6/1P6/8/8/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "promote",
+        "to": "b"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "b8=B",
+          "uci": "b7b8b"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b7b8q",
+          "san": "b8=Q",
+          "text": "Stalemate. She covers a7, b7 and b6, your pawn covers a5, and the king on a6 is not in check. Draw."
+        },
+        {
+          "uci": "b7b8r",
+          "san": "b8=R",
+          "text": "Stalemate again. The rook takes b6 and b7, your king has a7, your pawn has a5. Nothing moves."
+        },
+        {
+          "uci": "b7b8n",
+          "san": "b8=N+",
+          "text": "A check, and he simply steps to b6. Your own king is still boxed in, and the horse is out of ideas."
+        }
+      ],
+      "hints": [
+        "Both tall ones drew. I checked. Twice. There is a thin one.",
+        "You need a piece on b8 that leaves b6 alone. Think diagonals.",
+        "Make a bishop. The king keeps b6, and the game goes on."
+      ],
+      "success": "A bishop! He can still step to b6, so no draw, and you have the extra piece. Very few pawns ever ask for one.",
+      "oops": [
+        "Make sure he can still move somewhere afterwards.",
+        "Three of the four choices waste this. Picture each one on b8."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Hatmaker",
+    "title": "One Crown Fits All",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "wax",
+      "hat": "top-hat"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "excited",
+        "text": "Finished your toast? Splendid. One hat, sir. It is a crown. One crown fits all."
+      },
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "No returns. No exchanges. No, we do not have it in horse."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He has sold one hat ten thousand times. Today we are browsing."
+      }
+    ],
+    "taunts": [
+      "It suits you! It suits everyone! That is the point!",
+      "No returns. Read the inside of the hat.",
+      "A horse? We had one in once. Never again.",
+      "One crown. One size. One very happy shopkeeper.",
+      "Try it on. You cannot try it off."
+    ],
+    "ouches": [
+      "You are leaving WITHOUT the crown?",
+      "That is not one of my hats!",
+      "Nobody has asked for that since I opened.",
+      "My window display. Ruined."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. Promote so that the king and queen are both in trouble.",
+        "board": {
+          "fen": "4k3/pp6/8/8/8/8/2K1p1Q1/8 b - - 0 1"
+        },
+        "goal": {
+          "kind": "promote",
+          "to": "n"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "e1=N+",
+            "uci": "e2e1n"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e2e1q",
+            "san": "e1=Q",
+            "text": "No check, so White's queen lives and moves next. Queen against queen is a very long night."
+          },
+          {
+            "uci": "e2e1r",
+            "san": "e1=R",
+            "text": "No check, and a rook against a queen is a poor trade for a brand new hat."
+          },
+          {
+            "uci": "e8d7",
+            "san": "Kd7",
+            "text": "She takes the pawn on b7 with check. Your promotion was right there."
+          }
+        ],
+        "hints": [
+          "Upside down, the horse still jumps. So did my stomach.",
+          "From e1, a knight reaches both c2 and g2.",
+          "Make a knight on e1. It checks the king and hits the queen."
+        ],
+        "success": "Check to the king, and the queen on g2 comes off next. The crown stays on the shelf.",
+        "oops": [
+          "Her queen is still out shopping. Catch both at once.",
+          "There is a fork sitting on e1, waiting to be born."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "You are Black. Promote now, and do not leave White stalemated.",
+        "board": {
+          "fen": "8/8/8/4p3/k3P3/8/K1p5/8 b - - 0 1"
+        },
+        "goal": {
+          "kind": "promote",
+          "to": "r"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "c1=R",
+            "uci": "c2c1r"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c2c1q",
+            "san": "c1=Q",
+            "text": "Stalemate. She takes b1 and b2, your king takes a3 and b3, and White is not in check. He is delighted."
+          },
+          {
+            "uci": "c2c1n",
+            "san": "c1=N+",
+            "text": "Check, he steps to b1, and a lone knight cannot mate him. You would have to walk off and win the e4 pawn first."
+          },
+          {
+            "uci": "c2c1b",
+            "san": "c1=B",
+            "text": "A lone bishop cannot mate anyone. It still wins, but only by the scenic route past e4. The rook is quicker."
+          }
+        ],
+        "hints": [
+          "The crown fitted me perfectly. That was the problem.",
+          "On c1, the tall one takes b2 away. Choose something that does not.",
+          "Choose the rook. He keeps a square, and you keep the win."
+        ],
+        "success": "A rook. White still has a square to go to, and you have more than enough to finish him.",
+        "oops": [
+          "Check what squares his king has after your choice.",
+          "The crown is not the answer today. Nor is anything too small to mate."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Promote with checkmate. Look at every way out.",
+        "board": {
+          "fen": "5rb1/6Pk/7p/8/8/8/1B3PP1/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "promote",
+          "to": "n"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "gxf8=N#",
+            "uci": "g7f8n"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g7f8q",
+            "san": "gxf8=Q",
+            "text": "You won a rook and gave no check. The king on h7 is still at large, admiring your new hat."
+          },
+          {
+            "uci": "g7f8r",
+            "san": "gxf8=R",
+            "text": "A rook on f8 does not touch h7. No check, no mate, and Black plays on."
+          },
+          {
+            "uci": "g7f8b",
+            "san": "gxf8=B",
+            "text": "The bishop on f8 does not attack h7. You collected a rook and missed the king."
+          }
+        ],
+        "hints": [
+          "Took the rook. Forgot to ask who I was checking.",
+          "When g7 empties, your bishop on b2 sees all the way to h8.",
+          "Capture the rook on f8 and become a knight."
+        ],
+        "success": "Capture, promote, mate, all in one move. The bishop held h8 and the knight did the rest.",
+        "oops": [
+          "The king on h7 wants a check. Which new piece on f8 gives one?",
+          "Two things happen when that pawn moves. Watch the bishop on b2."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "Three customers, and not one crown. I shall have to make... a second hat."
+      },
+      {
+        "speaker": "nona",
+        "mood": "happy",
+        "text": "So, dear. What will you be?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "Ask me one square from now. Meanwhile, has anyone seen my knife? No reason."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "Sold! It fits beautifully. No returns."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "We simply wear it out the door and back in again. Ask what each hat DOES before you buy."
+      }
+    ]
+  },
+  "recap": [
+    "A pawn can become a queen, rook, bishop or knight. You choose every time.",
+    "Pick a knight when it gives check, a fork or mate that a queen cannot.",
+    "If a queen would leave no legal move and no check, try a rook, or even a bishop."
+  ]
+}

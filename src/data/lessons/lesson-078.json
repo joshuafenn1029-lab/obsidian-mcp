@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "id": "lesson-078",
+  "number": 78,
+  "world": "grandmaster-citadel",
+  "title": "The Ladder",
+  "subtitle": "Two rooks, eight steps and one very unhappy king",
+  "objectives": [
+    "Hold one line with a rook and check on the next with the other",
+    "Walk a lone king to the edge, on ranks or on files",
+    "Slide a rook to the far side when the king gets close"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "excited", "text": "Stairs! Behind the citadel pantry. Nobody told me. I am on step one." },
+        { "speaker": "coach", "mood": "proud", "text": "Still step one. It is a magnificent step. Think of each rank on the board as one like it." },
+        { "speaker": "coach", "mood": "thinking", "text": "One rook holds a rank, so the king cannot step there. The other checks him on the rank he is on." },
+        { "speaker": "coach", "mood": "happy", "text": "Then they swap jobs and climb. Step two. I am narrating this for history." }
+      ],
+      "board": {
+        "fen": "8/8/8/4k3/R7/8/8/1R4K1 w - - 0 1",
+        "arrows": [
+          { "from": "a4", "to": "h4", "color": "blue" },
+          { "from": "b1", "to": "b5", "color": "gold" }
+        ],
+        "marks": [{ "square": "e5", "color": "red" }]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The rook on a4 holds its rank. Tap every square the black king can still step to.",
+      "board": { "fen": "8/8/8/4k3/R7/8/8/6K1 b - - 0 1", "orientation": "w" },
+      "rule": { "kind": "king-escapes" },
+      "answer": ["d5", "f5", "d6", "e6", "f6"],
+      "wrongSquares": [
+        { "square": "d4", "text": "The rook on a4 runs along that whole rank. He may not put a toe on d4." },
+        { "square": "e4", "text": "Straight down is the step the rook is sweeping. Nobody goes down there." },
+        { "square": "f4", "text": "f4 is on the fourth rank, and the rook on a4 owns every inch of it." }
+      ],
+      "hints": [
+        "He kept trying to go downstairs. Downstairs had a rook in it.",
+        "A king moves one step any way he likes. Cross off the whole fourth rank.",
+        "Tap the two squares beside him and the three above him."
+      ],
+      "success": "Five squares, none of them downward. One rook has built a floor under his feet.",
+      "oops": [
+        "Check which rank the rook is on. That one is closed for sweeping.",
+        "Count the squares touching him, then remove the ones on the fourth rank."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "The rook on a7 holds the seventh rank. Mate in one.",
+      "board": { "fen": "6k1/R7/8/8/8/8/8/1R4K1 w - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 1 },
+      "line": [{ "by": "player", "san": "Rb8#", "uci": "b1b8" }],
+      "wrongMoves": [
+        { "uci": "a7a8", "san": "Ra8+", "text": "You moved the rook that was holding the floor. The king just steps down to h7." },
+        { "uci": "b1b7", "san": "Rbb7", "text": "Two rooks on one step and nobody checking him. He shuffles to h8 and waits." }
+      ],
+      "hints": [
+        "One of them was already doing its job. I moved that one. Do not be me.",
+        "Leave the rook on a7 alone. Which rank is the king standing on?",
+        "Send the rook from b1 all the way up to b8."
+      ],
+      "success": "Checkmate. One rook under him, one rook beside him, and no more staircase.",
+      "oops": [
+        "He is on the top step. Somebody has to knock on the eighth rank.",
+        "Keep the seventh rank shut, and check him with the other rook."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "One more step to climb. Mate in two.",
+      "board": { "fen": "8/5k2/R7/8/8/8/8/1R4K1 w - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 2 },
+      "line": [
+        { "by": "player", "san": "Rb7+", "uci": "b1b7", "say": "Step seven. He has to go up. There is only one more up." },
+        { "by": "opponent", "san": "Ke8", "uci": "f7e8" },
+        { "by": "player", "san": "Ra8#", "uci": "a6a8", "ask": "The rook on b7 holds the floor now. Your turn, other rook." }
+      ],
+      "wrongMoves": [
+        { "uci": "a6a7", "san": "Ra7+", "text": "That rook was holding the sixth rank. Now he strolls back down to g6." },
+        { "uci": "a6f6", "san": "Rf6+", "text": "The king takes it on f6. A rook that close, with no friend guarding it, is lunch." }
+      ],
+      "hints": [
+        "Left, right, left. I mean the rooks. Take turns.",
+        "The rook on a6 is the floor. Let the other one give the check.",
+        "Check on the seventh rank from b1, then bring the a6 rook up to the eighth."
+      ],
+      "success": "Hold, check, hold, check. You climbed him right off the board.",
+      "oops": [
+        "Keep one rook still and check with the other. They take turns.",
+        "The rook on b1 has been waiting at the bottom. Send it up."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "coach", "mood": "shocked", "text": "A warning from step five. Kings bite. Stand next to an unguarded rook and he will eat it." },
+        { "speaker": "coach", "mood": "smug", "text": "So slide it along its rank to the far side. Same step, longer reach, no teeth." }
+      ],
+      "board": {
+        "fen": "8/1R6/2k5/R7/8/8/8/6K1 w - - 0 1",
+        "arrows": [{ "from": "c6", "to": "b7", "color": "red" }]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "The king is eyeing your rook on b7. Slide it along the seventh rank, as far away as it goes.",
+      "board": { "fen": "8/1R6/2k5/R7/8/8/8/6K1 w - - 0 1" },
+      "goal": { "kind": "reach", "piece": "r", "square": "h7" },
+      "line": [{ "by": "player", "san": "Rh7", "uci": "b7h7" }],
+      "wrongMoves": [
+        { "uci": "a5a6", "san": "Ra6+", "text": "Brave check. The king simply takes your rook on b7, which was right beside him." },
+        { "uci": "b7d7", "san": "Rd7", "text": "That is still next to him. The king takes it on d7 and thanks you for the delivery." },
+        { "uci": "b7b6", "san": "Rb6+", "text": "You handed him the rook with a little bow. He takes it on b6." },
+        { "uci": "b7g7", "san": "Rg7", "text": "Safe, but there is one more square of running room. Go right to the edge." }
+      ],
+      "hints": [
+        "Ran away from him once. Ran the whole corridor. Felt wonderful.",
+        "Stay on the same rank and put lots of squares between you and the king.",
+        "Slide the b7 rook right across to h7."
+      ],
+      "success": "Far side, same rank. He has to walk the whole way over, and he has short legs.",
+      "oops": [
+        "The rook on b7 is touching the king's elbow. Move that one, sideways.",
+        "Keep the seventh rank. Just hold it from a long way off."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "The stairs have tipped sideways. Use the files. Mate in two.",
+      "board": { "fen": "8/8/8/1k6/8/8/7R/2R3K1 w - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 2 },
+      "line": [
+        { "by": "player", "san": "Rb2+", "uci": "h2b2", "say": "Sideways stairs! I have so much to say about these." },
+        { "by": "opponent", "san": "Ka4", "uci": "b5a4" },
+        { "by": "player", "san": "Ra1#", "uci": "c1a1", "ask": "He is on the last file. The rook on b2 holds the one beside him. Finish." }
+      ],
+      "wrongMoves": [
+        { "uci": "h2h5", "san": "Rh5+", "text": "Checking along the rank lets him slip to b6. Climb by files here." },
+        { "uci": "h2a2", "san": "Ra2", "text": "No check, so he hops forward to b4, and the neat little staircase has to be rebuilt." },
+        { "uci": "c1c5", "san": "Rc5+", "text": "The king takes the rook on c5. It walked up and introduced itself." },
+        { "uci": "c1b1", "san": "Rb1+", "text": "That rook was the wall on the c-file. Without it he wanders off to c6." }
+      ],
+      "hints": [
+        "Turned my head sideways. Still stairs.",
+        "The rook on c1 already holds the c-file. Check him on the file next door.",
+        "Bring the h2 rook to b2, then drop the other one onto the a-file."
+      ],
+      "success": "A ladder works on its side too. The files did everything the ranks did.",
+      "oops": [
+        "Leave c1 where it is for one move. It is being a wall.",
+        "He is on the b-file. Which rook can check him there?"
+      ]
+    },
+    {
+      "type": "duel",
+      "id": "d1",
+      "difficulty": 2,
+      "prompt": "Two rooks, one king, the whole staircase. Checkmate him within 14 moves.",
+      "board": { "fen": "8/8/8/4k3/8/8/R7/1R4K1 w - - 0 1" },
+      "objective": "checkmate",
+      "maxMoves": 14,
+      "botLevel": 2,
+      "hints": [
+        "Hurried. Checked with both at once. Climbed nothing.",
+        "Hold a rank with one rook, check with the other, and repeat. If he comes close, slide to the far side.",
+        "Start by taking the rank below him. Then check on his rank and keep leapfrogging upward."
+      ],
+      "success": "All the way to the top without a handrail. I narrated every step, and you still managed.",
+      "oops": [
+        "He got loose. Get one rook holding a rank first, then check with the other.",
+        "If he is beside a rook, do not argue with him. Slide it far away along its line.",
+        "No check and no moves would be a draw. Leave him a step until the mate is real."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Cellar King",
+    "title": "Does Not Care for Stairs",
+    "tier": "mini",
+    "look": { "piece": "k", "skin": "stone", "hat": "bucket-helm" },
+    "windup": 45,
+    "intro": [
+      { "speaker": "boss", "mood": "determined", "text": "I live in the cellar. It is flat. It is damp. It has no stairs, and that is why I chose it." },
+      { "speaker": "coach", "mood": "excited", "text": "Good news, your majesty. We brought you some. This is step one." },
+      { "speaker": "boss", "mood": "shocked", "text": "Do not count them at me." }
+    ],
+    "taunts": [
+      "Down we go. Down is where the turnips are.",
+      "You tripped. Stairs do that. I did warn everyone.",
+      "My cellar has one level. It is the correct number.",
+      "Climb if you like. I shall be here, being low."
+    ],
+    "ouches": [
+      "My knees! That was a whole step!",
+      "It is so bright up here.",
+      "Stop holding the floor behind me!",
+      "I can see the attic. I hate the attic."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Your rooks are black now, and the stairs lead down. Mate in one.",
+        "board": { "fen": "1r4k1/8/8/8/8/8/r7/4K3 b - - 0 1" },
+        "goal": { "kind": "checkmate", "in": 1 },
+        "line": [{ "by": "player", "san": "Rb1#", "uci": "b8b1" }],
+        "wrongMoves": [
+          { "uci": "a2a1", "san": "Ra1+", "text": "The rook on a2 was holding the second rank. Now the white king climbs out to d2." },
+          { "uci": "b8b2", "san": "Rbb2", "text": "Both rooks on one step, no check. He edges along the bottom and gets another turn." }
+        ],
+        "hints": [
+          "Going down counts too. My knees disagree.",
+          "The rook on a2 already holds the rank above him. Which rank is he on?",
+          "Drop the b8 rook all the way to b1."
+        ],
+        "success": "Downstairs or up, one rook holds and the other checks.",
+        "oops": [
+          "Leave a2 alone. It is doing important standing.",
+          "He is on the first rank. Visit him there."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "He is hiding by the side wall. Mate in one.",
+        "board": { "fen": "8/1R6/8/k7/8/8/6R1/7K w - - 0 1" },
+        "goal": { "kind": "checkmate", "in": 1 },
+        "line": [{ "by": "player", "san": "Ra2#", "uci": "g2a2" }],
+        "wrongMoves": [
+          { "uci": "g2g5", "san": "Rg5+", "text": "A check along the rank lets him step off to a4 or a6. His trouble is the a-file." },
+          { "uci": "b7a7", "san": "Ra7+", "text": "That rook was holding the b-file. Now the king just walks out to b6." },
+          { "uci": "g2b2", "san": "Rgb2", "text": "Two rooks on the b-file and no check on the a-file. He just shuffles along the wall." }
+        ],
+        "hints": [
+          "Found him flat against the wall, pretending to be a coat.",
+          "The b-file is already held. Check him down the file he is standing on.",
+          "Slide the g2 rook over to a2."
+        ],
+        "success": "Pinned to the wall like a notice. One file held, one file checked.",
+        "oops": [
+          "He is on the a-file. A rook can get there in one move.",
+          "Do not touch the rook on b7. It is the whole other wall."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "He is about to eat your rook on a7. Keep it safe and mate in two.",
+        "board": { "fen": "1k6/R7/8/8/8/8/8/6KR w - - 0 1" },
+        "goal": { "kind": "checkmate", "in": 2 },
+        "alsoGood": ["h1h7", "a7e7", "a7f7"],
+        "line": [
+          { "by": "player", "san": "Rg7", "uci": "a7g7", "say": "No check, no fuss. He has nowhere down to go." },
+          { "by": "opponent", "san": "Kc8", "uci": "b8c8" },
+          { "by": "player", "san": "Rh8#", "uci": "h1h8", "ask": "The seventh rank is still shut. Send up the other rook." }
+        ],
+        "wrongMoves": [
+          { "uci": "h1h8", "san": "Rh8+", "text": "Too soon. The king takes your rook on a7, the floor is gone, and he keeps breathing." },
+          { "uci": "a7a8", "san": "Ra8+", "text": "You served it to him. The king takes your rook on a8 and picks his teeth." },
+          { "uci": "a7a1", "san": "Ra1", "text": "Saved, but the seventh rank is open. The king steps down to c7." }
+        ],
+        "hints": [
+          "Checked him too early. He ate the floor.",
+          "First make the seventh rank safe. He cannot leave the top rank anyway.",
+          "Slide the a7 rook across to g7, then check on the eighth rank."
+        ],
+        "success": "Safety first, then the last step. Even a king cannot chew what he cannot reach.",
+        "oops": [
+          "If the rook on a7 gets eaten, he walks straight back downstairs.",
+          "A quiet move is allowed. He is stuck on the eighth rank while the seventh is held."
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "sad", "text": "All those steps. And not one of them went down to my turnips." },
+      { "speaker": "coach", "mood": "happy", "text": "There is a lift. There is not a lift. I wanted you to have a nice thought." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "smug", "text": "Ground floor. My favourite floor. Mind the drip on your way out." },
+      { "speaker": "coach", "mood": "determined", "text": "Hold, check, take turns. We start again from step one, which I happen to know well." }
+    ]
+  },
+  "recap": [
+    "Ladder mate: one rook holds a line, the other checks on the next, then they swap jobs.",
+    "Drive the king to any edge of the board, using ranks or files.",
+    "If the king gets close to a rook, slide it to the far side and carry on."
+  ]
+}

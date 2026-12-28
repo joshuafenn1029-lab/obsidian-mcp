@@ -1,0 +1,548 @@
+{
+  "schema": 1,
+  "id": "lesson-092",
+  "number": 92,
+  "world": "grandmaster-citadel",
+  "title": "Hand in Hand",
+  "subtitle": "Two small friends, one long walk home",
+  "objectives": [
+    "Use one passed pawn to guard its neighbour",
+    "Push the pawn that is not being watched",
+    "Get a connected pair past a rook or a king"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Cabbage Lane, after dark. No lanterns, much cabbage. Meet Dot and Crumb, walking home."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Neighbouring files, neither with an enemy pawn in the way. Two passed pawns, connected."
+        },
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "Home is the far end of the board. They hold hands the whole way, which I find disgusting and lovely."
+        }
+      ],
+      "board": {
+        "fen": "6k1/8/8/1PP5/8/8/8/6K1 w - - 0 1",
+        "marks": [
+          {
+            "square": "b5",
+            "color": "green"
+          },
+          {
+            "square": "c5",
+            "color": "green"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Crumb has stepped ahead to c6. Tap the friend who is still holding her hand.",
+      "board": {
+        "fen": "6k1/8/2P5/1P6/8/8/8/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "defenders-of",
+        "square": "c6"
+      },
+      "answer": [
+        "b5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "g1",
+          "text": "Your king is at the other end of the lane in his slippers. He is holding nothing."
+        },
+        {
+          "square": "c6",
+          "text": "That is Crumb herself. She is brave, but she cannot hold her own hand."
+        }
+      ],
+      "hints": [
+        "She never looks back. She does not need to.",
+        "Pawns guard one square diagonally forward. Who is diagonally behind c6?",
+        "The pawn on b5. Tap it."
+      ],
+      "success": "b5 guards c6. Whatever takes the front friend gets met by the one behind.",
+      "oops": [
+        "Look one step back and one step sideways from Crumb.",
+        "Someone on this lane is guarding c6, and it is very small."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "shocked",
+          "text": "A rook. Lurking behind them, staring at b6 like it owes him money."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "So the other one walks. c7. Move them as a pair, and push the one nobody is watching."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Stand about admiring them instead, and he takes b6, then c6. I have watched it happen. From behind a bin."
+        }
+      ],
+      "board": {
+        "fen": "6k1/8/1PP5/8/8/8/1r6/6K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "b2",
+            "to": "b6",
+            "color": "red"
+          },
+          {
+            "from": "c6",
+            "to": "c7",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Now the rook is staring at c7. Which friend takes the next step?",
+      "board": {
+        "fen": "6k1/2P5/1P6/8/8/8/2r5/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "reach",
+        "piece": "p",
+        "square": "b7"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "b7",
+          "uci": "b6b7",
+          "say": "Side by side on the seventh. Take one, and the other walks in."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c7c8q",
+          "san": "c8=Q+",
+          "text": "The rook on c2 runs up the file and takes her. One friend got home and was eaten on the doorstep."
+        },
+        {
+          "uci": "g1f1",
+          "san": "Kf1",
+          "text": "Your king shuffles. The rook gets a free turn to make trouble, and both friends are still not home."
+        }
+      ],
+      "hints": [
+        "He watched my friend so hard he forgot me.",
+        "The c-file is the watched one. Look at the b-pawn.",
+        "Push b6 to b7. If he takes c7, the b-pawn goes on to b8."
+      ],
+      "success": "If he takes c7, the b-pawn becomes a queen with check. He only had one bite.",
+      "oops": [
+        "The rook has one pair of eyes. Use the pawn he is not using them on.",
+        "Both friends are one step from somewhere. Only one step is safe."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "Black's king has found them. May he take the pawn on c6?",
+      "board": {
+        "fen": "8/2k5/2P5/1P6/8/8/8/6K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "No, b5 is guarding it",
+          "correct": true,
+          "reply": "A king may never step where he could be captured. Holding hands is legally binding."
+        },
+        {
+          "text": "Yes, a king can take any pawn",
+          "correct": false,
+          "reply": "Only an unguarded one. This one has a friend diagonally behind it."
+        },
+        {
+          "text": "Yes, and b5 cannot do anything",
+          "correct": false,
+          "reply": "b5 captures diagonally forward, straight onto c6. That is its whole evening."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "c7c6",
+        "is": false
+      },
+      "hints": [
+        "He reached for one and met the other.",
+        "Check which squares the pawn on b5 attacks.",
+        "b5 guards c6, so the king is not allowed there."
+      ],
+      "success": "Right. The rear friend guards the front one, so even a king has to keep his hands to himself.",
+      "oops": [
+        "Trace the diagonals from b5 before you let him help himself.",
+        "Ask what happens to a king who lands on a guarded square. Nothing. He may not."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s3",
+      "lines": [
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "The one behind looks after the one in front. The one in front never says thank you. She is busy."
+        },
+        {
+          "speaker": "nona",
+          "mood": "sad",
+          "text": "But sometimes the one in front should run, and not look back. Even friends get home one at a time."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "A nosy king creeps up from the side. Send one friend running for home.",
+      "board": {
+        "fen": "8/8/8/k1PP4/8/8/8/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "promote",
+        "to": "q"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d6",
+          "uci": "d5d6",
+          "say": "Look at that. c5 holds b6, so his royal nosiness cannot even get in the way."
+        },
+        {
+          "by": "opponent",
+          "san": "Kb5",
+          "uci": "a5b5"
+        },
+        {
+          "by": "player",
+          "san": "d7",
+          "uci": "d6d7",
+          "ask": "He is bothering c5. Does that matter?"
+        },
+        {
+          "by": "opponent",
+          "san": "Kc6",
+          "uci": "b5c6"
+        },
+        {
+          "by": "player",
+          "san": "d8=Q",
+          "uci": "d7d8q",
+          "ask": "One step left."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c5c6",
+          "san": "c6",
+          "text": "The king steps to b6, right in their way. d5 still holds c6, but now the pair just stands there waiting for help."
+        },
+        {
+          "uci": "g1f2",
+          "san": "Kf2",
+          "text": "The black king gets a free step towards them. Your own king is too far off to matter yet."
+        }
+      ],
+      "hints": [
+        "The king went after the near one. I was the far one.",
+        "He is close to the c-pawn. Which pawn is further from him?",
+        "Push d5 to d6, and keep going."
+      ],
+      "success": "d7 was out of his reach and d8 is home. The other one waves from c5, very proud.",
+      "oops": [
+        "The king is on the left. Home is up and slightly to the right.",
+        "Push the friend he has to walk furthest to reach."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "You are Black. The rook on f1 is blocking one friend. Find the other one's step.",
+      "board": {
+        "fen": "8/8/6k1/8/8/6p1/5p2/K4R2 b - - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Hand in hand"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "g2",
+          "uci": "g3g2",
+          "say": "The blocker is now under attack. Very awkward for him."
+        },
+        {
+          "by": "opponent",
+          "san": "Rxf2",
+          "uci": "f1f2"
+        },
+        {
+          "by": "player",
+          "san": "g1=Q+",
+          "uci": "g2g1q",
+          "ask": "He cleared one doorway. Who walks through the other?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g6g5",
+          "san": "Kg5",
+          "text": "Your king takes a stroll. White gets a free turn, and the two friends stay standing on the doorstep."
+        },
+        {
+          "uci": "g6f5",
+          "san": "Kf5",
+          "text": "The king wanders over to watch. White gets a free turn, and watching has never queened anybody."
+        }
+      ],
+      "hints": [
+        "The big one stood in her way. So I took a step.",
+        "A pawn attacks diagonally. What could the g-pawn attack from g2?",
+        "Push g3 to g2. It hits the rook on f1."
+      ],
+      "success": "g2 attacked the rook, he took the other pawn, and g1 made a queen. Nobody can stop a pair twice.",
+      "oops": [
+        "f2 cannot move while he is parked in front of it. Look next door.",
+        "Your king is lovely. Your pawns are nearly home. Use the pawns."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Divider",
+    "title": "Splits Up Friends",
+    "tier": "mini",
+    "look": {
+      "piece": "r",
+      "skin": "ink",
+      "hat": "horns"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Two of you? Side by side? On MY lane? One of you stand over there."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He once broke up a pair of boots. Do not let go of each other."
+      }
+    ],
+    "taunts": [
+      "Spread out. SPREAD OUT.",
+      "A pair! I feel unwell.",
+      "You go left, she goes right. Lovely.",
+      "I have separated twins, socks and one set of stairs.",
+      "Nobody walks home together. I never did."
+    ],
+    "ouches": [
+      "Stop holding hands at me!",
+      "There are STILL two of them?",
+      "I took one and the other got bigger.",
+      "They did not even discuss it!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. A rook waits behind the b-pawn. Get one friend home.",
+        "board": {
+          "fen": "1R6/8/k7/8/8/2p5/1p6/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Hand in hand"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "c2",
+            "uci": "c3c2",
+            "say": "Two of them on the doorstep. He is beside himself."
+          },
+          {
+            "by": "opponent",
+            "san": "Rxb2",
+            "uci": "b8b2"
+          },
+          {
+            "by": "player",
+            "san": "c1=Q+",
+            "uci": "c2c1q",
+            "ask": "He split them. Too late."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "b2b1q",
+            "san": "b1=Q+",
+            "text": "The rook on b8 comes straight down the file and takes her. She went home through the watched door."
+          },
+          {
+            "uci": "a6a5",
+            "san": "Ka5",
+            "text": "A nice walk for your king. White gets a turn to organise, and The Divider loves organising."
+          }
+        ],
+        "hints": [
+          "He stared down one file and left the next one wide open.",
+          "The b-pawn is being watched. Bring its friend alongside.",
+          "Push c3 to c2."
+        ],
+        "success": "c2 put two pawns a step from home. He could only take one.",
+        "oops": [
+          "Do not push the one with a rook pointed at its back.",
+          "Think side by side. The rear friend wants to catch up."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Black to move. The friends stand on d6 and e6. Tap every square the black king can go to.",
+        "board": {
+          "fen": "4k3/8/3PP3/8/8/8/8/6K1 b - - 0 1",
+          "orientation": "w"
+        },
+        "rule": {
+          "kind": "king-escapes"
+        },
+        "answer": [
+          "d8",
+          "f8"
+        ],
+        "wrongSquares": [
+          {
+            "square": "d7",
+            "text": "The pawn on e6 guards d7. Hand in hand means hand over that square."
+          },
+          {
+            "square": "e7",
+            "text": "The pawn on d6 guards e7. The doorway is taken."
+          },
+          {
+            "square": "f7",
+            "text": "e6 guards f7. It may be small, but its reach is diagonal."
+          }
+        ],
+        "hints": [
+          "Between them they left him the back row and very little else.",
+          "Each pawn guards the two squares diagonally ahead of it.",
+          "He has two squares, both on the eighth rank."
+        ],
+        "success": "d8 and f8, and that is all. Side by side they build a fence four squares wide.",
+        "oops": [
+          "Draw both pawns' diagonals first, then see what is left.",
+          "The king steps one square in any direction, unless a friend of theirs is watching."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "The rook sees up the e-file. Find the step that keeps the two friends together.",
+        "board": {
+          "fen": "7k/8/4PP2/8/8/8/4r3/1K6 w - - 0 1"
+        },
+        "goal": {
+          "kind": "reach",
+          "piece": "p",
+          "square": "e7"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "e7",
+            "uci": "e6e7",
+            "say": "Watched, yes. Also held. If he takes her, f6 takes him."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f6f7",
+            "san": "f7",
+            "text": "f7 leaves e6 with nobody. The king steps to g7, and if the f-pawn steps up to become a queen, he takes her."
+          },
+          {
+            "uci": "b1c1",
+            "san": "Kc1",
+            "text": "The rook takes e6, and next it takes f6. Two friends, one very quiet lane."
+          }
+        ],
+        "hints": [
+          "I let go of her hand to run ahead. Do not.",
+          "One step keeps each pawn covered: if the rook takes, the other takes back.",
+          "Push e6 to e7. The pawn on f6 guards it."
+        ],
+        "success": "e7 is held by f6. Grab her and the pawn takes back, and one of them still gets home.",
+        "oops": [
+          "Ask who takes back after the rook helps itself.",
+          "Never leave the friend someone is staring at with nobody to hold her."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Together all the way home... Did they never want a little space?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "happy",
+        "text": "Come on, horns. You can walk with us. Just this once, and stay on your own side."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "Parted! Look at them, waving across a gap. Exquisite."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Back up the lane. Same two friends, closer this time."
+      }
+    ]
+  },
+  "recap": [
+    "Connected passed pawns look after each other: the one behind guards the one that steps ahead.",
+    "When a rook watches one pawn, the other is often the one to push.",
+    "Far enough up the board, a connected pair can beat a whole rook."
+  ]
+}

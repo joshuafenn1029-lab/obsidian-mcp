@@ -1,0 +1,781 @@
+{
+  "schema": 1,
+  "id": "lesson-090",
+  "number": 90,
+  "world": "grandmaster-citadel",
+  "title": "Three Against Three",
+  "subtitle": "Three brothers, one doorway, no way round",
+  "objectives": [
+    "Break through with three pawns against three",
+    "Offer the middle pawn first, then another",
+    "Count the king's steps before you push"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "The Citadel kitchen. Hot porridge. And three brothers wedged in the doorway, shoulder to shoulder."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Three of ours, three of theirs, and both kings too far off to help. Nobody can walk round."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "So we go through. I call it the breakthrough. Other people also call it that, after me."
+        }
+      ],
+      "board": {
+        "fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+        "marks": [
+          {
+            "square": "a7",
+            "color": "red"
+          },
+          {
+            "square": "b7",
+            "color": "red"
+          },
+          {
+            "square": "c7",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Know your doorway. Tap all three brothers: the black pawns.",
+      "board": {
+        "fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1"
+      },
+      "rule": {
+        "kind": "pieces",
+        "color": "b",
+        "piece": "p"
+      },
+      "answer": [
+        "a7",
+        "b7",
+        "c7"
+      ],
+      "wrongSquares": [
+        {
+          "square": "b5",
+          "text": "That one is yours. He is hungry and on your side."
+        },
+        {
+          "square": "h8",
+          "text": "Their king. Miles from the doorway, which is the good news."
+        }
+      ],
+      "hints": [
+        "Three of them. I counted twice, from underneath.",
+        "Look on the seventh rank, over on the left.",
+        "a7, b7 and c7. The ones not moving."
+      ],
+      "success": "All three. Note the middle one. He is holding the whole thing up.",
+      "oops": [
+        "Brothers are black, small and in the way.",
+        "That square contains no brother. I have checked it for crumbs."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Break the doorway. Start by offering your middle pawn.",
+      "board": {
+        "fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Pawn breakthrough"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "b6",
+          "uci": "b5b6",
+          "say": "A free pawn. They must take it, or you take them."
+        },
+        {
+          "by": "opponent",
+          "san": "axb6",
+          "uci": "a7b6"
+        },
+        {
+          "by": "player",
+          "san": "c6",
+          "uci": "c5c6",
+          "ask": "A brother stepped aside. Offer another pawn, the one on the far side.",
+          "say": "Rude to refuse. Ruinous to accept."
+        },
+        {
+          "by": "opponent",
+          "san": "bxc6",
+          "uci": "b7c6"
+        },
+        {
+          "by": "player",
+          "san": "a6",
+          "uci": "a5a6",
+          "ask": "The a-file is empty ahead. Walk."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a5a6",
+          "san": "a6",
+          "text": "bxa6, bxa6, and your survivor is nose to nose with the brother on a7. Start in the middle."
+        },
+        {
+          "uci": "c5c6",
+          "san": "c6",
+          "text": "bxc6, bxc6, and the brother on c7 is still standing there. Middle first."
+        },
+        {
+          "uci": "h1g2",
+          "san": "Kg2",
+          "text": "Your king has a very long walk and Black gets a free move to tidy the doorway. Push now."
+        }
+      ],
+      "hints": [
+        "Start in the middle. I started at the edge. Still here.",
+        "The pawn on b5 touches two brothers at once when it steps forward.",
+        "Push b6. After they take, push c6, then a6."
+      ],
+      "success": "Offer, offer, walk. The pawn on a6 has nothing left in front of it.",
+      "oops": [
+        "They closed ranks. Offer the middle one first.",
+        "You pushed politely. This is not a polite door."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Same door, but they took with the other brother. Finish the job.",
+      "board": {
+        "fen": "7k/pp6/1p6/P1P5/8/8/8/7K w - - 0 2"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Pawn breakthrough"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "a6",
+          "uci": "a5a6",
+          "say": "The same trick, held in the other hand."
+        },
+        {
+          "by": "opponent",
+          "san": "bxa6",
+          "uci": "b7a6"
+        },
+        {
+          "by": "player",
+          "san": "c6",
+          "uci": "c5c6",
+          "ask": "Now who has an open road?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c5b6",
+          "san": "cxb6",
+          "text": "Trading is what they want. a7 takes back, you take again, and b7 is still in the doorway."
+        },
+        {
+          "uci": "a5b6",
+          "san": "axb6",
+          "text": "a7 takes back, you take again, and there is b7, arms folded. Offer, do not swap."
+        },
+        {
+          "uci": "c5c6",
+          "san": "c6",
+          "text": "bxc6, and your pawn on a5 is still stuck behind the brother on a7. Other side first."
+        }
+      ],
+      "hints": [
+        "Whichever way they take, offer again. Wrote this hungry.",
+        "You pushed one side. Now poke the far side, away from c5.",
+        "Push a6. When the b7 pawn takes it, push c6."
+      ],
+      "success": "Whichever way they grab, another pawn goes free. They cannot win this argument.",
+      "oops": [
+        "A swap leaves a brother standing. Push past instead.",
+        "Offer the a-pawn first and see who reaches for it."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "Count before you push. Your pawn's steps to the end, then the king's steps to catch it."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "If the king is slower, shove the door. If he is quicker, you have just fed him three pawns."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "You are Black now, on the other wing. Break through.",
+      "board": {
+        "fen": "k7/8/8/8/5ppp/8/5PPP/K7 b - - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Pawn breakthrough"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "g3",
+          "uci": "g4g3",
+          "say": "Middle one first. You have manners after all."
+        },
+        {
+          "by": "opponent",
+          "san": "fxg3",
+          "uci": "f2g3"
+        },
+        {
+          "by": "player",
+          "san": "h3",
+          "uci": "h4h3",
+          "ask": "One guard has moved. Offer the next pawn."
+        },
+        {
+          "by": "opponent",
+          "san": "gxh3",
+          "uci": "g2h3"
+        },
+        {
+          "by": "player",
+          "san": "f3",
+          "uci": "f4f3",
+          "ask": "Who has nothing in the way now?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "h4h3",
+          "san": "h3",
+          "text": "gxh3, gxh3, and your pawns meet the brothers on f2 and h2. Start in the middle."
+        },
+        {
+          "uci": "f4f3",
+          "san": "f3",
+          "text": "gxf3, gxf3, and the pawn on f2 still blocks the road. The middle one goes first."
+        },
+        {
+          "uci": "a8b7",
+          "san": "Kb7",
+          "text": "Your king sets off from four files away. White gets a free move and the porridge cools."
+        }
+      ],
+      "hints": [
+        "It works upside down. I checked, by falling.",
+        "Find your middle pawn. Forward for you is down the board.",
+        "Push g3, then h3, then f3."
+      ],
+      "success": "Mirrored, moved across, and it works just the same. The f-pawn is free.",
+      "oops": [
+        "Black pawns walk downwards. So does this plan.",
+        "The middle pawn is the key that fits this door."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "Their king has come down to d7 for a second helping. Push b6 now?",
+      "board": {
+        "fen": "8/pppk4/8/PPP5/8/8/8/7K w - - 0 1",
+        "marks": [
+          {
+            "square": "d7",
+            "color": "red"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "No. His king mops up. Bring mine over first.",
+          "correct": true,
+          "reply": "Calm and correct. A breakthrough needs a king who cannot get there."
+        },
+        {
+          "text": "Yes. b6 works wherever the kings are.",
+          "correct": false,
+          "reply": "After b6 cxb6, a6 bxa6, c6+ is check, and the king simply eats it."
+        },
+        {
+          "text": "No, push a6 instead. It is sneakier.",
+          "correct": false,
+          "reply": "bxa6, bxa6, and a7 still blocks you. Sneaking into a wall."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "With the black king on d7, 1.b6 cxb6 2.a6 bxa6 3.c6+ Kxc6 wins the last pawn, and 1.b6 axb6 2.c6+ Kxc6 does too."
+      },
+      "hints": [
+        "Count their king too. I did not. He was very full afterwards.",
+        "Follow the king from d7. How close is he to the squares your pawns land on?",
+        "He is one step from c6. Keep the pawns home and walk your king over."
+      ],
+      "success": "Right. When the king is close, keep your shoulders to yourself and bring help.",
+      "oops": [
+        "Look at d7. That is a king with a spoon.",
+        "Count how many steps he needs to reach your last pawn."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q2",
+      "difficulty": 2,
+      "prompt": "You broke through on a6. Black to move, his king on d5. Can he catch it?",
+      "board": {
+        "fen": "8/8/P7/3k4/8/8/8/7K b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Yes. Kc6, then b7, and he has it.",
+          "correct": true,
+          "reply": "He steps to c6, then b7, and is right beside a8 to greet the new queen."
+        },
+        {
+          "text": "No. The pawn is two steps away, too fast.",
+          "correct": false,
+          "reply": "Count his steps: c6, then b7. After a8 the king takes the new queen."
+        }
+      ],
+      "claim": {
+        "kind": "outcome",
+        "is": "draw"
+      },
+      "hints": [
+        "Kings run diagonally. Nobody warned me.",
+        "The pawn needs two moves. Where can the king be after two of his?",
+        "He goes to c6 and then b7, right beside a8."
+      ],
+      "success": "Caught. That is why you count before you push, not after.",
+      "oops": [
+        "Walk his king one square at a time, towards a8.",
+        "The corner is closer to him than it looks."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Brothers Palisade",
+    "title": "Shoulder to Shoulder",
+    "tier": "elite",
+    "look": {
+      "piece": "p",
+      "skin": "rust",
+      "hat": "horns"
+    },
+    "trait": "mends",
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "Nobody. Gets. Past."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "They have shared one doorway since birth. Also, I suspect, one sentence."
+      },
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "No. Gaps. Ever."
+      }
+    ],
+    "taunts": [
+      "Still. Standing. Here.",
+      "No. Gap. Sorry.",
+      "Shoulder. To. Shoulder.",
+      "We. Had. Porridge.",
+      "Mother. Said. Together."
+    ],
+    "ouches": [
+      "Ow. Our. Shoulder!",
+      "Who. Let. Go?",
+      "There's. A. Draught!",
+      "Close. It. Up!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Black to move on the queenside. Break their new door.",
+        "board": {
+          "fen": "7k/8/8/8/ppp5/8/PPP5/7K b - - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Pawn breakthrough"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "b3",
+            "uci": "b4b3"
+          },
+          {
+            "by": "opponent",
+            "san": "cxb3",
+            "uci": "c2b3"
+          },
+          {
+            "by": "player",
+            "san": "a3",
+            "uci": "a4a3",
+            "ask": "They took with the c-pawn. Which pawn do you offer now?"
+          },
+          {
+            "by": "opponent",
+            "san": "bxa3",
+            "uci": "b2a3"
+          },
+          {
+            "by": "player",
+            "san": "c3",
+            "uci": "c4c3",
+            "ask": "Finish it. Who walks through?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "a4a3",
+            "san": "a3",
+            "text": "bxa3, bxa3, and your survivor faces the brother on a2. Middle first."
+          },
+          {
+            "uci": "c4c3",
+            "san": "c3",
+            "text": "bxc3, bxc3, and the pawn on c2 is still planted. Middle first."
+          }
+        ],
+        "hints": [
+          "Same door, other side of the table. I was under it.",
+          "The middle pawn of your three goes first.",
+          "Push b3, then offer the pawn away from the capture, then walk the last one."
+        ],
+        "success": "Through the gap as Black. They never saw it from that side.",
+        "oops": [
+          "The b-pawn has volunteered. Let him.",
+          "A shove at the edge only squashes your own pawn."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "They moved the doorway to the middle of the board. Break through.",
+        "board": {
+          "fen": "k7/4ppp1/8/4PPP1/8/8/8/K7 w - - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Pawn breakthrough"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "f6",
+            "uci": "f5f6"
+          },
+          {
+            "by": "opponent",
+            "san": "gxf6",
+            "uci": "g7f6"
+          },
+          {
+            "by": "player",
+            "san": "e6",
+            "uci": "e5e6",
+            "ask": "One brother shifted. Offer the other side."
+          },
+          {
+            "by": "opponent",
+            "san": "fxe6",
+            "uci": "f7e6"
+          },
+          {
+            "by": "player",
+            "san": "g6",
+            "uci": "g5g6",
+            "ask": "Which pawn now has a clear road?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e5e6",
+            "san": "e6",
+            "text": "fxe6, fxe6, and the brother on e7 is still in your way. Start with the middle one."
+          },
+          {
+            "uci": "g5g6",
+            "san": "g6",
+            "text": "fxg6, fxg6, and g7 has not budged. The middle pawn is the crowbar."
+          }
+        ],
+        "hints": [
+          "New door, old hinges. Push the one in between.",
+          "Your middle pawn stands on f5.",
+          "Push f6, then e6, then g6."
+        ],
+        "success": "New files, same rule: middle, far side, walk.",
+        "oops": [
+          "Same brothers, new furniture. The middle one still goes first.",
+          "You leaned on an end. The ends are sturdy."
+        ]
+      },
+      {
+        "type": "quiz",
+        "id": "boss-3",
+        "difficulty": 2,
+        "prompt": "Your pawn is on a5 and their king on f4, to move. Can he catch it?",
+        "board": {
+          "fen": "8/8/8/P7/5k2/8/8/7K b - - 0 1",
+          "orientation": "w"
+        },
+        "options": [
+          {
+            "text": "No. He is a step short, and it queens.",
+            "correct": true,
+            "reply": "Three pawn moves, and the king cannot reach the queening corner in time."
+          },
+          {
+            "text": "Yes. Ke5 puts him close enough.",
+            "correct": false,
+            "reply": "He goes e5, d6, c7. The pawn reaches a8 first, and c7 is too far to touch it."
+          },
+          {
+            "text": "Yes, because kings are very brave.",
+            "correct": false,
+            "reply": "Brave, and still on the wrong side of the board."
+          }
+        ],
+        "claim": {
+          "kind": "outcome",
+          "is": "w"
+        },
+        "hints": [
+          "Measure a box. Pawn to the end, then the same sideways.",
+          "The box runs from a5 to d8. Can he step inside it this move?",
+          "From f4, one step gets him no further than the e-file. That is outside the box."
+        ],
+        "success": "He is outside the box, so the pawn goes home. No need to watch.",
+        "oops": [
+          "Count the pawn's steps, then his. His number is bigger.",
+          "Draw the square from a5. He is not in it."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-4",
+        "difficulty": 3,
+        "prompt": "The middle brother wandered down to e5. Only one push still breaks the door.",
+        "board": {
+          "fen": "k7/5p1p/8/4pPPP/8/8/8/K7 w - - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Pawn breakthrough"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "g6",
+            "uci": "g5g6"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f5f6",
+            "san": "f6",
+            "text": "The brothers on f7 and h7 stay linked, and the wanderer strolls on to e4. Hit the gap."
+          },
+          {
+            "uci": "h5h6",
+            "san": "h6",
+            "text": "You walked up to the h7 brother's nose. Now the wanderer has time for another look around."
+          }
+        ],
+        "hints": [
+          "Where one left, there is a hole. I fell in it.",
+          "The empty square between f7 and h7 is g7. Poke just beneath it.",
+          "Push g6, in the gap, and let either brother take it."
+        ],
+        "success": "Right into the gap. Whichever brother takes it opens a road, and the wanderer is too slow.",
+        "oops": [
+          "He is busy on e5. Use the hole he left.",
+          "Both remaining brothers are still linked. Pull one of them away."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 3,
+        "prompt": "The last stand. Three on three, and do not stop until you have a queen.",
+        "board": {
+          "fen": "k7/5ppp/8/5PPP/8/8/8/K7 w - - 0 1"
+        },
+        "goal": {
+          "kind": "promote",
+          "to": "q"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "g6",
+            "uci": "g5g6"
+          },
+          {
+            "by": "opponent",
+            "san": "hxg6",
+            "uci": "h7g6"
+          },
+          {
+            "by": "player",
+            "san": "f6",
+            "uci": "f5f6",
+            "ask": "They took with the h-pawn. Offer the other side."
+          },
+          {
+            "by": "opponent",
+            "san": "gxf6",
+            "uci": "g7f6"
+          },
+          {
+            "by": "player",
+            "san": "h6",
+            "uci": "h5h6",
+            "ask": "Whose road is open?",
+            "say": "There he goes."
+          },
+          {
+            "by": "opponent",
+            "san": "f5",
+            "uci": "f6f5"
+          },
+          {
+            "by": "player",
+            "san": "h7",
+            "uci": "h6h7",
+            "ask": "Do not look back."
+          },
+          {
+            "by": "opponent",
+            "san": "f4",
+            "uci": "f5f4"
+          },
+          {
+            "by": "player",
+            "san": "h8=Q+",
+            "uci": "h7h8q",
+            "ask": "Collect your crown."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f5f6",
+            "san": "f6",
+            "text": "gxf6, gxf6, and the brothers on f7 and h7 still hold the frame. Middle first."
+          },
+          {
+            "uci": "h5h6",
+            "san": "h6",
+            "text": "gxh6, gxh6, and you have only tidied their shoulders. Start with the g-pawn."
+          }
+        ],
+        "hints": [
+          "They always link arms. Hit the elbow in the middle.",
+          "Offer the g-pawn, then offer the pawn on the other side from the capture.",
+          "Push g6, then f6, then run the h-pawn all the way."
+        ],
+        "success": "A queen, in the kitchen, before the porridge set. Magnificent.",
+        "oops": [
+          "The middle. It is always the middle with these three.",
+          "You had a queen waiting and offered her a sit down."
+        ]
+      }
+    ],
+    "secondPhase": {
+      "title": "Two Shoulders and a Draught",
+      "lines": [
+        {
+          "speaker": "boss",
+          "mood": "shocked",
+          "text": "Where. Is. Middle?"
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "The middle one has gone to look at an interesting spoon. The other two are pretending not to mind."
+        },
+        {
+          "speaker": "boss",
+          "mood": "sad",
+          "text": "He. Always. Wanders."
+        }
+      ]
+    },
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Gap. In. Us."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Three pawns, no king, straight through. You counted first. I nearly cried, about the porridge."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Door. Still. Shut."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "They only know one trick: standing. Middle pawn first, and we go again."
+      }
+    ]
+  },
+  "recap": [
+    "Three against three with far kings: push the middle pawn and offer it.",
+    "Whichever way they capture, offer another pawn until one has a clear road.",
+    "Count first: if the enemy king can catch the last pawn, keep them home and use your king."
+  ]
+}

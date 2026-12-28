@@ -1,0 +1,622 @@
+{
+  "schema": 1,
+  "id": "lesson-088",
+  "number": 88,
+  "world": "grandmaster-citadel",
+  "title": "Staring From Far Away",
+  "subtitle": "Win the staring contest from across the valley.",
+  "objectives": [
+    "Take the opposition with three or five squares between",
+    "Keep the gap odd as the kings close in",
+    "Use a long stare to win or save a pawn ending"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "The Long Valley. A king on each lookout, staring. The moss on them is on its second generation."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Neither will wave first. They call it manners. Chess calls it the distant opposition."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Same line, five squares between, Black to move. White holds the stare from all the way over here."
+        }
+      ],
+      "board": {
+        "fen": "4k3/8/8/p7/P7/8/4K3/8 b - - 0 1",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "e2",
+            "to": "e8",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Count the valley. Tap e3, e4, e5, e6 and e7, the squares between the two kings.",
+      "board": {
+        "fen": "4k3/8/8/p7/P7/8/4K3/8 b - - 0 1",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "squares"
+      },
+      "answer": [
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e2",
+          "text": "That is your own king. He is one end of the valley, not part of it."
+        },
+        {
+          "square": "e8",
+          "text": "That is the other fellow. He has noticed you pointing."
+        }
+      ],
+      "hints": [
+        "Count the empty bits. Not the kings. I counted the kings. Twice.",
+        "Start just above your king on e2 and walk up to just below his.",
+        "Tap e3, e4, e5, e6 and e7."
+      ],
+      "success": "Five. An odd number, with him to move. Remember that and you can stare down anyone.",
+      "oops": [
+        "The valley runs straight up the e-file. No sightseeing.",
+        "Between means between. Stay on the line that joins them."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Take the distant opposition: face his king with five squares between.",
+      "board": {
+        "fen": "3k4/8/8/7p/7P/8/8/3K4 w - - 0 1"
+      },
+      "goal": {
+        "kind": "opposition",
+        "distant": true
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kd2",
+          "uci": "d1d2",
+          "say": "Now he has to move first. From over there. Excellent."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d1c2",
+          "san": "Kc2",
+          "text": "You left his line. Black can step to c8 with five squares between, and then the stare is his."
+        },
+        {
+          "uci": "d1e2",
+          "san": "Ke2",
+          "text": "You slid off the d-file. Black answers Ke8, facing you across five squares."
+        }
+      ],
+      "hints": [
+        "Stay opposite him. I wandered. He is still smug about it.",
+        "His king is on the d-file. Count the squares from d2 up to d8.",
+        "Step straight forward, from d1 to d2."
+      ],
+      "success": "Kings on d2 and d8, five squares between, and it is his turn to blink.",
+      "oops": [
+        "You looked away first. In this valley that is a national disgrace.",
+        "Same file as his king, odd gap. Nothing else counts."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are Black. Take the distant opposition along a rank.",
+      "board": {
+        "fen": "8/8/1k6/5K2/8/p7/P7/8 b - - 0 1"
+      },
+      "goal": {
+        "kind": "opposition",
+        "distant": true
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kb5",
+          "uci": "b6b5",
+          "say": "Sideways staring. Harder on the neck, just as rude."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b6c5",
+          "san": "Kc5",
+          "text": "Two squares between is even. White plays Ke5 and takes the opposition right under your nose."
+        },
+        {
+          "uci": "b6a5",
+          "san": "Ka5",
+          "text": "Four squares between is even. White answers Ke5, leaves three, and now you must move."
+        }
+      ],
+      "hints": [
+        "Valleys go sideways too. Found that out by falling down one.",
+        "His king is on the fifth rank. Join him there, with an odd number of squares between.",
+        "Go to b5: c5, d5 and e5 lie between."
+      ],
+      "success": "b5 to f5, three between, and White must move. Ranks work exactly like files.",
+      "oops": [
+        "Get onto his rank first, then count.",
+        "An even gap is a present for him. He has not had one in ages."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "One, three or five squares between. Same line. The side not moving holds the opposition."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "As you walk closer, keep it odd. Five becomes three, three becomes one, and one is the close-up glare."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "He steps, you answer. It is like copying your neighbour's homework, but legal."
+        }
+      ],
+      "board": {
+        "fen": "4k3/8/8/p7/P7/8/4K3/8 b - - 0 1",
+        "orientation": "w"
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Hold the stare while you close in. Keep the gap odd after every move.",
+      "board": {
+        "fen": "4k3/8/8/p7/P7/8/8/4K3 w - - 0 1"
+      },
+      "goal": {
+        "kind": "opposition"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ke2",
+          "uci": "e1e2",
+          "say": "Five between. The long stare."
+        },
+        {
+          "by": "opponent",
+          "san": "Ke7",
+          "uci": "e8e7"
+        },
+        {
+          "by": "player",
+          "san": "Ke3",
+          "uci": "e2e3",
+          "ask": "He has come one step closer. Make the gap odd again.",
+          "say": "Three between. You can see his eyebrows."
+        },
+        {
+          "by": "opponent",
+          "san": "Ke6",
+          "uci": "e7e6"
+        },
+        {
+          "by": "player",
+          "san": "Ke4",
+          "uci": "e3e4",
+          "ask": "Nearly nose to nose. Finish with one square between."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e1d2",
+          "san": "Kd2",
+          "text": "Off the e-file. Black can answer Kd8, five squares away, and the long stare belongs to him."
+        },
+        {
+          "uci": "e1f2",
+          "san": "Kf2",
+          "text": "You sidestepped. Black answers Kf8 across five squares, and now you are the one squirming."
+        }
+      ],
+      "hints": [
+        "Walk, do not run. Ran at him once. He simply looked at me.",
+        "Go straight up the e-file, one step each time he takes one.",
+        "Play Ke2, then Ke3, then Ke4."
+      ],
+      "success": "Five, three, one. The distant opposition grew up into the ordinary kind.",
+      "oops": [
+        "Stay directly opposite him. The moment you drift, the stare changes hands.",
+        "Count after your move. Odd, and his turn."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "White saw a pawn and ran it straight to d4. With best play, what is this now?",
+      "board": {
+        "fen": "6k1/8/8/8/3P4/8/8/7K b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "A draw",
+          "correct": true,
+          "reply": "Yes. The pawn left without its king, and Black's king gets across in time to hold it."
+        },
+        {
+          "text": "White still wins",
+          "correct": false,
+          "reply": "It did. Then the pawn ran off alone. Black's king reaches the d-file in time to stop it."
+        },
+        {
+          "text": "Black wins",
+          "correct": false,
+          "reply": "A lone king cannot checkmate anyone. He can only be extremely stubborn."
+        }
+      ],
+      "claim": {
+        "kind": "outcome",
+        "is": "draw"
+      },
+      "hints": [
+        "It ran ahead. Very brave. Came back a draw.",
+        "White's king is far away on h1. Who reaches the pawn first?",
+        "Black's king gets there and White's cannot help in time."
+      ],
+      "success": "A won game, thrown across the valley. The direct step was the wrong one.",
+      "oops": [
+        "Ask who can walk to the pawn, not who owns it.",
+        "A pawn alone is just a snack with ambitions."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "Same start, before the pawn ran. Find the only move that still wins.",
+      "board": {
+        "fen": "6k1/8/8/8/8/8/3P4/7K w - - 0 1"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "win"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kg2",
+          "uci": "h1g2",
+          "say": "The pawn waits. The king looks across. Black is already uncomfortable."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d2d4",
+          "san": "d4",
+          "text": "The direct step again. Black's king comes over, for instance with Kf7, and holds the draw."
+        },
+        {
+          "uci": "h1g1",
+          "san": "Kg1",
+          "text": "Black plays Kg7, five squares up the g-file from you, and takes the stare. Only a draw."
+        },
+        {
+          "uci": "h1h2",
+          "san": "Kh2",
+          "text": "Black answers Kf7 and keeps White's king from getting far enough ahead. Only a draw."
+        }
+      ],
+      "hints": [
+        "Leave the pawn. King first. I had it the other way round.",
+        "His king is on g8. Which of your king moves faces it with an odd gap?",
+        "Play Kg2, leaving five squares up the g-file."
+      ],
+      "success": "Kg2, five between. The patient move wins where the pawn rush only drew.",
+      "oops": [
+        "Patience. The pawn has waited this long on d2.",
+        "That lets him off. Take the stare before you touch the pawn."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 3,
+      "prompt": "You are Black and a pawn down. Find the only move that draws.",
+      "board": {
+        "fen": "4k3/8/8/8/8/8/1P6/3K4 b - - 0 1"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "draw"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kd7",
+          "uci": "e8d7",
+          "say": "From the far side of the valley. He cannot get past a stare that long."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e8d8",
+          "san": "Kd8",
+          "text": "Six squares between is even. White plays Kc2 and walks up ahead of his pawn to win."
+        },
+        {
+          "uci": "e8e7",
+          "san": "Ke7",
+          "text": "You ignored his king. White slips to Kc2, joins the pawn, and wins."
+        },
+        {
+          "uci": "e8f7",
+          "san": "Kf7",
+          "text": "Too far from home. White answers Kc2 and the king escorts that pawn all the way up."
+        }
+      ],
+      "hints": [
+        "Stare from the back. Works. Wish I had known before the bridge.",
+        "His king is on d1. Find a square on that file with an odd gap.",
+        "Play Kd7, leaving five squares down the d-file."
+      ],
+      "success": "Draw saved. d7 to d1, five between, and he must be the one to step aside.",
+      "oops": [
+        "Find his king's file, then count.",
+        "Running at the pawn feels heroic. Facing the king is what saves you."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Faraway King",
+    "title": "Still Staring",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "moonlit",
+      "hat": "monocle"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "I see you. I have seen you for some while. I have a telescope, and a second, smaller telescope."
+      },
+      {
+        "speaker": "boss",
+        "mood": "thinking",
+        "text": "Were you looking at me? Just now? I ask because I was looking at you, to check."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "He has not blinked since his sandwich was fresh. It is a museum piece now."
+      }
+    ],
+    "taunts": [
+      "Ha! You looked away. I have written down the time you did it.",
+      "I saw that. I see everything, slowly, and slightly magnified.",
+      "Even gap! I counted it on my telescope.",
+      "Are you staring at me? Stop it. I am staring at you.",
+      "You waved! Not with your hand. With your king."
+    ],
+    "ouches": [
+      "My own stare! Returned to sender!",
+      "The telescope is fogging up. That is not tears.",
+      "You are closer than you appear. Unfair.",
+      "I blinked. Nobody saw. You saw."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Win it. Only one king move keeps the stare and the game.",
+        "board": {
+          "fen": "3k4/8/8/8/8/1P2K3/8/8 w - - 0 1"
+        },
+        "goal": {
+          "kind": "hold",
+          "result": "win"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Kd4",
+            "uci": "e3d4",
+            "say": "Three between, and your pawn stays home with a blanket."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e3e4",
+            "san": "Ke4",
+            "text": "Black plays Kc7 and gets his king where it can hold the pawn. The win is gone."
+          },
+          {
+            "uci": "b3b4",
+            "san": "b4",
+            "text": "The pawn ran first. Black's king, for instance Kd7, walks over in time. Draw."
+          },
+          {
+            "uci": "e3d3",
+            "san": "Kd3",
+            "text": "Right file, but Black answers Kd7 with three between and you to move. He has the stare. Draw."
+          }
+        ],
+        "hints": [
+          "King forward, pawn later. Pawn forward, regret later.",
+          "His king is on d8. Where on the d-file leaves three squares between?",
+          "Play Kd4."
+        ],
+        "success": "d4 to d8, three between. The king goes first and the pawn carries the bags.",
+        "oops": [
+          "The telescope saw that, and it was not the move.",
+          "Face him. Odd gap. Then count again."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 3,
+        "prompt": "This valley runs sideways. Find the only move that wins.",
+        "board": {
+          "fen": "8/8/5K2/k7/8/8/2P5/8 w - - 0 1"
+        },
+        "goal": {
+          "kind": "hold",
+          "result": "win"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ke5",
+            "uci": "f6e5",
+            "say": "Staring along the fifth rank. He did not think you would look that way."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f6e6",
+            "san": "Ke6",
+            "text": "Black comes to b4 and goes after your c-pawn. It is only a draw now."
+          },
+          {
+            "uci": "c2c4",
+            "san": "c4",
+            "text": "The pawn charged off. Black plays Kb6 or Kb4 and rounds it up. Draw."
+          },
+          {
+            "uci": "f6f5",
+            "san": "Kf5",
+            "text": "Black answers Kb5, three between and you to move. His stare, and only a draw."
+          }
+        ],
+        "hints": [
+          "Look sideways. I only ever looked up. Terrible neck now.",
+          "His king is on a5. Get onto the fifth rank with an odd gap.",
+          "Play Ke5: b5, c5 and d5 between."
+        ],
+        "success": "e5 to a5, three between, his move. The stare works in every direction.",
+        "oops": [
+          "He is on the fifth rank. Go and be on it too.",
+          "Your pawn on c2 is in no hurry. Neither should you be."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "The longest valley. Find the only move that wins.",
+        "board": {
+          "fen": "5k2/8/8/8/8/8/2P5/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "hold",
+          "result": "win"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Kf2",
+            "uci": "g1f2",
+            "say": "Five between. The telescope trembles."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c2c4",
+            "san": "c4",
+            "text": "The pawn set off alone. Black's king, for instance Ke7, crosses over and holds the draw."
+          },
+          {
+            "uci": "g1g2",
+            "san": "Kg2",
+            "text": "Black plays Ke7 and his king gets close enough to hold. The win has gone."
+          },
+          {
+            "uci": "g1f1",
+            "san": "Kf1",
+            "text": "Right file, wrong turn. Black plays Kf7, five between with you to move. His stare. Draw."
+          }
+        ],
+        "hints": [
+          "Push nothing. Look first. Pushed first. Ask my dent.",
+          "His king is on f8. Which king move faces it with five between?",
+          "Play Kf2, leaving five squares up the f-file."
+        ],
+        "success": "f2 to f8, five between. The longest stare there is, and the only way to win.",
+        "oops": [
+          "Keep the king in front and the pawn behind.",
+          "Five squares of nothing is exactly what you want."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "So long we looked, and you are the first to come across and say hello."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Odd gap, his turn, keep it odd. You stared down a professional."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "I shall keep watching you. Only in case you wave."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "You may go. I shall be watching you go. For ages."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Count the squares between, then check whose turn it is. Back up the valley we go."
+      }
+    ]
+  },
+  "recap": [
+    "Same file or rank, 1, 3 or 5 squares between, other side to move: you have the opposition.",
+    "As the kings close in, keep the gap odd and distant opposition becomes direct opposition.",
+    "Rushing the pawn can throw away a win. Often the king must take the stare first.",
+    "A defending king can hold a draw with a long-distance stare."
+  ]
+}

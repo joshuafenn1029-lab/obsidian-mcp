@@ -1,0 +1,718 @@
+{
+  "schema": 1,
+  "id": "lesson-072",
+  "number": 72,
+  "world": "opening-wizard",
+  "title": "The Pin That Wasn't",
+  "subtitle": "He says you're stuck. Leave anyway.",
+  "objectives": [
+    "Tell a pin against the queen from a pin against the king",
+    "Spring the Elephant trap with the black pieces",
+    "Win a lost queen back with a check from a bishop"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "The bindery. A thousand years of spilled glue. Everything in here is stuck, including, White believes, your knight."
+        },
+        {
+          "speaker": "swindle",
+          "mood": "sad",
+          "text": "I believed it too. Grabbed a pawn right here. Ran off so fast my best hat is still glued to that chair."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "The bishop on g5 glares through your knight at your queen. That is a pin. It is also just a stare."
+        }
+      ],
+      "board": {
+        "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+        "marks": [
+          {
+            "square": "f6",
+            "color": "red"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "g5",
+            "to": "d8",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Your 'stuck' knight on f6. Tap every square it may legally move to.",
+      "board": {
+        "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "f6"
+      },
+      "answer": [
+        "e4",
+        "g4",
+        "d5",
+        "h5",
+        "g8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d7",
+          "text": "Your other knight is sitting on d7. Even in this library, one chair each."
+        },
+        {
+          "square": "e8",
+          "text": "That is your king. He is not a footstool, and knights jump in an L."
+        }
+      ],
+      "hints": [
+        "They told me it couldn't move. I never actually checked.",
+        "A knight jumps in an L: two squares one way, one to the side. Pinned or not, count them.",
+        "There are five: e4, g4, d5, h5 and g8."
+      ],
+      "success": "Five squares. For a knight that is stuck, it has a very full diary.",
+      "oops": [
+        "Count the L shapes from f6. Ignore the bishop. He is only looking.",
+        "Not a knight jump from f6. The glue has got into your sums."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "May the pinned knight on f6 really take the white knight on d5?",
+      "board": {
+        "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+        "arrows": [
+          {
+            "from": "f6",
+            "to": "d5",
+            "color": "green"
+          },
+          {
+            "from": "g5",
+            "to": "d8",
+            "color": "gold"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "Yes. The queen is behind it, not the king",
+          "correct": true,
+          "reply": "Legal. You would be leaving your queen open, which is rude, but no rule stops you."
+        },
+        {
+          "text": "No. A pinned piece may never move",
+          "correct": false,
+          "reply": "Only when moving would expose your own king. Behind this knight stands the queen."
+        },
+        {
+          "text": "Only after the bishop says so",
+          "correct": false,
+          "reply": "The bishop on g5 has no vote. He has a diagonal and a lot of confidence."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "f6d5",
+        "is": true
+      },
+      "hints": [
+        "Behind my knight stood a queen. I froze as if it were a king.",
+        "Which piece would be exposed: your king, or your queen?"
+      ],
+      "success": "A pin against the queen is a threat, not a law. You may break it if you get paid.",
+      "oops": [
+        "Look at what stands behind the knight on f6. No crown-with-a-cross there.",
+        "Legal and wise are different questions. This one only asks if it is legal."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 2,
+      "prompt": "Spring the whole trap as Black. First, meet his pawn: put your d-pawn on d5.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "The Elephant trap"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d5",
+          "uci": "d7d5"
+        },
+        {
+          "by": "opponent",
+          "san": "c4",
+          "uci": "c2c4"
+        },
+        {
+          "by": "player",
+          "san": "e6",
+          "uci": "e7e6",
+          "ask": "He nibbles at d5. Guard it with your e-pawn, one step."
+        },
+        {
+          "by": "opponent",
+          "san": "Nc3",
+          "uci": "b1c3"
+        },
+        {
+          "by": "player",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "ask": "Now bring out your kingside knight, towards the middle."
+        },
+        {
+          "by": "opponent",
+          "san": "Bg5",
+          "uci": "c1g5"
+        },
+        {
+          "by": "player",
+          "san": "Nbd7",
+          "uci": "b8d7",
+          "ask": "He pins you. Stay calm: queenside knight to d7, backing up f6.",
+          "say": "Looks timid. It is bait with very good manners."
+        },
+        {
+          "by": "opponent",
+          "san": "cxd5",
+          "uci": "c4d5"
+        },
+        {
+          "by": "player",
+          "san": "exd5",
+          "uci": "e6d5",
+          "ask": "He took on d5. Take back with the e-pawn."
+        },
+        {
+          "by": "opponent",
+          "san": "Nxd5",
+          "uci": "c3d5"
+        },
+        {
+          "by": "player",
+          "san": "Nxd5",
+          "uci": "f6d5",
+          "ask": "He thinks f6 is stuck and grabbed a pawn. Take that knight with yours.",
+          "say": "You have left your queen. On purpose. I need to sit down."
+        },
+        {
+          "by": "opponent",
+          "san": "Bxd8",
+          "uci": "g5d8"
+        },
+        {
+          "by": "player",
+          "san": "Bb4+",
+          "uci": "f8b4",
+          "ask": "He has your queen. Do not take back yet: check him with your dark-squared bishop.",
+          "say": "One way out for him, and it costs a queen."
+        },
+        {
+          "by": "opponent",
+          "san": "Qd2",
+          "uci": "d1d2"
+        },
+        {
+          "by": "player",
+          "san": "Bxd2+",
+          "uci": "b4d2",
+          "ask": "His queen is the only thing between bishop and king. Take her."
+        },
+        {
+          "by": "opponent",
+          "san": "Kxd2",
+          "uci": "e1d2"
+        },
+        {
+          "by": "player",
+          "san": "Kxd8",
+          "uci": "e8d8",
+          "ask": "Last job. That bishop on d8 is unguarded. Collect it with your king."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e7e5",
+          "san": "e5",
+          "text": "The d4 pawn just takes it. Generous, but nobody has even pinned you yet."
+        },
+        {
+          "uci": "g7g5",
+          "san": "g5",
+          "text": "The bishop on c1 takes that pawn from across the board. Start in the middle."
+        },
+        {
+          "uci": "g8f6",
+          "san": "Nf6",
+          "text": "A decent move, but this trap starts with a pawn. Put one on d5 first."
+        }
+      ],
+      "hints": [
+        "I met his pawn in the middle. It all went well after that, for once.",
+        "Black's first job: claim a centre square right beside his pawn.",
+        "Move the pawn from d7 to d5."
+      ],
+      "success": "Queen given, queen taken back, and you are a knight up for a pawn. He was so sure.",
+      "oops": [
+        "Not that one. This trap is fussy about its order.",
+        "Read the ask again. The elephant only walks one path.",
+        "Good intentions, wrong square. Try the piece named above."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "arbiter",
+          "mood": "thinking",
+          "text": "A piece may not leave its own king in check. It may leave its queen. The rules do not care."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "So the queen was a loan. The check from b4 is you collecting, with a knight on top as interest."
+        },
+        {
+          "speaker": "swindle",
+          "mood": "sad",
+          "text": "I call it the Elephant trap. I never forgot it. I never got the hat back either."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "The key moment again. He has just taken your queen. Find the check.",
+      "board": {
+        "fen": "r1bBkb1r/pppn1ppp/8/3n4/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 7",
+        "marks": [
+          {
+            "square": "d8",
+            "color": "red"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "check"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bb4+",
+          "uci": "f8b4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e8d8",
+          "san": "Kxd8",
+          "text": "Too eager. You get a bishop, he keeps his queen, and you do not get one back."
+        },
+        {
+          "uci": "d5c3",
+          "san": "Nc3",
+          "text": "The b-pawn takes your knight. You get the bishop back, but the queen stays his."
+        },
+        {
+          "uci": "d5f6",
+          "san": "N5f6",
+          "text": "The knight scurries home. His queen lives, and yours stays gone."
+        }
+      ],
+      "hints": [
+        "Grabbed the bishop first. Should have knocked on the king.",
+        "His king and queen are very close. Which of your bishops can shout at e1?",
+        "The bishop on f8 goes to b4."
+      ],
+      "success": "Check. His only answer is to put the queen in the way, and you know what happens to her.",
+      "oops": [
+        "The bishop on d8 is not going anywhere. Find a check first.",
+        "Quiet moves are lovely. In a library. Which this is. Still, be loud."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q2",
+      "difficulty": 2,
+      "prompt": "The trap is over and the queens are gone. Count what is left. Who is ahead?",
+      "board": {
+        "fen": "r1bk3r/pppn1ppp/8/3n4/3P4/8/PP1KPPPP/R4BNR w - - 0 10",
+        "orientation": "b"
+      },
+      "options": [
+        {
+          "text": "Black, a knight for a pawn",
+          "correct": true,
+          "reply": "Yes. Black has two knights to White's one, and White has one pawn more."
+        },
+        {
+          "text": "White, because he took the queen first",
+          "correct": false,
+          "reply": "He did. Then you took his. Going first earns no points."
+        },
+        {
+          "text": "Level. Queen for queen",
+          "correct": false,
+          "reply": "The queens cancel. Now count the knights: two black, one white."
+        }
+      ],
+      "claim": {
+        "kind": "material",
+        "leader": "b"
+      },
+      "hints": [
+        "Counted the queens and stopped. Big mistake.",
+        "Ignore both queens, they are gone. Compare knights, then pawns."
+      ],
+      "success": "A whole knight for a pawn. That is the price of being quite sure.",
+      "oops": [
+        "Count slowly. Bishops, knights, pawns, both sides.",
+        "Swindle would have sold you the wrong total. Count it yourself."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 3,
+      "prompt": "You are White now, and your f3 knight is 'stuck'. Take on e5 and dare him.",
+      "board": {
+        "fen": "3qkb2/pp2pp1p/8/4n3/6b1/5N2/PPPP1PPP/3QKB2 w - - 0 1",
+        "arrows": [
+          {
+            "from": "g4",
+            "to": "d1",
+            "color": "red"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "line",
+        "name": "The broken pin"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nxe5",
+          "uci": "f3e5",
+          "say": "Off you go. Leaving a queen behind is becoming a habit."
+        },
+        {
+          "by": "opponent",
+          "san": "Bxd1",
+          "uci": "g4d1"
+        },
+        {
+          "by": "player",
+          "san": "Bb5+",
+          "uci": "f1b5",
+          "ask": "He took your queen. Check him with your bishop."
+        },
+        {
+          "by": "opponent",
+          "san": "Qd7",
+          "uci": "d8d7"
+        },
+        {
+          "by": "player",
+          "san": "Bxd7+",
+          "uci": "b5d7",
+          "ask": "His queen stepped in the way. Help yourself."
+        },
+        {
+          "by": "opponent",
+          "san": "Kd8",
+          "uci": "e8d8"
+        },
+        {
+          "by": "player",
+          "san": "Kxd1",
+          "uci": "e1d1",
+          "ask": "One thing left lying about. Your king can tidy it up."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f3d4",
+          "san": "Nd4",
+          "text": "Your knight flees without taking anything. ...Bxd1 gets your queen, and Bb5+ is just blocked."
+        },
+        {
+          "uci": "f1b5",
+          "san": "Bb5+",
+          "text": "Too early. He blocks with the bishop to d7 and your moment has gone."
+        },
+        {
+          "uci": "f1e2",
+          "san": "Be2",
+          "text": "Safe and sensible. He swaps on f3, you take back, and the free knight is forgotten."
+        }
+      ],
+      "hints": [
+        "The bishop pinned me to my queen. There was a knight going free. Sigh.",
+        "Look for something worth taking, then look for a check once your queen is gone.",
+        "Capture on e5 with the knight from f3."
+      ],
+      "success": "Same bones, other colour. Leave, lose the queen, check, collect. You end a piece up.",
+      "oops": [
+        "The pin is only a stare. What can the knight on f3 eat?",
+        "You are behaving as if stuck. You are not stuck."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Overconfident Pin",
+    "title": "Quite Sure You're Stuck",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "rust",
+      "hat": "moustache"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Do not get up. You cannot. I have pinned you to this reading desk. I am very good."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "He is a rusty brass pin with a moustache, standing to attention in a cushion."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "You are stuck. You are definitely stuck. Why are you moving?"
+      }
+    ],
+    "taunts": [
+      "Stuck! As I said. Mostly as I said.",
+      "Hold still. It helps me enormously.",
+      "I pinned a ledger once. It is still there. Mostly glue.",
+      "You twitched. Pinned things do not twitch.",
+      "My moustache is certain, and so am I."
+    ],
+    "ouches": [
+      "You can't just LEAVE.",
+      "That was not in my pamphlet on pinning.",
+      "But your queen! You were meant to care!",
+      "I am feeling rather unpinned."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Your queen is gone. Three checks tempt you. Only one survives. Find it.",
+        "board": {
+          "fen": "r2Bkb1r/ppp2ppp/8/4n3/8/8/PP2PPPP/R2QKBNR b KQkq - 0 1"
+        },
+        "goal": {
+          "kind": "check"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bb4+",
+            "uci": "f8b4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e5f3",
+            "san": "Nf3+",
+            "text": "Check, and a pawn simply takes your knight. His queen never has to move."
+          },
+          {
+            "uci": "e5d3",
+            "san": "Nd3+",
+            "text": "Check, and the e-pawn eats the knight. A loud way to stay a queen down."
+          },
+          {
+            "uci": "a8d8",
+            "san": "Rxd8",
+            "text": "You win the bishop. He still has a queen and you do not. Check him first."
+          }
+        ],
+        "hints": [
+          "Sent the horse to check him. The horse did not come back.",
+          "A good check is one where the checker cannot just be taken.",
+          "Send the bishop from f8 to b4."
+        ],
+        "success": "The one check that costs him the queen. Block with her is all he has.",
+        "oops": [
+          "The pin said you were finished. Find a check and argue.",
+          "Look for a check he cannot answer by capturing."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Two black knights look pinned. Tap the one that truly may not move.",
+        "board": {
+          "fen": "r2qkb1r/ppp2ppp/2n2n2/1B4B1/8/8/PPP2PPP/R2QK2R b KQkq - 0 1"
+        },
+        "rule": {
+          "kind": "pinned-pieces",
+          "color": "b"
+        },
+        "answer": [
+          "c6"
+        ],
+        "wrongSquares": [
+          {
+            "square": "f6",
+            "text": "Behind this one is your queen. It may leave whenever it likes."
+          },
+          {
+            "square": "d8",
+            "text": "The queen is what sits behind a pin here. She is not the pinned one."
+          }
+        ],
+        "hints": [
+          "One pin was law. One was bluster. I obeyed both.",
+          "Follow each white bishop's diagonal. Where does it end, at a king or a queen?",
+          "Look at the diagonal from b5 to e8."
+        ],
+        "success": "The knight on c6 shields the king, so the rules hold it. The other one is free.",
+        "oops": [
+          "A real pin ends at the king. Trace both diagonals.",
+          "He wants you to believe in both. Believe in one."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "He swears f6 is stuck. A white knight sits loose on e4. Break out.",
+        "board": {
+          "fen": "r2qkb1r/ppp2ppp/5n2/6B1/3PN3/8/PP2PPPP/R2QKB1R b KQkq - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "The broken pin"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nxe4",
+            "uci": "f6e4"
+          },
+          {
+            "by": "opponent",
+            "san": "Bxd8",
+            "uci": "g5d8"
+          },
+          {
+            "by": "player",
+            "san": "Bb4+",
+            "uci": "f8b4",
+            "ask": "Your queen is gone. Check him with the bishop."
+          },
+          {
+            "by": "opponent",
+            "san": "Qd2",
+            "uci": "d1d2"
+          },
+          {
+            "by": "player",
+            "san": "Bxd2+",
+            "uci": "b4d2",
+            "ask": "She is all that blocks your check. Take her."
+          },
+          {
+            "by": "opponent",
+            "san": "Kd1",
+            "uci": "e1d1"
+          },
+          {
+            "by": "player",
+            "san": "Kxd8",
+            "uci": "e8d8",
+            "ask": "Your knight guards d2, so he ran. Now collect the bishop on d8."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f8e7",
+            "san": "Be7",
+            "text": "Polite. He takes your knight on f6 with check, you take back, and the chance is gone."
+          },
+          {
+            "uci": "f6d5",
+            "san": "Nd5",
+            "text": "You left the pin and took nothing. The bishop takes your queen and no check saves you."
+          },
+          {
+            "uci": "d8d6",
+            "san": "Qd6",
+            "text": "The knight on e4 takes her with check. You unpinned yourself straight into a hoof."
+          }
+        ],
+        "hints": [
+          "Sat still beside a free knight until my candle burned out.",
+          "The pin is only against your queen. What can the f6 knight capture?",
+          "Take on e4 with the knight, then look for a check from b4."
+        ],
+        "success": "You left, you lost her, you got paid back in full. A clean knight ahead.",
+        "oops": [
+          "He is counting on you to stay put. Don't oblige.",
+          "Your knight on f6 has a meal within reach."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "You left. You simply left. Is that allowed? Nobody told me that was allowed."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "It was always allowed. You looked behind the piece first. That is the whole trick."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Stuck. Just as I announced. Please remain seated until the glue sets."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He is a pin with a moustache. You are a player with legs. Again."
+      }
+    ]
+  },
+  "recap": [
+    "A pin against the king is a rule. A pin against the queen is only a threat.",
+    "Elephant trap: ...Nxd5! Bxd8 Bb4+ wins the queen back and leaves Black a piece for a pawn.",
+    "Before you trust a pin, ask what happens if the pinned piece just leaves, and look for checks."
+  ]
+}

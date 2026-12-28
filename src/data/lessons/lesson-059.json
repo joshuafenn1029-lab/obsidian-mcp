@@ -1,0 +1,615 @@
+{
+  "schema": 1,
+  "id": "lesson-059",
+  "number": 59,
+  "world": "opening-wizard",
+  "title": "The Weakest Square",
+  "subtitle": "A guided tour of the loose plank",
+  "objectives": [
+    "Spot why f7 and f2 are the softest squares",
+    "Deliver the two-move mate, and never allow it",
+    "Land on f7 with a fork"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "Welcome to the museum of one square. Mind the loose plank. It is the only exhibit."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "The squares are f7 and f2. At the start, only the king guards them. A king is a poor bouncer."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "I have stepped on it many times. Purely for research. My knee still creaks."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "marks": [
+          {
+            "square": "f7",
+            "color": "red"
+          },
+          {
+            "square": "f2",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap every black piece that guards the pawn on f7.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "orientation": "b"
+      },
+      "rule": {
+        "kind": "defenders-of",
+        "square": "f7"
+      },
+      "answer": [
+        "e8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d8",
+          "text": "The queen is busy behind e7 and d7. She cannot see f7 from there."
+        },
+        {
+          "square": "g8",
+          "text": "The knight on g8 covers f6, h6 and e7. Not the plank."
+        },
+        {
+          "square": "f8",
+          "text": "The bishop on f8 moves diagonally. f7 is straight ahead, so no."
+        }
+      ],
+      "hints": [
+        "Only one of them came. He was wearing a crown.",
+        "Look right beside f7. Who can step onto it?",
+        "The king on e8. Nobody else."
+      ],
+      "success": "Just the king. One guard, and he would rather not get involved.",
+      "oops": [
+        "Standing nearby is not guarding. Half this library stands nearby.",
+        "Ask who could take back on f7. It is a very short list."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "White pulled up the boards in front of their own king. Mate in one.",
+      "board": {
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qh4#",
+          "uci": "d8h4",
+          "say": "Two pawn moves and the floor is gone. I would have warned them, but I was enjoying it."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d8g5",
+          "san": "Qg5",
+          "text": "Qg5 eyes the pawn on g4 but gives no check. The open road to e1 ends on h4."
+        },
+        {
+          "uci": "d8f6",
+          "san": "Qf6",
+          "text": "No check, so White gets a breath to patch the floor. The queen belongs on h4."
+        },
+        {
+          "uci": "f8b4",
+          "san": "Bb4",
+          "text": "The pawn on d2 stands between your bishop and the king. Try the other diagonal."
+        }
+      ],
+      "hints": [
+        "I moved the f-pawn and the g-pawn. Do not ask how it went.",
+        "Follow the diagonal from e1 through f2 and g3. Where does it come out?",
+        "Bring your queen to h4."
+      ],
+      "success": "Qh4 is mate. Nothing blocks it, nothing takes her, and the king has nowhere to stand.",
+      "oops": [
+        "A polite move. The White king thanks you for sparing him.",
+        "There is a hole beside that king you could row a boat through."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 1,
+      "prompt": "White played f3. Open your queen's road: push the e-pawn two squares.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/5P2/PPPPP1PP/RNBQKBNR b KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Fool's mate"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e5",
+          "uci": "e7e5",
+          "say": "The queen can now see all the way to h4. She pretends not to."
+        },
+        {
+          "by": "opponent",
+          "san": "g4",
+          "uci": "g2g4",
+          "say": "Oh no. They have lifted the other board too."
+        },
+        {
+          "by": "player",
+          "san": "Qh4#",
+          "uci": "d8h4",
+          "ask": "White pushed the g-pawn. Put your queen on h4."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e7e6",
+          "san": "e6",
+          "text": "That opens the queen's road too, but this tour takes the big step, to e5."
+        },
+        {
+          "uci": "d7d5",
+          "san": "d5",
+          "text": "A fine pawn move, but it opens the wrong door. The queen leaves through e7."
+        },
+        {
+          "uci": "f7f6",
+          "san": "f6",
+          "text": "You just loosened your own plank. One broken floor per game is plenty."
+        }
+      ],
+      "hints": [
+        "My queen never got out. There was a pawn in the doorway.",
+        "Which pawn is standing between your queen and the h4 square?",
+        "Play e5. Then, after g4, the queen goes to h4."
+      ],
+      "success": "The fastest mate there is. The lesson for you: never lift f and g in front of your own king.",
+      "oops": [
+        "Not on this tour. Start with the pawn in front of your king.",
+        "The queen is still stuck indoors. Let her out."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 2,
+      "prompt": "Now count the attack. Tap every white piece attacking f7.",
+      "board": {
+        "fen": "r1bqk2r/pppp1ppp/2n2n2/6N1/2B1P3/2N2Q2/PPPP1PPP/R1B2RK1 w kq - 0 1"
+      },
+      "rule": {
+        "kind": "attackers-of",
+        "square": "f7",
+        "by": "w"
+      },
+      "answer": [
+        "c4",
+        "g5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "f3",
+          "text": "The queen looks up the f-file, but the knight on f6 is in her way."
+        },
+        {
+          "square": "f1",
+          "text": "The rook on f1 is staring at the back of the pawn on f2."
+        },
+        {
+          "square": "c3",
+          "text": "The knight on c3 reaches d5 and b5. It cannot reach f7."
+        }
+      ],
+      "hints": [
+        "I counted one. There were two. Count twice.",
+        "Check the long diagonal, then check where the knights can jump.",
+        "The bishop on c4 and the knight on g5."
+      ],
+      "success": "Two attackers, one guard. That is when the plank snaps.",
+      "oops": [
+        "A piece pointing that way is not enough. The path has to be clear.",
+        "Count again. Slowly. The plank is not going anywhere. Down, perhaps."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "Black has castled on the far side. Who guards the pawn on f7 now?",
+      "board": {
+        "fen": "2kr3r/ppp2pbp/5n2/8/8/8/PPP2PPP/2KR3R w - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "Nobody. The pawn is on its own",
+          "correct": true,
+          "reply": "Its one guard packed a bag and moved to c8."
+        },
+        {
+          "text": "The rook on h8",
+          "correct": false,
+          "reply": "The rook on h8 sees along rank 8 and down to h7. Not f7."
+        },
+        {
+          "text": "The knight on f6",
+          "correct": false,
+          "reply": "The knight on f6 covers d7, e8, g8 and h7, among others. Never f7."
+        },
+        {
+          "text": "The bishop on g7",
+          "correct": false,
+          "reply": "The bishop on g7 moves diagonally. f7 is right beside it, sideways."
+        }
+      ],
+      "claim": {
+        "kind": "defended",
+        "square": "f7",
+        "is": false
+      },
+      "hints": [
+        "The king moved out. He left no forwarding address.",
+        "For each black piece, ask if it could take back on f7.",
+        "Nothing guards it. The king is too far away."
+      ],
+      "success": "Right. When the king leaves, check what he stopped guarding.",
+      "oops": [
+        "Lots of neighbours. None of them home.",
+        "Trace each piece's real move, not its good intentions."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Stamp on the plank: land on f7 and attack two big pieces.",
+      "board": {
+        "fen": "r1bqk2r/pppp1ppp/8/6N1/2B1P3/8/PPPP1PPP/4K3 w kq - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "d8",
+          "h8"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nxf7",
+          "uci": "g5f7",
+          "say": "Queen and rook at once. The king cannot take: your bishop is watching."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c4f7",
+          "san": "Bxf7+",
+          "text": "The king steps to f8, and then the queen takes your knight on g5. Send the knight in first."
+        },
+        {
+          "uci": "g5h7",
+          "san": "Nxh7",
+          "text": "The rook on h8 takes your knight. It has been waiting for company."
+        },
+        {
+          "uci": "g5e6",
+          "san": "Ne6",
+          "text": "The pawn on d7 takes the knight. One square short of the good plank."
+        }
+      ],
+      "hints": [
+        "The knight went first. The bishop held the door.",
+        "Which of your pieces can jump to f7 while the bishop protects it?",
+        "Take on f7 with the knight."
+      ],
+      "success": "Nxf7 forks the queen and rook, and the bishop on c4 keeps the king's hands off.",
+      "oops": [
+        "The plank is right there, creaking at you.",
+        "Two pieces aim at f7. Use one of them."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Your side of the floor is fine. Theirs is not. Fork the queen and rook.",
+      "board": {
+        "fen": "3q2k1/pppp1ppp/8/2b1p3/4P1n1/3P4/PPP2PPP/3QK2R b - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "d1",
+          "h1"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nxf2",
+          "uci": "g4f2",
+          "say": "f2 is f7 wearing a different hat. Same loose plank."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c5f2",
+          "san": "Bxf2+",
+          "text": "The king just steps to e2. The knight was the one with two targets in reach."
+        },
+        {
+          "uci": "g4h2",
+          "san": "Nxh2",
+          "text": "The rook on h1 takes your knight. It was not even busy."
+        },
+        {
+          "uci": "g4e3",
+          "san": "Ne3",
+          "text": "The pawn on f2 takes the knight. You trusted the plank to hold still."
+        }
+      ],
+      "hints": [
+        "Upside down it is called f2. Still loose.",
+        "Your knight and bishop both aim at one white pawn.",
+        "Take on f2 with the knight."
+      ],
+      "success": "The knight hits queen and rook, and the bishop on c5 stops the king from taking it.",
+      "oops": [
+        "White's king is guarding f2 alone. Surely you can think of something.",
+        "Lovely move for a different floor."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Fool",
+    "title": "Fastest Loss in the Kingdom",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "wax",
+      "hat": "jester-cap"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "Two moves! I lost in two moves! It is certified. It is framed. It is slightly crooked."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "He has been standing on that plank so long the candles have given up on him."
+      },
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Defend your title with me. I mean my title. Do not take it."
+      }
+    ],
+    "taunts": [
+      "Slow loss. Amateur. I did mine in two.",
+      "Would you like to see the certificate again?",
+      "Careless! Lovely. Now be careless faster.",
+      "My record is safe. You are losing far too slowly.",
+      "I signed it myself. The judge was busy."
+    ],
+    "ouches": [
+      "That is MY floor you are stamping on!",
+      "Careful, you will crease the certificate!",
+      "Too quick! Stop that, the record is mine!",
+      "The plank! Not the plank!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "The Fool left f2 to the king. You are Black. Mate in one.",
+        "board": {
+          "fen": "rnb1k2r/pppp1ppp/8/4p3/4P1nq/3P4/PPP2PPP/RNBQKB1R b KQkq - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qxf2#",
+            "uci": "h4f2"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g4f2",
+            "san": "Nxf2",
+            "text": "A fork, not mate. White answers Bg5 and attacks your queen. Lead with her instead."
+          },
+          {
+            "uci": "h4h2",
+            "san": "Qxh2",
+            "text": "The rook on h1 takes your queen. She went to the wrong plank."
+          },
+          {
+            "uci": "g4e3",
+            "san": "Ne3",
+            "text": "The bishop on c1 takes your knight. Nobody was in check while you did that."
+          }
+        ],
+        "hints": [
+          "Two visitors, one guard, one plank. I was the plank.",
+          "Queen and knight both see the same pawn next to the White king.",
+          "Take on f2 with the queen."
+        ],
+        "success": "Mate. The knight on g4 holds her hand while she stands on the plank.",
+        "oops": [
+          "He is still standing. He will want a certificate for that too.",
+          "Count who attacks f2. Then send the big one."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Black copied the Fool and pushed both pawns. You are White. Mate in one.",
+        "board": {
+          "fen": "rnbqkbnr/ppppp2p/5p2/6p1/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qh5#",
+            "uci": "d1h5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c1g5",
+            "san": "Bxg5",
+            "text": "You collected a pawn and left the king breathing. The queen had an appointment on h5."
+          },
+          {
+            "uci": "f1e2",
+            "san": "Be2",
+            "text": "Very tidy. Black gets a free move to cover the hole. The diagonal to e8 is wide open now."
+          },
+          {
+            "uci": "e4e5",
+            "san": "e5",
+            "text": "Black gets to reply, and the floor gets patched. Look at the diagonal from e8 to h5."
+          }
+        ],
+        "hints": [
+          "Same hole, other end of the room. I fell in both.",
+          "Which diagonal did the f-pawn and g-pawn leave open to the Black king?",
+          "Bring the queen to h5."
+        ],
+        "success": "Qh5 is mate. The same mistake works on either king.",
+        "oops": [
+          "The Black king is waving from an open diagonal.",
+          "That move is allowed. So was missing this."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Lure the king onto the plank, then win the queen. Start the line.",
+        "board": {
+          "fen": "3rkb2/3ppp1p/8/8/2B3q1/5N2/PPP2PPP/4K3 w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 7
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bxf7+",
+            "uci": "c4f7"
+          },
+          {
+            "by": "opponent",
+            "san": "Kxf7",
+            "uci": "e8f7",
+            "say": "He had to. There was nowhere else to stand."
+          },
+          {
+            "by": "player",
+            "san": "Ne5+",
+            "uci": "f3e5",
+            "ask": "Now jump your knight so it checks the king and hits the queen."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f3e5",
+            "san": "Ne5",
+            "text": "Too soon. The queen checks you on e4 and then takes the knight."
+          },
+          {
+            "uci": "c4b5",
+            "san": "Bb5",
+            "text": "The queen checks you from b4 and collects the bishop."
+          },
+          {
+            "uci": "h2h3",
+            "san": "h3",
+            "text": "The queen on g4 takes your bishop on c4. The floor giveth nothing."
+          }
+        ],
+        "hints": [
+          "Bait first. The knight comes after. I did it backwards.",
+          "The bishop can give check on f7. Where is your knight after the king takes?",
+          "Bxf7+, and when the king takes, Ne5+."
+        ],
+        "success": "The king was dragged onto the plank, and the knight forked him with his own queen.",
+        "oops": [
+          "The king can only take on f7 if you put something there.",
+          "Look for a check that he must answer."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Beaten. Slowly, too. There is no certificate for slowly."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "You found the loose plank and you know whose side it is on. Both."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "excited",
+        "text": "You lost! But not in two moves. My record stands."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Mind the plank and count who is looking at it. Again. I will hold your coat."
+      }
+    ]
+  },
+  "recap": [
+    "At the start only the king guards f7 and f2.",
+    "Pushing your f- and g-pawns early can open a mating diagonal to your own king.",
+    "Count attackers and guards on f7: two against one is a real threat.",
+    "A piece landing on f7 or f2 can fork big pieces, if the king cannot take it."
+  ]
+}

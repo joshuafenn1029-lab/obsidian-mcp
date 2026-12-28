@@ -1,0 +1,730 @@
+{
+ "schema": 1,
+ "id": "lesson-085",
+ "number": 85,
+ "world": "grandmaster-citadel",
+ "title": "Three Magic Squares",
+ "subtitle": "Some floor tiles open doors. Stand on them.",
+ "objectives": [
+  "Find the key squares of any pawn except an edge pawn",
+  "Lead your king to a key square before pushing",
+  "Keep the enemy king off his own key squares"
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "id": "s1",
+   "lines": [
+    {
+     "speaker": "coach",
+     "mood": "happy",
+     "text": "The Hall of Handleless Doors. No knobs, no locks. Certain floor tiles open them."
+    },
+    {
+     "speaker": "coach",
+     "mood": "thinking",
+     "text": "Each pawn has three such tiles, called key squares. They sit two rows ahead of it, side by side."
+    },
+    {
+     "speaker": "coach",
+     "mood": "excited",
+     "text": "Get your king onto one, keep the pawn safe, and it reaches the end to be promoted. Whoever moves next."
+    },
+    {
+     "speaker": "coach",
+     "mood": "smug",
+     "text": "Edge pawns are peculiar and use another hall. I will wait here. On this very ordinary tile."
+    }
+   ],
+   "board": {
+    "fen": "6k1/8/8/8/3P4/8/8/4K3 w - - 0 1",
+    "marks": [
+     {
+      "square": "c6",
+      "color": "gold"
+     },
+     {
+      "square": "d6",
+      "color": "gold"
+     },
+     {
+      "square": "e6",
+      "color": "gold"
+     }
+    ]
+   }
+  },
+  {
+   "type": "tap",
+   "id": "t1",
+   "difficulty": 1,
+   "prompt": "The pawn is on d3. Tap its three key squares: c5, d5 and e5.",
+   "board": {
+    "fen": "6k1/8/8/8/8/3P4/8/4K3 w - - 0 1"
+   },
+   "rule": {
+    "kind": "key-squares",
+    "square": "d3"
+   },
+   "answer": [
+    "c5",
+    "d5",
+    "e5"
+   ],
+   "wrongSquares": [
+    {
+     "square": "d4",
+     "text": "That tile is right in front of the pawn. Count two rows ahead, not one."
+    },
+    {
+     "square": "d8",
+     "text": "That is where the pawn is going. The doors open much sooner than that."
+    }
+   ],
+   "hints": [
+    "Read the sign. I did not. There was a sign.",
+    "Count two rows up from d3, then take that square and its two neighbours."
+   ],
+   "success": "Click, click, click. Three tiles, and not one of them is under the pawn.",
+   "oops": [
+    "Two rows ahead of the pawn. Three tiles in a line.",
+    "Some tiles are just tiles. I have licked several to check."
+   ]
+  },
+  {
+   "type": "puzzle",
+   "id": "p1",
+   "difficulty": 1,
+   "prompt": "Only one move wins. Put your king on a key square.",
+   "board": {
+    "fen": "8/8/8/5k2/3K4/4P3/8/8 w - - 0 1"
+   },
+   "goal": {
+    "kind": "hold",
+    "result": "win"
+   },
+   "line": [
+    {
+     "by": "player",
+     "san": "Kd5",
+     "uci": "d4d5"
+    }
+   ],
+   "wrongMoves": [
+    {
+     "uci": "e3e4",
+     "san": "e4+",
+     "text": "A check, and only a draw. Black steps back to e6 and stands in the doorway."
+    },
+    {
+     "uci": "d4c4",
+     "san": "Kc4",
+     "text": "Black plays Ke4, strolls behind you and eats the pawn on e3."
+    }
+   ],
+   "hints": [
+    "Three tiles. He is near one. Mind the other two.",
+    "The pawn is on e3, so look two rows ahead of it: d5, e5, f5.",
+    "Step your king up to d5."
+   ],
+   "success": "The tile sinks, a door swings open, and the pawn has not even moved.",
+   "oops": [
+    "You aimed somewhere. It was not a magic tile.",
+    "The pawn can wait. Kings go first through these doors."
+   ]
+  },
+  {
+   "type": "collect",
+   "id": "c1",
+   "difficulty": 2,
+   "prompt": "Walk your king over all three key squares of the c3 pawn, in 7 moves or fewer.",
+   "board": {
+    "fen": "8/6k1/8/8/8/2P5/8/5K2 w - - 0 1"
+   },
+   "piece": "f1",
+   "stars": [
+    "b5",
+    "c5",
+    "d5"
+   ],
+   "maxMoves": 7,
+   "route": [
+    "f1e2",
+    "e2d3",
+    "d3c4",
+    "c4b5",
+    "b5c5",
+    "c5d5"
+   ],
+   "hints": [
+    "It is a long walk. I packed nothing.",
+    "Head for row five, not for your pawn. Kings may step diagonally.",
+    "Go by e2, d3 and c4 to b5, then walk right to c5 and d5."
+   ],
+   "success": "All three pressed. Somewhere, a very old door is extremely surprised.",
+   "oops": [
+    "Out of steps. Diagonal steps cover two directions for the price of one.",
+    "Your king took the scenic route. There is no scenery. It is a hallway."
+   ]
+  },
+  {
+   "type": "tap",
+   "id": "t2",
+   "difficulty": 2,
+   "prompt": "A black pawn on f6. Black walks down the board. Tap its three key squares.",
+   "board": {
+    "fen": "1k6/8/5p2/8/8/8/8/6K1 w - - 0 1"
+   },
+   "rule": {
+    "kind": "key-squares",
+    "square": "f6"
+   },
+   "answer": [
+    "e4",
+    "f4",
+    "g4"
+   ],
+   "wrongSquares": [
+    {
+     "square": "f8",
+     "text": "That is behind the pawn. Doors open in front, and for Black, front is down."
+    },
+    {
+     "square": "f5",
+     "text": "One row ahead is too soon. The tiles are two rows ahead."
+    }
+   ],
+   "hints": [
+    "Their floor is our floor, upside down. I got dizzy.",
+    "Black pawns head towards row one. Count two rows that way from f6."
+   ],
+   "success": "Black has magic tiles too. Very unfair. Very good to know.",
+   "oops": [
+    "Which way is that pawn walking? Down. Follow it.",
+    "Two rows in front of the pawn, three side by side."
+   ]
+  },
+  {
+   "type": "story",
+   "id": "s2",
+   "lines": [
+    {
+     "speaker": "coach",
+     "mood": "excited",
+     "text": "Good news. Once a pawn reaches row five, the hall gets generous."
+    },
+    {
+     "speaker": "coach",
+     "mood": "happy",
+     "text": "Six key squares: both of the two rows right in front of it. For Black, that starts on row four."
+    },
+    {
+     "speaker": "nona",
+     "mood": "thinking",
+     "text": "So walk to the tile, dear, not to the pawn. The pawn already knows where you are."
+    }
+   ],
+   "board": {
+    "fen": "k7/8/8/2P5/8/8/8/4K3 w - - 0 1",
+    "marks": [
+     {
+      "square": "b6",
+      "color": "gold"
+     },
+     {
+      "square": "c6",
+      "color": "gold"
+     },
+     {
+      "square": "d6",
+      "color": "gold"
+     },
+     {
+      "square": "b7",
+      "color": "gold"
+     },
+     {
+      "square": "c7",
+      "color": "gold"
+     },
+     {
+      "square": "d7",
+      "color": "gold"
+     }
+    ]
+   }
+  },
+  {
+   "type": "tap",
+   "id": "t3",
+   "difficulty": 2,
+   "prompt": "This pawn has reached g5. Tap all of its key squares.",
+   "board": {
+    "fen": "k7/8/8/6P1/8/8/8/4K3 w - - 0 1"
+   },
+   "rule": {
+    "kind": "key-squares",
+    "square": "g5"
+   },
+   "answer": [
+    "f6",
+    "g6",
+    "h6",
+    "f7",
+    "g7",
+    "h7"
+   ],
+   "wrongSquares": [
+    {
+     "square": "g8",
+     "text": "The third row ahead is one too many. Only the two rows right in front count."
+    },
+    {
+     "square": "f5",
+     "text": "Beside the pawn is company, not a key square."
+    }
+   ],
+   "hints": [
+    "More tiles up here. I still missed them all.",
+    "Row five or further means two full rows of three.",
+    "Take f, g and h on row six, then again on row seven."
+   ],
+   "success": "Six tiles. The hall is practically giving doors away.",
+   "oops": [
+    "Two rows in front, three tiles each. Count to six.",
+    "You may be generous now. The pawn has passed halfway."
+   ]
+  },
+  {
+   "type": "puzzle",
+   "id": "p2",
+   "difficulty": 2,
+   "prompt": "You are Black. Keep that white king off the key squares. One move draws.",
+   "board": {
+    "fen": "8/8/5K2/8/6k1/3P4/8/8 b - - 0 1"
+   },
+   "goal": {
+    "kind": "hold",
+    "result": "draw"
+   },
+   "line": [
+    {
+     "by": "player",
+     "san": "Kf4",
+     "uci": "g4f4"
+    }
+   ],
+   "wrongMoves": [
+    {
+     "uci": "g4f3",
+     "san": "Kf3",
+     "text": "White plays Ke5, a key square of the d3 pawn. The door opens and stays open."
+    },
+    {
+     "uci": "g4h5",
+     "san": "Kh5",
+     "text": "You walked away from the doors. White pushes d4 and you cannot catch up in time."
+    }
+   ],
+   "hints": [
+    "He wanted my tile. I let him. Never again.",
+    "White's magic tiles are c5, d5 and e5. Which one is his king eyeing?",
+    "Step to f4, so your king guards e5."
+   ],
+   "success": "He reaches for e5 and finds your king's elbow there. Door stays shut.",
+   "oops": [
+    "Guard the tile he wants, not the pawn he owns.",
+    "That leaves the white king a way in. Find the move that bars it."
+   ]
+  },
+  {
+   "type": "quiz",
+   "id": "q1",
+   "difficulty": 2,
+   "prompt": "White's king stands on d6. It is Black's turn. How does this end?",
+   "board": {
+    "fen": "3k4/8/3K4/8/4P3/8/8/8 b - - 0 1",
+    "orientation": "w"
+   },
+   "options": [
+    {
+     "text": "White wins",
+     "correct": true,
+     "reply": "d6 is a key square of the e4 pawn. Whose turn it is makes no difference."
+    },
+    {
+     "text": "Draw, because Black moves first",
+     "correct": false,
+     "reply": "Black may move to c8 or e8. Neither one shuts the door again."
+    },
+    {
+     "text": "Draw, because the pawn is far back",
+     "correct": false,
+     "reply": "The pawn may dawdle. The king is already on the tile."
+    }
+   ],
+   "claim": {
+    "kind": "outcome",
+    "is": "w"
+   },
+   "hints": [
+    "Whose turn? I argued for an hour. It did not matter.",
+    "Where are the key squares of a pawn on e4? Is a king on one?"
+   ],
+   "success": "Right. On a key square, the turn does not matter. Lovely. I hate arguing.",
+   "oops": [
+    "Find the pawn, count two rows ahead, and look who is standing there.",
+    "Check the tile under the white king."
+   ]
+  },
+  {
+   "type": "puzzle",
+   "id": "p3",
+   "difficulty": 3,
+   "prompt": "Only one move wins. Find the tile the black king cannot spoil.",
+   "board": {
+    "fen": "8/8/8/7K/4k3/8/5P2/8 w - - 0 1"
+   },
+   "goal": {
+    "kind": "hold",
+    "result": "win"
+   },
+   "line": [
+    {
+     "by": "player",
+     "san": "Kg4",
+     "uci": "h5g4"
+    }
+   ],
+   "wrongMoves": [
+    {
+     "uci": "f2f3",
+     "san": "f3+",
+     "text": "Black's king simply takes the pawn on f3. A short, expensive check."
+    },
+    {
+     "uci": "h5g5",
+     "san": "Kg5",
+     "text": "Black answers Kf3 and takes the pawn on f2 next. Right idea, one row too high."
+    },
+    {
+     "uci": "f2f4",
+     "san": "f4",
+     "text": "The black king takes it. The pawn went first through a door that was not open."
+    }
+   ],
+   "hints": [
+    "Far side of the pawn. He never looks there.",
+    "The key squares are e4, f4 and g4. One is occupied, one is watched.",
+    "Bring your king down to g4."
+   ],
+   "success": "In through the side door. The black king is standing on a tile that does nothing for him.",
+   "oops": [
+    "Three tiles. Cross out any the black king sits on or touches.",
+    "The pawn is still on f2 and happy there. Send the king."
+   ]
+  }
+ ],
+ "boss": {
+  "name": "The Key-Warden",
+  "title": "Every Square but Yours",
+  "tier": "elite",
+  "look": {
+   "piece": "r",
+   "skin": "rust",
+   "hat": "hood"
+  },
+  "trait": "dims",
+  "windup": 45,
+  "intro": [
+   {
+    "speaker": "boss",
+    "mood": "smug",
+    "text": "I guard every square. Every one but yours. Yours I have not got round to."
+   },
+   {
+    "speaker": "boss",
+    "mood": "thinking",
+    "text": "Four hundred keys. No labels. It is one of these. Do not rush me."
+   },
+   {
+    "speaker": "coach",
+    "mood": "determined",
+    "text": "We need no keys. We have feet. Walk onto the right tile and the door does the rest."
+   }
+  ],
+  "taunts": [
+   "Not your square. None of them are your square.",
+   "Was that a tile? I have a key for that. Somewhere.",
+   "You pushed the pawn. The pawn holds no keys!",
+   "Wrong floor, little walker. I polish that one.",
+   "Jingle, jingle. That is the sound of no."
+  ],
+  "ouches": [
+   "Who told you about that tile?",
+   "That door was locked. I had the key. One of them.",
+   "Stop standing on things!",
+   "My floor! My beautiful secret floor!"
+  ],
+  "rounds": [
+   {
+    "type": "tap",
+    "id": "boss-1",
+    "difficulty": 2,
+    "prompt": "A black pawn on e4, past halfway. Tap all of its key squares.",
+    "board": {
+     "fen": "7K/8/8/2k5/4p3/8/8/8 b - - 0 1"
+    },
+    "rule": {
+     "kind": "key-squares",
+     "square": "e4"
+    },
+    "answer": [
+     "d3",
+     "e3",
+     "f3",
+     "d2",
+     "e2",
+     "f2"
+    ],
+    "wrongSquares": [
+     {
+      "square": "e5",
+      "text": "That is behind a black pawn. It walks down the board."
+     },
+     {
+      "square": "e1",
+      "text": "The third row ahead is one too far. Just the two rows in front."
+     }
+    ],
+    "hints": [
+     "The warden hides six here. I found none.",
+     "For Black, row four is already past halfway. That means two rows."
+    ],
+    "success": "Six tiles, all labelled by you. He is furious about the labels.",
+    "oops": [
+     "Two rows below the pawn, three tiles in each.",
+     "Down is forward for this one."
+    ]
+   },
+   {
+    "type": "puzzle",
+    "id": "boss-2",
+    "difficulty": 2,
+    "prompt": "The black king is far back. One move wins.",
+    "board": {
+     "fen": "4k3/8/8/1K1P4/8/8/8/8 w - - 0 1"
+    },
+    "goal": {
+     "kind": "hold",
+     "result": "win"
+    },
+    "line": [
+     {
+      "by": "player",
+      "san": "Kc6",
+      "uci": "b5c6"
+     }
+    ],
+    "wrongMoves": [
+     {
+      "uci": "d5d6",
+      "san": "d6",
+      "text": "The pawn runs ahead of its king. Black plays Kf7, comes round, and only a draw is left."
+     },
+     {
+      "uci": "b5c5",
+      "san": "Kc5",
+      "text": "Too shy. Black plays Kf7 and gets close enough to hold the draw."
+     }
+    ],
+    "hints": [
+     "Aim high. I aimed at the pawn and hit it.",
+     "A pawn on d5 has six key squares. Which can your king reach now?",
+     "Step to c6."
+    ],
+    "success": "King first, on a key square. The pawn follows like it owns the place.",
+    "oops": [
+     "The pawn on d5 is not your destination. A tile ahead of it is.",
+     "One step, onto one of the six."
+    ]
+   },
+   {
+    "type": "puzzle",
+    "id": "boss-3",
+    "difficulty": 2,
+    "prompt": "Your pawn, your doors: you are Black. One move wins.",
+    "board": {
+     "fen": "8/8/1p6/3k4/8/8/1K6/8 b - - 0 1"
+    },
+    "goal": {
+     "kind": "hold",
+     "result": "win"
+    },
+    "line": [
+     {
+      "by": "player",
+      "san": "Kc4",
+      "uci": "d5c4"
+     }
+    ],
+    "wrongMoves": [
+     {
+      "uci": "b6b5",
+      "san": "b5",
+      "text": "White's king steps to a3 and gets to the pawn's path in time. Only a draw."
+     },
+     {
+      "uci": "d5d4",
+      "san": "Kd4",
+      "text": "So close. White plays Ka3 and the draw is his. Your tiles are a4, b4 and c4."
+     }
+    ],
+    "hints": [
+     "Downhill this time. I rolled past it.",
+     "A black pawn on b6 has key squares two rows below it.",
+     "Put your king on c4."
+    ],
+    "success": "Your king is on c4. The door opens downwards. He did not know it could.",
+    "oops": [
+     "Count two rows down from b6.",
+     "Leave the pawn. Claim a tile."
+    ]
+   },
+   {
+    "type": "puzzle",
+    "id": "boss-4",
+    "difficulty": 3,
+    "prompt": "Now bar his doors. Only one move draws.",
+    "board": {
+     "fen": "8/8/2p5/8/4k3/8/1K6/8 w - - 0 1"
+    },
+    "goal": {
+     "kind": "hold",
+     "result": "draw"
+    },
+    "line": [
+     {
+      "by": "player",
+      "san": "Kc3",
+      "uci": "b2c3"
+     }
+    ],
+    "wrongMoves": [
+     {
+      "uci": "b2b3",
+      "san": "Kb3",
+      "text": "Black plays Kd5, and his king is sure to reach one of the tiles of that c6 pawn."
+     },
+     {
+      "uci": "b2c2",
+      "san": "Kc2",
+      "text": "One row too low. Black plays Kd5 and you cannot guard all his tiles."
+     }
+    ],
+    "hints": [
+     "One king, three doors. Mine sat down.",
+     "Black's key squares are b4, c4 and d4. Find a square that touches all three.",
+     "Move to c3."
+    ],
+    "success": "One king, three tiles, all covered. The warden checks his ring twice.",
+    "oops": [
+     "His tiles are on row four. Stand where you can reach every one.",
+     "The pawn is slow. His king is the danger."
+    ]
+   },
+   {
+    "type": "puzzle",
+    "id": "boss-5",
+    "difficulty": 3,
+    "prompt": "Race for the last door. One move wins.",
+    "board": {
+     "fen": "8/4K3/1k6/8/2P5/8/8/8 w - - 0 1"
+    },
+    "goal": {
+     "kind": "hold",
+     "result": "win"
+    },
+    "line": [
+     {
+      "by": "player",
+      "san": "Kd6",
+      "uci": "e7d6"
+     }
+    ],
+    "wrongMoves": [
+     {
+      "uci": "c4c5",
+      "san": "c5+",
+      "text": "The black king takes the pawn on c5. There goes the whole reason for the doors."
+     },
+     {
+      "uci": "e7d7",
+      "san": "Kd7",
+      "text": "Black plays Kc5 and then takes the pawn on c4. You walked past the tile."
+     }
+    ],
+    "hints": [
+     "The last one is beside him. Be rude.",
+     "The key squares of a c4 pawn are b6, c6 and d6. Which is free for you?",
+     "Step to d6."
+    ],
+    "success": "d6. The last door opens, and he has no key that closes it.",
+    "oops": [
+     "He stands on one tile. There are two more.",
+     "Two rows ahead of c4. Now find the one you can step on."
+    ]
+   }
+  ],
+  "secondPhase": {
+   "title": "Nothing Labelled, Nothing Lit",
+   "lines": [
+    {
+     "speaker": "boss",
+     "mood": "shocked",
+     "text": "No! The ring. I have dropped the whole ring. In the dark."
+    },
+    {
+     "speaker": "coach",
+     "mood": "thinking",
+     "text": "Hear that? Still bouncing. You do not need light to count two rows."
+    }
+   ]
+  },
+  "victory": [
+   {
+    "speaker": "boss",
+    "mood": "sad",
+    "text": "All those keys, and you walked in. I never tried the floor."
+   },
+   {
+    "speaker": "coach",
+    "mood": "proud",
+    "text": "Three tiles early, six from row five. You found every one."
+   },
+   {
+    "speaker": "coach",
+    "mood": "shocked",
+    "text": "My foot just clicked. The door behind me has been open this whole lesson. I meant to do that."
+   }
+  ],
+  "defeat": [
+   {
+    "speaker": "boss",
+    "mood": "smug",
+    "text": "Locked out. I would let you in, but which key?"
+   },
+   {
+    "speaker": "coach",
+    "mood": "determined",
+    "text": "Count two rows ahead of the pawn and aim your king there. Again."
+   }
+  ]
+ },
+ "recap": [
+  "Before row five, a pawn's key squares are the three squares two rows ahead of it.",
+  "From row five on, they are six: the two rows right in front of the pawn.",
+  "King on a key square and pawn safe: it promotes, whoever moves. Edge pawns differ.",
+  "Aim your king at a key square. Against a pawn, keep the enemy king off them."
+ ]
+}

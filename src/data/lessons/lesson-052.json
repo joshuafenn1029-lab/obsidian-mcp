@@ -1,0 +1,582 @@
+{
+  "schema": 1,
+  "id": "lesson-052",
+  "number": 52,
+  "world": "opening-wizard",
+  "title": "Knights Out First",
+  "subtitle": "The horses are up. The stable boy is not.",
+  "objectives": [
+    "Bring your knights out early, towards the centre",
+    "See why a knight on the edge does half the work",
+    "Develop a knight and make a threat at the same time"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Dawn at the Library stables. Grand arches, silver frost, and one stall that smells strongly of horse."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Everyone is up. The bishops are up. The candles never went down. Guess who is still in the hay."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Knights go out early and towards the middle. c3 and f3 for White, c6 and f6 for Black."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "arrows": [
+          {
+            "from": "b1",
+            "to": "c3",
+            "color": "green"
+          },
+          {
+            "from": "g1",
+            "to": "f3",
+            "color": "green"
+          },
+          {
+            "from": "b8",
+            "to": "c6",
+            "color": "blue"
+          },
+          {
+            "from": "g8",
+            "to": "f6",
+            "color": "blue"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Lead the knight on g1 out of its stall, towards the middle.",
+      "board": {
+        "fen": "4k3/4pppp/8/8/8/7P/4PPP1/4K1N1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "develop"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nf3",
+          "uci": "g1f3"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f2f3",
+          "san": "f3",
+          "text": "A pawn has parked on f3. That was the knight's best stall, and pawns never back out."
+        },
+        {
+          "uci": "e1d1",
+          "san": "Kd1",
+          "text": "The king went for a morning stroll. The knight on g1 is still chewing its blanket."
+        },
+        {
+          "uci": "e2e4",
+          "san": "e4",
+          "text": "A fine pawn move, but the knight has not stirred. Today is stable duty."
+        }
+      ],
+      "hints": [
+        "Horse first. I looked for my boots first. Big mistake.",
+        "Which square near the middle can the knight on g1 jump to?",
+        "Jump from g1 to f3."
+      ],
+      "success": "Out to f3, facing the middle. That horse has had breakfast and means business.",
+      "oops": [
+        "The knight is still in its stall, pretending not to hear you.",
+        "Knights jump in an L. This one wants to end up nearer the centre."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap every square the knight on f3 can jump to.",
+      "board": {
+        "fen": "4k3/8/8/8/8/5N2/8/K7 w - - 0 1"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "f3"
+      },
+      "answer": [
+        "e1",
+        "g1",
+        "d2",
+        "h2",
+        "d4",
+        "h4",
+        "e5",
+        "g5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "f4",
+          "text": "One step forward is a pawn's habit. The knight goes two one way, then one sideways."
+        },
+        {
+          "square": "d5",
+          "text": "That is two along and two up. Too much horse."
+        }
+      ],
+      "hints": [
+        "Count in a circle. I counted in a hurry and lost one.",
+        "Two squares one way, then one to the side. Try all four directions."
+      ],
+      "success": "Eight squares. A knight near the middle has a full wheel of choices.",
+      "oops": [
+        "Not that one. Two along, then one across.",
+        "Check behind the knight too. Horses can reverse."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "Same horse, wrong address. Tap every square the knight on h3 can jump to.",
+      "board": {
+        "fen": "4k3/8/8/8/8/7N/8/K7 w - - 0 1"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "h3"
+      },
+      "answer": [
+        "g1",
+        "f2",
+        "f4",
+        "g5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "h5",
+          "text": "Straight up two and no sideways step. The knight needs its corner."
+        },
+        {
+          "square": "g3",
+          "text": "One square sideways is a king's shuffle, not a knight's jump."
+        }
+      ],
+      "hints": [
+        "The edge of the board is a wall. I leaned on it all morning.",
+        "Jump only towards the left side of the board. There is nothing to the right."
+      ],
+      "success": "Four. On f3 it had eight. Standing on the rim, it sees half as much.",
+      "oops": [
+        "Half of its jumps fell off the board. Find the ones that stayed.",
+        "There is no i-file. I have asked."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "hobble",
+          "mood": "happy",
+          "text": "Saddled since midnight, dear. Jump towards the middle, and if you can kick something on the way, kick it."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "She means a threat. A knight that arrives and attacks makes the other side answer you first."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+        "arrows": [
+          {
+            "from": "f3",
+            "to": "e5",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are Black. Answer White's e4 by putting your own pawn on e5.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Knights to the e5 pawn"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e5",
+          "uci": "e7e5"
+        },
+        {
+          "by": "opponent",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "say": "His knight comes out kicking. It is looking straight at your pawn on e5."
+        },
+        {
+          "by": "player",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "ask": "Guard the pawn on e5 by bringing the knight on b8 towards the middle.",
+          "say": "Out of bed and already useful."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g8h6",
+          "san": "Nh6",
+          "text": "The knight on h6 has only three jumps from there. And the e-pawn was meant to go first."
+        },
+        {
+          "uci": "f7f6",
+          "san": "f6",
+          "text": "That pawn sits on f6, the best stall for your knight on g8."
+        },
+        {
+          "uci": "e7e6",
+          "san": "e6",
+          "text": "Half a step. It lets the bishop on f8 out, but the order was e5."
+        }
+      ],
+      "hints": [
+        "Claim the middle, then fetch a horse. I fetched a sandwich.",
+        "The pawn in front of your king goes two squares.",
+        "Play the pawn to e5, then the b8 knight to c6."
+      ],
+      "success": "Knight to c6: out early, facing the middle, and guarding e5. Three jobs before breakfast.",
+      "oops": [
+        "Not yet. Pawn to e5 first, then the horse.",
+        "Lovely idea for later. This morning has a routine."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Black to move. Bring out a knight that also attacks the pawn on e4.",
+      "board": {
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "A knight out with a threat"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nf6",
+          "uci": "g8f6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b8c6",
+          "san": "Nc6",
+          "text": "A good home for that knight, but from c6 it cannot reach e4. We wanted a kick with the jump."
+        },
+        {
+          "uci": "g8h6",
+          "san": "Nh6",
+          "text": "From h6 the knight cannot touch e4. It can touch the wall, though."
+        },
+        {
+          "uci": "f7f5",
+          "san": "f5",
+          "text": "That attacks e4 with a pawn, and White simply takes it on f5."
+        }
+      ],
+      "hints": [
+        "The other horse. No, the OTHER other horse.",
+        "Which knight can land one file over and two ranks above e4?",
+        "Jump the knight on g8 to f6."
+      ],
+      "success": "Out, central, and leaning on e4. White now has to keep an eye on that pawn.",
+      "oops": [
+        "That move leaves e4 perfectly relaxed.",
+        "A knight, out of its stall, looking at e4. All three, please."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Black to move. Four knight jumps head into the open, and three get caught. Find the safe one.",
+      "board": {
+        "fen": "1n2k1n1/pppppp1p/8/4P3/8/8/8/2B1KB2 b - - 0 1"
+      },
+      "goal": {
+        "kind": "develop"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nc6",
+          "uci": "b8c6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g8f6",
+          "san": "Nf6",
+          "text": "The pawn on e5 takes it on f6. Your pawn takes back, but a horse for a pawn is a bad swap."
+        },
+        {
+          "uci": "g8h6",
+          "san": "Nh6",
+          "text": "The bishop on c1 takes it on h6, from right across the board. Nothing takes back."
+        },
+        {
+          "uci": "b8a6",
+          "san": "Na6",
+          "text": "The bishop on f1 takes it on a6. You get the bishop back, but the knight's day is over."
+        }
+      ],
+      "hints": [
+        "Mind the bishops. They have been up reading all night.",
+        "Follow both white bishops along their diagonals. Which jump do they miss?",
+        "The knight on b8 has a safe square, and it attacks e5."
+      ],
+      "success": "Nc6 is safe and it attacks the pawn on e5. Hobble would creak with pride.",
+      "oops": [
+        "Look before you saddle. Something is watching that side.",
+        "Both bishops are wide awake. Check where they point."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Late Stable Boy",
+    "title": "Five More Minutes",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "rust",
+      "hat": "none"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Mmf. Five more minutes. The horses are fine. The horses love lying down."
+      },
+      {
+        "speaker": "coach",
+        "mood": "shocked",
+        "text": "The horses left without you. One of them is reading in the history section."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "Then nobody leaves a stall until I have finished this nap. NOBODY."
+      }
+    ],
+    "taunts": [
+      "See? Staying in bed was the right choice.",
+      "Put the horse back. Put yourself back too.",
+      "Five more minutes and you might find a better one.",
+      "I dreamed you played that. It was a nightmare.",
+      "Shhh. Some of us are resting our eyes."
+    ],
+    "ouches": [
+      "Who opened the stable door?",
+      "That was my pillow hay!",
+      "I was having such a good dream.",
+      "Too early. Far too early."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. Bring the knight out and make the queen on h5 jump.",
+        "board": {
+          "fen": "4k1n1/2p1pp1p/p2p4/7Q/4P3/8/PPPP1PPP/4K3 b - - 0 1"
+        },
+        "goal": {
+          "kind": "develop"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nf6",
+            "uci": "g8f6"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g8h6",
+            "san": "Nh6",
+            "text": "The queen on h5 takes the knight on h6. It was on the rim and in the way of her morning."
+          },
+          {
+            "uci": "d6d5",
+            "san": "d5",
+            "text": "The pawn on e4 takes on d5, and your knight is still asleep on g8."
+          },
+          {
+            "uci": "e8d7",
+            "san": "Kd7",
+            "text": "The queen checks on g4, and once the check is answered she takes your sleeping knight."
+          }
+        ],
+        "hints": [
+          "She stood at the stable door shouting. A horse fixed that.",
+          "Find a knight jump that attacks h5.",
+          "Jump the knight from g8 to f6."
+        ],
+        "success": "The knight attacks the queen and the pawn on e4 at once. She has to move.",
+        "oops": [
+          "The queen is still on h5, very comfortable, like someone else I know.",
+          "Wake the horse and point it at her."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The boy left a horse on the edge. Tap every square the knight on h6 can jump to.",
+        "board": {
+          "fen": "4k3/5p2/7n/8/8/8/8/K7 b - - 0 1"
+        },
+        "rule": {
+          "kind": "moves-from",
+          "square": "h6"
+        },
+        "answer": [
+          "g4",
+          "f5",
+          "g8"
+        ],
+        "wrongSquares": [
+          {
+            "square": "f7",
+            "text": "Your own pawn is standing on f7. Two pieces, one square, no."
+          },
+          {
+            "square": "h4",
+            "text": "Straight down with no sideways step. Even a sleepy horse bends."
+          }
+        ],
+        "hints": [
+          "Edge horse. Sad horse. Count carefully, one is taken.",
+          "Try the L shapes to the left. One lands on your own pawn."
+        ],
+        "success": "Three squares. The rim took half, and your own pawn took one more.",
+        "oops": [
+          "That is not an L. Two one way, one across.",
+          "Look again. There are fewer than you hope."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Black's queen is out early on d5. Bring out a knight that attacks her.",
+        "board": {
+          "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Knights out with a kick"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nc3",
+            "uci": "b1c3",
+            "say": "Out of the stall and straight at her."
+          },
+          {
+            "by": "opponent",
+            "san": "Qa5",
+            "uci": "d5a5"
+          },
+          {
+            "by": "player",
+            "san": "Nf3",
+            "uci": "g1f3",
+            "ask": "Now the other knight: bring the one on g1 towards the middle.",
+            "say": "Two horses out. The boy has none."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g1f3",
+            "san": "Nf3",
+            "text": "A fine square, but the queen on d5 feels nothing. The other knight can attack her first."
+          },
+          {
+            "uci": "d1f3",
+            "san": "Qf3",
+            "text": "That offers a queen swap. A horse could have chased her and stayed out."
+          },
+          {
+            "uci": "c2c4",
+            "san": "c4",
+            "text": "The pawn attacks her, but no horse has left the stable."
+          }
+        ],
+        "hints": [
+          "Early queens dislike early horses. I was neither.",
+          "Which knight can jump to a square that attacks d5?",
+          "First the b1 knight to c3, then the g1 knight to f3."
+        ],
+        "success": "Both knights are out and facing the middle, and she spent a move running away.",
+        "oops": [
+          "She is still sitting on d5 as if she pays rent.",
+          "Knights first, and make the first one rude to the queen."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Fine. I am up. Where did all the horses go?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Towards the middle, without you. There is a spare broom. It is not very fast."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Lovely. Everybody back to bed."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He beat us while lying down. Up you get. Knights out, towards the middle."
+      }
+    ]
+  },
+  "recap": [
+    "Bring knights out early and towards the middle: c3 and f3 for White, c6 and f6 for Black.",
+    "A knight on the rim sees half as much: four squares on h3, eight on f3.",
+    "Best is a knight move that also attacks something, so your opponent has to answer it.",
+    "Before you jump, check that nothing can simply take the knight."
+  ]
+}

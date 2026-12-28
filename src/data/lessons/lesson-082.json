@@ -1,0 +1,616 @@
+{
+  "schema": 1,
+  "id": "lesson-082",
+  "number": 82,
+  "world": "grandmaster-citadel",
+  "title": "The King Rolls Up His Sleeves",
+  "subtitle": "Queens gone. Coat off. His Majesty goes to work.",
+  "objectives": [
+    "Walk your king to the middle once the queens are gone",
+    "March on weak pawns and attack two at once",
+    "Use your king to guard and escort your own pawns"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Behind this velvet curtain stands a king who has not lifted anything all game. Including his own feet."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "While queens roam, a king hides. Sensible. She can reach him from anywhere."
+        },
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "Now both queens are gone. Curtain open, sleeves up. A king with work to do is a fighting piece."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "I will hold his coat. It is a great honour. It is also very heavy."
+        }
+      ],
+      "board": {
+        "fen": "8/5p1p/6k1/8/8/3K4/5P1P/8 w - - 0 1"
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "No queens to fear. Walk your king into the middle, to e4.",
+      "board": {
+        "fen": "8/5p1p/6k1/8/8/3K4/5P1P/8 w - - 0 1",
+        "marks": [
+          {
+            "square": "e4",
+            "color": "gold"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "reach",
+        "piece": "k",
+        "square": "e4"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ke4",
+          "uci": "d3e4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d3e3",
+          "san": "Ke3",
+          "text": "A step, but not to the gold square. From e3 he reaches neither d5 nor f5."
+        },
+        {
+          "uci": "d3c3",
+          "san": "Kc3",
+          "text": "He is strolling sideways, away from the gold square and every black pawn on the board."
+        }
+      ],
+      "hints": [
+        "Mine stayed home. He is still there. So is the dust.",
+        "The middle is where a king can turn any way he likes.",
+        "Step diagonally forward from d3 to the gold square, e4."
+      ],
+      "success": "Out in the open and nothing happened to him. He looks almost offended.",
+      "oops": [
+        "The curtain is behind you. He is not going back to it.",
+        "Look for the gold square. It has been waiting longer than the coat hook."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Sleeves up. Tap every square the king on d4 touches.",
+      "board": {
+        "fen": "8/5ppk/8/8/3K4/8/5PP1/8 w - - 0 1"
+      },
+      "rule": {
+        "kind": "attacked-by",
+        "square": "d4"
+      },
+      "answer": [
+        "c3",
+        "d3",
+        "e3",
+        "c4",
+        "e4",
+        "c5",
+        "d5",
+        "e5"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d6",
+          "text": "Two steps away. His arms are royal, not long."
+        },
+        {
+          "square": "f4",
+          "text": "That is two files over. He would have to walk first."
+        }
+      ],
+      "hints": [
+        "Count his neighbours. Every one of them.",
+        "One step in any direction, straight or slanted.",
+        "All eight squares around d4: the c, d and e files, ranks three to five."
+      ],
+      "success": "Eight squares at once. In a corner he touches three. That is why he walks to the middle.",
+      "oops": [
+        "A king touches the squares right next to him, on every side.",
+        "Go round him like a tailor with a measuring tape."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "First the middle. Then the weak pawns: the ones no friend can defend."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "He is slow. But a pawn that cannot run does not care how slow you are."
+        }
+      ],
+      "board": {
+        "fen": "8/3k4/8/7p/7P/4K3/P7/8 w - - 0 1",
+        "marks": [
+          {
+            "square": "h5",
+            "color": "red"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "e3",
+            "to": "f4",
+            "color": "gold"
+          },
+          {
+            "from": "f4",
+            "to": "g5",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "The black pawn on h5 is stuck and far from its king. March over and take it.",
+      "board": {
+        "fen": "8/3k4/8/7p/7P/4K3/P7/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kf4",
+          "uci": "e3f4",
+          "say": "Off he goes. Mind the puddle, Majesty."
+        },
+        {
+          "by": "opponent",
+          "san": "Ke7",
+          "uci": "d7e7"
+        },
+        {
+          "by": "player",
+          "san": "Kg5",
+          "uci": "f4g5",
+          "ask": "The other king is coming. Keep walking: attack the pawn."
+        },
+        {
+          "by": "opponent",
+          "san": "Kf7",
+          "uci": "e7f7"
+        },
+        {
+          "by": "player",
+          "san": "Kxh5",
+          "uci": "g5h5",
+          "ask": "Nobody guards it. Help yourself."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e3d4",
+          "san": "Kd4",
+          "text": "Lovely square, wrong direction. The black king gains time to get home, and h5 is still standing."
+        },
+        {
+          "uci": "e3f3",
+          "san": "Kf3",
+          "text": "From f3 he is no closer to g5, and your own pawn keeps h4. The black king gets a free step."
+        }
+      ],
+      "hints": [
+        "He dawdled. The other one did not. Write that down.",
+        "The pawn cannot move. Find the shortest walk to a square touching it.",
+        "Go to f4, then g5, then take on h5."
+      ],
+      "success": "Pawn won. Your pawn on h4 now has a bodyguard with a crown, and a2 is still to come.",
+      "oops": [
+        "Every stroll away from h5 lets the black king stroll closer.",
+        "The pawn on h5 is not going anywhere. You should be going to it."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Two stuck pawns, two sleeves. Attack both with one step.",
+      "board": {
+        "fen": "6k1/8/8/4p3/8/3p1K2/3P4/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "e5",
+          "d3"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ke4",
+          "uci": "f3e4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f3e3",
+          "san": "Ke3",
+          "text": "That touches d3 but not e5. One sleeve is rolled up. The other is still buttoned."
+        },
+        {
+          "uci": "f3g4",
+          "san": "Kg4",
+          "text": "Neither pawn is next to g4. The pawn on e5 takes the chance to step to e4."
+        },
+        {
+          "uci": "f3f2",
+          "san": "Kf2",
+          "text": "He went backwards. The pawn on e5 strolls forward and he has to chase it."
+        }
+      ],
+      "hints": [
+        "Two at once, lad. I managed one. With help.",
+        "Look for a square that touches both d3 and e5.",
+        "Put the king on e4, right in front of the e pawn."
+      ],
+      "success": "Both pawns under his nose, both unable to budge. One of them is leaving today.",
+      "oops": [
+        "Check both pawns. Is your king touching each of them?",
+        "A king can attack two things at once. He has simply never tried."
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c1",
+      "difficulty": 2,
+      "prompt": "Take both pawns and the knight in 9 moves, never stepping onto a guarded square.",
+      "board": {
+        "fen": "7k/8/8/2p3p1/8/1K3n2/8/8 w - - 0 1"
+      },
+      "piece": "b3",
+      "stars": [
+        "c5",
+        "f3",
+        "g5"
+      ],
+      "maxMoves": 9,
+      "sneak": true,
+      "route": [
+        "b3c4",
+        "c4c5",
+        "c5d5",
+        "d5e4",
+        "e4f3",
+        "f3g4",
+        "g4g5"
+      ],
+      "hints": [
+        "The horse bites in an L. I have the dents.",
+        "Start with the pawn on c5, then go and have a word with the knight.",
+        "Go c4, c5, d5, e4, take on f3, then g4 and g5."
+      ],
+      "success": "Three pieces cleared and not a scratch. The coat, sadly, I have dropped twice.",
+      "oops": [
+        "Watch the knight on f3. Its L shapes are guarded squares until you take it.",
+        "Pawns guard diagonally down the board. Come at them from the side or behind."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "The black king is after your pawn on d5. Bring your king up to guard it.",
+      "board": {
+        "fen": "8/8/8/2kP4/8/4K3/8/8 w - - 0 1",
+        "marks": [
+          {
+            "square": "d5",
+            "color": "blue"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "rescue",
+        "piece": "d5",
+        "how": "defend"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ke4",
+          "uci": "e3e4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d5d6",
+          "san": "d6",
+          "text": "The pawn ran off alone. The black king takes it on d6 and does not even say thank you."
+        },
+        {
+          "uci": "e3d3",
+          "san": "Kd3",
+          "text": "From d3 he cannot reach d5. The black king takes the pawn while yours admires it."
+        },
+        {
+          "uci": "e3f4",
+          "san": "Kf4",
+          "text": "Forward, but two files from d5. The black king takes your pawn at once."
+        }
+      ],
+      "hints": [
+        "Lost my escort once. Lost the rest shortly after.",
+        "Your king must end up touching d5.",
+        "Step to e4. From there he guards d5."
+      ],
+      "success": "Guarded. The black king may look at that pawn, but he may not touch.",
+      "oops": [
+        "Is the pawn on d5 guarded now? Ask the black king. He checked.",
+        "Your pawn needs an escort, and the only one free is wearing a crown."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Armchair King",
+    "title": "Directs from a Distance",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "verdigris",
+      "hat": "moustache"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Do come in. Do not sit. I shall direct the battle from here, under this blanket, in seventeen parts."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "Part one: a king never gets up. Part two: see part one. I have diagrams."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "His armchair has not moved since the upholstery was new. Yours is up. Show him."
+      }
+    ],
+    "taunts": [
+      "Had you listened to part nine, this would not have happened.",
+      "I would have done that better. From here. Lying down.",
+      "No, no. Left a bit. My left. I shall draw it on the blanket.",
+      "Walking! In a king! I warned you, at length."
+    ],
+    "ouches": [
+      "Mind the blanket!",
+      "That was not in any of my seventeen parts.",
+      "I felt that all the way in my armchair."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black now. Attack two white pawns with one king step.",
+        "board": {
+          "fen": "8/8/4p3/2p1P3/2P5/4k3/8/7K b - - 0 1"
+        },
+        "goal": {
+          "kind": "fork",
+          "targets": [
+            "c4",
+            "e5"
+          ]
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Kd4",
+            "uci": "e3d4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e3f4",
+            "san": "Kf4",
+            "text": "You attack e5, but c4 is out of reach. One pawn only. He has a note about that."
+          },
+          {
+            "uci": "e3d3",
+            "san": "Kd3",
+            "text": "That touches c4 and leaves e5 alone. The other sleeve, please."
+          },
+          {
+            "uci": "e3e4",
+            "san": "Ke4",
+            "text": "You attack e5 alone. The pawn on c4 is two files away and feeling very safe."
+          }
+        ],
+        "hints": [
+          "Upside down the arms work the same. Who knew.",
+          "Find the one square that touches both c4 and e5.",
+          "The king goes to d4."
+        ],
+        "success": "Two white pawns, both frozen, one king between them. No blanket required.",
+        "oops": [
+          "Count the pawns you are touching. Two is the number.",
+          "The white pawns cannot move. Choose your square at leisure, though not his kind of leisure."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 3,
+        "prompt": "Black again. The white king is hurrying back to guard b3. Get there first and take it.",
+        "board": {
+          "fen": "8/8/8/4k3/1p6/1P6/5K2/8 b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Kd4",
+            "uci": "e5d4",
+            "say": "The short road. His diagrams went the long way."
+          },
+          {
+            "by": "opponent",
+            "san": "Ke2",
+            "uci": "f2e2"
+          },
+          {
+            "by": "player",
+            "san": "Kc3",
+            "uci": "d4c3",
+            "ask": "The white king is still coming. Attack b3."
+          },
+          {
+            "by": "opponent",
+            "san": "Ke1",
+            "uci": "e2e1"
+          },
+          {
+            "by": "player",
+            "san": "Kxb3",
+            "uci": "c3b3",
+            "ask": "Nobody is guarding it yet. Collect."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e5d5",
+            "san": "Kd5",
+            "text": "The white king steps to e3 and shuts d4. With c4 guarded by the pawn, you cannot get at b3."
+          },
+          {
+            "uci": "e5f4",
+            "san": "Kf4",
+            "text": "He marched the wrong way. b3 is over on the other side, and the white king is closing in."
+          }
+        ],
+        "hints": [
+          "Count the steps. His and yours. I counted afterwards.",
+          "The pawn on b3 guards c4 and a4. Come in through d4.",
+          "Walk Kd4, then Kc3, then take on b3."
+        ],
+        "success": "There first, by two cushions. Your pawn on b4 has no one left in front of it.",
+        "oops": [
+          "The white king is on his way. A wandering king arrives second.",
+          "Head for b3 by the shortest road. He has no road at all, only cushions."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Escort duty. Only one move still wins: get your pawn home in the end.",
+        "board": {
+          "fen": "8/8/3k4/8/K1P5/8/8/8 w - - 0 1"
+        },
+        "goal": {
+          "kind": "hold",
+          "result": "win"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Kb5",
+            "uci": "a4b5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c4c5",
+            "san": "c5+",
+            "text": "Check, and the black king steps to c6. Your king is too far behind, and it is only a draw."
+          },
+          {
+            "uci": "a4a5",
+            "san": "Ka5",
+            "text": "The black king steps to c5, attacks your pawn, and you cannot save it."
+          },
+          {
+            "uci": "a4b4",
+            "san": "Kb4",
+            "text": "Too polite. The black king steps to c6 and can now hold the draw."
+          }
+        ],
+        "hints": [
+          "King in front, pawn behind. I had it backwards.",
+          "Do not push yet. Your king should lead the way, ahead of the pawn.",
+          "Step to b5, one rank ahead of your pawn."
+        ],
+        "success": "The king goes first and clears the road. The pawn follows. That is an escort.",
+        "oops": [
+          "If the pawn leads, the black king stops it. Send the crown ahead.",
+          "One move wins and the rest give it away. He would have written a chapter on that."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "You walked there. Yourself. With your legs. I shall have to revise all seventeen parts."
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Would somebody help me up? No. No, I have a blanket. Never mind."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Our king did the work, and did it well. Somebody give him his coat back. Please."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "As I explained in part four, you lost. I shall now explain part four again."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Never mind him. Sleeves up, middle first, and we go again."
+      }
+    ]
+  },
+  "recap": [
+    "Once the queens are gone, the king is a fighting piece. Use him.",
+    "Walk to the middle first, then head for pawns that nobody can defend.",
+    "A king can attack two pawns at once.",
+    "Keep your king beside or ahead of your own pawn to escort it."
+  ]
+}

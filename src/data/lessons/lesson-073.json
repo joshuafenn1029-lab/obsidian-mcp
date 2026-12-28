@@ -1,0 +1,630 @@
+{
+  "schema": 1,
+  "id": "lesson-073",
+  "number": 73,
+  "world": "opening-wizard",
+  "title": "Chase Her Home",
+  "subtitle": "An early queen is lost, hungry and worth nine points",
+  "objectives": [
+    "Attack an early queen while you develop",
+    "Count the moves each chase wins you",
+    "Trap a queen who went hunting pawns"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "The map room of the Unfinished Library. Ten thousand maps, all of them stop at the front door."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "And there is a black queen, out before breakfast, asking a wet bookshelf for directions."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "She looks mighty. She is mostly a very expensive thing to run away with. Bring out a piece and poke her."
+        }
+      ],
+      "board": {
+        "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+        "marks": [
+          {
+            "square": "d5",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap the black queen, who has wandered out before breakfast.",
+      "board": {
+        "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3"
+      },
+      "rule": {
+        "kind": "pieces",
+        "color": "b",
+        "piece": "q"
+      },
+      "answer": [
+        "d5"
+      ],
+      "hints": [
+        "She was not hard to find. She was asking me for soup.",
+        "Look for the one black piece standing in the middle of the board.",
+        "She is on d5."
+      ],
+      "success": "Found her. Two moves in, miles from home, and nothing around her but your side of the story.",
+      "oops": [
+        "That one is still at home in its slippers. Find the traveller.",
+        "Not that one. She is taller, rounder and much more lost."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Lure her out and poke her. Push your king's pawn two squares.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Scandinavian: the first chase"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e4",
+          "uci": "e2e4"
+        },
+        {
+          "by": "opponent",
+          "san": "d5",
+          "uci": "d7d5"
+        },
+        {
+          "by": "player",
+          "san": "exd5",
+          "uci": "e4d5",
+          "ask": "He offers a pawn. Take it with your e-pawn."
+        },
+        {
+          "by": "opponent",
+          "san": "Qxd5",
+          "uci": "d8d5",
+          "say": "There she goes. No coat, no breakfast."
+        },
+        {
+          "by": "player",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "ask": "Bring out the knight that attacks her.",
+          "say": "A knight comes out, and she has to move again. You got that move for free."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d2d4",
+          "san": "d4",
+          "text": "A respectable pawn, but today's tour starts one file to the right, with the e-pawn."
+        },
+        {
+          "uci": "g1f3",
+          "san": "Nf3",
+          "text": "A fine knight, but the e-pawn goes first. Otherwise nobody gets lured anywhere."
+        }
+      ],
+      "hints": [
+        "Start in the middle. I started at the edge and met a wall.",
+        "Push the pawn in front of your king, take what comes, then send a knight at her.",
+        "e4, then exd5, then Nc3."
+      ],
+      "success": "One knight out, and she has to leave. You develop, she travels. That is the whole bargain.",
+      "oops": [
+        "A lovely move for some other afternoon. The queen is waiting over here.",
+        "She has not noticed that move. Neither has anyone."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "She has stopped on d4 to admire the view. Develop your knight and hit her.",
+      "board": {
+        "fen": "4k3/4pp1p/8/8/3q4/7P/4PP2/4K1N1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "develop"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nf3",
+          "uci": "g1f3"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "h3h4",
+          "san": "h4",
+          "text": "She checks you from a1 and then eats the knight on g1. It never even got dressed."
+        },
+        {
+          "uci": "e2e4",
+          "san": "e4",
+          "text": "Qa1 is check, and after your king steps up she takes the knight on g1."
+        },
+        {
+          "uci": "e1f1",
+          "san": "Kf1",
+          "text": "Nothing is lost, but nothing is chased. She stays as long as she likes."
+        }
+      ],
+      "hints": [
+        "My knight was still at home when she ate it. Get yours out.",
+        "Which knight move attacks d4 and leaves the knight guarded?",
+        "Play Nf3. The pawn on e2 holds its hand."
+      ],
+      "success": "Nf3. The knight is out, the e2 pawn guards it, and she has to pack up again.",
+      "oops": [
+        "The knight on g1 would like a word. The word is \"out\".",
+        "That gave her a rest. She has had plenty."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Your turn as Black. White has played e4. Answer with your king's pawn, two squares.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Centre Game: the queen comes out"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e5",
+          "uci": "e7e5"
+        },
+        {
+          "by": "opponent",
+          "san": "d4",
+          "uci": "d2d4"
+        },
+        {
+          "by": "player",
+          "san": "exd4",
+          "uci": "e5d4",
+          "ask": "He pushes d4 at you. Take it with your e-pawn."
+        },
+        {
+          "by": "opponent",
+          "san": "Qxd4",
+          "uci": "d1d4",
+          "say": "His queen takes back and stands in the middle, looking for a signpost."
+        },
+        {
+          "by": "player",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "ask": "Develop your queen's knight and attack her.",
+          "say": "Off she goes. Your knight came out and paid nothing for the move."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d7d5",
+          "san": "d5",
+          "text": "After exd5 your own queen has to take back. Then you are the one asking a shelf for directions."
+        },
+        {
+          "uci": "f7f6",
+          "san": "f6",
+          "text": "Nobody gets developed, and your g8 knight just lost its favourite square."
+        },
+        {
+          "uci": "g7g5",
+          "san": "g5",
+          "text": "Bold. Also nothing to do with the middle, where the sightseeing is happening."
+        }
+      ],
+      "hints": [
+        "Same trick in black pyjamas. I wore them.",
+        "Meet him in the middle, take the pawn he offers, then send a knight at whatever takes back.",
+        "e5, then exd4, then Nc6."
+      ],
+      "success": "Nc6, and his queen must move again. It works from either side of the table.",
+      "oops": [
+        "Polite, legal and no use at all. Head for the middle.",
+        "She cannot be chased by that. She can barely see it."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "swindle",
+          "mood": "smug",
+          "text": "Lost queen? I sell maps. Every one says the free pawn is just over there."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Skip the map. Each new piece that attacks her sends her walking, and your team grows while hers naps."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "Three chases later. How many knights and bishops has each side brought out?",
+      "board": {
+        "fen": "rnb1kbnr/pp2pppp/2p5/8/3P1q2/2N2N2/PPP1BPPP/R1BQK2R b KQkq - 0 6",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "c1",
+            "to": "f4",
+            "color": "gold"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "White three, Black none",
+          "correct": true,
+          "reply": "Knights on c3 and f3, bishop on e2. Black has a queen and a lot of sleepers."
+        },
+        {
+          "text": "White two, Black one",
+          "correct": false,
+          "reply": "Black's knights and bishops are all still on the back rank. The queen does not count here."
+        },
+        {
+          "text": "White three, Black one",
+          "correct": false,
+          "reply": "Three is right for White. But name Black's one. b8, c8, f8, g8: all in bed."
+        },
+        {
+          "text": "One each",
+          "correct": false,
+          "reply": "You skipped the knight on f3 and the bishop on e2. They are quite hurt."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "After 1.e4 d5 2.exd5 Qxd5 3.Nc3 Qe5+ 4.Be2 c6 5.Nf3 Qf4 6.d4, White has Nc3, Nf3 and Be2 out and Black has no minor piece out."
+      },
+      "hints": [
+        "I counted her as three pieces. She was only one, very often.",
+        "Count knights and bishops that have left their starting squares, for both sides.",
+        "White has two knights and a bishop out. Check Black's back rank."
+      ],
+      "success": "Three against none. That is what chasing buys: a whole team while she changes squares.",
+      "oops": [
+        "Count only knights and bishops that have left home.",
+        "Look again. Black's back rank is very crowded."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "She has wandered to c6, in line with her own king. Trap her.",
+      "board": {
+        "fen": "rnb1kbnr/ppp1pppp/2q5/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+      },
+      "goal": {
+        "kind": "trap",
+        "target": "c6"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bb5",
+          "uci": "f1b5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c3b5",
+          "san": "Nb5",
+          "text": "She steps back to d7 and lives. You had the whole queen and settled for waving at her."
+        },
+        {
+          "uci": "g1f3",
+          "san": "Nf3",
+          "text": "A sensible knight. She uses the breathing space to slip back to d7."
+        },
+        {
+          "uci": "d1f3",
+          "san": "Qf3",
+          "text": "She takes your queen and you take back. A fair swap, when you could have had hers for a bishop."
+        }
+      ],
+      "hints": [
+        "I saw her in line with the king and went for a snack. Do not.",
+        "c6, d7 and e8 make one straight line. Which of your pieces can use it?",
+        "Play Bb5. The knight on c3 is watching."
+      ],
+      "success": "Pinned to her king. If she takes on b5, the knight takes her. Nine points for three.",
+      "oops": [
+        "She is still comfortable. Look at the diagonal through c6 to e8.",
+        "That lets her go home. We do not want her home with all her limbs."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 3,
+      "prompt": "She went pawn-hunting to a3. One rook move and she has no way out.",
+      "board": {
+        "fen": "6k1/5pp1/7p/8/NP6/q1B5/2P2PP1/2R3K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "trap",
+        "target": "a3"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ra1",
+          "uci": "c1a1"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c1d1",
+          "san": "Rd1",
+          "text": "She takes the knight on a4 and has a snack for the walk home."
+        },
+        {
+          "uci": "c3d2",
+          "san": "Bd2",
+          "text": "The bishop stepped away, and the knight on a4 is now her lunch."
+        },
+        {
+          "uci": "a4b6",
+          "san": "Nb6",
+          "text": "She takes the rook on c1 with check, then helps herself to c2. Very hungry indeed."
+        }
+      ],
+      "hints": [
+        "She ate here and could not leave. I watched from a shelf.",
+        "Attack her down the a-file, and check that every square she runs to is covered.",
+        "Ra1. The bishop on c3 guards the rook."
+      ],
+      "success": "Ra1 and every door is shut. Even taking the rook only gets her eaten by the bishop.",
+      "oops": [
+        "She has found the exit. Attack her and guard the exits at once.",
+        "Not yet. Look at the empty a1 square and who watches it."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Wandering Queen",
+    "title": "Left Before Breakfast",
+    "tier": "mini",
+    "look": {
+      "piece": "q",
+      "skin": "moonlit",
+      "hat": "bandana"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Good morning. I am on a walking tour. I know exactly where I am, roughly."
+      },
+      {
+        "speaker": "boss",
+        "mood": "excited",
+        "text": "On your left, a leaning tower. On your right, a pawn I intend to eat."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "She left without breakfast. Every pawn looks like toast to her now."
+      }
+    ],
+    "taunts": [
+      "Ooh, is that a pawn? I will just pop over.",
+      "This square was not in the guidebook. I love it.",
+      "You walked right past the famous leaning shelf.",
+      "I am not lost. The library has moved.",
+      "Stay there, I want a picture of that blunder."
+    ],
+    "ouches": [
+      "I was still looking at that!",
+      "Which way is the back rank from here?",
+      "My feet. My poor moonlit feet.",
+      "Nobody said the tour had knights."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. She is admiring b4. Develop your knight and chase her.",
+        "board": {
+          "fen": "1n2k3/3p1p2/p7/8/1Q6/8/5PPP/4K3 b - - 0 1"
+        },
+        "goal": {
+          "kind": "develop"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nc6",
+            "uci": "b8c6"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d7d6",
+            "san": "d6",
+            "text": "She takes the knight on b8 with check. It was still in bed."
+          },
+          {
+            "uci": "a6a5",
+            "san": "a5",
+            "text": "The pawn pokes her, but she answers by taking the knight on b8 with check."
+          },
+          {
+            "uci": "e8d8",
+            "san": "Kd8",
+            "text": "The knight on b8 is still unguarded, and she collects it with check."
+          }
+        ],
+        "hints": [
+          "Still in bed, still edible. That was my knight.",
+          "One knight move attacks b4 and gets off the back rank.",
+          "Play Nc6."
+        ],
+        "success": "Out of bed and into her face. The pawn on d7 guards the knight.",
+        "oops": [
+          "Your knight on b8 is a sitting souvenir. Move it somewhere rude.",
+          "She did not even look up. Attack b4."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "She is stuck in the a1 corner. Bring a piece out and shut the door.",
+        "board": {
+          "fen": "6k1/5pp1/7p/8/8/B7/B2P1PP1/qNR3K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "trap",
+          "target": "a1"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nc3",
+            "uci": "b1c3"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "a3b2",
+            "san": "Bb2",
+            "text": "She takes the bishop on b2 and is delighted with the gift shop."
+          },
+          {
+            "uci": "d2d3",
+            "san": "d3",
+            "text": "She takes the bishop on a2 and strolls out of the corner."
+          },
+          {
+            "uci": "a3b4",
+            "san": "Bb4",
+            "text": "The bishop left the diagonal, and she takes the other one on a2."
+          }
+        ],
+        "hints": [
+          "The knight was in the way of the rook. I was in the way of the knight.",
+          "Move the piece that blocks your rook, and make it cover her exits too.",
+          "Play Nc3."
+        ],
+        "success": "The knight steps out, the rook sees a1, and every square she likes is taken.",
+        "oops": [
+          "She still has somewhere to go. Close it all at once.",
+          "Look between your rook and her. Something is standing there."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "You are Black. She came all the way to h7 for one pawn. Trap her.",
+        "board": {
+          "fen": "1k6/1pp1n1pQ/8/5n2/5r2/P7/1PP5/1K6 b - - 0 1"
+        },
+        "goal": {
+          "kind": "trap",
+          "target": "h7"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rh4",
+            "uci": "f4h4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f4g4",
+            "san": "Rg4",
+            "text": "She slips out to h8 with check. The tour continues."
+          },
+          {
+            "uci": "e7g6",
+            "san": "Ng6",
+            "text": "She takes the knight on g6 and calls it a local delicacy."
+          },
+          {
+            "uci": "f4f1",
+            "san": "Rf1+",
+            "text": "A check, but your king is not her problem. Her exits are all open again next move."
+          }
+        ],
+        "hints": [
+          "Two horses held every door but one. I held the sandwich.",
+          "The knights cover g6 and g8. Which squares are left, and can one rook rake the h-file?",
+          "Play Rh4."
+        ],
+        "success": "No way out. The knights hold the side doors, and if she takes the rook, a knight takes her.",
+        "oops": [
+          "She still has a path home. Count her squares one by one.",
+          "Attack her down the h-file, from somewhere a knight can back you up."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "I only went out to see the sights. Which way was breakfast?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Back row, second door. You chased her the whole way and built an army doing it."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Lovely visit. I ate three pawns and a small knight."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Full, but still lost. Bring a piece out, point it at her, and go again."
+      }
+    ]
+  },
+  "recap": [
+    "An early queen is a target. Attack her with pieces you wanted out anyway.",
+    "Each chase while developing gains you a move.",
+    "A queen far from home can run out of safe squares. Count her exits."
+  ]
+}

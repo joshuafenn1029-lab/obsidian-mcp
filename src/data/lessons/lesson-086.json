@@ -1,0 +1,620 @@
+{
+  "schema": 1,
+  "id": "lesson-086",
+  "number": 86,
+  "world": "grandmaster-citadel",
+  "title": "How Not to Lose",
+  "subtitle": "The noble art of standing in the doorway",
+  "objectives": [
+    "Get your king in front of the enemy pawn",
+    "Step straight back, then take the opposition",
+    "Hold a draw while a whole pawn down"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "Behold the Great Bronze Doorway. The walls fell off ages ago. It is still very much in use."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Behind us, a banquet. Ahead, a pawn who wants to reach the far side and become a queen."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "We are a pawn down. So we shall stand in the doorway and be extremely annoying."
+        }
+      ],
+      "board": {
+        "fen": "8/8/4k3/8/4P3/4K3/8/8 w - - 0 1",
+        "orientation": "b",
+        "marks": [
+          {
+            "square": "e5",
+            "color": "gold"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "e4",
+            "to": "e5",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Find the doorway. Tap e5 and e6, the two squares straight ahead of the white pawn.",
+      "board": {
+        "fen": "8/3k4/8/8/4P3/8/8/4K3 b - - 0 1"
+      },
+      "rule": {
+        "kind": "squares"
+      },
+      "answer": [
+        "e5",
+        "e6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d5",
+          "text": "The pawn attacks d5, but it cannot walk there without capturing. That is the window, not the door."
+        },
+        {
+          "square": "f5",
+          "text": "Off to one side. A doorman standing beside the door is just a man near a door."
+        }
+      ],
+      "hints": [
+        "Pawns walk straight. Even the proud ones.",
+        "Start at the pawn on e4 and go two squares up its own file, toward Black's side."
+      ],
+      "success": "That is the doorway. Park a king in it and the pawn has to ask nicely.",
+      "oops": [
+        "The pawn is not going there. It only marches straight ahead.",
+        "Look directly in front of the pawn on e4. Nothing sideways."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "You are Black and a pawn down. Get your king in front of the pawn.",
+      "board": {
+        "fen": "8/5k2/8/3KP3/8/8/8/8 b - - 0 1"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "draw"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ke7",
+          "uci": "f7e7",
+          "say": "In the doorway. Elbows out."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f7g6",
+          "san": "Kg6",
+          "text": "You wandered off to the side. White plays Kd6 and walks the pawn through the open door."
+        },
+        {
+          "uci": "f7g7",
+          "san": "Kg7",
+          "text": "Away from the pawn. His king takes d6 and your king watches the coronation from the hall."
+        },
+        {
+          "uci": "f7e8",
+          "san": "Ke8",
+          "text": "Right file, too far back. White plays Kd6 and takes all the room in front of the pawn."
+        }
+      ],
+      "hints": [
+        "Stood beside the door. Door was used. Sorry.",
+        "Which square next to your king is on the pawn's own file and closest to it?",
+        "Put the king on e7, in front of the pawn."
+      ],
+      "success": "Blocked. The pawn cannot walk through you, and his king cannot shove.",
+      "oops": [
+        "A lovely stroll. Meanwhile the doorway is unattended.",
+        "The pawn is on the e-file. So should you be, and no further back than you must."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "One day the pawn shoves you. You must step back. There is an art to stepping back."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Straight back. Then when his king comes forward, you can face him with one square between."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "That face-off is called the opposition. Whoever has to move must give ground. Make it him."
+        }
+      ],
+      "board": {
+        "fen": "8/4k3/4P3/3K4/8/8/8/8 b - - 0 1",
+        "arrows": [
+          {
+            "from": "e7",
+            "to": "e8",
+            "color": "green"
+          }
+        ],
+        "marks": [
+          {
+            "square": "e8",
+            "color": "green"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "The pawn has shoved you. Step back the right way and hold the draw.",
+      "board": {
+        "fen": "8/4k3/4P3/3K4/8/8/8/8 b - - 0 1"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "draw"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ke8",
+          "uci": "e7e8",
+          "say": "Straight back. Dignified. Like a cat leaving a bath."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e7d8",
+          "san": "Kd8",
+          "text": "Back and sideways. White answers Kd6, takes the opposition himself, and the pawn gets in."
+        },
+        {
+          "uci": "e7f8",
+          "san": "Kf8",
+          "text": "The other wrong side. Kd6 comes next and your king cannot face him in time."
+        },
+        {
+          "uci": "e7f6",
+          "san": "Kf6",
+          "text": "You left the doorway to go sightseeing. Kd6, and the pawn has a bodyguard to the end."
+        }
+      ],
+      "hints": [
+        "Stepped back diagonally. Looked very graceful. Lost.",
+        "Stay on the pawn's file, so you can answer his king to either side.",
+        "Retreat to e8. When his king goes to d6, yours goes to d8."
+      ],
+      "success": "Straight back, on the pawn's file. Now whichever way his king comes, you can face it.",
+      "oops": [
+        "Not that door. Think about where his king wants to stand next.",
+        "Keep facing him. A doorman never turns his side to the queue."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2b",
+      "difficulty": 2,
+      "prompt": "New shove, new king. His is on d5. Face it and hold the draw.",
+      "board": {
+        "fen": "8/4k3/8/3KP3/8/8/8/8 b - - 0 1"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "draw"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kd7",
+          "uci": "e7d7",
+          "say": "Face to face. He is the one who has to do something now."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e7e8",
+          "san": "Ke8",
+          "text": "You retreated with nothing shoving you. White plays Kd6 and takes all the good squares."
+        },
+        {
+          "uci": "e7d8",
+          "san": "Kd8",
+          "text": "Too far back. White plays Kd6, now he faces you, and the pawn gets an escort."
+        },
+        {
+          "uci": "e7f7",
+          "san": "Kf7",
+          "text": "You stepped aside like a gentleman. White plays Kd6 and the pawn strolls past."
+        }
+      ],
+      "hints": [
+        "He came alongside his pawn. I went for a lie down.",
+        "Stand directly opposite his king, one empty square between.",
+        "Play Kd7, straight across from the king on d5."
+      ],
+      "success": "The opposition. It is his turn, so he has to give way, and you stay in the doorway.",
+      "oops": [
+        "His king is on the d-file. Meet him there.",
+        "The opposition: same file, one square between, his turn."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "His king leads the way this time. Find the only move that holds.",
+      "board": {
+        "fen": "8/8/3k4/8/4K3/4P3/8/8 b - - 0 1"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "draw"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ke6",
+          "uci": "d6e6",
+          "say": "Nose to nose. He has to blink."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d6d7",
+          "san": "Kd7",
+          "text": "Too shy. White plays Kd5, steals the space, and the pawn follows him up the hall."
+        },
+        {
+          "uci": "d6e7",
+          "san": "Ke7",
+          "text": "Right file, wrong distance. Two empty squares give him Kd5 or Ke5, and he gets past."
+        },
+        {
+          "uci": "d6c6",
+          "san": "Kc6",
+          "text": "You slid sideways and left the right wing open. Ke5 or Kf5 and the door swings wide."
+        }
+      ],
+      "hints": [
+        "I gave him room. He used all of it.",
+        "Put your king opposite his, with exactly one empty square between them.",
+        "Ke6 stands right across from his king on e4."
+      ],
+      "success": "The opposition. It is White's move, so his king must step aside or push too early.",
+      "oops": [
+        "He can walk forward now. Kings should meet face to face, not wave from afar.",
+        "Look at his king on e4, then count one empty square up from it."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "White is a whole pawn up and to move. With best play, how does this end?",
+      "board": {
+        "fen": "8/4k3/8/4P3/4K3/8/8/8 w - - 0 1",
+        "orientation": "b"
+      },
+      "options": [
+        {
+          "text": "White wins, a pawn is a pawn",
+          "correct": false,
+          "reply": "A pawn is a pawn until it meets a doorman. White's king is stuck behind it."
+        },
+        {
+          "text": "Draw",
+          "correct": true,
+          "reply": "Black's king is in front and White's is behind. Hold the door correctly and nothing gets in."
+        },
+        {
+          "text": "Black wins the game",
+          "correct": false,
+          "reply": "With a lone king? He is good at standing, not at checkmating."
+        }
+      ],
+      "claim": {
+        "kind": "outcome",
+        "is": "draw"
+      },
+      "hints": [
+        "Counted the pawns. Forgot to look where the kings were.",
+        "Who is in front of the pawn, and which king is lagging behind it?"
+      ],
+      "success": "A draw. From a pawn down, that is a small victory, and small ones are my size.",
+      "oops": [
+        "Do not count the pieces. Look at who stands where.",
+        "The white king is behind its own pawn. That matters enormously."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s3",
+      "lines": [
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "I was the ninth pawn. A king stood in my way once. He would not move. I still think about him."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Same trick now, from the White side. A black pawn is coming and you are the door."
+        }
+      ],
+      "board": {
+        "fen": "8/8/8/8/2k5/2p5/2K5/8 w - - 0 1"
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "You are White and a pawn down. Retreat the right way and hold the door.",
+      "board": {
+        "fen": "8/8/8/8/2k5/2p5/2K5/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "hold",
+        "result": "draw"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kc1",
+          "uci": "c2c1",
+          "say": "Straight back again. You are getting suspiciously good at leaving."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c2d1",
+          "san": "Kd1",
+          "text": "Sideways first. Black plays Kd3 or Kb3 and escorts the pawn home."
+        },
+        {
+          "uci": "c2b1",
+          "san": "Kb1",
+          "text": "Off the file. Black steps to Kb3 or Kd3 and you can no longer face him."
+        }
+      ],
+      "hints": [
+        "Ran to the corner side. Felt safe for almost a whole move.",
+        "Retreat without leaving the pawn's file. Then copy his king.",
+        "Play Kc1, keeping the pawn's file."
+      ],
+      "success": "When his king comes to d3, you answer with Kd1. Same dance, other colour.",
+      "oops": [
+        "The pawn is on the c-file. Your retreat should stay there.",
+        "Do not run. Back away slowly, facing the pawn."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Impatient Winner",
+    "title": "Has Already Ordered the Cake",
+    "tier": "mini",
+    "look": {
+      "piece": "q",
+      "skin": "ember",
+      "hat": "laurel"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "excited",
+        "text": "I am a pawn up! The cake is ordered. Three tiers. My name on every one."
+      },
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "The band is tuning. The statue is half carved. Kindly get out of my doorway."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "No. We live here now."
+      }
+    ],
+    "taunts": [
+      "The icing is setting! Lose faster!",
+      "I have already rehearsed my humble face.",
+      "The band charges by the song, and they keep playing.",
+      "My statue has my nose. It cannot be wasted on a draw."
+    ],
+    "ouches": [
+      "A draw? The cake does not say DRAW!",
+      "Stop standing there! It is terribly rude.",
+      "The sculptor wants to know if he should stop."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are White. One square lets you hold. Find it.",
+        "board": {
+          "fen": "8/8/8/4p3/4k3/8/8/4K3 w - - 0 1"
+        },
+        "goal": {
+          "kind": "hold",
+          "result": "draw"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ke2",
+            "uci": "e1e2"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e1f2",
+            "san": "Kf2",
+            "text": "Black plays Kd3, slips round your other side and brings the pawn with him. The band strikes up."
+          },
+          {
+            "uci": "e1d2",
+            "san": "Kd2",
+            "text": "Black answers Kf3, goes round the far side, and you cannot catch up. Somebody cuts the cake."
+          },
+          {
+            "uci": "e1d1",
+            "san": "Kd1",
+            "text": "Still hiding at the back. Black plays Kd3, takes the opposition, and the pawn rolls in."
+          }
+        ],
+        "hints": [
+          "Waited at home. He came and collected the whole house.",
+          "Face his king with one empty square between you.",
+          "Step up to e2, right across from the king on e4."
+        ],
+        "success": "Opposition taken. The statue's nose has just fallen off.",
+        "oops": [
+          "That gives his king a way round. Meet it head on.",
+          "His king is on e4. Stand where you can stare at it."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The pawn gives check. Tap every square your white king can legally step to.",
+        "board": {
+          "fen": "8/8/8/8/8/1k6/1p6/2K5 w - - 0 1"
+        },
+        "rule": {
+          "kind": "king-escapes"
+        },
+        "answer": [
+          "b1",
+          "d1",
+          "d2"
+        ],
+        "wrongSquares": [
+          {
+            "square": "b2",
+            "text": "The pawn is guarded by the king on b3. Taking it would be walking into his arms."
+          },
+          {
+            "square": "c2",
+            "text": "The king on b3 touches c2. Kings keep a polite distance, by law."
+          }
+        ],
+        "hints": [
+          "Counted two exits. There was another, and it was not in the corner.",
+          "Check every neighbour of c1, and remove any square his king touches.",
+          "There are three: one to the left of your king and two on the d-file."
+        ],
+        "success": "Three exits. A good doorman knows them all before choosing one.",
+        "oops": [
+          "Look at what the black king on b3 covers, then look again at the rest.",
+          "A black pawn attacks diagonally downward. The king on b3 guards all around."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "You are Black. His king is coming from the side. One square holds.",
+        "board": {
+          "fen": "8/4k3/8/8/5K2/4P3/8/8 b - - 0 1"
+        },
+        "goal": {
+          "kind": "hold",
+          "result": "draw"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Kf6",
+            "uci": "e7f6"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e7e6",
+            "san": "Ke6",
+            "text": "On the pawn's file, but facing nobody. White plays Ke4, takes the opposition and pushes you out."
+          },
+          {
+            "uci": "e7d6",
+            "san": "Kd6",
+            "text": "You left his side of the door open. White plays Kf5 and walks around. The band strikes up."
+          },
+          {
+            "uci": "e7f7",
+            "san": "Kf7",
+            "text": "Two empty squares between the kings. White plays Ke5 or Kf5 and keeps the room. Cake time."
+          }
+        ],
+        "hints": [
+          "Guarded the door. He came in by the hinge side.",
+          "Ignore the pawn for one move. Which square faces his king with one gap?",
+          "Play Kf6, straight across from the king on f4."
+        ],
+        "success": "Opposition, out in the open. Somewhere a trumpeter stops mid-toot.",
+        "oops": [
+          "His king is on f4. Stand where you can stare at it.",
+          "Patience. You are not trying to win. You are trying to be in the way."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "A draw. What do I do with a statue of a man who drew?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "happy",
+        "text": "Put it by the door. Speaking of which, well held. You were magnificently in the way."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "excited",
+        "text": "MUSIC! Bring the cake! Somebody wake the statue man!"
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Let him cut one slice. Then we go back to the door. Everyone loses one while learning this."
+      }
+    ]
+  },
+  "recap": [
+    "A pawn down is not lost: get your king in front of the enemy pawn.",
+    "When you must retreat, step straight back, so you can take the opposition next.",
+    "Holding a draw from a worse position is a small victory. Take it."
+  ]
+}

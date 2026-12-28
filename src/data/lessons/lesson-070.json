@@ -1,0 +1,775 @@
+{
+  "schema": 1,
+  "id": "lesson-070",
+  "number": 70,
+  "world": "opening-wizard",
+  "title": "The Queen's Goodbye",
+  "subtitle": "Give up the queen, keep the king. His king.",
+  "objectives": [
+    "Break a queen pin when mate is bigger than the queen",
+    "Mate with a bishop and two knights",
+    "Check the trick works before you try it"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "The Hall of Farewells. Every queen who left early has a portrait here. Two of them are waving."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "See that bishop on g4? Your knight may move, but the queen behind it pays. That is a pin."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Today you move it anyway. Goodbye, Your Majesty. You were wonderful. Please hold still."
+        }
+      ],
+      "board": {
+        "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+        "arrows": [
+          {
+            "from": "g4",
+            "to": "f3",
+            "color": "red"
+          },
+          {
+            "from": "f3",
+            "to": "d1",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap the bishop on g4 that is pinning, and the queen on d1 it is really after.",
+      "board": {
+        "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+        "marks": [
+          {
+            "square": "f3",
+            "color": "gold"
+          }
+        ]
+      },
+      "rule": {
+        "kind": "squares"
+      },
+      "answer": [
+        "g4",
+        "d1"
+      ],
+      "wrongSquares": [
+        {
+          "square": "f3",
+          "text": "That knight is the one stuck in the middle. Look at both ends of the line."
+        },
+        {
+          "square": "f8",
+          "text": "That bishop has not left bed. Find the one staring through your knight."
+        }
+      ],
+      "hints": [
+        "He leaned on my horse. It was not the horse he wanted.",
+        "Follow the diagonal from the bishop on g4, through the knight, to the end.",
+        "Tap g4, then your queen on d1."
+      ],
+      "success": "Bishop, knight, queen, all in a row. Black thinks that knight can never move. Black is adorable.",
+      "oops": [
+        "Pins live on straight lines. This one runs slantwise.",
+        "A pin has a bully and a treasure. Find both."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 2,
+      "prompt": "He took your queen. Excellent. Mate in two.",
+      "board": {
+        "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bxf7+",
+          "uci": "c4f7",
+          "say": "Knock knock, Your Majesty. A bishop, with bad news."
+        },
+        {
+          "by": "opponent",
+          "san": "Ke7",
+          "uci": "e8e7"
+        },
+        {
+          "by": "player",
+          "san": "Nd5#",
+          "uci": "c3d5",
+          "ask": "He stepped to e7. Bring your other knight to d5."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c3d1",
+          "san": "Nxd1",
+          "text": "You won back a bishop and then d6 takes your knight on e5. The king was right there to be mated."
+        },
+        {
+          "uci": "e1d1",
+          "san": "Kxd1",
+          "text": "His Majesty avenges his wife, then loses the knight on e5 to the d6 pawn. Very moving. Not mate."
+        },
+        {
+          "uci": "c3d5",
+          "san": "Nd5",
+          "text": "Right knight, too early. The d6 pawn takes your other knight and his king breathes. Check him first."
+        }
+      ],
+      "hints": [
+        "I mourned her. I should have looked at f7 instead.",
+        "The black king has one soft spot, and your bishop on c4 is already aiming at it.",
+        "Take on f7 with the bishop, then jump the c3 knight to d5."
+      ],
+      "success": "Mate. A bishop and two knights, and the queen never even had to get up again.",
+      "oops": [
+        "Grief is natural. Grief is also slow. Look at his king.",
+        "No queen, no problem. Three small pieces are waiting for orders."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "swindle",
+          "mood": "smug",
+          "text": "I tried it once without looking. He took the knight instead. Very expensive wave."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "So we check. If he takes the knight and leaves the queen, you must still come out ahead."
+        }
+      ],
+      "board": {
+        "fen": "rn1qkbnr/ppp2p1p/6p1/4p3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R w KQkq - 0 6",
+        "marks": [
+          {
+            "square": "g4",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "He refused your queen and his pawn ate your knight. Come out ahead.",
+      "board": {
+        "fen": "rn1qkbnr/ppp2p1p/6p1/4p3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R w KQkq - 0 6"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 3
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qxg4",
+          "uci": "d1g4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c4f7",
+          "san": "Bxf7+",
+          "text": "His king takes the bishop, and only then does your queen take g4. You gain a pawn and skip a feast."
+        },
+        {
+          "uci": "e1g1",
+          "san": "O-O",
+          "text": "The bishop on g4 takes your queen. She said goodbye and, this time, meant it."
+        },
+        {
+          "uci": "d1e2",
+          "san": "Qe2",
+          "text": "She stepped onto the bishop's diagonal. It takes her, and your condolences go unanswered."
+        }
+      ],
+      "hints": [
+        "My knight was gone. His bishop was still standing there, smirking.",
+        "The knight that pinned you is no longer there. What can your queen reach now?",
+        "Capture the bishop on g4 with your queen."
+      ],
+      "success": "Your knight for his bishop, and you keep a pawn. The trick passes its safety check.",
+      "oops": [
+        "The bishop on g4 is loose and your queen has a clear path. Just saying.",
+        "Lovely move. The bishop on g4 thanks you for your patience."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 2,
+      "prompt": "Different day, a knight on f6. Your mate needs d5. Tap each black piece that can take there.",
+      "board": {
+        "fen": "rn1qkb1r/ppp2ppp/3p1n2/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 1",
+        "marks": [
+          {
+            "square": "d5",
+            "color": "blue"
+          }
+        ]
+      },
+      "rule": {
+        "kind": "attackers-of",
+        "square": "d5",
+        "by": "b"
+      },
+      "answer": [
+        "f6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d8",
+          "text": "The queen would love to, but her own pawn on d6 is in the doorway."
+        },
+        {
+          "square": "d6",
+          "text": "Black pawns take diagonally downward. From d6 that means c5 or e5."
+        },
+        {
+          "square": "g4",
+          "text": "That bishop lives on the other colour. d5 is not on its list."
+        }
+      ],
+      "hints": [
+        "One horse. I forgot to count one horse.",
+        "Look for something that jumps to d5.",
+        "Tap the knight on f6."
+      ],
+      "success": "That one knight ruins everything. With it on f6, keep your queen at home.",
+      "oops": [
+        "Which black piece could actually land on d5 next move?",
+        "Check the jumpers. They never walk in by the door."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "His knight just took yours on e5. Can your queen grab the bishop on g4?",
+      "board": {
+        "fen": "r2qkbnr/ppp2ppp/3p4/4n3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R w KQkq - 0 6"
+      },
+      "options": [
+        {
+          "text": "Yes, the bishop is free",
+          "correct": false,
+          "reply": "The knight on e5 takes her on g4. That is not a farewell. That is a donation."
+        },
+        {
+          "text": "No, the knight on e5 guards g4",
+          "correct": true,
+          "reply": "Yes. It moved to e5 and started guarding the bishop on the way."
+        },
+        {
+          "text": "No, the d6 pawn guards g4",
+          "correct": false,
+          "reply": "That pawn guards c5 and e5. It has never been as far as g4."
+        }
+      ],
+      "claim": {
+        "kind": "defended",
+        "square": "g4",
+        "is": true
+      },
+      "hints": [
+        "He came from c6. He did not come alone, he came with a view.",
+        "Which squares does a knight on e5 reach?",
+        "The knight on e5 can jump to g4."
+      ],
+      "success": "One knight in the right place and the whole farewell is cancelled. Always check who reaches e5.",
+      "oops": [
+        "Before she leaves, ask who is watching g4.",
+        "Count the guards. There is exactly one, and it has ears."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 3,
+      "prompt": "The full farewell, from the first move. Open with your e-pawn.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Legal's mate"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e4",
+          "uci": "e2e4"
+        },
+        {
+          "by": "opponent",
+          "san": "e5",
+          "uci": "e7e5"
+        },
+        {
+          "by": "player",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "ask": "Attack the e5 pawn with your king's knight."
+        },
+        {
+          "by": "opponent",
+          "san": "d6",
+          "uci": "d7d6"
+        },
+        {
+          "by": "player",
+          "san": "Bc4",
+          "uci": "f1c4",
+          "ask": "Aim your light bishop at f7, from c4."
+        },
+        {
+          "by": "opponent",
+          "san": "Bg4",
+          "uci": "c8g4",
+          "say": "There is the pin. Act worried."
+        },
+        {
+          "by": "player",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "ask": "Bring out your other knight, to c3."
+        },
+        {
+          "by": "opponent",
+          "san": "g6",
+          "uci": "g7g6",
+          "say": "A lazy little move. Now."
+        },
+        {
+          "by": "player",
+          "san": "Nxe5",
+          "uci": "f3e5",
+          "ask": "Break the pin. Take on e5 with the knight."
+        },
+        {
+          "by": "opponent",
+          "san": "Bxd1",
+          "uci": "g4d1",
+          "say": "He took her. Wave. Keep waving."
+        },
+        {
+          "by": "player",
+          "san": "Bxf7+",
+          "uci": "c4f7",
+          "ask": "Now the bishop. Strike next to his king."
+        },
+        {
+          "by": "opponent",
+          "san": "Ke7",
+          "uci": "e8e7"
+        },
+        {
+          "by": "player",
+          "san": "Nd5#",
+          "uci": "c3d5",
+          "ask": "Finish it with the knight from c3."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d2d4",
+          "san": "d4",
+          "text": "A proud pawn, but a different book. Today's page starts with the e-pawn."
+        },
+        {
+          "uci": "f2f4",
+          "san": "f4",
+          "text": "That opens the path to your own king. Save the bravery. Push the e-pawn."
+        },
+        {
+          "uci": "g1f3",
+          "san": "Nf3",
+          "text": "Good knight, wrong turn. In this story the e-pawn goes first."
+        }
+      ],
+      "hints": [
+        "Pawn, horse, bishop, horse. Then I said goodbye to someone important.",
+        "e4, Nf3, Bc4, Nc3, and only then does the f3 knight leap.",
+        "e4 Nf3 Bc4 Nc3 Nxe5 Bxf7 Nd5."
+      ],
+      "success": "Seven moves, one queen, one king. You may keep the portrait.",
+      "oops": [
+        "That is not the page we are on. Her Majesty is waiting politely.",
+        "Close the other book. This farewell has a set order."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Greedy Regent",
+    "title": "Takes Queens, Asks Later",
+    "tier": "elite",
+    "look": {
+      "piece": "k",
+      "skin": "wax",
+      "hat": "crown"
+    },
+    "trait": "mends",
+    "windup": 42,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "Is that a queen? For me? You shouldn't have. Truly. Hand her over."
+      },
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "I keep them in the long gallery. Nine hundred portraits. I have never once asked why they were offered."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "He asks later. There has never been a later. Be generous."
+      }
+    ],
+    "taunts": [
+      "A queen! Oh, I mustn't. I shall.",
+      "Keep her? Keep her? How very selfish of you.",
+      "My gallery has an empty frame reserved for yours.",
+      "Questions? Later. Supper first.",
+      "I never met a queen I did not put in my pocket."
+    ],
+    "ouches": [
+      "But she was free! It said so on the queen!",
+      "My own dining table. Mated at it.",
+      "Nobody told me to ask first.",
+      "I was still unwrapping her!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "He has swallowed your queen. A black knight sits on d7. Mate in two.",
+        "board": {
+          "fen": "r2qkbnr/pppn1ppp/3p4/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bxf7+",
+            "uci": "c4f7"
+          },
+          {
+            "by": "opponent",
+            "san": "Ke7",
+            "uci": "e8e7"
+          },
+          {
+            "by": "player",
+            "san": "Nd5#",
+            "uci": "c3d5",
+            "ask": "His king is on e7. Which knight has a date on d5?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e5f7",
+            "san": "Nxf7",
+            "text": "You win his queen, which is very fair and very small. There was a whole king on offer."
+          },
+          {
+            "uci": "e5d7",
+            "san": "Nxd7",
+            "text": "You nibbled a knight. He has a crown, a queen's portrait and no mate to worry about."
+          },
+          {
+            "uci": "c3d5",
+            "san": "Nd5",
+            "text": "The d7 knight takes your knight on e5. Check the king first, jump second."
+          }
+        ],
+        "hints": [
+          "Same farewell, new furniture. I tripped on the furniture.",
+          "His d7 knight blocks his own king's path. Check him on f7.",
+          "Bishop takes f7, then the c3 knight lands on d5."
+        ],
+        "success": "His own knight was standing in the doorway. Very loyal. Very unhelpful.",
+        "oops": [
+          "The Regent is still chewing your queen. Interrupt him.",
+          "Aim at f7. Greedy kings never guard their dinner table."
+        ]
+      },
+      {
+        "type": "quiz",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "He had a knight on f6 this time, and your knight just hit d5 with check. What is it?",
+        "board": {
+          "fen": "rn1q1b1r/ppp1kBpp/3p1n2/3NN3/4P3/8/PPPP1PPP/R1BbK2R b KQ - 0 1",
+          "orientation": "w"
+        },
+        "options": [
+          {
+            "text": "Checkmate",
+            "correct": false,
+            "reply": "The knight on f6 hops to d5 and takes your hero. Nobody is mated."
+          },
+          {
+            "text": "Only check, the knight can take",
+            "correct": true,
+            "reply": "Right. One defender on d5, and the Regent keeps your queen for free."
+          },
+          {
+            "text": "Stalemate",
+            "correct": false,
+            "reply": "His king is in check. Stalemate is for kings nobody is bothering."
+          }
+        ],
+        "claim": {
+          "kind": "status",
+          "is": "check"
+        },
+        "hints": [
+          "It looked like mate. I bowed. Then a horse.",
+          "Can anything of his land on d5?",
+          "The f6 knight captures on d5."
+        ],
+        "success": "You spotted the catch before you fell for it. Check d5 before you wave goodbye.",
+        "oops": [
+          "Look for a capture before you take a bow.",
+          "He has a horse. Count the horse."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 2,
+        "prompt": "You are Black. You took on e4, and he grabbed your knight, not your queen. Win back more.",
+        "board": {
+          "fen": "r1bqk2r/pppp1ppp/2n5/2b1p1B1/4P3/6P1/PPP2P1P/RN1QKBNR b KQkq - 0 2"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 3
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qxg5",
+            "uci": "d8g5"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c5f2",
+            "san": "Bxf2+",
+            "text": "His king takes the bishop, then your queen gets g5. A pawn's profit, when a whole bishop was free."
+          },
+          {
+            "uci": "e8g8",
+            "san": "O-O",
+            "text": "Bishop takes your queen. A tidy retirement for your king, a short one for her."
+          }
+        ],
+        "hints": [
+          "He took the little one. His bishop forgot it was alone.",
+          "The knight that stood on f6 is gone. What can your queen see now?",
+          "Queen takes the bishop on g5."
+        ],
+        "success": "Refusing a queen does not save him. That is why you check first.",
+        "oops": [
+          "A bishop is standing alone on g5. Somebody should greet it.",
+          "Your queen has a clear view down the diagonal. Use it."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-4",
+        "difficulty": 2,
+        "prompt": "A second queen is on the menu. You may need d4. Tap each white piece that can take there.",
+        "board": {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p1B1/4P3/2PP1NP1/PP3P1P/RN1QKB1R b KQkq - 0 1",
+          "marks": [
+            {
+              "square": "d4",
+              "color": "blue"
+            }
+          ]
+        },
+        "rule": {
+          "kind": "attackers-of",
+          "square": "d4",
+          "by": "w"
+        },
+        "answer": [
+          "c3",
+          "f3"
+        ],
+        "wrongSquares": [
+          {
+            "square": "d1",
+            "text": "The white queen is stuck behind the pawn on d3."
+          },
+          {
+            "square": "d3",
+            "text": "White pawns take diagonally forward. From d3 that means c4 or e4."
+          },
+          {
+            "square": "g5",
+            "text": "A bishop on g5 runs on dark squares, but its roads do not pass d4."
+          }
+        ],
+        "hints": [
+          "Two guards at the pond. I saw one and fell in.",
+          "Check the pawns as well as the horses.",
+          "Tap the c3 pawn and the f3 knight."
+        ],
+        "success": "Two guards on d4. In this room, the queen stays in her chair.",
+        "oops": [
+          "A pawn can guard a square. So can a horse. Look for both.",
+          "Who of his could actually capture on d4?"
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-5",
+        "difficulty": 3,
+        "prompt": "Offer him a second queen. You are Black, and it starts with the knight on f6.",
+        "board": {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p1B1/4P3/3P2P1/PPP2P1P/RN1QKBNR b KQkq - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Legal's mate, for Black"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nxe4",
+            "uci": "f6e4"
+          },
+          {
+            "by": "opponent",
+            "san": "Bxd8",
+            "uci": "g5d8",
+            "say": "He reaches for it. He actually reaches for it."
+          },
+          {
+            "by": "player",
+            "san": "Bxf2+",
+            "uci": "c5f2",
+            "ask": "Now your bishop. Check him on f2."
+          },
+          {
+            "by": "opponent",
+            "san": "Ke2",
+            "uci": "e1e2"
+          },
+          {
+            "by": "player",
+            "san": "Nd4#",
+            "uci": "c6d4",
+            "ask": "Last farewell. Bring the c6 knight to d4."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "h7h6",
+            "san": "h6",
+            "text": "His bishop takes your f6 knight and the pin is gone, along with the fun."
+          },
+          {
+            "uci": "e8g8",
+            "san": "O-O",
+            "text": "His bishop takes your f6 knight, and your pawn takes back. A trade, when you could have had a king."
+          },
+          {
+            "uci": "c5f2",
+            "san": "Bxf2+",
+            "text": "Too soon. His king takes the bishop and the feast is over before it began."
+          }
+        ],
+        "hints": [
+          "He took mine upstairs. You do it downstairs. Same manners.",
+          "Move the pinned knight. Take something in the middle and let him have her.",
+          "Knight takes e4, bishop takes f2, then the c6 knight to d4."
+        ],
+        "success": "Mated with her portrait in his arms. He will ask about it later.",
+        "oops": [
+          "Keeping your queen is polite. He did not come here for polite.",
+          "The pinned knight is the one that has to leap."
+        ]
+      }
+    ],
+    "secondPhase": {
+      "title": "Still Peckish",
+      "lines": [
+        {
+          "speaker": "boss",
+          "mood": "excited",
+          "text": "Another queen? Surely this one is perfectly safe. They cannot all be traps."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "He is reaching. Incredible. Set the table."
+        }
+      ]
+    },
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "I shall ask now. Why did you give her to me?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Because you would take her. Well checked, friend. She would be glad it counted."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Delicious. I shall hang her next to the others, above the fireplace."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He kept a queen. We keep the lesson. Once more, and check d5 first."
+      }
+    ]
+  },
+  "recap": [
+    "A pin on your queen is not absolute. You may move the knight if mate is worth more.",
+    "Legal's mate: knight takes in the centre, bishop checks on f7, the other knight mates on d5.",
+    "Before you try it, check what takes your knights, and that you still gain if he ignores the queen."
+  ]
+}

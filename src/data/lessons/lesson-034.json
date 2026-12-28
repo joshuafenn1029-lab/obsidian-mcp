@@ -85,7 +85,7 @@
         }
       ],
       "hints": [
-        "Saw a guard. Ran away. Should have checked him.",
+        "He had a guard. The guard had a problem.",
         "Follow the bishop on b2 up the long diagonal. Who is stuck in front of the king?",
         "Take the bishop on f5 with your rook. The knight may not take back."
       ],
@@ -134,7 +134,7 @@
         "is": false
       },
       "hints": [
-        "Watched the horse try. Nothing happened. Took all night.",
+        "He tried. I watched him try. Nothing happened.",
         "Imagine the knight gone. What is the bishop on b2 looking at?"
       ],
       "success": "A nailed guard cannot take back. That is the whole secret.",
@@ -358,7 +358,7 @@
         }
       ],
       "hints": [
-        "Bring the rook. The bodyguard is all talk. Trust me, late.",
+        "He raised his hand to stop it. The hand stayed up.",
         "Which black piece is pinned by your bishop on b3? Pick a square it seems to guard.",
         "Put the rook on e8. The bishop on f7 cannot take it."
       ],
@@ -435,7 +435,7 @@
       {
         "speaker": "coach",
         "mood": "smug",
-        "text": "He has stood pinned to that spot so long the crows use him as an address. He calls it discipline."
+        "text": "He has stood pinned to that spot since the clock stopped. He calls it discipline."
       }
     ],
     "taunts": [
@@ -484,7 +484,7 @@
           }
         ],
         "hints": [
-          "Saluted my friend goodbye. Could not do more. Stuck.",
+          "He saluted the bishop goodbye. Could not do more.",
           "The rook on f2 guards b2. Where is your bishop on c5 looking?",
           "Take the bishop on b2 with your rook."
         ],

@@ -1,0 +1,677 @@
+{
+  "schema": 1,
+  "id": "lesson-056",
+  "number": 56,
+  "world": "opening-wizard",
+  "title": "An Open Road for Rooks",
+  "subtitle": "Nobody has worked on these roadworks. Drive through.",
+  "objectives": [
+    "Put a rook on an open file",
+    "Clear the back rank so your rooks see each other",
+    "Use a rook on the seventh rank to win pawns"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "proud",
+          "text": "Behold the Long Road. Past the statues, under the falling stars, and straight into a row of cones."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "A file is a road up the board. Pawns are the roadworks. No pawns at all, and the file is open."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "Rooks love an open road. I have appointed myself Inspector of Roads. The job was vacant."
+        }
+      ],
+      "board": {
+        "fen": "6k1/ppp2ppp/8/8/8/8/PPP2PPP/3R2K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "d1",
+            "to": "d8",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "c2",
+            "color": "red"
+          },
+          {
+            "square": "f2",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "This rook on a1 is stuck in roadworks. Tap every square it can move to.",
+      "board": {
+        "fen": "6k1/pp3ppp/8/8/8/P7/5PPP/R1N3K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "a1"
+      },
+      "answer": [
+        "a2",
+        "b1"
+      ],
+      "wrongSquares": [
+        {
+          "square": "a3",
+          "text": "That is your own pawn. It has been digging there for ages and has not found anything."
+        },
+        {
+          "square": "c1",
+          "text": "A knight is parked on c1. Rooks do not hop over parked knights."
+        }
+      ],
+      "hints": [
+        "I waited behind that pawn. Bring a cushion.",
+        "Rooks go straight up or sideways, and stop before their own pieces.",
+        "One square upward, one square to the right."
+      ],
+      "success": "Two squares. A whole rook, and it has the freedom of a locked cupboard.",
+      "oops": [
+        "Follow the rook up and sideways until something is in the way.",
+        "Count only empty squares it can reach. There are not many. That is the point."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "New site, open road. Tap every square the rook on d1 can move to.",
+      "board": {
+        "fen": "6k1/pp3ppp/8/8/8/8/PP3PPP/2BRN1K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "d1"
+      },
+      "answer": [
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7",
+        "d8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "c1",
+          "text": "Your bishop lives on c1. The rook cannot move in with him."
+        },
+        {
+          "square": "e1",
+          "text": "A knight is sitting on e1. The road sideways is shut both ways."
+        }
+      ],
+      "hints": [
+        "Walked the whole way up once. Nobody stopped me. Very unsettling.",
+        "Both sideways squares are taken. Look straight up the d-file.",
+        "Every square from d2 to d8."
+      ],
+      "success": "Seven squares, all the way to their front door. That is what an open file is worth.",
+      "oops": [
+        "Keep going. The road does not end just because you got tired.",
+        "The d-file has no pawns on it. Nothing stops him until the board does."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Only one file has no pawns. Put your rook on it.",
+      "board": {
+        "fen": "6k1/pppp1ppp/8/8/8/8/PPPP1PPP/R5K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "reach",
+        "piece": "r",
+        "square": "e1"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Re1",
+          "uci": "a1e1"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a1d1",
+          "san": "Rd1",
+          "text": "The pawn on d2 is right in front of him. He now has a lovely view of its back."
+        },
+        {
+          "uci": "a1b1",
+          "san": "Rb1",
+          "text": "One square along, behind the pawn on b2. Same hole, new postcode."
+        },
+        {
+          "uci": "a1f1",
+          "san": "Rf1",
+          "text": "The pawn on f2 blocks the way. You have parked a rook in a ditch."
+        }
+      ],
+      "hints": [
+        "Counted pawns file by file. Came up one short.",
+        "Look for a letter with no white pawn and no black pawn.",
+        "The e-file is empty. Slide the rook to e1."
+      ],
+      "success": "Re1. The only clear road on the board, and you drove straight onto it.",
+      "oops": [
+        "That file still has pawns on it. Pawns take centuries to move out of the way.",
+        "A rook behind its own pawn is just a very expensive cone."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are Black. Find the open file and claim it with your rook.",
+      "board": {
+        "fen": "5rk1/pp2pppp/3p1n2/8/8/3P1N2/PP2PPPP/5RK1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "reach",
+        "piece": "r",
+        "square": "c8"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rc8",
+          "uci": "f8c8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f8d8",
+          "san": "Rd8",
+          "text": "The d-file has a pawn on d6 and another on d3. That road is dug up at both ends."
+        },
+        {
+          "uci": "f8e8",
+          "san": "Re8",
+          "text": "Your own pawn on e7 is in the way. The rook will admire it for hours."
+        },
+        {
+          "uci": "f6g4",
+          "san": "Ng4",
+          "text": "A spirited knight outing. The open file is still empty, and your opponent owns a rook too."
+        }
+      ],
+      "hints": [
+        "The road was on the other side of the wall. Naturally.",
+        "Check each file for pawns of either colour. One has none.",
+        "Bring the rook from f8 to c8."
+      ],
+      "success": "Rc8. First rook on the road gets the road. It is the only traffic law we have.",
+      "oops": [
+        "Still pawns on that file. One black pawn or one white is enough to close it.",
+        "Try the file where neither side has a single pawn."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Rooks also like to see each other. Clear the knights, bishops and queen off the back rank between them."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Then each one guards the other, and whichever file opens, one can hurry over. It is nearly friendship."
+        }
+      ],
+      "board": {
+        "fen": "6k1/5ppp/8/8/8/8/5PPP/R4RK1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "a1",
+            "to": "f1",
+            "color": "green"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "One piece still stands between your rooks. Develop it to a safe square.",
+      "board": {
+        "fen": "r4rk1/ppp2ppp/3p4/8/8/3P4/PPP1QPPP/R1B2RK1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "develop"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Be3",
+          "uci": "c1e3"
+        }
+      ],
+      "alsoGood": [
+        "c1d2",
+        "c1f4",
+        "c1g5"
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c1h6",
+          "san": "Bh6",
+          "text": "The pawn on g7 takes him. The rooks can see each other now, over his empty chair."
+        },
+        {
+          "uci": "f1e1",
+          "san": "Re1",
+          "text": "A rook moves, but the bishop on c1 still stands between the two of them like a bollard."
+        },
+        {
+          "uci": "g1h1",
+          "san": "Kh1",
+          "text": "The king shuffles. The bishop on c1 has not moved, so neither rook can see past him."
+        }
+      ],
+      "hints": [
+        "Found a bishop asleep in the fast lane.",
+        "Which piece on the back rank has never left home?",
+        "Move the bishop off c1, anywhere a pawn cannot take it."
+      ],
+      "success": "The back rank is clear. Your rooks can see each other, and they are both pretending not to care.",
+      "oops": [
+        "Something is still standing between a1 and f1.",
+        "The bishop on c1 is the last worker on site. Send him somewhere safe."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s3",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Now the good part. Drive up the open file to the seventh rank, where their pawns started the game."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "From there a rook hits pawns from the side, and pawns cannot look sideways. I speak from experience."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "It also fences their king onto the last rank. No stepping forward. Road closed, to him."
+        }
+      ],
+      "board": {
+        "fen": "6k1/pp1R1ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+        "orientation": "w",
+        "arrows": [
+          {
+            "from": "d7",
+            "to": "b7",
+            "color": "gold"
+          },
+          {
+            "from": "d7",
+            "to": "f7",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Reach the seventh rank, attack two loose pawns, and collect one.",
+      "board": {
+        "fen": "r6k/1p3pp1/7p/8/8/6P1/5P1P/3R2K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rd7",
+          "uci": "d1d7",
+          "say": "Two pawns, one rook, and they cannot both be saved."
+        },
+        {
+          "by": "opponent",
+          "san": "b5",
+          "uci": "b7b5"
+        },
+        {
+          "by": "player",
+          "san": "Rxf7",
+          "uci": "d7f7",
+          "ask": "The b-pawn ran away. Who stayed behind?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d1d8",
+          "san": "Rd8+",
+          "text": "Too far. The rook on a8 takes yours. The seventh rank was one exit earlier."
+        },
+        {
+          "uci": "d1d6",
+          "san": "Rd6",
+          "text": "From d6 you only poke the h6 pawn, which g7 guards. Two loose pawns wait one rank up."
+        },
+        {
+          "uci": "d1e1",
+          "san": "Re1",
+          "text": "Another open file, very nice. No pawns get attacked from down here."
+        }
+      ],
+      "hints": [
+        "Stopped on the sixth to admire the view. Got no pawn.",
+        "Which rank holds both the b7 and f7 pawns? Your file leads there.",
+        "Play the rook to d7, then take whichever pawn is left."
+      ],
+      "success": "A pawn in the bag. The rook on the seventh is still looking around for more.",
+      "oops": [
+        "The pawns on b7 and f7 share a rank. Go and visit it.",
+        "Up the d-file, and stop where both pawns can feel the draught."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "Your rook on e7 has the king fenced in. Use the other one: mate in one.",
+      "board": {
+        "fen": "6k1/4R2p/6p1/8/8/8/r4PPP/3R2K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rd8#",
+          "uci": "d1d8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e7h7",
+          "san": "Rxh7",
+          "text": "The king takes that rook. You traded your finest fence for one small pawn."
+        },
+        {
+          "uci": "e7e8",
+          "san": "Re8+",
+          "text": "Check, but the fence left the seventh rank, so he walks out to f7 or g7."
+        },
+        {
+          "uci": "h2h3",
+          "san": "h3",
+          "text": "A tidy little move. Black slides Ra8, guards the back rank, and your mate is gone."
+        }
+      ],
+      "hints": [
+        "He could not come forward. I forgot to knock at the back.",
+        "The seventh rank is already shut. Which rank is left for him?",
+        "Send the rook from d1 to d8."
+      ],
+      "success": "Mate. One rook shut the seventh, the other came up the open file. Excellent civil engineering.",
+      "oops": [
+        "He is stuck on the back rank. Check him there.",
+        "Leave the rook on e7 where it is. It is doing fine work by standing still."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Roadblock",
+    "title": "Closed for Repairs Since Always",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "stone",
+      "hat": "candles"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "ROAD CLOSED. By order of this small sign, which I hold, and also wrote."
+      },
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Repairs began three hundred candles ago. They will begin again when someone brings a shovel."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "He is one pawn in the middle of a file. Also the entire workforce. Also asleep, mostly."
+      }
+    ],
+    "taunts": [
+      "Road closed. Kindly go around the mountain.",
+      "Repairs are ongoing. I am repairing nothing as we speak.",
+      "You may not pass. It says so, in my own lovely handwriting.",
+      "Detour! Behind your own pawns, please.",
+      "My sign is small, but it is very serious."
+    ],
+    "ouches": [
+      "You drove right past my sign!",
+      "That lane was reserved for doing nothing!",
+      "Not the fresh cement!",
+      "Now I may have to actually repair something."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. One file has no pawns. Get your rook onto it.",
+        "board": {
+          "fen": "5rk1/p1pp1ppp/4pn2/8/8/4PN2/P1PP1PPP/3R2K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "reach",
+          "piece": "r",
+          "square": "b8"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rb8",
+            "uci": "f8b8"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f8c8",
+            "san": "Rc8",
+            "text": "Behind your own pawn on c7. The Roadblock would like to hire you."
+          },
+          {
+            "uci": "f8d8",
+            "san": "Rd8",
+            "text": "The pawn on d7 fills that lane. The white rook on d1 is stuck behind d2, too."
+          },
+          {
+            "uci": "f8e8",
+            "san": "Re8",
+            "text": "Pawns on e6 and e3. Two sets of roadworks, one rook, no progress."
+          }
+        ],
+        "hints": [
+          "His sign pointed the wrong way. Read the pawns instead.",
+          "One file has lost both its pawns. It is on the queen's side.",
+          "Slide the rook to b8."
+        ],
+        "success": "Rb8. The b-file is yours, sign or no sign.",
+        "oops": [
+          "Any pawn on the file keeps it closed. Check both colours.",
+          "Look further left. There is a lane with nothing in it at all."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The white rook is on the seventh rank. Tap every square the black king can go to.",
+        "board": {
+          "fen": "5k2/1R5p/8/8/8/8/5PPP/6K1 b - - 0 1",
+          "orientation": "w"
+        },
+        "rule": {
+          "kind": "king-escapes"
+        },
+        "answer": [
+          "e8",
+          "g8"
+        ],
+        "wrongSquares": [
+          {
+            "square": "e7",
+            "text": "The rook on b7 watches all of the seventh rank. e7 is wet cement."
+          },
+          {
+            "square": "f7",
+            "text": "Straight ahead is on the seventh rank, and the rook owns it."
+          },
+          {
+            "square": "g7",
+            "text": "The rook sees all the way along to g7. No crossing."
+          }
+        ],
+        "hints": [
+          "Tried to step forward. There was a rook. There is always a rook.",
+          "The whole seventh rank is shut. Where else can he shuffle?",
+          "Only the two back rank squares beside him."
+        ],
+        "success": "Two squares, both on the back rank. He is fenced in, and you did not even give check.",
+        "oops": [
+          "Trace the rook along its rank, square by square.",
+          "The king steps one square any way, but never into the rook's line."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "You are Black. Hit two loose pawns from the seventh rank, then take one.",
+        "board": {
+          "fen": "3r2k1/5pp1/7p/8/8/P6P/1P3PP1/R6K b - - 0 1",
+          "orientation": "b"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rd2",
+            "uci": "d8d2",
+            "say": "For Black, the seventh rank is down here. Mind the cones."
+          },
+          {
+            "by": "opponent",
+            "san": "Rb1",
+            "uci": "a1b1"
+          },
+          {
+            "by": "player",
+            "san": "Rxf2",
+            "uci": "d2f2",
+            "ask": "He guarded one pawn. Collect the other."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d8d1",
+            "san": "Rd1+",
+            "text": "The rook on a1 takes yours. One rank too far, and straight into the roadworks."
+          },
+          {
+            "uci": "d8d3",
+            "san": "Rd3",
+            "text": "One rank short. From d3 you cannot reach b2 or f2."
+          },
+          {
+            "uci": "d8c8",
+            "san": "Rc8",
+            "text": "A fine open file, but the pawns on b2 and f2 carry on undisturbed."
+          }
+        ],
+        "hints": [
+          "Upside down, the seventh is the second. Learned that the hard way.",
+          "Which rank holds both b2 and f2? Your file runs down to it.",
+          "Drop the rook to d2, then take the pawn he leaves."
+        ],
+        "success": "Rook to the second rank, two pawns in trouble, one in your pocket. The road is officially open.",
+        "oops": [
+          "The pawns on b2 and f2 sit on the same rank. Park between them.",
+          "Drive down the d-file and stop beside the pawns, not past them."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "The road... is in use. People are using it. This has never happened to the road."
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "I suppose I could stand somewhere else. Somewhere with pawns already on it."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Open files, connected rooks, the seventh rank. You did more roadwork than he ever has."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Closed. Come back when the repairs are finished. Do not hold your breath. We never do."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He has one sign and no plan. We have two rooks. Again."
+      }
+    ]
+  },
+  "recap": [
+    "A file with no pawns on it is open. Put a rook there.",
+    "Develop the pieces between your rooks so they can guard each other on the back rank.",
+    "A rook on the seventh rank attacks pawns from the side and can trap the king on the last rank."
+  ]
+}

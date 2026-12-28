@@ -1,0 +1,345 @@
+{
+  "schema": 1,
+  "id": "lesson-094",
+  "number": 94,
+  "world": "grandmaster-citadel",
+  "title": "The Invisible Fence",
+  "subtitle": "No posts. No wire. No getting past.",
+  "objectives": [
+    "Fence a king off with a rook, along a file or a rank",
+    "Hold him as far from your pawn as you can",
+    "Build the fence first, then march the pawn home"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "proud", "text": "Behold the Royal Paddock. One grand gate, one sign saying DO NOT CLIMB THE FENCE, and no fence." },
+        { "speaker": "coach", "mood": "shocked", "text": "I leaned on it once. Fell straight through. That is because I am not a king." },
+        { "speaker": "coach", "mood": "excited", "text": "A rook's line is a fence to a king. He may walk up to it. He may never step on it or cross it." }
+      ],
+      "board": {
+        "fen": "8/8/8/4k3/1P6/8/1K6/3R4 b - - 0 1",
+        "orientation": "w",
+        "arrows": [{ "from": "d1", "to": "d8", "color": "gold" }]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Before the fence: tap every square the black king can step to.",
+      "board": { "fen": "8/8/8/4k3/1P6/8/1K6/7R b - - 0 1", "orientation": "w" },
+      "rule": { "kind": "king-escapes" },
+      "answer": ["d4", "e4", "f4", "d5", "f5", "d6", "e6", "f6"],
+      "hints": [
+        "He had room. So much room. I brought him no fence.",
+        "A king steps one square any way. Look all around the king on e5.",
+        "The rook is far off on h1 and your pawn guards nothing near him. All eight neighbours are free."
+      ],
+      "success": "Eight squares. A very free king. We are about to be rude to him.",
+      "oops": [
+        "He is greedier than that. Count every square that touches him.",
+        "One step, any direction. Go all the way round him."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "The rook has slid to d1. Tap every square the king can step to now.",
+      "board": { "fen": "8/8/8/4k3/1P6/8/1K6/3R4 b - - 1 1", "orientation": "w" },
+      "rule": { "kind": "king-escapes" },
+      "answer": ["e4", "f4", "f5", "e6", "f6"],
+      "wrongSquares": [
+        { "square": "d4", "text": "The rook on d1 looks straight up to d4. Zap. Invisible, not imaginary." },
+        { "square": "d5", "text": "d5 is on the fence itself. A king may not stand where the rook is looking." },
+        { "square": "d6", "text": "The fence runs the whole d-file. It does not get tired at the top." }
+      ],
+      "hints": [
+        "Three squares vanished. I walked into where they had been.",
+        "The rook on d1 now watches the whole d-file.",
+        "Tap the free squares around e5 that are not on the d-file."
+      ],
+      "success": "Five left, and the whole d-file now stands between him and your pawn.",
+      "oops": [
+        "Check the d-file again. That is where the wire is.",
+        "He can still wander on his own side. Count those squares."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Your pawn is on e4. Put a fence on the f-file, between it and the black king.",
+      "board": { "fen": "8/8/8/6k1/4P3/8/8/4K2R w - - 0 1" },
+      "goal": { "kind": "reach", "piece": "r", "square": "f1" },
+      "line": [{ "by": "player", "san": "Rf1", "uci": "h1f1" }],
+      "wrongMoves": [
+        { "uci": "h1h5", "san": "Rh5+", "text": "The king on g5 takes the rook on h5. That was not a fence, that was a delivery." },
+        { "uci": "h1g1", "san": "Rg1+", "text": "A check is not a fence. He steps to f4 and stands right beside your pawn." },
+        { "uci": "e4e5", "san": "e5", "text": "The pawn runs off alone, and the king strolls to f4 to keep it company." }
+      ],
+      "hints": [
+        "Build it before he crosses. I built mine after. Lovely fence.",
+        "The f-file sits between the pawn and the king. Your rook can reach it along the bottom.",
+        "Slide the rook from h1 to f1."
+      ],
+      "success": "Fenced. The king on g5 can pace the g-file all day and never touch your pawn.",
+      "oops": [
+        "Handsome move, no fence. He is still free to visit your pawn.",
+        "The f-file is wide open and feeling unemployed."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Hold him as far from your b4 pawn as one file fence can.",
+      "board": { "fen": "8/8/5k2/8/1P6/8/1K6/7R w - - 0 1" },
+      "goal": { "kind": "reach", "piece": "r", "square": "e1" },
+      "line": [{ "by": "player", "san": "Re1", "uci": "h1e1" }],
+      "wrongMoves": [
+        { "uci": "h1c1", "san": "Rc1", "text": "A fence, but hugging your pawn. It leaves him the d and e files to creep closer." },
+        { "uci": "h1d1", "san": "Rd1", "text": "Good instinct, one file short. He still gets the whole e-file to stand on." },
+        { "uci": "h1f1", "san": "Rf1+", "text": "A check moves him, it does not pen him. He picks e5 and walks toward your pawn." }
+      ],
+      "hints": [
+        "Give him the small field. I gave him the big one. He enjoyed it.",
+        "The closer the fence is to the king, the further he is kept from the pawn.",
+        "Go to the file right next to the king on f6: e1."
+      ],
+      "success": "Right beside him. Now he owns three files of nothing, miles from your pawn.",
+      "oops": [
+        "Measure from the pawn to the king. Then give the king as little as possible.",
+        "Which file is right next to him, on your side?"
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "The fence is on e1. Black wants to head for your pawn. May the king step to e5?",
+      "board": { "fen": "8/8/5k2/8/1P6/8/1K6/4R3 b - - 1 1", "orientation": "w" },
+      "options": [
+        { "text": "No, the rook is watching e5", "correct": true, "reply": "Correct. The rook on e1 sees right up the file. He stays in his pen." },
+        { "text": "Yes, e5 is empty", "correct": false, "reply": "Empty, yes. Safe, no. The rook on e1 looks straight at it." }
+      ],
+      "claim": { "kind": "legal", "uci": "f6e5", "is": false },
+      "hints": [
+        "Empty squares bite. Ask me how I know.",
+        "Trace a straight line up from the rook on e1. What does it pass through?"
+      ],
+      "success": "No posts, no wire, and he still cannot cross. My favourite kind of carpentry.",
+      "oops": [
+        "Follow the e-file up from the rook.",
+        "A king may never step onto a square an enemy rook attacks."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Fences go sideways too. Use a rank to keep the king down and away from b8.",
+      "board": { "fen": "8/8/8/8/1P6/8/7k/R4K2 w - - 0 1" },
+      "goal": { "kind": "reach", "piece": "r", "square": "a3" },
+      "line": [{ "by": "player", "san": "Ra3", "uci": "a1a3" }],
+      "wrongMoves": [
+        { "uci": "a1a4", "san": "Ra4", "text": "Your own pawn on b4 is standing in that fence. It stops at b4, and the king comes up." },
+        { "uci": "a1a2", "san": "Ra2+", "text": "The check just wakes him up. He climbs to g3 and there is no fence above him." },
+        { "uci": "b4b5", "san": "b5", "text": "The pawn goes, and so does the king. He climbs to g3 with nothing to stop him." }
+      ],
+      "hints": [
+        "Lay it flat. I kept building mine upright and he ducked round.",
+        "He is below your pawn. Draw a line across the board between them.",
+        "Lift the rook from a1 to a3."
+      ],
+      "success": "A fence on the third rank. The king on h2 is stuck downstairs while your pawn goes up.",
+      "oops": [
+        "He is still free to climb. Cut across the board, not along it.",
+        "Which rank lies between the king and your pawn, with nothing standing in it?"
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "nona", "mood": "thinking", "text": "Fence first. Then fetch your king. The other one will not wait while you fetch." },
+        { "speaker": "coach", "mood": "smug", "text": "I have always said that. Just now, for instance, right after she did." }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Your king is far from home. What must happen first? Protect the pawn's road.",
+      "board": { "fen": "8/8/1k6/3P4/8/8/6K1/R7 w - - 0 1" },
+      "goal": { "kind": "reach", "piece": "r", "square": "c1" },
+      "line": [{ "by": "player", "san": "Rc1", "uci": "a1c1", "say": "He is penned. Now your king may stroll over whenever he likes." }],
+      "wrongMoves": [
+        { "uci": "d5d6", "san": "d6", "text": "Charging alone. The king steps to c6 and stands right next to your runaway." },
+        { "uci": "a1d1", "san": "Rd1", "text": "Behind the pawn, but no fence yet. He can still come to c5 or c7 and lurk." },
+        { "uci": "a1b1", "san": "Rb1+", "text": "The check lets him choose a new square, and c5 and c7 are both on the menu." }
+      ],
+      "hints": [
+        "I set off to get my king. Got back. No pawn.",
+        "Before your king walks anywhere, shut the black king out. Which file is between him and d5?",
+        "Put the rook on c1."
+      ],
+      "success": "Fence first. The king on b6 is shut on the a and b files while you bring help.",
+      "oops": [
+        "The pawn and your king are strangers right now. Keep the other king out first.",
+        "One rook move shuts him out completely. Find the file."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "The fence on d1 is already up. Walk your pawn to the end and make a queen.",
+      "board": { "fen": "8/8/1k6/5P2/6K1/8/8/3R4 w - - 0 1" },
+      "goal": { "kind": "promote", "to": "q" },
+      "line": [
+        { "by": "player", "san": "f6", "uci": "f5f6", "say": "Off she goes. He can only watch from behind nothing." },
+        { "by": "opponent", "san": "Kc7", "uci": "b6c7" },
+        { "by": "player", "san": "f7", "uci": "f6f7", "ask": "He pressed his nose against the fence. Keep walking." },
+        { "by": "opponent", "san": "Kc6", "uci": "c7c6" },
+        { "by": "player", "san": "f8=Q", "uci": "f7f8q", "ask": "One square left. What does she want to be?" }
+      ],
+      "wrongMoves": [
+        { "uci": "g4g5", "san": "Kg5", "text": "Kind of the king, but nobody asked for an escort. The pawn can walk right now." },
+        { "uci": "d1d6", "san": "Rd6+", "text": "The fence was working. You pulled it up to go and shout at him." }
+      ],
+      "hints": [
+        "Leave the fence alone. I fiddled with mine.",
+        "The black king cannot cross the d-file. Who is free to run?",
+        "Push the pawn from f5, and keep pushing."
+      ],
+      "success": "A new queen, and the king never got one hoof over a fence that is not there.",
+      "oops": [
+        "The pawn is waiting, bag packed.",
+        "Push the pawn. The rook is already doing its job by standing still."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Pacing King",
+    "title": "Back and Forth, Back and Forth",
+    "tier": "mini",
+    "look": { "piece": "k", "skin": "wax", "hat": "none" },
+    "windup": 45,
+    "intro": [
+      { "speaker": "boss", "mood": "determined", "text": "Nine steps. Turn. Nine steps. Turn. Do not interrupt, I am at seven." },
+      { "speaker": "coach", "mood": "thinking", "text": "He has worn a groove in the paddock. Let us put a fence next to it and see how he likes turning early." }
+    ],
+    "taunts": [
+      "Back I go. And forth. You have added nothing to either.",
+      "My groove is deeper than your plan.",
+      "I was pacing over there, and now I pace here. Thank you.",
+      "Turn. Sigh. Turn. That sigh was for you.",
+      "I am getting rather fond of this trench."
+    ],
+    "ouches": [
+      "Only four steps? I had nine!",
+      "Something is in my way. I cannot see it. Rude.",
+      "I turned early! I never turn early!",
+      "My groove! It goes on without me."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black now. Fence the white king off from your e4 pawn.",
+        "board": { "fen": "7r/4k3/8/8/4p3/6K1/8/8 b - - 0 1" },
+        "goal": { "kind": "reach", "piece": "r", "square": "f8" },
+        "line": [{ "by": "player", "san": "Rf8", "uci": "h8f8" }],
+        "wrongMoves": [
+          { "uci": "h8g8", "san": "Rg8+", "text": "The check only shoves him to f4, right next to your pawn." },
+          { "uci": "h8e8", "san": "Re8", "text": "Behind the pawn, no fence. The king walks to f4 and leans on it." },
+          { "uci": "e4e3", "san": "e3", "text": "The pawn marches off alone, and he steps to f3 to stand beside it." }
+        ],
+        "hints": [
+          "Same carpentry, other way up. I got very dizzy.",
+          "Which file lies between your pawn and the white king?",
+          "Swing the rook from h8 to f8."
+        ],
+        "success": "The f-file is shut. He paces the g-file now, and it is not nearly as nice.",
+        "oops": [
+          "He is still free to stroll toward your pawn.",
+          "Find the file between them. Put the rook on it."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The fence now lies across rank 4. Tap every square the black king can pace to.",
+        "board": { "fen": "8/8/1K6/2P5/R7/5k2/8/8 b - - 0 1", "orientation": "w" },
+        "rule": { "kind": "king-escapes" },
+        "answer": ["e2", "f2", "g2", "e3", "g3"],
+        "wrongSquares": [
+          { "square": "e4", "text": "e4 is on rank 4, and the rook on a4 is watching all the way along it." },
+          { "square": "f4", "text": "That is the fence. He may sniff it. He may not stand on it." },
+          { "square": "g4", "text": "The rook on a4 reaches clean across to g4. Long fence." }
+        ],
+        "hints": [
+          "Count below the wire. There is nothing for him above it.",
+          "The rook on a4 guards the whole fourth rank.",
+          "Tap the squares around f3 that are on ranks 2 and 3."
+        ],
+        "success": "Five squares, all downstairs. Your pawn on c5 does not even have to hurry.",
+        "oops": [
+          "Look across rank 4 from the rook. Nothing there is his.",
+          "Sideways and down are still open to him."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Fence him as far from your pawn as you can, then walk it all the way to a queen.",
+        "board": { "fen": "8/8/5k2/2P5/8/1K6/8/7R w - - 0 1" },
+        "goal": { "kind": "promote", "to": "q" },
+        "line": [
+          { "by": "player", "san": "Re1", "uci": "h1e1", "say": "Up goes the fence. Watch him pace." },
+          { "by": "opponent", "san": "Kf5", "uci": "f6f5" },
+          { "by": "player", "san": "c6", "uci": "c5c6", "ask": "He is shut out. Now who moves?" },
+          { "by": "opponent", "san": "Kf4", "uci": "f5f4" },
+          { "by": "player", "san": "c7", "uci": "c6c7", "ask": "He paces down. You keep going up." },
+          { "by": "opponent", "san": "Kf3", "uci": "f4f3" },
+          { "by": "player", "san": "c8=Q", "uci": "c7c8q", "ask": "Finish the walk." }
+        ],
+        "wrongMoves": [
+          { "uci": "c5c6", "san": "c6", "text": "Pawn before fence. The king steps to e7 and heads for the queening corner." },
+          { "uci": "h1c1", "san": "Rc1", "text": "Behind the pawn is cosy, but he still gets the d and e files to come closer." },
+          { "uci": "h1f1", "san": "Rf1+", "text": "You checked him. He turned to e7, delighted to have somewhere new to pace." }
+        ],
+        "hints": [
+          "Wire, then walk. I walked, then wired. Then wept.",
+          "Start with the rook. Which file is right beside the king on f6?",
+          "Rook to e1 first. Then push the c-pawn until it becomes a queen."
+        ],
+        "success": "Fence, then march. He paced three squares while you crowned a queen.",
+        "oops": [
+          "He can still reach your pawn. Shut the door before you march.",
+          "One file stands between him and everything. Claim it."
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "sad", "text": "Three steps and turn. It is a very small life. I shall have to think, standing still." },
+      { "speaker": "coach", "mood": "proud", "text": "You beat a king with a line nobody can see. I shall hang my cloak on it. Oh. It fell." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "smug", "text": "Nine steps. All nine. Nothing in the way. Glorious." },
+      { "speaker": "coach", "mood": "determined", "text": "He wandered because we let him. Fence first this time. I will hold the imaginary nails." }
+    ]
+  },
+  "recap": [
+    "A rook cuts off a king: he may not cross the file or rank the rook controls.",
+    "Keep him as far from the pawn as you can, often with the line right next to him.",
+    "Build the fence first. Then bring your king or push the pawn."
+  ]
+}

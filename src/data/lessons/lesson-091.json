@@ -1,0 +1,663 @@
+{
+  "schema": 1,
+  "id": "lesson-091",
+  "number": 91,
+  "world": "grandmaster-citadel",
+  "title": "The Pawn Who Ran Away",
+  "subtitle": "One sprints for the far wall. We rob the rest.",
+  "objectives": [
+    "Spot the passed pawn standing far from all the others",
+    "Use it to drag the enemy king away",
+    "Collect the pawns he leaves behind"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Welcome to the royal pear orchard. Guarded day and night by one king with tired feet."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "The pawn on a5 is running away from home. He has packed a single pear."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "No black pawn can stop him. So a king must go. And while the king is out, we visit the pears."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "A passed pawn far from the other pawns is an outside passed pawn. Also known as a wonderful nuisance."
+        }
+      ],
+      "board": {
+        "fen": "8/8/4k1p1/P4p1p/5P1P/4K1P1/8/8 w - - 0 1",
+        "arrows": [
+          {
+            "from": "a5",
+            "to": "a8",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "a5",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap the runaway on a5, then tap the square where his road ends: a8.",
+      "board": {
+        "fen": "8/8/4k1p1/P4p1p/5P1P/4K1P1/8/8 w - - 0 1"
+      },
+      "rule": {
+        "kind": "squares"
+      },
+      "answer": [
+        "a5",
+        "a8"
+      ],
+      "wrongSquares": [
+        {
+          "square": "f4",
+          "text": "The f4 pawn is nose to nose with the pawn on f5. He is going nowhere and knows it."
+        },
+        {
+          "square": "h4",
+          "text": "The h4 pawn has the pawn on h5 standing on his toes. Very awkward for both."
+        }
+      ],
+      "hints": [
+        "Mine was the lonely one. Nobody wrote.",
+        "Check each pawn's road: its own file and the files next door.",
+        "Tap a5, then go straight up to a8."
+      ],
+      "success": "No black pawn anywhere near that road. Off he trots.",
+      "oops": [
+        "That one has company. Runaways do not.",
+        "Start on a5 and follow the file to the top."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Send the runaway one step closer to the far wall.",
+      "board": {
+        "fen": "8/8/4k1p1/P4p1p/5P1P/4K1P1/8/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "reach",
+        "piece": "p",
+        "square": "a6"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "a6",
+          "uci": "a5a6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e3d4",
+          "san": "Kd4",
+          "text": "A fine stroll, but the runaway is still on a5 and nobody is panicking yet."
+        },
+        {
+          "uci": "g3g4",
+          "san": "g4",
+          "text": "The pawn on f5 takes on g4. You gave away a pear while the thief was still packing."
+        }
+      ],
+      "hints": [
+        "Ran late. Should have run sooner.",
+        "The pawn on a5 is the one causing trouble. Let him cause more.",
+        "Push the a-pawn from a5 to a6."
+      ],
+      "success": "Two steps from a new career. The black king can hear the little boots.",
+      "oops": [
+        "The runaway is waiting. He has a pear and nowhere to put it.",
+        "Far left. Small. Eager. Push him."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Now their king has to run for the far corner, puffing, while our pawn skips up to a7."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "The pawn does not need to arrive. He only needs to be annoying. I trained him myself."
+        },
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "He will be caught. That was always fine. Look how far from home the king is when it happens."
+        }
+      ],
+      "board": {
+        "fen": "8/P1k5/6p1/5p1p/5P1P/4K1P1/8/8 w - - 1 3",
+        "arrows": [
+          {
+            "from": "e6",
+            "to": "c7",
+            "color": "red"
+          },
+          {
+            "from": "e3",
+            "to": "e5",
+            "color": "green"
+          }
+        ]
+      }
+    },
+    {
+      "type": "collect",
+      "id": "c1",
+      "difficulty": 2,
+      "prompt": "Their king is busy in the far corner. Steer yours to both stars without stepping into a guard.",
+      "board": {
+        "fen": "7k/8/8/p1p5/P1P5/8/4K3/8 w - - 0 1"
+      },
+      "piece": "e2",
+      "stars": [
+        "a5",
+        "c5"
+      ],
+      "maxMoves": 7,
+      "sneak": true,
+      "route": [
+        "e2d3",
+        "d3e4",
+        "e4d5",
+        "d5c5",
+        "c5b6",
+        "b6a5"
+      ],
+      "hints": [
+        "Pawns bite sideways. I learned in that order: bitten, then learned.",
+        "Black pawns guard the squares diagonally below them. Come at c5 from the d5 side.",
+        "Go d3, e4, d5, take on c5, then b6 and a5."
+      ],
+      "success": "Both pears gone. The owner is at the other end of the board, explaining himself to a wall.",
+      "oops": [
+        "A pawn caught you. Embarrassing for a king. Delightful for the pawn.",
+        "Take the long way. Kings who cut corners get bitten."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "Which white pawn is the decoy?",
+      "board": {
+        "fen": "8/5k2/6p1/1P3p1p/5P1P/6P1/5K2/8 w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "The pawn on b5",
+          "correct": true,
+          "reply": "Passed, and far from the crowd. The king must leave home to catch him."
+        },
+        {
+          "text": "The pawn on f4",
+          "correct": false,
+          "reply": "Stuck against f5. He could not lure anyone out of a chair."
+        },
+        {
+          "text": "The pawn on h4",
+          "correct": false,
+          "reply": "Stuck against h5. A decoy that cannot move is a fence post."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "The b5 pawn is White's only passed pawn: no black pawn is on the a, b or c file, while f4 and h4 are blocked."
+      },
+      "hints": [
+        "Chased the wrong one once. It never left.",
+        "A decoy has to be able to run. Which pawn has an open road?",
+        "It stands alone on the b file."
+      ],
+      "success": "b5. The furthest runner is the most expensive one to chase.",
+      "oops": [
+        "Which one could actually reach the top?",
+        "Count the black pawns in each one's way."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Make yourself a passed pawn far away from the others.",
+      "board": {
+        "fen": "6k1/5pp1/2p5/p7/1P6/8/5PPP/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "passed-pawn"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "bxa5",
+          "uci": "b4a5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b4b5",
+          "san": "b5",
+          "text": "The pawn on c6 takes him. A short career in running."
+        },
+        {
+          "uci": "f2f4",
+          "san": "f4",
+          "text": "The pawn on a5 takes on b4. Your runaway got robbed before leaving the house."
+        }
+      ],
+      "hints": [
+        "Stood next to my ticket out. Looked at it. Went to lunch.",
+        "On the queenside, one capture clears your pawn's road completely.",
+        "Take on a5 with the b4 pawn."
+      ],
+      "success": "A passed pawn on a5, a whole orchard away from their king. Somebody is going to be jogging.",
+      "oops": [
+        "Very tidy. Nobody has to run anywhere. That is the problem.",
+        "The far side of the board is where the mischief lives."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "He went all the way to a7 for your runaway. Now win two pawns on the other side.",
+      "board": {
+        "fen": "8/k7/6p1/5p1p/4KP1P/6P1/8/8 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Ke5",
+          "uci": "e4e5",
+          "say": "In you go. He is nowhere near."
+        },
+        {
+          "by": "opponent",
+          "san": "Kb7",
+          "uci": "a7b7"
+        },
+        {
+          "by": "player",
+          "san": "Kf6",
+          "uci": "e5f6",
+          "ask": "He is hurrying back. Get next to the pawn on g6."
+        },
+        {
+          "by": "opponent",
+          "san": "Kc7",
+          "uci": "b7c7"
+        },
+        {
+          "by": "player",
+          "san": "Kxg6",
+          "uci": "f6g6",
+          "ask": "Help yourself to the pawn on g6."
+        },
+        {
+          "by": "opponent",
+          "san": "Kd7",
+          "uci": "c7d7"
+        },
+        {
+          "by": "player",
+          "san": "Kxh5",
+          "uci": "g6h5",
+          "ask": "One more pawn is standing right beside you."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e4d5",
+          "san": "Kd5",
+          "text": "From d5 you touch no pawns, and the black king gets a free step homeward."
+        },
+        {
+          "uci": "e4d4",
+          "san": "Kd4",
+          "text": "You walked toward the empty side. He says thank you and starts for home."
+        }
+      ],
+      "hints": [
+        "He was far away. I still dawdled.",
+        "Your king is much closer to those pawns than his. March toward g6.",
+        "Ke5, Kf6, take on g6, then take on h5."
+      ],
+      "success": "Two pawns collected. The runaway never promoted, and never had to.",
+      "oops": [
+        "The king on a7 is out of breath. Do not give him time to get it back.",
+        "The food is on the right. Walk to the food."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "You are Black. Your h5 pawn keeps their king busy. Win a pawn on the far side.",
+      "board": {
+        "fen": "8/8/8/1p1k3p/1P6/P7/6K1/8 b - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 1
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Kc4",
+          "uci": "d5c4",
+          "say": "Their king cannot follow. Your h-pawn would leave him behind."
+        },
+        {
+          "by": "opponent",
+          "san": "Kg3",
+          "uci": "g2g3"
+        },
+        {
+          "by": "player",
+          "san": "Kb3",
+          "uci": "c4b3",
+          "ask": "The pawn on b4 is guarded from a3. Go after the guard."
+        },
+        {
+          "by": "opponent",
+          "san": "Kf4",
+          "uci": "g3f4"
+        },
+        {
+          "by": "player",
+          "san": "Kxa3",
+          "uci": "b3a3",
+          "ask": "Dinner is served."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d5e4",
+          "san": "Ke4",
+          "text": "You went toward the pawn he is already watching. The meal is on the other side."
+        },
+        {
+          "uci": "d5c6",
+          "san": "Kc6",
+          "text": "Backwards. His king goes to h3, and when your pawn steps to h4 he eats it."
+        }
+      ],
+      "hints": [
+        "Let the little one mind him. I minded them both and got neither.",
+        "Your king has the queenside to itself. Head for the white pawns there.",
+        "Kc4, then Kb3, then take on a3."
+      ],
+      "success": "His king was nailed to the h side by one small pawn. You ate in peace.",
+      "oops": [
+        "The h-pawn is doing the babysitting. Your king is free to steal.",
+        "Look left. Two white pawns and no grown-up."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Torn King",
+    "title": "Needed in Two Places",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "verdigris",
+      "hat": "crown"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "I am needed at the west wall! And at the east gate! I have arrived at neither, and I am sweating!"
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "His Majesty owns two boots and they are going different ways. We will help. Both ways."
+      }
+    ],
+    "taunts": [
+      "Ha! Now I only need to be in ONE place!",
+      "Stay close together, all of you. It is so restful.",
+      "I am nearly there. Wherever there is.",
+      "A moment to mop my crown. Thank you.",
+      "Lovely. I did not even have to jog."
+    ],
+    "ouches": [
+      "Another one? Which way do I face?",
+      "I was JUST over there!",
+      "My left boot has resigned.",
+      "Stop leaving at the same time!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. Make a passed pawn on the far side of the board.",
+        "board": {
+          "fen": "6k1/1pp5/8/8/6p1/7P/1PP2P2/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "passed-pawn"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "gxh3",
+            "uci": "g4h3"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g4g3",
+            "san": "g3",
+            "text": "The pawn on f2 takes it. Your runaway lasted exactly one step."
+          },
+          {
+            "uci": "b7b5",
+            "san": "b5",
+            "text": "Too calm. The pawn on h3 takes on g4 and your runaway never leaves."
+          }
+        ],
+        "hints": [
+          "Sideways is also a way to leave home.",
+          "The pawn on g4 can change files. Which change leaves nobody ahead of him?",
+          "Take on h3."
+        ],
+        "success": "A runner on the h file, and your other pawns at the opposite end. He is already perspiring.",
+        "oops": [
+          "That gives him nothing to chase. He loves it.",
+          "Look at the pawn on g4 and its neighbour on h3."
+        ]
+      },
+      {
+        "type": "quiz",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Black to move. His king would rather stay home and mind g6. What happens?",
+        "board": {
+          "fen": "8/8/P3k1p1/5p1p/5P1P/4K1P1/8/8 b - - 0 1",
+          "orientation": "w"
+        },
+        "options": [
+          {
+            "text": "The a6 pawn reaches a8. He has to leave",
+            "correct": true,
+            "reply": "Two steps to go. If he sits and guards the pears, we get a new queen."
+          },
+          {
+            "text": "Nothing. The g6 pawn stops the runner",
+            "correct": false,
+            "reply": "The g6 pawn lives on the other side of the orchard. It has never met the a file."
+          },
+          {
+            "text": "The white king must go back to help",
+            "correct": false,
+            "reply": "The road from a6 is empty. The runner needs no help at all."
+          }
+        ],
+        "claim": {
+          "kind": "fact",
+          "source": "If Black's king does not head for the a-file, a7 and a8 cannot be prevented; no black piece controls those squares."
+        },
+        "hints": [
+          "Stayed to guard the fruit. Heard cheering from the far wall.",
+          "Count how many steps the a6 pawn needs, and who stands in the way.",
+          "Nobody stands between a6 and a8."
+        ],
+        "success": "He cannot ignore it. That is the whole power of the thing.",
+        "oops": [
+          "Follow the a file upward.",
+          "Who exactly is going to stop that pawn from home?"
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "The h5 pawn holds his attention. Raid the other side and come out a pawn ahead.",
+        "board": {
+          "fen": "8/5k2/1p6/p6P/P3K3/1P6/8/8 w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 1
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Kd5",
+            "uci": "e4d5"
+          },
+          {
+            "by": "opponent",
+            "san": "Kg7",
+            "uci": "f7g7"
+          },
+          {
+            "by": "player",
+            "san": "Kc6",
+            "uci": "d5c6",
+            "ask": "He is off after h5. Which pawn can you reach now?"
+          },
+          {
+            "by": "opponent",
+            "san": "Kh6",
+            "uci": "g7h6"
+          },
+          {
+            "by": "player",
+            "san": "Kxb6",
+            "uci": "c6b6",
+            "ask": "Unguarded. Go on."
+          },
+          {
+            "by": "opponent",
+            "san": "Kxh5",
+            "uci": "h6h5"
+          },
+          {
+            "by": "player",
+            "san": "Kxa5",
+            "uci": "b6a5",
+            "ask": "He caught the runner at last. What else is lying about?",
+            "say": "Two pawns against none. He is very proud of the one."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "h5h6",
+            "san": "h6",
+            "text": "Too eager. His king goes to g6 and picks up the runner before yours has robbed anything."
+          },
+          {
+            "uci": "b3b4",
+            "san": "b4",
+            "text": "The pawn on a5 takes on b4. You paid the boss to stay where he is."
+          },
+          {
+            "uci": "e4f5",
+            "san": "Kf5",
+            "text": "Now both kings are babysitting the runner. Send yours to the pawns on the left."
+          }
+        ],
+        "hints": [
+          "The runner was bait. I stayed to admire the bait.",
+          "His king is tied to h5. Yours should head for b6.",
+          "Kd5, Kc6, take b6, then take a5."
+        ],
+        "success": "He arrived at the east gate, sweating. The west wall is now empty. Superb.",
+        "oops": [
+          "The runner can look after himself for now. Your king has errands.",
+          "b6 and a5 are sitting there with nobody to tuck them in."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "I caught the little one. I held him up. And then I heard chewing behind me."
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "If anyone needs me, I shall be in one place. Lying down."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "One runaway, far from everyone. He goes, the king follows, you feast. I have taught him well."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "You kept everything together! I barely had to move. Bliss."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "Spread him thin. Send one pawn one way and your king the other. Again."
+      }
+    ]
+  },
+  "recap": [
+    "A passed pawn far from the other pawns is a decoy: the enemy king has to chase it.",
+    "While he is away, march your king to the pawns he left behind and take them.",
+    "The runner does not need to promote. It only needs to pull the king away."
+  ]
+}

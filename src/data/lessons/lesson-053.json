@@ -1,0 +1,657 @@
+{
+  "schema": 1,
+  "id": "lesson-053",
+  "number": 53,
+  "world": "opening-wizard",
+  "title": "Bishops Need Fresh Air",
+  "subtitle": "Open a pawn door. Let the bishop breathe.",
+  "objectives": [
+    "Free each bishop by moving the pawn in its way",
+    "Choose squares that look at the centre or a weak spot",
+    "Avoid parking a bishop in front of your own centre pawn"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Nine leaning towers, four hundred windows, every one of them shut. And in that cupboard, a bishop. Since autumn."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "A bishop walks on diagonals. Your own pawns are standing in both of his. He smells of old candles."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "We are going to air him out. I have a peg for my nose and a plan for your pawns."
+        }
+      ],
+      "board": {
+        "fen": "4k3/pppppppp/8/8/8/8/PPPPPPPP/2B1KB2 w - - 0 1",
+        "marks": [
+          {
+            "square": "d2",
+            "color": "red"
+          },
+          {
+            "square": "e2",
+            "color": "red"
+          },
+          {
+            "square": "g2",
+            "color": "red"
+          },
+          {
+            "square": "b2",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The e-pawn has stepped to e4. Tap every square the bishop on f1 can now reach.",
+      "board": {
+        "fen": "4k3/8/8/8/4P3/8/3P1PPP/4KB2 w - - 0 1"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "f1"
+      },
+      "answer": [
+        "e2",
+        "d3",
+        "c4",
+        "b5",
+        "a6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "g2",
+          "text": "Your own pawn lives on g2. That side of the cupboard is still shut."
+        },
+        {
+          "square": "f2",
+          "text": "Bishops never step straight ahead. They leave sideways, like guests avoiding the washing up."
+        }
+      ],
+      "hints": [
+        "Door open. Bishop still inside. Somebody tell him.",
+        "Follow the diagonal from f1 toward the middle of the board and keep going.",
+        "Start at e2 and carry on corner to corner all the way to a6."
+      ],
+      "success": "Five squares. A moment ago he had none. One pawn did that.",
+      "oops": [
+        "Bishops travel corner to corner. Trace the slant with your finger.",
+        "He has one open door. It points up and to the left."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "The other bishop is still shut in. Move the pawn that frees c1, two squares into the centre.",
+      "board": {
+        "fen": "4k3/pp3ppp/8/8/8/8/PPPP1PPP/2B1K3 w - - 0 1"
+      },
+      "goal": {
+        "kind": "center"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d4",
+          "uci": "d2d4",
+          "say": "Fresh air. He is pretending not to enjoy it."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d2d3",
+          "san": "d3",
+          "text": "That does open the door. Two squares opens it just as well and takes the centre too."
+        },
+        {
+          "uci": "b2b3",
+          "san": "b3",
+          "text": "A side window. He can squeeze to b2 or a3, but the big diagonal stays shut behind d2."
+        },
+        {
+          "uci": "g2g3",
+          "san": "g3",
+          "text": "A lovely draught for some other bishop. The one on c1 is still sealed in."
+        }
+      ],
+      "hints": [
+        "I tried pushing the bishop. Push the pawn.",
+        "Which pawn stands diagonally in front of c1, on the centre side?",
+        "Move the d-pawn from d2 to d4."
+      ],
+      "success": "The d-pawn takes the middle and the bishop on c1 gets a view. Two jobs, one move.",
+      "oops": [
+        "The bishop on c1 sniffed the air. Same air.",
+        "Look next to him, up one square and toward the middle."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "The d-pawn has gone to d4. Tap every square the bishop on c1 can now reach.",
+      "board": {
+        "fen": "4k3/pp3ppp/8/8/3P4/8/PPP2PPP/2B1K3 w - - 0 1"
+      },
+      "rule": {
+        "kind": "moves-from",
+        "square": "c1"
+      },
+      "answer": [
+        "d2",
+        "e3",
+        "f4",
+        "g5",
+        "h6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "b2",
+          "text": "The pawn on b2 has not moved. It is using that square."
+        },
+        {
+          "square": "a3",
+          "text": "b2 is in the way. Bishops do not climb over people, whatever they claim at dinner."
+        }
+      ],
+      "hints": [
+        "He went right. There was nowhere else.",
+        "One diagonal from c1 is open now. It runs up and to the right.",
+        "From d2, carry on corner to corner to h6."
+      ],
+      "success": "Five squares again. e-pawn for one bishop, d-pawn for the other. Write it on your sleeve.",
+      "oops": [
+        "Corner to corner, starting at d2.",
+        "A bishop on a dark square only ever visits dark squares."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Now where to hang him. c4 stares at f7, which only the king guards at the start. b5 bothers knights."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "f4 and g5 are fine perches too. Lots of view, very little mildew."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Never d3 while the d-pawn is home. That is taking him out of one cupboard and into his brother's doorway."
+        }
+      ],
+      "board": {
+        "fen": "4k3/ppp2ppp/8/8/3PP3/8/PPP2PPP/2B1KB2 w - - 0 1",
+        "marks": [
+          {
+            "square": "c4",
+            "color": "gold"
+          },
+          {
+            "square": "b5",
+            "color": "gold"
+          },
+          {
+            "square": "f4",
+            "color": "green"
+          },
+          {
+            "square": "g5",
+            "color": "green"
+          }
+        ]
+      }
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "White proudly played the bishop to d3. What has gone wrong?",
+      "board": {
+        "fen": "4k3/pppp1ppp/8/4p3/4P3/3B4/PPPP1PPP/2B1K3 w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "The d-pawn is stuck, so c1 stays shut in",
+          "correct": true,
+          "reply": "Yes. One bishop got out by sitting on the other one's door."
+        },
+        {
+          "text": "The bishop on d3 can be captured",
+          "correct": false,
+          "reply": "Nothing black can reach it. It is perfectly safe and perfectly in the way."
+        },
+        {
+          "text": "Bishops may never go to d3",
+          "correct": false,
+          "reply": "They may. It is a fine square once the d-pawn has already left."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "d2d4",
+        "is": false
+      },
+      "hints": [
+        "My brother sat on my door. I still mention it.",
+        "Look at the pawn on d2. Where is it allowed to go?",
+        "The d-pawn cannot move, and it is what keeps c1 indoors."
+      ],
+      "success": "A bishop in front of your own centre pawn traps two pieces for the price of one.",
+      "oops": [
+        "Ignore the bishop that left. Check on the one that did not.",
+        "Count the moves your d-pawn has. It will not take long."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Air out c1 and pin the knight on f6 to the queen behind it.",
+      "board": {
+        "fen": "3qk3/ppp2ppp/5n2/3p4/3P4/8/PPP2PPP/2BQK3 w - - 0 1"
+      },
+      "goal": {
+        "kind": "pin",
+        "pinned": "f6",
+        "behind": "d8"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bg5",
+          "uci": "c1g5",
+          "say": "Now that knight cannot leave without introducing you to the queen."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c1f4",
+          "san": "Bf4",
+          "text": "A nice square with a view. The knight on f6 is still free to wander off."
+        },
+        {
+          "uci": "c1h6",
+          "san": "Bh6",
+          "text": "The pawn on g7 takes him. Aired for one second, then filed away for good."
+        },
+        {
+          "uci": "c1d2",
+          "san": "Bd2",
+          "text": "From the cupboard to the hall cupboard. He looks at nothing from there."
+        }
+      ],
+      "hints": [
+        "Knight in front, queen behind. I only saw the knight.",
+        "Find the diagonal that runs through f6 to d8. Where on it can c1 land?",
+        "Put the bishop on g5."
+      ],
+      "success": "Bg5, a pin. The knight is stuck shielding her, and your bishop has a hobby.",
+      "oops": [
+        "Out of the cupboard is good. Out and looking at f6 is better.",
+        "Draw a line from the queen through the knight and keep going."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Put the bishop on f1 where it stares at f7, the pawn only the king guards.",
+      "board": {
+        "fen": "4k3/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/4KB2 w - - 0 1"
+      },
+      "goal": {
+        "kind": "reach",
+        "piece": "b",
+        "square": "c4"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bc4",
+          "uci": "f1c4",
+          "say": "He is looking straight at f7 and breathing loudly."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f1d3",
+          "san": "Bd3",
+          "text": "That parks him in front of the d2 pawn. Now your other bishop is the one in the cupboard."
+        },
+        {
+          "uci": "f1a6",
+          "san": "Ba6",
+          "text": "The pawn on b7 takes him. Too much fresh air, all at once."
+        },
+        {
+          "uci": "f1e2",
+          "san": "Be2",
+          "text": "Out of the cupboard and onto the doormat. From e2 he cannot see f7."
+        },
+        {
+          "uci": "f1b5",
+          "san": "Bb5",
+          "text": "A lively square, but that diagonal ends at d7. You wanted f7."
+        }
+      ],
+      "hints": [
+        "Looked at f7 from here. Forgot to move. Still here.",
+        "Trace a diagonal backwards from f7 until it meets one of f1's diagonals.",
+        "Play the bishop to c4."
+      ],
+      "success": "c4 to f7, one clear slant. The black king has just felt a draught.",
+      "oops": [
+        "He is out, or nearly, but he is admiring the wrong wall.",
+        "Which square joins f1's diagonal to f7's?"
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Black to move. Get the c8 bishop out, safely, to look down the longest diagonal.",
+      "board": {
+        "fen": "2b1kb2/p1ppp1pp/1p6/8/4P3/8/PPP2PPP/4KB2 b - - 0 1"
+      },
+      "goal": {
+        "kind": "develop"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Bb7",
+          "uci": "c8b7",
+          "say": "One small step, and he can see e4 and beyond."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c8a6",
+          "san": "Ba6",
+          "text": "The bishop on f1 sees all the way to a6 and takes him. Sunlight has consequences."
+        },
+        {
+          "uci": "d7d6",
+          "san": "d6",
+          "text": "That opens a different window for him. The long diagonal from b7 is already waiting."
+        },
+        {
+          "uci": "b6b5",
+          "san": "b5",
+          "text": "The bishop on f1 simply takes that pawn. And yours has still not moved."
+        }
+      ],
+      "hints": [
+        "The b-pawn left a gap. I used it for laundry.",
+        "The b-pawn has already moved. What did it leave empty?",
+        "Slide the bishop from c8 to b7."
+      ],
+      "success": "Bb7. A side door counts too: move the b-pawn, then settle the bishop behind it.",
+      "oops": [
+        "He has a second way out, right next to him.",
+        "The longest diagonal starts near your own corner."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Shut-In Bishop",
+    "title": "Lives Behind His Own Pawns",
+    "tier": "mini",
+    "look": {
+      "piece": "b",
+      "skin": "bone",
+      "hat": "candles"
+    },
+    "windup": 50,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "Who opened that? I felt a DRAUGHT. I have not felt one in four hundred candles."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "Behold: a thousand windows, the whole night sky, and a grown bishop hiding behind a pawn."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "Outside has light in it. Outside has OTHER BISHOPS. Close the door."
+      }
+    ],
+    "taunts": [
+      "Yes. Stay in. Staying in is lovely.",
+      "A closed pawn is a happy home.",
+      "I knew another bishop once. He looked at me. Diagonally.",
+      "Shut it, shut it. You are letting the light in.",
+      "Come and sit in the cupboard. There is moss."
+    ],
+    "ouches": [
+      "The LIGHT. It is on my face.",
+      "A draught! Up my own diagonal!",
+      "Who let that other bishop out?",
+      "My candles. You have made them flicker."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Black to move. Free the f8 bishop with one pawn step, then aim him at f2.",
+        "board": {
+          "fen": "4kb2/ppppp1pp/8/4P3/8/8/PPP2PPP/4K3 b - - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Open the door, then step out"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "e6",
+            "uci": "e7e6",
+            "say": "The door creaks. Something inside complains."
+          },
+          {
+            "by": "opponent",
+            "san": "a3",
+            "uci": "a2a3"
+          },
+          {
+            "by": "player",
+            "san": "Bc5",
+            "uci": "f8c5",
+            "ask": "The door is open. Which square looks straight at f2?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d7d6",
+            "san": "d6",
+            "text": "That airs the c8 corner. The bishop on f8 is still stuck behind e7."
+          },
+          {
+            "uci": "g7g6",
+            "san": "g6",
+            "text": "A side window onto g7 and h6. Neither one looks at f2."
+          },
+          {
+            "uci": "e8f7",
+            "san": "Kf7",
+            "text": "The king went for a walk. The bishop did not."
+          }
+        ],
+        "hints": [
+          "Pawn first. Bishop second. I did it the other way for a week.",
+          "The e7 pawn is the lock. Then find the diagonal that ends at f2.",
+          "Play e6, then bring the bishop to c5."
+        ],
+        "success": "One step for the pawn, and the bishop on c5 is glaring at f2.",
+        "oops": [
+          "The bishop on f8 is still breathing his own air.",
+          "Unlock him with the e-pawn, then look toward f2."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Use your bishop to pin the knight on c6 to the black king.",
+        "board": {
+          "fen": "r2qk3/ppp2ppp/2np4/8/4P3/8/PPPP1PPP/3QKB2 w - - 0 1"
+        },
+        "goal": {
+          "kind": "pin",
+          "pinned": "c6",
+          "behind": "e8"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Bb5",
+            "uci": "f1b5",
+            "say": "The knight may not move. The knight is furious."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "f1c4",
+            "san": "Bc4",
+            "text": "A good square, wrong job. The knight on c6 is still free to hop."
+          },
+          {
+            "uci": "f1d3",
+            "san": "Bd3",
+            "text": "In front of your d2 pawn. He would approve. That should worry you."
+          },
+          {
+            "uci": "f1a6",
+            "san": "Ba6",
+            "text": "The pawn on b7 takes him. Straight outside and straight into trouble."
+          }
+        ],
+        "hints": [
+          "Knight, gap, king. The gap was the clever bit.",
+          "Look along the line from e8 through c6. Where does it go next?",
+          "Play the bishop to b5."
+        ],
+        "success": "Bb5 pins it. With d7 empty, the line to the king is wide open.",
+        "oops": [
+          "The king and the knight share a diagonal. Get on it.",
+          "Follow e8, d7, c6, and take one more step."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "One pawn move opens c1 and attacks twice. Win material.",
+        "board": {
+          "fen": "4k3/pp3p2/7q/2n5/7P/6P1/PPPPPP2/2BQK3 w - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "d4",
+            "uci": "d2d4",
+            "say": "Door open. Two visitors, both unwelcome."
+          },
+          {
+            "by": "opponent",
+            "san": "Qf8",
+            "uci": "h6f8"
+          },
+          {
+            "by": "player",
+            "san": "dxc5",
+            "uci": "d4c5",
+            "ask": "She ran. Collect what she left behind."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d2d3",
+            "san": "d3",
+            "text": "The bishop sees the queen, but nothing touches the knight. She moves and you collect nothing there."
+          },
+          {
+            "uci": "b2b4",
+            "san": "b4",
+            "text": "The knight just hops away, and the bishop is still behind the d2 pawn."
+          },
+          {
+            "uci": "e2e3",
+            "san": "e3",
+            "text": "That blocks your bishop's view up the diagonal. The door opens with d2."
+          }
+        ],
+        "hints": [
+          "One pawn. Two complaints. I heard both.",
+          "Open the line from c1 to h6 with a pawn that also bites c5.",
+          "Push the pawn from d2 to d4."
+        ],
+        "success": "d4 hits the knight and unmasks the bishop on the queen. She runs, the knight pays.",
+        "oops": [
+          "The queen on h6 is on c1's diagonal. Only one pawn is in the way.",
+          "Look for a pawn move that threatens two things at once."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "The door is open. It is... quite blue out here. Is that what a star does?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Look at him, squinting. Centuries of mildew, cured by two pawn moves."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Back into the dark with you. I mean me. Lovely."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He won that round by staying home. We move a pawn and knock again."
+      }
+    ]
+  },
+  "recap": [
+    "Bishops need open diagonals. Your own pawns are usually what block them.",
+    "For White, the e-pawn frees the bishop on f1 and the d-pawn frees the one on c1.",
+    "Good first squares look at the centre or a weak spot: c4, b5, f4, g5.",
+    "Do not put a bishop in front of your own unmoved centre pawn."
+  ]
+}

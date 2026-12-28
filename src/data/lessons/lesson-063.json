@@ -1,0 +1,685 @@
+{
+  "schema": 1,
+  "id": "lesson-063",
+  "number": 63,
+  "world": "opening-wizard",
+  "title": "A Pawn on Loan",
+  "subtitle": "The Queen's Gambit, with all the paperwork",
+  "objectives": [
+    "Play the main line of the Queen's Gambit Declined",
+    "Punish Black for clinging to the c4 pawn",
+    "Hold the centre as Black with ...e6"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Lesson of the day: how to lend a pawn. I have lent many things. None came back. This one does."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Both sides have a pawn in the middle. White now sends the c-pawn up to tap Black's on the shoulder."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "It is called the Queen's Gambit. The queen signed nothing. She lets the pawns handle paperwork."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+        "arrows": [
+          {
+            "from": "c2",
+            "to": "c4",
+            "color": "gold"
+          }
+        ],
+        "marks": [
+          {
+            "square": "d5",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "The loan has been offered. Tap the white pawn that attacks d5.",
+      "board": {
+        "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "attackers-of",
+        "square": "d5",
+        "by": "w"
+      },
+      "answer": [
+        "c4"
+      ],
+      "wrongSquares": [
+        {
+          "square": "d4",
+          "text": "The pawn on d4 is nose to nose with d5. Pawns only capture diagonally, so they just glare."
+        },
+        {
+          "square": "d1",
+          "text": "The queen on d1 is stuck behind her own pawn on d4. It is her gambit in name only."
+        }
+      ],
+      "hints": [
+        "He came in from the side. I was watching the front.",
+        "Pawns attack one step diagonally forward. Which one touches d5 that way?",
+        "The pawn on c4."
+      ],
+      "success": "That is the offer. If Black takes it, his pawn leaves the middle, and the middle was the point.",
+      "oops": [
+        "That one is a bystander. Look diagonally.",
+        "Bold. Unrelated to d5, but bold."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Play the main line. Start by putting the queen's pawn in the centre.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Queen's Gambit Declined"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d4",
+          "uci": "d2d4",
+          "say": "Planted. Very dignified."
+        },
+        {
+          "by": "opponent",
+          "san": "d5",
+          "uci": "d7d5"
+        },
+        {
+          "by": "player",
+          "san": "c4",
+          "uci": "c2c4",
+          "ask": "Now offer the loan: push the c-pawn two squares.",
+          "say": "The papers are on the table."
+        },
+        {
+          "by": "opponent",
+          "san": "e6",
+          "uci": "e7e6",
+          "say": "He declines. He holds d5 with a second pawn instead. Sensible. Annoying."
+        },
+        {
+          "by": "player",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "ask": "Bring the queen's knight out to lean on d5.",
+          "say": "One more witness against d5."
+        },
+        {
+          "by": "opponent",
+          "san": "Nf6",
+          "uci": "g8f6"
+        },
+        {
+          "by": "player",
+          "san": "Bg5",
+          "uci": "c1g5",
+          "ask": "Send the dark-squared bishop out to pin the knight on f6.",
+          "say": "That knight now has a queen standing behind it."
+        },
+        {
+          "by": "opponent",
+          "san": "Be7",
+          "uci": "f8e7"
+        },
+        {
+          "by": "player",
+          "san": "e3",
+          "uci": "e2e3",
+          "ask": "Support d4 with the king's pawn, one step, and free your other bishop.",
+          "say": "Solid. Everything signed, nothing on fire."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e2e4",
+          "san": "e4",
+          "text": "A fine pawn, a different contract. This paperwork starts with the queen's pawn."
+        },
+        {
+          "uci": "c2c4",
+          "san": "c4",
+          "text": "Right pawn, wrong order for today. Plant d4 first, then lend."
+        },
+        {
+          "uci": "g1f3",
+          "san": "Nf3",
+          "text": "A polite knight. The line we are signing begins with d4."
+        }
+      ],
+      "hints": [
+        "Queen first, or at least her pawn. I did it backwards.",
+        "Look at the pawn standing in front of your queen.",
+        "Move the d-pawn two squares, to d4."
+      ],
+      "success": "d4, c4, Nc3, Bg5, e3. Five signatures, and every one of them points at the middle.",
+      "oops": [
+        "Not on this form. Read the line again.",
+        "A legal move, filed in the wrong drawer."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 2,
+      "prompt": "Black declined the loan. Tap every black piece that guards d5.",
+      "board": {
+        "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 5",
+        "orientation": "w"
+      },
+      "rule": {
+        "kind": "defenders-of",
+        "square": "d5"
+      },
+      "answer": [
+        "d8",
+        "e6",
+        "f6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e7",
+          "text": "The bishop on e7 moves diagonally to d6 or d8, not to d5. He is busy unpinning."
+        },
+        {
+          "square": "c7",
+          "text": "The pawn on c7 guards b6 and d6. d5 is one step too far down."
+        }
+      ],
+      "hints": [
+        "There are three. I found two and made a speech.",
+        "Check a pawn, a knight, and whoever looks straight down the d-file.",
+        "The pawn on e6, the knight on f6 and the queen on d8."
+      ],
+      "success": "Three guards on one pawn. That is why e6 is the solid answer: d5 does not move.",
+      "oops": [
+        "Ask whether it could recapture on d5. If not, it is only watching.",
+        "Somebody there is just standing around."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "swindle",
+          "mood": "happy",
+          "text": "I took the pawn once. Lovely pawn. Read nothing. Would sign again."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Taking is allowed. But his d-pawn has now wandered off to c4, and the middle is yours to use."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "The loan gets collected later. First, move into the space he left."
+        }
+      ],
+      "board": {
+        "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+        "marks": [
+          {
+            "square": "c4",
+            "color": "gold"
+          },
+          {
+            "square": "d5",
+            "color": "blue"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Black left the middle to grab a pawn. Put another pawn in the centre.",
+      "board": {
+        "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3"
+      },
+      "goal": {
+        "kind": "center"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e4",
+          "uci": "e2e4"
+        }
+      ],
+      "alsoGood": [
+        "d4d5"
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e2e3",
+          "san": "e3",
+          "text": "Sound, and it eyes c4. But e3 stops one step short of the centre you were offered."
+        },
+        {
+          "uci": "d1a4",
+          "san": "Qa4+",
+          "text": "The check wins c4 back. It also leaves the middle exactly as empty as you found it."
+        },
+        {
+          "uci": "b1a3",
+          "san": "Na3",
+          "text": "The knight goes to the rim to glare at c4. The centre was asking for a pawn."
+        }
+      ],
+      "hints": [
+        "He moved out. Somebody should move in. I hesitated.",
+        "The squares are d4, d5, e4 and e5. One pawn can step onto one of them.",
+        "Push the e-pawn two squares."
+      ],
+      "success": "Two pawns abreast in the middle, or one deep in his half. That is what the loan buys.",
+      "oops": [
+        "The middle is still waiting, holding a chair for you.",
+        "Nice errand. The centre is the other way."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Black means to keep the pawn. Show him the small print. Start by opening your bishop.",
+      "board": {
+        "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Queen's Gambit Accepted: the b5 punishment"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e3",
+          "uci": "e2e3",
+          "say": "Your bishop on f1 now stares at c4."
+        },
+        {
+          "by": "opponent",
+          "san": "b5",
+          "uci": "b7b5",
+          "say": "He is hugging the pawn. Never hug borrowed property."
+        },
+        {
+          "by": "player",
+          "san": "a4",
+          "uci": "a2a4",
+          "ask": "Kick the pawn on b5 with your a-pawn.",
+          "say": "Knock knock. Collections."
+        },
+        {
+          "by": "opponent",
+          "san": "c6",
+          "uci": "c7c6"
+        },
+        {
+          "by": "player",
+          "san": "axb5",
+          "uci": "a4b5",
+          "ask": "Capture on b5.",
+          "say": "One support beam down."
+        },
+        {
+          "by": "opponent",
+          "san": "cxb5",
+          "uci": "c6b5"
+        },
+        {
+          "by": "player",
+          "san": "Qf3",
+          "uci": "d1f3",
+          "ask": "The long diagonal to a8 is open. Put your queen on it.",
+          "say": "She sees the rook in the corner. He cannot save everything."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e2e4",
+          "san": "e4",
+          "text": "A good move from another file. Today, open the bishop quietly with e3."
+        },
+        {
+          "uci": "b2b3",
+          "san": "b3",
+          "text": "Black takes on b3, and your bishop never gets its clean look at c4."
+        },
+        {
+          "uci": "g1f3",
+          "san": "Nf3",
+          "text": "The knight is welcome later. First give the bishop on f1 a view of c4."
+        }
+      ],
+      "hints": [
+        "He would not give it back, so I asked the bishop. Quietly.",
+        "Which pawn move lets your bishop on f1 see c4?",
+        "Play e3."
+      ],
+      "success": "Qf3 hits the rook on a8. The best Black can do is give up a knight. Read paragraph b5.",
+      "oops": [
+        "Not that clause. Follow the line.",
+        "The collector went to the wrong door."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Black tried ...a6 and took back with that pawn. Find what he forgot.",
+      "board": {
+        "fen": "rnbqkbnr/2p1pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+        "marks": [
+          {
+            "square": "b5",
+            "color": "blue"
+          }
+        ]
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 5
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rxa8",
+          "uci": "a1a8"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f1c4",
+          "san": "Bxc4",
+          "text": "You collect a pawn while his rook takes yours on a1. Terrible exchange rate."
+        },
+        {
+          "uci": "d1f3",
+          "san": "Qf3",
+          "text": "Right idea, wrong day. The rook on a8 takes your rook on a1 first."
+        },
+        {
+          "uci": "a1a3",
+          "san": "Ra3",
+          "text": "He swaps rooks on a3 and it is all square. You could have had his for free."
+        }
+      ],
+      "hints": [
+        "The a-file emptied. I was looking at b5 like a fool.",
+        "Look all the way up from your rook on a1.",
+        "Rook takes rook on a8."
+      ],
+      "success": "A whole rook. The pawn that guarded the file walked away to guard a loan.",
+      "oops": [
+        "There is something much bigger on the a-file.",
+        "You walked past a rook to do paperwork."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Loan Officer",
+    "title": "Reads You the Small Print",
+    "tier": "mini",
+    "look": {
+      "piece": "k",
+      "skin": "verdigris",
+      "hat": "monocle"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Welcome. Before you borrow anything, I draw your attention to paragraph nine."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "What is in paragraph nine?"
+      },
+      {
+        "speaker": "boss",
+        "mood": "excited",
+        "text": "Everything. It is all paragraph nine."
+      }
+    ],
+    "taunts": [
+      "Paragraph nine, sub-clause you.",
+      "You initialled that. In ink.",
+      "The interest is compounding, and so is my joy.",
+      "I did read it to you. Slowly. Twice."
+    ],
+    "ouches": [
+      "That was not in paragraph nine!",
+      "My monocle! It has clouded!",
+      "You READ it? Nobody reads it!",
+      "I shall add a paragraph. Also nine."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. White opened d4. Hold the centre and decline the loan.",
+        "board": {
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Queen's Gambit Declined"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "d5",
+            "uci": "d7d5",
+            "say": "One foot in the middle."
+          },
+          {
+            "by": "opponent",
+            "san": "c4",
+            "uci": "c2c4",
+            "say": "There is the offer."
+          },
+          {
+            "by": "player",
+            "san": "e6",
+            "uci": "e7e6",
+            "ask": "Decline politely: support d5 with your king's pawn.",
+            "say": "d5 is staying. No signature."
+          },
+          {
+            "by": "opponent",
+            "san": "Nc3",
+            "uci": "b1c3"
+          },
+          {
+            "by": "player",
+            "san": "Nf6",
+            "uci": "g8f6",
+            "ask": "Develop the king's knight so it guards d5 too.",
+            "say": "Another guard. The officer is frowning."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e7e5",
+            "san": "e5",
+            "text": "White's d-pawn simply takes it. That is not a loan, that is a donation."
+          },
+          {
+            "uci": "g8f6",
+            "san": "Nf6",
+            "text": "A sound move for another contract. This one asks for d5 first."
+          },
+          {
+            "uci": "c7c5",
+            "san": "c5",
+            "text": "Lively, but the form says d5 first. Stake your own claim."
+          }
+        ],
+        "hints": [
+          "Stand in the middle before he does it twice. I did not.",
+          "Answer his queen's pawn with yours.",
+          "Play d5, then back it up with e6."
+        ],
+        "success": "d5, e6, Nf6. The centre holds, and you owe him nothing at all.",
+        "oops": [
+          "That clause is not in this contract.",
+          "The officer stamps it. Not in your favour."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Black took back on d5 with a knight. Claim the centre with a second pawn.",
+        "board": {
+          "fen": "rnbqkb1r/ppp1pppp/8/3n4/3P4/8/PP2PPPP/RNBQKBNR w KQkq - 0 4"
+        },
+        "goal": {
+          "kind": "center"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "e4",
+            "uci": "e2e4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e2e3",
+            "san": "e3",
+            "text": "Timid. The knight on d5 can stroll to b6 whenever it likes. e4 would have shoved it."
+          },
+          {
+            "uci": "b1c3",
+            "san": "Nc3",
+            "text": "The knights get swapped off. Fine, but your centre gained no new pawn."
+          },
+          {
+            "uci": "g1f3",
+            "san": "Nf3",
+            "text": "A decent move that lets the knight keep its seat on d5. Evict it with a pawn."
+          }
+        ],
+        "hints": [
+          "His pawn left and a horse moved in. Horses can be shooed.",
+          "One of your pawns can reach the centre and attack that knight.",
+          "Push the e-pawn to e4."
+        ],
+        "success": "Two pawns in the middle, and the knight on d5 has to pack.",
+        "oops": [
+          "The middle is still up for grabs. Grab it.",
+          "Somewhere an e-pawn is clearing its throat."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Black fussed with his bishop and lost it. Now find a move that collects his knight.",
+        "board": {
+          "fen": "r2qkbnr/p1p1pppp/n7/8/2pP4/2N1P3/1P3PPP/2BQKBNR w Kkq - 0 8"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 4
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qa4+",
+            "uci": "d1a4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d1f3",
+            "san": "Qf3",
+            "text": "The rook on a8 is guarded by the queen, and the knight hops to b4, eyeing c2."
+          },
+          {
+            "uci": "c3b5",
+            "san": "Nb5",
+            "text": "The knight on a6 just goes home to b8. You had a check that would have caught it."
+          },
+          {
+            "uci": "d1c2",
+            "san": "Qc2",
+            "text": "It aims at c4, but gives him a free turn to tidy up the knight on a6."
+          }
+        ],
+        "hints": [
+          "Two debtors, one queen. I only visited one.",
+          "A check that also touches a6 leaves no time to save the knight.",
+          "Queen to a4, with check."
+        ],
+        "success": "Check on one line, knight on the other. He must answer the check, then you collect.",
+        "oops": [
+          "Something on a6 is very loose, and so is his king's diagonal.",
+          "He thanks you for the extension."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Paid in full. With no late fee. I had such a lovely late fee."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Lent a pawn, took the middle. You read the small print and then you wrote some."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Paragraph nine states that you lose. It states it beautifully."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He reads slowly. We can read faster. Again."
+      }
+    ]
+  },
+  "recap": [
+    "1.d4 d5 2.c4 offers a pawn to pull Black's d-pawn away from the centre.",
+    "If Black takes, claim the middle. The pawn can usually be won back.",
+    "Holding c4 with ...b5 backfires: a4 breaks it up, and the long diagonal opens.",
+    "Black's solid reply is ...e6, keeping a pawn on d5."
+  ]
+}

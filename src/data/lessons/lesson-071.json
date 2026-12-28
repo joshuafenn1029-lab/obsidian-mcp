@@ -1,0 +1,721 @@
+{
+  "schema": 1,
+  "id": "lesson-071",
+  "number": 71,
+  "world": "opening-wizard",
+  "title": "Shut the Bishop Out",
+  "subtitle": "The Noah's Ark trap, pawn by pawn",
+  "objectives": [
+    "Play the Noah's Ark trap as Black",
+    "Wall in a bishop with three pawns",
+    "Use attacks on the queen to gain time"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "The Flooded Reading Room. Four hundred chairs, one rowboat, and it is starting to rain."
+        },
+        {
+          "speaker": "swindle",
+          "mood": "excited",
+          "text": "Umbrellas! One coin dry, two coins if you want the cloth on it."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "See that bishop on a4? He boarded the wrong boat. Three black pawns are going to wall him in."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "It is called the Noah's Ark trap. He came aboard alone, so he has already misread the rules."
+        }
+      ],
+      "board": {
+        "fen": "r1bqkbnr/1pp2ppp/p1np4/4p3/B2PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 5",
+        "orientation": "b",
+        "marks": [
+          {
+            "square": "a4",
+            "color": "red"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "a6",
+            "to": "b5",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap the white bishop on a4, the one our a6 pawn chased there.",
+      "board": {
+        "fen": "r1bqkbnr/1pp2ppp/p1np4/4p3/B2PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 5",
+        "orientation": "b"
+      },
+      "rule": {
+        "kind": "squares"
+      },
+      "answer": [
+        "a4"
+      ],
+      "wrongSquares": [
+        {
+          "square": "c1",
+          "text": "That bishop is still at home, dry and smug. We want the traveller."
+        },
+        {
+          "square": "a6",
+          "text": "That is our pawn, the one doing the poking. Follow where he is looking."
+        }
+      ],
+      "hints": [
+        "Met a wet bishop by the a-file. He asked if this was the ferry.",
+        "Our a6 pawn chased him one step back. Look along the a-file.",
+        "He is standing on a4."
+      ],
+      "success": "That is him. Very polite, slightly green, about to run out of places to stand.",
+      "oops": [
+        "Not him. Ours is the one with seawater in his hat.",
+        "He is white, he is a bishop, and he is on the a-file."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "You are Black. Build the dry land: meet e4 with your own pawn on e5.",
+      "board": {
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Ruy Lopez, the way to the Noah's Ark"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "e5",
+          "uci": "e7e5"
+        },
+        {
+          "by": "opponent",
+          "san": "Nf3",
+          "uci": "g1f3"
+        },
+        {
+          "by": "player",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "ask": "The knight hits your e5 pawn. Guard it with your queenside knight."
+        },
+        {
+          "by": "opponent",
+          "san": "Bb5",
+          "uci": "f1b5"
+        },
+        {
+          "by": "player",
+          "san": "a6",
+          "uci": "a7a6",
+          "ask": "The bishop eyes your knight. Poke him with the a-pawn.",
+          "say": "Step one. He will back away, and he thinks that was his idea."
+        },
+        {
+          "by": "opponent",
+          "san": "Ba4",
+          "uci": "b5a4"
+        },
+        {
+          "by": "player",
+          "san": "d6",
+          "uci": "d7d6",
+          "ask": "Give e5 a second guard: the pawn in front of your queen, one square."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c7c5",
+          "san": "c5",
+          "text": "A fine opening, for some other lesson. Nobody sails towards a bishop from there. Start with e5."
+        },
+        {
+          "uci": "d7d5",
+          "san": "d5",
+          "text": "White takes on d5 and your queen has to come out to take back. Start with e5."
+        },
+        {
+          "uci": "f7f6",
+          "san": "f6",
+          "text": "Legal, damp and strange. It leaves the centre to White and takes a square from your knight."
+        }
+      ],
+      "hints": [
+        "Answer his pawn with yours. I answered with a shrug. Regrets.",
+        "The pawn in front of your king wants to go two squares.",
+        "Play e5."
+      ],
+      "success": "All aboard. e5, Nc6, a6, d6. Solid as a deck, and the bishop has already stepped back once.",
+      "oops": [
+        "That is a different voyage. This one starts in the middle.",
+        "Swindle says that move is non-refundable."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Capture sequence. First break the pin and push the bishop back.",
+      "board": {
+        "fen": "r1bqkbnr/1pp2ppp/p1np4/4p3/B2PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 5"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Noah's Ark: the captures"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "b5",
+          "uci": "b7b5",
+          "say": "Step two. Your knight on c6 is free to move again."
+        },
+        {
+          "by": "opponent",
+          "san": "Bb3",
+          "uci": "a4b3"
+        },
+        {
+          "by": "player",
+          "san": "Nxd4",
+          "uci": "c6d4",
+          "ask": "The pin is gone. Capture the pawn on d4 with your knight."
+        },
+        {
+          "by": "opponent",
+          "san": "Nxd4",
+          "uci": "f3d4"
+        },
+        {
+          "by": "player",
+          "san": "exd4",
+          "uci": "e5d4",
+          "ask": "He took your knight on d4. Take back with the pawn."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e5d4",
+          "san": "exd4",
+          "text": "Too soon: Bxc6+ comes with check. The bishop trades himself for your knight and never gets wet."
+        },
+        {
+          "uci": "c8d7",
+          "san": "Bd7",
+          "text": "Sensible, but it lets him swap himself for your knight on c6. A traded bishop cannot be trapped."
+        },
+        {
+          "uci": "g8f6",
+          "san": "Nf6",
+          "text": "Your knight on c6 is still pinned, and the bishop is still free to leave. Push him first."
+        }
+      ],
+      "hints": [
+        "Untie your knight before you ask him to jump. Mine never forgave me.",
+        "A pawn can attack the bishop on a4 right now.",
+        "Push b5."
+      ],
+      "success": "Pin broken, pawn taken back. Now see if White's queen wants to come out in this weather.",
+      "oops": [
+        "The knight on c6 is tied to your king. Untie him first.",
+        "He is still on a4 looking comfortable. Disturb him."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "White just took back on d4 with the queen. Why was that a mistake?",
+      "board": {
+        "fen": "r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8"
+      },
+      "options": [
+        {
+          "text": "c5 hits the queen and starts shutting in the bishop",
+          "correct": true,
+          "reply": "Yes. The pawn goes to c5 for free, because she must move. Next stop, c4."
+        },
+        {
+          "text": "The queen can be captured right now",
+          "correct": false,
+          "reply": "Nothing of ours reaches d4 yet. But something can shout at her."
+        },
+        {
+          "text": "It was fine, the queen looks lovely there",
+          "correct": false,
+          "reply": "She does. So did the first deck chair to go overboard."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "c7c5",
+        "is": true
+      },
+      "hints": [
+        "A queen in the middle gets rained on first. Bring pawns.",
+        "Which of your pawns could attack d4 in one step?",
+        "The c-pawn can hit her, and it wants to reach c4 later."
+      ],
+      "success": "Exactly. Every time she is attacked, you move a piece where you wanted it anyway. That is free time.",
+      "oops": [
+        "Look for a pawn move that makes the queen jump.",
+        "The bishop on b3 is the real passenger. What brings a pawn closer to him?"
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Closing time. Every time the queen is chased, or gives a check, you answer by building."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Watch the bishop on b3. Pawns on a2 and c2 are his own side's. He brought his own walls."
+        }
+      ],
+      "board": {
+        "fen": "r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8",
+        "marks": [
+          {
+            "square": "b3",
+            "color": "red"
+          },
+          {
+            "square": "a2",
+            "color": "blue"
+          },
+          {
+            "square": "c2",
+            "color": "blue"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "c7",
+            "to": "c5",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Close the door. Start by chasing the queen with a pawn.",
+      "board": {
+        "fen": "r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8"
+      },
+      "goal": {
+        "kind": "line",
+        "name": "Noah's Ark: closing the door"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "c5",
+          "uci": "c7c5",
+          "say": "She is attacked and you are one square closer."
+        },
+        {
+          "by": "opponent",
+          "san": "Qd5",
+          "uci": "d4d5"
+        },
+        {
+          "by": "player",
+          "san": "Be6",
+          "uci": "c8e6",
+          "ask": "She eyes your rook on a8. Attack her with your light-squared bishop."
+        },
+        {
+          "by": "opponent",
+          "san": "Qc6+",
+          "uci": "d5c6"
+        },
+        {
+          "by": "player",
+          "san": "Bd7",
+          "uci": "e6d7",
+          "ask": "Check. Block it with the same bishop, and hit her again."
+        },
+        {
+          "by": "opponent",
+          "san": "Qd5",
+          "uci": "c6d5"
+        },
+        {
+          "by": "player",
+          "san": "c4",
+          "uci": "c5c4",
+          "ask": "Now shut it. Push the pawn that started on c7.",
+          "say": "Splash. The bishop on b3 has a4 and c4, and both are taken care of."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c8e6",
+          "san": "Be6",
+          "text": "White swaps bishops on e6. The passenger steps off the boat and nobody gets trapped."
+        },
+        {
+          "uci": "b5b4",
+          "san": "b4",
+          "text": "The queen simply takes the pawn on b4. You wanted to chase her, not feed her."
+        },
+        {
+          "uci": "g8f6",
+          "san": "Nf6",
+          "text": "A nice knight move, but the queen is not bothered and the bishop keeps his exits."
+        }
+      ],
+      "hints": [
+        "Make her move, then creep closer. I did it the other way round.",
+        "A black pawn can attack the queen on d4.",
+        "Push the c-pawn to c5."
+      ],
+      "success": "Three pawns, a6, b5 and c4, and a bishop with nowhere to go. Black wins a piece for a pawn or two.",
+      "oops": [
+        "Attack the queen. She has to move, and you get to build while she does it.",
+        "Every square you let him keep is a lifeboat."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "A smaller boat. Trap the bishop on b3 with one pawn move.",
+      "board": {
+        "fen": "8/8/p2k4/1pp5/8/1B6/P1P5/6K1 b - - 0 1"
+      },
+      "goal": {
+        "kind": "trap",
+        "target": "b3"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "c4",
+          "uci": "c5c4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b5b4",
+          "san": "b4",
+          "text": "The pawn on b4 leaves c4 open. The bishop has room again and strolls off to dry land."
+        },
+        {
+          "uci": "a6a5",
+          "san": "a5",
+          "text": "c4 is still open water, so the bishop sails straight through it, all the way to f7."
+        },
+        {
+          "uci": "d6e5",
+          "san": "Ke5",
+          "text": "The king takes a walk. So can the bishop, straight out of your trap."
+        }
+      ],
+      "hints": [
+        "Three pawns did it. I only brought two and a sandwich.",
+        "Count the bishop's squares, then take the diagonal away.",
+        "Push the pawn from c5 to c4."
+      ],
+      "success": "Trapped. a4 is covered by the b5 pawn, and if he takes on c4 a pawn takes him back.",
+      "oops": [
+        "He can still breathe. Which pawn can attack him?",
+        "One brick is missing from this wall."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "Your turn with White. It works on black bishops too: trap the one on b6.",
+      "board": {
+        "fen": "6k1/p1p5/1b6/8/1PP5/P7/8/5K2 w - - 0 1"
+      },
+      "goal": {
+        "kind": "trap",
+        "target": "b6"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "c5",
+          "uci": "c4c5"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b4b5",
+          "san": "b5",
+          "text": "The bishop sails to c5 and waves. You pushed the wrong pawn."
+        },
+        {
+          "uci": "a3a4",
+          "san": "a4",
+          "text": "The bishop slips to d4 and is gone. Attack him while his exits are bad."
+        },
+        {
+          "uci": "f1g2",
+          "san": "Kg2",
+          "text": "A royal stroll, and the bishop leaves by d4. He even thanks you."
+        }
+      ],
+      "hints": [
+        "Their bishops sink too. Learned that from the wrong end.",
+        "His own pawns sit on a7 and c7. Attack him with a pawn.",
+        "Push c4 to c5."
+      ],
+      "success": "Same boat, painted the other colour. His own pawns were half of the wall.",
+      "oops": [
+        "The bishop on b6 is still comfortable. Change that.",
+        "Look for the pawn that can step up and touch him."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Seasick Bishop",
+    "title": "Boarded the Wrong Boat",
+    "tier": "mini",
+    "look": {
+      "piece": "b",
+      "skin": "verdigris",
+      "hat": "bandana"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Pardon me. I get seasick on dry land, so I boarded a boat. I have been told it is not mine."
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "I would leave, but the floor is so very still out there. Kindly do not wall me in."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "He asked nicely. Fetch three pawns."
+      }
+    ],
+    "taunts": [
+      "Oh, lovely. The boat rocks. I feel marvellous.",
+      "Forgive me, but I seem to have a way out.",
+      "Dry land again? How perfectly ghastly. No, thank you.",
+      "So kind of you to leave the gangplank down."
+    ],
+    "ouches": [
+      "Excuse me, that was my only square.",
+      "I feel unwell, and this time it is not the floor!",
+      "Would you mind awfully not doing that?",
+      "My umbrella. It has gone under with me."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "I moved to the other end of the boat. Trap me on g3.",
+        "board": {
+          "fen": "8/8/6kp/5pp1/8/6B1/5P1P/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "trap",
+          "target": "g3"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "f4",
+            "uci": "f5f4"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "g5g4",
+            "san": "g4",
+            "text": "That hands him f4 to stand on. The wall is now a doorway."
+          },
+          {
+            "uci": "h6h5",
+            "san": "h5",
+            "text": "He is not attacked, so White can play f3 and free the f2 square for him."
+          },
+          {
+            "uci": "g6f7",
+            "san": "Kf7",
+            "text": "Your king wanders off. White plays f3 and the bishop gets f2 to hide in."
+          }
+        ],
+        "hints": [
+          "Other shore, same puddle. Look for the pawn that can touch him.",
+          "His own pawns on f2 and h2 block him. One of yours can attack him.",
+          "Push f5 to f4."
+        ],
+        "success": "A mirror image of the Ark. The pawn on g5 guards f4, so he cannot even take it safely.",
+        "oops": [
+          "He is still on g3, humming. Attack him.",
+          "Which pawn can reach a square that touches him?"
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The wall is up. Tap every square my bishop on b3 can legally move to.",
+        "board": {
+          "fen": "r2qkbnr/3b1ppp/p2p4/1p1Q4/2p1P3/1B6/PPP2PPP/RNB1K2R w KQkq - 0 12",
+          "orientation": "b"
+        },
+        "rule": {
+          "kind": "moves-from",
+          "square": "b3"
+        },
+        "answer": [
+          "a4",
+          "c4"
+        ],
+        "wrongSquares": [
+          {
+            "square": "c2",
+            "text": "His own pawn lives on c2. Even a seasick bishop cannot stand on a colleague."
+          },
+          {
+            "square": "a2",
+            "text": "Occupied by his own pawn on a2. The wall is partly friendly fire."
+          },
+          {
+            "square": "d5",
+            "text": "The queen is on d5. He cannot get past her or the pawn on c4."
+          }
+        ],
+        "hints": [
+          "Two doors, both leaking. He tried neither while I watched.",
+          "Check all four diagonals. Stop at the first piece on each.",
+          "Only the squares a4 and c4."
+        ],
+        "success": "Two moves, and a pawn of yours waits on each. A legal move is not the same as an escape.",
+        "oops": [
+          "Legal means he may go there, even if he gets eaten.",
+          "Trace each diagonal one step at a time."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "The queen will step back to e3 this time. Close the wall in two moves.",
+        "board": {
+          "fen": "r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8"
+        },
+        "goal": {
+          "kind": "line",
+          "name": "Noah's Ark: the quiet retreat"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "c5",
+            "uci": "c7c5"
+          },
+          {
+            "by": "opponent",
+            "san": "Qe3",
+            "uci": "d4e3"
+          },
+          {
+            "by": "player",
+            "san": "c4",
+            "uci": "c5c4",
+            "ask": "She left the d5 square. No need to wait: push the same pawn again."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c8e6",
+            "san": "Be6",
+            "text": "Bishops get swapped on e6 and the passenger is gone. Use pawns for this wall."
+          },
+          {
+            "uci": "g8f6",
+            "san": "Nf6",
+            "text": "No attack on the queen, so White has time to open an escape for the bishop."
+          },
+          {
+            "uci": "b5b4",
+            "san": "b4",
+            "text": "b4 gives him c4 to use. Keep that pawn on b5, where it guards c4 and a4."
+          }
+        ],
+        "hints": [
+          "If she backs off early, do not wait for another invitation.",
+          "Start by attacking the queen, then look at c4.",
+          "Play c5, then c4."
+        ],
+        "success": "You did not need the checks. Once the bishop's squares are gone, you shut the door at once.",
+        "oops": [
+          "The pawn on c7 is still dry and useless. Get it moving.",
+          "Chase the queen first, then close."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Walled in by three pawns. Very neatly done. I feel ill, but I feel it with admiration."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "a6, b5, c4. You shut a bishop out of his own holiday."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "happy",
+        "text": "I am afraid I got away. Terribly sorry. The floor out there is awful."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He is still polite and still on the wrong boat. Bail out your boots and try again."
+      }
+    ]
+  },
+  "recap": [
+    "In the Noah's Ark trap, Black's a6, b5 and c4 shut White's bishop in on b3.",
+    "Play b5 first to break the pin, then capture on d4.",
+    "White's Qxd4 is a mistake: c5 hits the queen and the pawn marches on to c4.",
+    "A bishop with no safe square is lost, even if it still has legal moves."
+  ]
+}

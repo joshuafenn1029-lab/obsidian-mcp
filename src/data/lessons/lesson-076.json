@@ -1,0 +1,674 @@
+{
+  "schema": 1,
+  "id": "lesson-076",
+  "number": 76,
+  "world": "grandmaster-citadel",
+  "title": "Nobody Left to Stop You",
+  "subtitle": "The road is clear. Why is everyone staring at it?",
+  "objectives": [
+    "Spot a passed pawn of either colour",
+    "Create a passed pawn by capture, trade or push",
+    "Run a passed pawn home before the king arrives"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "The Drove Road. It was fenced once, one pawn to every post. Now it is mostly holes."
+        },
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "See the pawn on a4? No enemy pawn ahead of it, on its file or next door. That is a passed pawn."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "No pawn can stop it now. The road ahead is completely empty."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Completely. All the way to the end."
+        },
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Anyway. Lesson."
+        }
+      ],
+      "board": {
+        "fen": "6k1/6pp/8/8/P7/8/6PP/6K1 w - - 0 1",
+        "arrows": [
+          {
+            "from": "a4",
+            "to": "a8",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap the white passed pawn on a4, g2 or h2: the one no black pawn can ever stop.",
+      "hints": [
+        "Look for the empty lane. I found it. Then I stopped for lunch.",
+        "Check ahead on its own file and on the file next door.",
+        "It stands alone on the left, on a4."
+      ],
+      "success": "That one. Nothing ahead on the a-file or the b-file. It may run.",
+      "oops": [
+        "That one has black pawns waiting up the road.",
+        "A pawn with neighbours across the way is not passed. Look left."
+      ],
+      "board": {
+        "fen": "6k1/6pp/8/8/P7/8/6PP/6K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "squares"
+      },
+      "answer": [
+        "a4"
+      ],
+      "wrongSquares": [
+        {
+          "square": "g2",
+          "text": "The pawns on g7 and h7 are both waiting for this one."
+        },
+        {
+          "square": "h2",
+          "text": "The h7 pawn stands right in its lane. It is going nowhere politely."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Your pawn has a clear road. Run it home and make a queen.",
+      "hints": [
+        "If the road is empty, walk. I sat down to admire it. Big mistake.",
+        "Black's king is coming. Do not spend a move on anything else.",
+        "Push the pawn to a7, then to a8."
+      ],
+      "success": "A queen. You never looked back, which is the correct way to travel.",
+      "oops": [
+        "The pawn was ready. You wandered off to tidy something.",
+        "Every spare move is a free step for that king."
+      ],
+      "board": {
+        "fen": "8/6pp/P2k4/8/8/8/6PP/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "promote",
+        "to": "q"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "a7",
+          "uci": "a6a7",
+          "say": "One step left. Do not look at it. Just do it."
+        },
+        {
+          "by": "opponent",
+          "san": "Kc7",
+          "uci": "d6c7"
+        },
+        {
+          "by": "player",
+          "san": "a8=Q",
+          "uci": "a7a8q",
+          "ask": "He is one square short. Finish the walk."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g1f2",
+          "san": "Kf2",
+          "text": "Black's king gets the extra step he needed. He reaches b7 and eats the pawn when it lands on a7."
+        },
+        {
+          "uci": "h2h4",
+          "san": "h4",
+          "text": "Wrong pawn. The h-pawn has a wall in front of it, and the king uses the pause to reach a7's doorstep."
+        }
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 2,
+      "prompt": "Passed pawns of both colours hide here: d5, g5, f2, a4, b7, f7. Tap every passed one.",
+      "hints": [
+        "Count both sides. I only counted mine, and then something walked past me.",
+        "For Black, ahead means down the board. Three pawns qualify.",
+        "One on d5, one on a4, and one still at home on b7."
+      ],
+      "success": "All three. Even the pawn on b7 is passed: nobody is ahead of it anywhere.",
+      "oops": [
+        "Look next door as well. A neighbour's guard counts.",
+        "A pawn can be passed without having moved an inch."
+      ],
+      "board": {
+        "fen": "4k3/1p3p2/8/3P2P1/p7/8/5P2/4K3 w - - 0 1"
+      },
+      "rule": {
+        "kind": "squares"
+      },
+      "answer": [
+        "d5",
+        "a4",
+        "b7"
+      ],
+      "wrongSquares": [
+        {
+          "square": "g5",
+          "text": "The f7 pawn is one file over and still ahead. It can catch this one."
+        },
+        {
+          "square": "f2",
+          "text": "Black's f7 pawn stands in the same lane. Not passed."
+        },
+        {
+          "square": "f7",
+          "text": "White pawns on f2 and g5 are still ahead of it, going downward."
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "nona",
+          "mood": "thinking",
+          "text": "Sometimes no pawn is free. Then one of them has to make a gap."
+        },
+        {
+          "speaker": "nona",
+          "mood": "happy",
+          "text": "Take the guard, trade the blocker, or step past at the right moment. I was good at stepping past."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "There were only eight pawns. Who said that?"
+        },
+        {
+          "speaker": "coach",
+          "mood": "sad",
+          "text": "I was not looking up the road just now. I was checking it. For holes."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 1,
+      "prompt": "Make yourself a passed pawn.",
+      "hints": [
+        "Remove whoever is minding your lane. I asked him nicely. He stayed.",
+        "Your pawn on b5 can take something.",
+        "Capture on c6 and look up the c-file."
+      ],
+      "success": "The c-pawn has no one on b, c or d ahead of it. Free to go.",
+      "oops": [
+        "Nothing changed up the road.",
+        "Your pawn on b5 has a very short, very useful job."
+      ],
+      "board": {
+        "fen": "6k1/p5pp/2p5/1P6/8/8/6PP/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "passed-pawn"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "bxc6",
+          "uci": "b5c6"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b5b6",
+          "san": "b6",
+          "text": "The a7 pawn takes it at once. You did not pass him, you visited."
+        },
+        {
+          "uci": "g1f2",
+          "san": "Kf2",
+          "text": "Black takes on b5 with the c6 pawn. Your best traveller never leaves."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Black to move. Swap your way to a passed pawn.",
+      "hints": [
+        "Two pawns each, shoulder to shoulder. Somebody had to blink.",
+        "One capture leaves your g-pawn nothing ahead of it on f, g or h.",
+        "Take on g4 with the f5 pawn."
+      ],
+      "success": "Your g4 pawn has a clear road. The f4 pawn is level with it now, not ahead.",
+      "oops": [
+        "That keeps the two fences facing each other.",
+        "Look at which capture your f-pawn has."
+      ],
+      "board": {
+        "fen": "2k5/8/6p1/5p2/5PP1/8/8/3K4 b - - 0 1"
+      },
+      "goal": {
+        "kind": "passed-pawn"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "fxg4",
+          "uci": "f5g4"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g6g5",
+          "san": "g5",
+          "text": "White takes on g5. You can take back on g4, but then White's g-pawn is passed too."
+        },
+        {
+          "uci": "c8d7",
+          "san": "Kd7",
+          "text": "White gets to take on f5 first. You take back, and f4 stands in your way."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Do not trade. Step past them at exactly the right moment.",
+      "hints": [
+        "He offered to swap. I accepted. That was the whole trap.",
+        "Which push leaves no black pawn ahead on c, d or e?",
+        "Push the d-pawn to d6."
+      ],
+      "success": "Straight past. The e6 pawn is level with it now, and pawns never turn back.",
+      "oops": [
+        "The gap is right there, one step long.",
+        "Your d-pawn does not need to fight anyone."
+      ],
+      "board": {
+        "fen": "6k1/5pp1/4p3/3P4/8/8/6PP/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "passed-pawn"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "d6",
+          "uci": "d5d6",
+          "say": "He watched you go. There is nothing he can do about it with that pawn."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d5e6",
+          "san": "dxe6",
+          "text": "The f7 pawn takes back and your free runner has been swapped for nothing."
+        },
+        {
+          "uci": "g1f2",
+          "san": "Kf2",
+          "text": "The e6 pawn takes your pawn on d5. No gap, no runner, and one pawn fewer."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p5",
+      "difficulty": 2,
+      "prompt": "Black to move. Two passed pawns, one white king. Pick the right runner and queen it.",
+      "hints": [
+        "Run the one furthest from his king. I ran the other. Lovely chat we had.",
+        "The white king sits near the queenside. Send the far pawn.",
+        "Push the g-pawn: g3, then g2, then g1."
+      ],
+      "success": "He chased it the whole way and arrived one square short. Very sad. Very good.",
+      "oops": [
+        "His king is too close to that plan. Look to the other side.",
+        "No time to stroll. One pawn can make it if it leaves now."
+      ],
+      "board": {
+        "fen": "1k6/1p6/8/8/6p1/2K5/8/8 b - - 0 1"
+      },
+      "goal": {
+        "kind": "promote",
+        "to": "q"
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "g3",
+          "uci": "g4g3"
+        },
+        {
+          "by": "opponent",
+          "san": "Kd3",
+          "uci": "c3d3"
+        },
+        {
+          "by": "player",
+          "san": "g2",
+          "uci": "g3g2",
+          "ask": "He is jogging. Keep going."
+        },
+        {
+          "by": "opponent",
+          "san": "Ke2",
+          "uci": "d3e2"
+        },
+        {
+          "by": "player",
+          "san": "g1=Q",
+          "uci": "g2g1q",
+          "ask": "One square. Crown it."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b7b5",
+          "san": "b5",
+          "text": "A wasted move for your g-pawn. His king can now step to d2, e2 and f2 and meet it on the way."
+        },
+        {
+          "uci": "b8c7",
+          "san": "Kc7",
+          "text": "A spare king move gives White time to walk back towards g1 and catch the g-pawn."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "White to move. The a-pawn is passed. What happens with perfect play?",
+      "hints": [
+        "No pawn in the way. Somebody else was. He had a crown.",
+        "Look at the square the pawn needs to finish on.",
+        "Black's king is already in the corner on a8 and never has to leave."
+      ],
+      "success": "A draw. Passed means no pawn can stop it. A king still can.",
+      "oops": [
+        "Follow the pawn to the end of its road. Who lives there?",
+        "Passed is a promise about pawns only."
+      ],
+      "board": {
+        "fen": "k7/8/8/P7/8/8/8/6K1 w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "White makes a queen",
+          "correct": false,
+          "reply": "The black king sits on a8. A lone a-pawn cannot move him out."
+        },
+        {
+          "text": "It is a draw",
+          "correct": true,
+          "reply": "The king holds the corner. The road ends at his front door."
+        },
+        {
+          "text": "Black wins the game",
+          "correct": false,
+          "reply": "With just a king? He can be very stubborn, but not that stubborn."
+        }
+      ],
+      "claim": {
+        "kind": "outcome",
+        "is": "draw"
+      }
+    }
+  ],
+  "boss": {
+    "name": "The Last Fence",
+    "title": "There Used to Be More of Us",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "stone",
+      "hat": "laurel"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "proud",
+        "text": "Halt. You are facing the entire fence."
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "There were eight of us along this road. Now there is me. I guard the gap extremely well."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "What gap?"
+      },
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "All of it."
+      }
+    ],
+    "taunts": [
+      "The fence holds. Both inches of it.",
+      "My brothers would have laughed. All seven.",
+      "Nothing gets past. Much goes round.",
+      "I am a row. A short row.",
+      "You walked into the one post on this road."
+    ],
+    "ouches": [
+      "That was a load-bearing post!",
+      "Now there is less than one of us.",
+      "Not the gap! I was guarding that!",
+      "Somebody tell the other posts. Somebody."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Black to move. Knock down the post and free a pawn.",
+        "hints": [
+          "The fence had one board left. We all politely walked into it.",
+          "Your a-pawn has one white pawn watching its road.",
+          "Take on b2 with the rook."
+        ],
+        "success": "The guard is gone and the a-pawn has nothing ahead of it.",
+        "oops": [
+          "The b2 pawn is still standing guard.",
+          "Your rook can reach the only thing in the way."
+        ],
+        "board": {
+          "fen": "6k1/1r4pp/8/8/p7/8/1P4PP/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "passed-pawn"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Rxb2",
+            "uci": "b7b2"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "a4a3",
+            "san": "a3",
+            "text": "The b2 pawn takes it on a3. The fence says thank you."
+          },
+          {
+            "uci": "b7a7",
+            "san": "Ra7",
+            "text": "Nice support, but the b2 pawn still watches a3. Remove the watcher."
+          }
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 3,
+        "prompt": "Both colours. Check h5, d4, c3, b5, f5, g4, a2, h2, a7, f7 and tap each passed pawn.",
+        "hints": [
+          "Some posts are behind you already. Behind does not count. I counted it.",
+          "Only pawns ahead matter, on the same file or next door. Three are free.",
+          "They stand on h5, d4 and c3."
+        ],
+        "success": "h5, d4 and c3. The pawn on g4 has already walked past h5, so it cannot stop it.",
+        "oops": [
+          "Ahead means the way that pawn walks. Black walks down.",
+          "Check all three lanes: left, own, right."
+        ],
+        "board": {
+          "fen": "4k3/p4p2/8/1P3P1P/3P2p1/2p5/P6P/4K3 w - - 0 1"
+        },
+        "rule": {
+          "kind": "squares"
+        },
+        "answer": [
+          "h5",
+          "d4",
+          "c3"
+        ],
+        "wrongSquares": [
+          {
+            "square": "b5",
+            "text": "The a7 pawn is next door and still ahead."
+          },
+          {
+            "square": "g4",
+            "text": "The h2 pawn is next door, ahead of a pawn walking down."
+          },
+          {
+            "square": "f5",
+            "text": "The f7 pawn is in its lane."
+          },
+          {
+            "square": "a2",
+            "text": "The a7 pawn waits at the other end of the file."
+          }
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Three against three, and no gap. Break the fence and open a road.",
+        "hints": [
+          "Start in the middle. Give away two. It felt terrible and it worked.",
+          "Push the b-pawn first. Whatever takes it leaves a hole beside it.",
+          "Play b6, then after axb6 play c6, then a6."
+        ],
+        "success": "Two pawns spent, one road opened. The a-pawn has nobody left to stop it.",
+        "oops": [
+          "The wall holds. Offer it a pawn in the middle.",
+          "Three in a row can be broken. Begin with the centre post."
+        ],
+        "board": {
+          "fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1"
+        },
+        "goal": {
+          "kind": "passed-pawn"
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "b6",
+            "uci": "b5b6",
+            "say": "A present. If he takes with the c-pawn instead, a6 comes next, then c6."
+          },
+          {
+            "by": "opponent",
+            "san": "axb6",
+            "uci": "a7b6"
+          },
+          {
+            "by": "player",
+            "san": "c6",
+            "uci": "c5c6",
+            "ask": "He left the a-file. Offer the other side too."
+          },
+          {
+            "by": "opponent",
+            "san": "bxc6",
+            "uci": "b7c6"
+          },
+          {
+            "by": "player",
+            "san": "a6",
+            "uci": "a5a6",
+            "ask": "Now look. Which pawn has an empty road?",
+            "say": "There it goes. Nobody on a or b ahead of it."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "a5a6",
+            "san": "a6",
+            "text": "bxa6, bxa6, and the a7 pawn still blocks you. The fence stays shut."
+          },
+          {
+            "uci": "c5c6",
+            "san": "c6",
+            "text": "bxc6, bxc6, and the c7 pawn is still in the way. Wrong post to start on."
+          }
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "shocked",
+        "text": "The road... is open. I have never seen it from this side."
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "It goes a long way, doesn't it."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "It does. Come and look sometime. You have guarded it long enough."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Held. One post, undefeated today."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He is one post. You have legs. Again."
+      }
+    ]
+  },
+  "recap": [
+    "A passed pawn has no enemy pawn ahead of it, on its own file or the files next door.",
+    "Make one by capturing a guard, trading a blocker or pushing past at the right moment.",
+    "Passed pawns want to run: each step brings them closer to a queen.",
+    "No pawn can stop a passed pawn, but a king or piece still can."
+  ]
+}
