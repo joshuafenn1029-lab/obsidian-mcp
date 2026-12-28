@@ -1,4 +1,5 @@
 import { act, render, screen, userEvent } from '@testing-library/react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import type { ReactElement } from 'react';
 import { Text } from 'react-native';
@@ -105,10 +106,12 @@ test('confetti flies once per run, and never when the player wants calm', async 
 test('a sheet covers what is under it, and closes from outside', async () => {
   const close = jest.fn();
   const at = (open: boolean) => (
-    <SafeAreaProvider initialMetrics={METRICS}>
-      <Beneath covered={open}><Text>The map</Text></Beneath>
-      <Sheet open={open} onClose={close} label="Square"><Text>A square</Text></Sheet>
-    </SafeAreaProvider>
+    <GestureHandlerRootView>
+      <SafeAreaProvider initialMetrics={METRICS}>
+        <Beneath covered={open}><Text>The map</Text></Beneath>
+        <Sheet open={open} onClose={close} label="Square"><Text>A square</Text></Sheet>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
   const view = await render(at(false));
   expect(screen.queryByText('A square')).toBeNull();

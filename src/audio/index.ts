@@ -17,7 +17,7 @@ export interface JuiceOptions {
   combo?: number;
 }
 
-/** Two of the same within this many milliseconds are one event reported twice. Timed by a clock nobody can set back. */
+/** Two of the same within this many milliseconds are one event reported twice. Distances, so a clock that jumps back can never mute the game. */
 const ECHO = 40;
 /** A climb of stars starts over after this long. */
 const REST = 2500;
@@ -29,7 +29,7 @@ function choose(event: JuiceEvent, { sounds, by }: Cue, combo: number, now: numb
   const top = sounds.length - 1;
   let step = 0;
   if (by === 'combo') step = Math.min(top, Math.max(0, combo - 1));
-  else if (by === 'climb') step = before && now - before.at < REST ? Math.min(top, before.step + 1) : 0;
+  else if (by === 'climb') step = before && Math.abs(now - before.at) < REST ? Math.min(top, before.step + 1) : 0;
   else if (by === 'shuffle') {
     const others = sounds.map((_, i) => i).filter((i) => i !== before?.step);
     step = others[Math.floor(Math.random() * others.length)] ?? 0;
@@ -43,7 +43,7 @@ export function juice(event: JuiceEvent, options: JuiceOptions = {}): void {
   try {
     const { settings, session } = useProgress.getState();
     const now = performance.now();
-    if (now - (last.get(event)?.at ?? -Infinity) < ECHO) return;
+    if (Math.abs(now - (last.get(event)?.at ?? -Infinity)) < ECHO) return;
     const cue = CUES[event];
     const sound = choose(event, cue, options.combo ?? session?.combo ?? 0, now);
     if (settings.sound) {
