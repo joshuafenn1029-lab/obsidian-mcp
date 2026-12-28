@@ -31,7 +31,21 @@ Tokens live in `src/theme/tokens.ts`; world palettes in `src/theme/worlds.ts`. U
 - Panels are dark card with a fine hairline, corners at `radius.m`. Not everything is a card: prefer things standing on the ground.
 - Figures are backlit silhouettes with a thin rim of light on one side and exactly one glowing detail (eyes, a lantern, a slit).
 - Ruins are chess pieces the size of cathedrals, half buried, in flat layers of mist.
-- Two huge clock faces hang in the sky like moons. One is lit, one is dark. Their hands never move until lesson 100.
+- Every world has its own light in the sky, its own landmark, its own ground and its own weather. Two worlds never share a composition with the colours changed. See the table below.
+- **No clocks.** Not in the sky, not on seals, not around bosses, not on coins.
+
+## The four places
+
+| | The Undercroft | The Broken Lists | The Unfinished Library | The Eighth Rank |
+|---|---|---|---|---|
+| Light | A broken vault, a thin moon, one cold shaft | A swollen red sun, half set | A pale moon with a ring | Dawn, from behind the Tree |
+| Landmark | Roots of the Tree; a giant knight asleep | The ruined colosseum | The drowned academy on its rock | Stone kings on their thrones |
+| Ground | Tombs, candle stubs, fog | Planted swords, lances, banners | Still water, blue crystal | Snow, bridges that stop halfway |
+| In the air | Dust, moths | Embers, crows | Loose pages, falling stars | Snow, squares of the board |
+
+- **The Tree of Might-Have-Beens** ties them together. Bare, black, branching like a diagram of moves: every fork is two games. It grows as you climb, from roots, to a shape on the horizon, to the whole sky. A light wakes in it for every lesson finished.
+- **Moths** gather at the last lantern you lit and drift toward the next one. They are the only thing on the climb that tells you where to go.
+- **Blades** stand behind a boss that is winding up. They catch light one after another, like candles being lit. When the ring is full, it strikes.
 
 ## Motion
 

@@ -225,7 +225,7 @@
         "skin": "ink",
         "hat": "none"
       },
-      "obsession": "Has not blinked since the clock stopped."
+      "obsession": "Has not blinked since the adjournment. Is very proud of this. His eyes are killing him."
     }
   },
   {
@@ -679,10 +679,10 @@
       "The habit to take away: look at every move, even the small ones. Especially the small ones."
     ],
     "build": [
-      "The steps climb back through all four worlds, one idea each, getting harder, with short quiet story steps between them. The envelope, the clock, the pawn.",
+      "The steps climb back through all four worlds, one idea each, getting harder, with short quiet story steps between them. The envelope, the dark Tree, the pawn.",
       "Boss rounds in this order: a safe capture under pressure, a fork line of three, a mate in 2 with a sacrifice, king and pawn 'hold', a stalemate trap to avoid (mate in 1), a mate in 2, and the last move.",
       "The last round must be exactly this position, White to move: 8/4R1P1/5K1k/7q/8/8/8/2n5 w - - 0 1, goal 'checkmate' in 1, answer g8=N. A queen only draws and a rook loses. List g8=Q and g8=R as the wrong moves and say so.",
-      "The prompt for that round is the sealed move being read aloud, without naming the piece. In 'victory' Sir Pawnsalot has become a knight and the clock ticks. Let it be moving. One joke, small."
+      "The prompt for that round is the sealed move being read aloud, without naming the piece. In 'victory' Sir Pawnsalot has become a knight and every branch of the Tree lights up. Let it be moving. One joke, small."
     ],
     "angle": "The coach is not joking. He is on the seventh rank.",
     "boss": {

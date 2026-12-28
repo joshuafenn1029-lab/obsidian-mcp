@@ -288,7 +288,7 @@
         ],
         "success": "An even trade, then a free bishop. The chain of command has a gap in it.",
         "oops": [
-          "The knight on d5 is still on the clock. Take him off it.",
+          "The knight on d5 is still on duty. Relieve him of it.",
           "Look at b4, then look at who could jump there. Start with him."
         ]
       }

@@ -80,7 +80,7 @@
       ],
       "hints": [
         "Counted them twice. Got seven, then nine. Sit down first.",
-        "Two squares one way, then one to the side. Go round the clock.",
+        "Two squares one way, then one to the side. Go all the way round.",
         "d6, f6, g5, g3, f2, d2, c3 and c5."
       ],
       "success": "All eight. She practised that for centuries. You did it before lunch.",
@@ -451,7 +451,7 @@
         {
           "uci": "b4d3",
           "san": "Nd3",
-          "text": "Lovely square. White has Qe8, checkmate. You were on a clock and admiring the view."
+          "text": "Lovely square. White has Qe8, checkmate. You were one move from trouble and admiring the view."
         },
         {
           "uci": "b4a2",

@@ -256,7 +256,7 @@
     "look": { "piece": "k", "skin": "bone", "hat": "candles" },
     "windup": 45,
     "intro": [
-      { "speaker": "boss", "mood": "shocked", "text": "Do not move! That tile is a trap. So is that one. I have not sat down since the clock stopped." },
+      { "speaker": "boss", "mood": "shocked", "text": "Do not move! That tile is a trap. So is that one. I have not sat down since the ceiling was new." },
       { "speaker": "coach", "mood": "smug", "text": "He wears candles so he can see the floor. He is still not happy about the floor." },
       { "speaker": "boss", "mood": "determined", "text": "Walk my hall, little pawn. One wrong tile and I shall be unbearably right." }
     ],

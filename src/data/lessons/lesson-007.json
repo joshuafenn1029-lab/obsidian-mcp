@@ -63,13 +63,13 @@
         { "square": "f6", "text": "Two up and two across. That is a diagonal stroll, and the bishops will complain." }
       ],
       "hints": [
-        "They go all round him like a clock. I counted eight, then sat down.",
+        "They go all round him like petals. I counted eight, then sat down.",
         "Go two squares up, down, left and right. From each, step one to either side."
       ],
       "success": "Eight jumps. From the middle a knight is a one-horse festival.",
       "oops": [
         "An L is two squares and then one, with a proper turn in the middle.",
-        "Work round the clock. Every direction gets two landing squares."
+        "Work all the way round him. Up, down, left, right: two landing squares each."
       ]
     },
     {
