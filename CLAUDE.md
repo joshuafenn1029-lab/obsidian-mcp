@@ -11,6 +11,12 @@ Write only to files you own. Reading anything is fine. If you need a change in a
 | Path | Only writer |
 |---|---|
 | `package.json`, `package-lock.json`, `App.tsx`, `src/navigation/**` | Lead Architect (the main session) |
+| `app.json`, `tsconfig.json`, `CLAUDE.md`, `.claude/**`, `docs/**`, `src/types/**`, `src/theme/**`, `src/rules/**`, `src/data/curriculum.ts`, `src/data/fixtures/**`, `scripts/**` (except the two below) | Lead Architect |
+| `src/engine/**`, `src/components/board/**`, `src/dev/board.lab.tsx` | T1 Chess engine and board |
+| `src/screens/**`, `src/components/**` except `board/`, `src/dev/ui.lab.tsx` | T2 UI, map and animation |
+| `src/coach/**`, `src/audio/**`, `assets/sounds/**`, `scripts/make-sounds.mjs`, `src/dev/cast.lab.tsx` | T3 Cast, sound and haptics |
+| `src/progression/**`, `src/boss/**`, `src/dev/boss.lab.tsx` | T4 Progression, boss fights, saving |
+| `src/data/lessons/index.ts`, `src/data/lessons/registry.ts`, `scripts/build-lesson-registry.mjs`, `src/__tests__/**`, `jest.config.js` | T5 Integration and tests |
 | `src/data/lessons/lesson-XXX.json` | The one `lesson-builder` assigned lesson XXX |
 
 - A content subagent writes exactly one file: its assigned `src/data/lessons/lesson-XXX.json`. It never touches another lesson, the schema, the scripts or the lesson index, and never leaves scratch files in the repo.
@@ -30,6 +36,25 @@ node scripts/validate-lessons.mjs --all                              # everythin
 - A lesson is finished only when this prints `PASS` for it.
 - When a check fails, fix the position. Never weaken the validator, relabel a puzzle's goal, or delete the puzzle to get a pass.
 - Never write a FEN, a legal move or "this is mate" from memory. Check it with `chess.js` first.
+
+## Where things are
+
+- `docs/world.md`: story, cast and how the jokes work. `docs/art-direction.md`: how it looks and moves.
+- `src/types/lesson.ts`: the lesson format. The validator type-checks every lesson against it.
+- `src/rules/`: the chess behind the format, shared by the app and the Node tools. Erasable TypeScript only, `.ts` imports, no React.
+- Files marked `CONTRACT` in their first line are what other modules build against. The owner may change everything behind the exported names and types, but not the names and types themselves.
+
+Everything in this game is original. Do not use names, characters, art, music or lines from existing games, films or books.
+
+## Commands
+
+```bash
+npx tsc --noEmit
+npx jest                       # or npx jest src/engine
+node --test "scripts/tests/*.test.mjs"
+node scripts/chess-lab.mjs help
+npx expo start                 # then i, a or w
+```
 
 ## Working with this stack
 

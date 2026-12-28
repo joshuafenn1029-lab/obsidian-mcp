@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "id": "lesson-000",
+  "number": 0,
+  "world": "beginner-dungeon",
+  "title": "Two on One Line",
+  "subtitle": "Why attack alone when you could bring a friend?",
+  "objectives": [
+    "Line up two pieces so the back one protects the front one",
+    "Count guards before you jump in",
+    "Break through on an open line"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "happy", "text": "Sir Pawnsalot, at your service. Knighted by me, in a short but moving ceremony." },
+        { "speaker": "coach", "mood": "thinking", "text": "Two pieces on one line. The front one hits. The back one makes sure nobody hits back." },
+        { "speaker": "coach", "mood": "smug", "text": "It is called a battery. My butter knife is called Doom. Only one of those is a good name." }
+      ],
+      "board": {
+        "fen": "5rk1/5ppp/8/8/8/3Q4/2B2PPP/6K1 w - - 0 1",
+        "arrows": [
+          { "from": "c2", "to": "d3", "color": "blue" },
+          { "from": "d3", "to": "h7", "color": "gold" }
+        ],
+        "marks": [{ "square": "h7", "color": "red" }]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap both black pieces that guard the pawn on h7.",
+      "board": { "fen": "5rk1/5p1p/5np1/8/8/3Q4/2B2PPP/6K1 w - - 0 1" },
+      "rule": { "kind": "defenders-of", "square": "h7" },
+      "answer": ["f6", "g8"],
+      "wrongSquares": [
+        { "square": "f8", "text": "The rook on f8 stares down its own file all day. It has never heard of h7." },
+        { "square": "g6", "text": "Pawns guard diagonally forward. For Black, forward is down the board, away from h7." }
+      ],
+      "hints": [
+        "Chalk on the wall: one of them jumps. I did not look up. Look up.",
+        "A king guards every square he can touch. So does the knight on f6."
+      ],
+      "success": "The knight and the king. Two guards, so your queen stays home for now.",
+      "oops": [
+        "Standing near h7 is not the same as guarding it. Ask any castle sentry.",
+        "Nice piece. Wrong job. Look for whoever could take back on h7."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "The knight has wandered off. Mate in one.",
+      "board": { "fen": "5rk1/5ppp/8/8/8/3Q4/2B2PPP/6K1 w - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 1 },
+      "line": [{ "by": "player", "san": "Qxh7#", "uci": "d3h7" }],
+      "wrongMoves": [
+        { "uci": "d3d8", "san": "Qd8", "text": "The rook on f8 takes her for free. She had an entire kingdom to visit and chose that square." },
+        { "uci": "c2b3", "san": "Bb3", "text": "You moved the bodyguard. Now if the queen lands on h7, the king simply eats her." }
+      ],
+      "hints": [
+        "Chalk on the wall: only the king was guarding it. I noticed too late. I was the pawn.",
+        "Which black pawn has one guard and two attackers lined up at it?",
+        "Send the queen to h7. The bishop on c2 has her back."
+      ],
+      "success": "Checkmate. He would love to take her, but the bishop on c2 is watching from a safe distance.",
+      "oops": [
+        "A perfectly legal way to let him live. Look down the long diagonal.",
+        "Somewhere a bishop on c2 is waving both arms at you."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "The queen has landed, with the bishop behind her. What is this?",
+      "board": { "fen": "5rk1/5ppQ/8/8/8/8/2B2PPP/6K1 b - - 0 1", "orientation": "w" },
+      "options": [
+        { "text": "Checkmate", "correct": true, "reply": "No escape, no block, no capture. That is the whole recipe." },
+        { "text": "Check, but the king can take her", "correct": false, "reply": "He may not. The bishop on c2 guards h7, and a king never steps into fire." },
+        { "text": "Stalemate", "correct": false, "reply": "Stalemate means nobody is attacking him. She is standing in his kitchen." }
+      ],
+      "claim": { "kind": "status", "is": "checkmate" },
+      "hints": [
+        "Chalk on the wall: he looked left, he looked right, he looked at the bishop.",
+        "Can the king capture on h7 if a white piece guards that square?"
+      ],
+      "success": "Right. The front piece attacks, the back piece makes the capture illegal.",
+      "oops": [
+        "Check his three ways out: run, block, capture.",
+        "Follow the diagonal from c2 all the way up."
+      ]
+    },
+    {
+      "type": "collect",
+      "id": "c1",
+      "difficulty": 2,
+      "prompt": "Stretch the bishop's legs: collect all three stars in 4 moves.",
+      "board": { "fen": "6k1/8/8/8/8/8/8/2B3K1 w - - 0 1" },
+      "piece": "c1",
+      "stars": ["a3", "e7", "h6"],
+      "maxMoves": 4,
+      "route": ["c1a3", "a3e7", "e7f8", "f8h6"],
+      "hints": [
+        "Chalk on the wall: every star is on a dark square. So is he. Forever.",
+        "From a3 the bishop looks straight at e7. After that, one more corner to turn."
+      ],
+      "success": "All three. A bishop never changes colour, but he gets around.",
+      "oops": [
+        "Out of moves. The bishop enjoyed the walk. The stars did not.",
+        "Try visiting the two stars on the same diagonal back to back."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "arbiter", "mood": "thinking", "text": "Rooks may form a battery too. On a file, or on a rank. They do not need to like each other." },
+        { "speaker": "coach", "mood": "excited", "text": "The first one through the door gets hit. The second one gets the credit. I have always been a second." }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Two rooks, one open file. Crash through: mate in two.",
+      "board": { "fen": "2rr2k1/5ppp/8/8/8/8/3R1PPP/3R2K1 w - - 0 1" },
+      "goal": { "kind": "checkmate", "in": 2 },
+      "line": [
+        { "by": "player", "san": "Rxd8+", "uci": "d2d8", "say": "Knock, knock." },
+        { "by": "opponent", "san": "Rxd8", "uci": "c8d8" },
+        { "by": "player", "san": "Rxd8#", "uci": "d1d8", "ask": "He used his only guard. Who is still standing on that file?" }
+      ],
+      "wrongMoves": [
+        { "uci": "d2e2", "san": "Re2", "text": "Never be the first to leave the line. The rook on d8 takes on d1 and it is your king in the corner." },
+        { "uci": "g1f1", "san": "Kf1", "text": "Very tidy. Black now takes on d2 first, and your lovely ambush becomes a boring trade." }
+      ],
+      "hints": [
+        "Chalk on the wall: count them. Two of us, one guard. Well. Two of you.",
+        "The rook on d8 is guarded once. You attack down that file twice.",
+        "Take on d8, let him take back, then take again."
+      ],
+      "success": "Two attackers beat one guard. The first rook opened the door, the second walked in.",
+      "oops": [
+        "That move is legal, polite and useless. The d-file is right there.",
+        "You brought two rooks to a door with one guard, then went for a stroll."
+      ]
+    },
+    {
+      "type": "duel",
+      "id": "d1",
+      "difficulty": 2,
+      "prompt": "Queen and rook against a lonely king. Checkmate him within 10 moves.",
+      "board": { "fen": "4k3/8/8/8/8/8/8/R2QK3 w - - 0 1" },
+      "objective": "checkmate",
+      "maxMoves": 10,
+      "botLevel": 1,
+      "hints": [
+        "Chalk on the wall: one of them locks the row. The other one steps past it.",
+        "Give check on one rank while the other piece guards the rank in front of him."
+      ],
+      "success": "Row by row, politely, until he ran out of board.",
+      "oops": [
+        "He slipped away. Cut off a whole rank first, then give check on the next one.",
+        "Careful. If he has no move and is not in check, it is a draw, and I have to act proud of you anyway."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Warden Onefile",
+    "title": "Enemy of All Queues",
+    "tier": "mini",
+    "look": { "piece": "r", "skin": "rust", "hat": "bucket-helm" },
+    "windup": 45,
+    "intro": [
+      { "speaker": "boss", "mood": "determined", "text": "HALT. One piece per line. It is written on the sign. I am the sign." },
+      { "speaker": "coach", "mood": "smug", "text": "He has guarded this corridor for a thousand years and never once met two people at the same time." }
+    ],
+    "taunts": [
+      "One at a time! ONE!",
+      "I have written you up. In triplicate.",
+      "No pushing. Only I may push.",
+      "The rules are there for my enjoyment."
+    ],
+    "ouches": [
+      "Two of them? On the same LINE?",
+      "This corridor is not rated for that!",
+      "I shall need a bigger sign."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You have the black pieces now. Mate in one.",
+        "board": { "fen": "1b4k1/2q2ppp/8/8/8/8/5PPP/5RK1 b - - 0 1" },
+        "goal": { "kind": "checkmate", "in": 1 },
+        "line": [{ "by": "player", "san": "Qxh2#", "uci": "c7h2" }],
+        "wrongMoves": [
+          { "uci": "c7c1", "san": "Qc1", "text": "The rook on f1 takes her at once. Pressure is good. Donations are not." },
+          { "uci": "b8a7", "san": "Ba7", "text": "The bishop left the diagonal, so nobody protects the queen on h2 any more." }
+        ],
+        "hints": [
+          "Chalk on the wall: same trick, upside down. I was upside down at the time.",
+          "Follow the diagonal from b8. Whose king lives at the end of it?"
+        ],
+        "success": "Same battery, other side of the board. It works for everyone.",
+        "oops": [
+          "The bishop on b8 lined that up for you and you looked at the ceiling.",
+          "Find the pawn that only the king protects."
+        ]
+      },
+      {
+        "type": "tap",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "The rooks own the d-file. Tap every square the black king can still go to.",
+        "board": { "fen": "8/8/4k3/8/8/8/3R4/3RK3 b - - 0 1", "orientation": "w" },
+        "rule": { "kind": "king-escapes" },
+        "answer": ["e5", "f5", "f6", "e7", "f7"],
+        "wrongSquares": [
+          { "square": "d6", "text": "The rook on d2 sees all the way up the d-file. That square is lava." }
+        ],
+        "hints": [
+          "Chalk on the wall: a king next to an open file is a king next to a cliff.",
+          "He can step anywhere around him except onto the d-file."
+        ],
+        "success": "A whole file gone. That is what a battery does before it even captures anything.",
+        "oops": [
+          "Check which side of him the rooks are watching.",
+          "Kings step one square. This one has five left."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "The queen stands in front this time. Mate in two.",
+        "board": { "fen": "r3r1k1/5ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1" },
+        "goal": { "kind": "checkmate", "in": 2 },
+        "line": [
+          { "by": "player", "san": "Qxe8+", "uci": "e2e8", "say": "Yes, the queen. Breathe." },
+          { "by": "opponent", "san": "Rxe8", "uci": "a8e8" },
+          { "by": "player", "san": "Rxe8#", "uci": "e1e8", "ask": "She opened the door. Finish it." }
+        ],
+        "wrongMoves": [
+          { "uci": "e2e7", "san": "Qe7", "text": "The rook on e8 takes her. Take back, and the rook on a8 drops to a1 and mates you in your own hallway." },
+          { "uci": "e2b5", "san": "Qb5", "text": "You left the file. The rook on e8 takes on e1 with check, and now the ambush is his." }
+        ],
+        "hints": [
+          "Chalk on the wall: it feels wrong. Do it anyway.",
+          "A queen is worth nine points. A king is worth the game.",
+          "Take on e8 with the queen, then take back with the rook."
+        ],
+        "success": "Whoever stands in front goes first, even in a crown. The rook behind her does the rest.",
+        "oops": [
+          "Hiding the queen is sensible. Sensible does not open doors.",
+          "The rook on e8 has one guard. You have two attackers. Count again."
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "shocked", "text": "Two abreast... in MY corridor... I have no form for this." },
+      { "speaker": "coach", "mood": "proud", "text": "One line, two friends. You will use that for the rest of your life." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "smug", "text": "Back of the queue. There is no queue. That is my point." },
+      { "speaker": "coach", "mood": "determined", "text": "He counts to one. We count to two. Dust off, we go again." }
+    ]
+  },
+  "recap": [
+    "Two pieces on one line make a battery: the back one protects the front one.",
+    "Before you capture, count attackers and guards. More attackers wins.",
+    "Rooks do it on files and ranks, bishops on diagonals, queens on both."
+  ]
+}
