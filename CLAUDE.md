@@ -19,6 +19,7 @@ Write only to files you own. Reading anything is fine. If you need a change in a
 | `src/data/lessons/index.ts`, `src/data/lessons/registry.ts`, `scripts/build-lesson-registry.mjs`, `src/__tests__/**`, `jest.config.js` | T5 Integration and tests |
 | `src/data/lessons/lesson-XXX.json` | The one `lesson-builder` assigned lesson XXX |
 
+- T1 to T5 have finished. The Lead maintains their files now. The table still decides who writes what whenever an agent is given one of these areas again.
 - A content subagent writes exactly one file: its assigned `src/data/lessons/lesson-XXX.json`. It never touches another lesson, the schema, the scripts or the lesson index, and never leaves scratch files in the repo.
 - `puzzle-validator` writes nothing. It reports.
 - Nobody but the Lead runs `npm install <pkg>`, `npx expo install` or anything else that rewrites `package.json`. If you need a dependency, ask the Lead.

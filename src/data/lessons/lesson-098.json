@@ -433,9 +433,9 @@
         "type": "puzzle",
         "id": "boss-3",
         "difficulty": 3,
-        "prompt": "Black to move. Queen and rook must both go. Which leaves first?",
+        "prompt": "Black to move, and about to be mated. Queen and rook must both go. Which leaves first?",
         "board": {
-          "fen": "1R6/7r/p5q1/k7/7P/1P5K/6P1/8 b - - 0 1"
+          "fen": "7k/R7/6P1/5q2/3Pr3/1Q6/2N3PP/6K1 b - - 0 1"
         },
         "goal": {
           "kind": "stalemate"
@@ -443,48 +443,48 @@
         "line": [
           {
             "by": "player",
-            "san": "Rxh4+",
-            "uci": "h7h4",
-            "say": "The rook goes first and drags the king out."
+            "san": "Re1+",
+            "uci": "e4e1",
+            "say": "The rook goes first and drags the knight away with it."
           },
           {
             "by": "opponent",
-            "san": "Kxh4",
-            "uci": "h3h4"
+            "san": "Nxe1",
+            "uci": "c2e1"
           },
           {
             "by": "player",
-            "san": "Qg4+",
-            "uci": "g6g4",
-            "ask": "He is out in the open now. Hand him the rest."
+            "san": "Qf1+",
+            "uci": "f5f1",
+            "ask": "The knight has left its post. Hand them the rest."
           }
         ],
         "wrongMoves": [
           {
-            "uci": "g6g4",
-            "san": "Qg4+",
-            "text": "The king takes her, but your rook on h7 can still move. No draw, just no queen."
+            "uci": "f5f1",
+            "san": "Qf1+",
+            "text": "The king takes her, and your rook can still move. No stalemate, just no queen."
           },
           {
-            "uci": "g6g2",
-            "san": "Qxg2+",
-            "text": "The king takes her and your rook is still wandering about. Too much luggage."
+            "uci": "e4e8",
+            "san": "Re8",
+            "text": "The rook runs home to help. White slides his own rook to h7, and that is mate."
           },
           {
-            "uci": "h7h8",
-            "san": "Rh8",
-            "text": "The b3 pawn advances with check, your king steps aside, and the rook on h8 is taken."
+            "uci": "e4d4",
+            "san": "Rxd4",
+            "text": "You stole a pawn on the way out. White plays rook to h7, checkmate. Travel light."
           }
         ],
         "hints": [
           "Big things last. Or was it first. It was not last.",
-          "Your king and a6 pawn are stuck. Start by checking with the rook.",
-          "Take on h4 with the rook, then give check with the queen on g4."
+          "Your king has no moves already. Start by checking with the rook along the bottom rank.",
+          "Rook to e1, check. When the knight takes it, queen to f1, check."
         ],
         "success": "Rook, then queen, both with check. Black has nothing left that can move.",
         "oops": [
           "Two pieces to lose and one order that works. Checks only.",
-          "Make him come out to h4 first."
+          "Rook to h7 is mate next move. This is no time to save anything."
         ]
       }
     ],

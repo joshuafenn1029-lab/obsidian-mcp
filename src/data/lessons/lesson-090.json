@@ -602,9 +602,9 @@
         "type": "puzzle",
         "id": "boss-4",
         "difficulty": 3,
-        "prompt": "The middle brother wandered down to e5. Only one push still breaks the door.",
+        "prompt": "The middle brother wandered off to c4. Only one push still breaks the door.",
         "board": {
-          "fen": "k7/5p1p/8/4pPPP/8/8/8/K7 w - - 0 1"
+          "fen": "k7/5p1p/8/5PPP/2p5/8/8/7K w - - 0 1"
         },
         "goal": {
           "kind": "line",
@@ -621,12 +621,12 @@
           {
             "uci": "f5f6",
             "san": "f6",
-            "text": "The brothers on f7 and h7 stay linked, and the wanderer strolls on to e4. Hit the gap."
+            "text": "The brothers on f7 and h7 stay linked, and the wanderer runs down to c1. He comes back a queen."
           },
           {
             "uci": "h5h6",
             "san": "h6",
-            "text": "You walked up to the h7 brother's nose. Now the wanderer has time for another look around."
+            "text": "You walked up to the h7 brother's nose. The wanderer used the time to reach c1 and a crown."
           }
         ],
         "hints": [
@@ -636,7 +636,7 @@
         ],
         "success": "Right into the gap. Whichever brother takes it opens a road, and the wanderer is too slow.",
         "oops": [
-          "He is busy on e5. Use the hole he left.",
+          "He is busy on c4. Use the hole he left.",
           "Both remaining brothers are still linked. Pull one of them away."
         ]
       },

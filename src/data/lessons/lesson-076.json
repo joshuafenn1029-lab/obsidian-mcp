@@ -300,13 +300,13 @@
         "Which push leaves no black pawn ahead on c, d or e?",
         "Push the d-pawn to d6."
       ],
-      "success": "Straight past. The e6 pawn is level with it now, and pawns never turn back.",
+      "success": "Straight past. The e6 pawn is level with it now, pawns never turn back, and his king is a long walk away.",
       "oops": [
         "The gap is right there, one step long.",
         "Your d-pawn does not need to fight anyone."
       ],
       "board": {
-        "fen": "6k1/5pp1/4p3/3P4/8/8/6PP/6K1 w - - 0 1"
+        "fen": "8/5pp1/4p3/3P4/k7/8/6PP/6K1 w - - 0 1"
       },
       "goal": {
         "kind": "passed-pawn"
@@ -328,7 +328,7 @@
         {
           "uci": "g1f2",
           "san": "Kf2",
-          "text": "The e6 pawn takes your pawn on d5. No gap, no runner, and one pawn fewer."
+          "text": "The e6 pawn takes your pawn on d5. No gap, no runner, and now they have the spare pawn."
         }
       ]
     },
