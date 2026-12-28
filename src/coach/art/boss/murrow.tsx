@@ -9,7 +9,7 @@ import { Circle, ClipPath, Defs, Ellipse, G, LinearGradient, Path, Stop } from '
 import type { Mood } from '../../../types/lesson';
 import { Eyes, Pupils, type EyeSpot } from '../face';
 import { Fade, Glow, Ink, Rig, Solid, blink, chatter, glance, useCanvas, useInkId, usePulse, useTalk, wave, type Frame, type Pulse } from '../kit';
-import { Dial } from './dial';
+import { BladeHalo } from './blades';
 import { FALL, type BossArtProps } from './piece-boss';
 
 const STONE = { body: ['#6E6C78', '#24232B'], rim: '#EFE6CF', line: '#8D8A98', deep: '#0C0B10' } as const;
@@ -63,7 +63,7 @@ const Wall = memo(function Wall() {
   );
 });
 
-/** What was behind him all along: outside. It is still midnight, and the clock is still stopped, but it is outside. */
+/** What was behind him all along: outside. It is still midnight, but it is outside, and there is a moon in it. */
 const Hole = memo(function Hole() {
   const id = useInkId();
   return (
@@ -77,9 +77,8 @@ const Hole = memo(function Hole() {
       <Path d={TOWER} fill={`url(#${id}s)`} />
       <G clipPath={`url(#${id}c)`}>
         {[[52, 40, 1.6], [64, 62, 1.1], [96, 40, 1.3], [100, 72, 1.6], [82, 92, 1.1], [58, 78, 1.4], [148, 62, 1.3], [90, 56, 1]].map(([x, y, r]) => <Circle key={x} cx={x} cy={y} r={r} fill="#FFFFFF" />)}
-        <Circle cx={126} cy={72} r={19} fill="#F7F3E2" />
-        <Circle cx={126} cy={72} r={15.5} stroke="#9FA9BE" strokeWidth={1.2} fill="none" />
-        <Path d="M126 72V60M126 72L118 66" stroke="#4B5470" strokeWidth={2} strokeLinecap="round" />
+        <Circle cx={126} cy={72} r={27} fill="#F7F3E2" opacity={0.14} />
+        <Path d="M129 52A20 20 0 1 0 143 85A24 24 0 0 1 129 52Z" fill="#F7F3E2" />
       </G>
     </Ink>
   );
@@ -285,7 +284,7 @@ export const Murrow = memo(function Murrow({ mood, blows, talking = false, still
         <Rig style={awake}><Watchers even /></Rig>
         <Rig style={awake2}><Watchers even={false} /></Rig>
       </Rig>
-      {arena && <Dial blows={blows} pulse={pulse} />}
+      {arena && <BladeHalo blows={blows} pulse={pulse} />}
       {arena && <Animated.View style={free}><Ink frame={[0, 186, 200, 24]}><Ellipse cx={104} cy={198} rx={96} ry={7} fill="#000000" opacity={0.6} /></Ink></Animated.View>}
       <Rig origin={FALL.origin} style={fall}>
         <Rig origin={[100, 196]} style={root}>

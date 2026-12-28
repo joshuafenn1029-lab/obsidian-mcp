@@ -171,13 +171,13 @@ function Lantern({ size, color, filled, strokeWidth }: OwnGlyph) {
   );
 }
 
-/** The coin of the realm: a small stopped clock. */
+/** The coin of the realm. A tempo is one step forward, so that is what is stamped on it. */
 function Tempi({ size, color, filled, strokeWidth }: OwnGlyph) {
-  const hands = filled ? palette.lampblack : color;
+  const stamp = filled ? palette.lampblack : color;
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24">
       <Circle cx={12} cy={12} r={9} stroke={color} strokeWidth={strokeWidth} fill={filled ? color : 'none'} />
-      <Path d="M12 7v5l3.2 2" stroke={hands} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <Path d="M8 11.500l4-4 4 4M8 16.500l4-4 4 4" stroke={stamp} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" fill="none" />
     </Svg>
   );
 }

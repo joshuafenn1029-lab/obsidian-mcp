@@ -8,7 +8,7 @@ import { useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
 import { Circle, ClipPath, Defs, G, Path } from 'react-native-svg';
 import type { Mood } from '../../../types/lesson';
 import { Fade, Glow, Ink, Rig, Solid, blink, chatter, useCanvas, useInkId, usePulse, useSprung, useTalk, wave, type Frame, type Pulse } from '../kit';
-import { Dial } from './dial';
+import { BladeHalo } from './blades';
 import { FALL, type BossArtProps } from './piece-boss';
 
 const ROBE = { body: ['#46589E', '#0D1229'], rim: '#D5E4FF', line: '#8EA5E6', deep: '#0A0E22' } as const;
@@ -281,7 +281,7 @@ export const Incipit = memo(function Incipit({ mood, blows, talking = false, sti
   return (
     <>
       {arena && <Rig origin={[102, 76]} style={spill}><Spill /></Rig>}
-      {arena && <Dial blows={blows} pulse={pulse} />}
+      {arena && <BladeHalo blows={blows} pulse={pulse} />}
       {REST.map((_, i) => <Leaf key={i} index={i} front={false} {...leaf} />)}
       <Candles />
       {CANDLES.map((_, i) => <Flame key={i} index={i} pulse={pulse} rage={rage} down={down} />)}

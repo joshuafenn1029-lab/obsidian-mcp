@@ -107,18 +107,15 @@ function Stacks({ width, height, back, front, ink }: PartProps & { ink: string }
   );
 }
 
+/** The middle one is where the Tree stands. */
 function Hills({ width: w, height: h, back, front, light }: PartProps & { light: string }) {
+  const ridge = `M0 ${h * 0.56} C${w * 0.1} ${h * 0.42} ${w * 0.18} ${h * 0.46} ${w * 0.27} ${h * 0.43} C${w * 0.38} ${h * 0.29} ${w * 0.62} ${h * 0.29} ${w * 0.73} ${h * 0.42} C${w * 0.82} ${h * 0.46} ${w * 0.9} ${h * 0.34} ${w} ${h * 0.42}`;
   return (
     <>
-      <Path d={`M0 ${h * 0.5} C${w * 0.18} ${h * 0.28} ${w * 0.3} ${h * 0.34} ${w * 0.46} ${h * 0.5} C${w * 0.6} ${h * 0.3} ${w * 0.8} ${h * 0.2} ${w} ${h * 0.42} V${h} H0 Z`} fill={back} />
+      <Path d={`${ridge} V${h} H0 Z`} fill={back} />
+      <Path d={ridge} stroke={light} strokeWidth={1.5} fill="none" />
       <Path
-        d={`M0 ${h * 0.5} C${w * 0.18} ${h * 0.28} ${w * 0.3} ${h * 0.34} ${w * 0.46} ${h * 0.5} C${w * 0.6} ${h * 0.3} ${w * 0.8} ${h * 0.2} ${w} ${h * 0.42}`}
-        stroke={light}
-        strokeWidth={1.5}
-        fill="none"
-      />
-      <Path
-        d={`M0 ${h * 0.72} C${w * 0.22} ${h * 0.5} ${w * 0.42} ${h * 0.62} ${w * 0.62} ${h * 0.7} C${w * 0.78} ${h * 0.56} ${w * 0.9} ${h * 0.56} ${w} ${h * 0.64} V${h} H0 Z`}
+        d={`M0 ${h * 0.72} C${w * 0.22} ${h * 0.5} ${w * 0.42} ${h * 0.66} ${w * 0.62} ${h * 0.7} C${w * 0.78} ${h * 0.56} ${w * 0.9} ${h * 0.56} ${w} ${h * 0.64} V${h} H0 Z`}
         fill={front}
       />
     </>

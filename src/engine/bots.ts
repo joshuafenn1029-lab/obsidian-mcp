@@ -45,10 +45,10 @@ export const BOTS: BotProfile[] = [
   {
     id: 'vesper',
     name: 'Vesper',
-    title: 'Winds the Dark Clock',
+    title: 'Looks After the Dark',
     level: 5,
     look: { piece: 'b', skin: 'moonlit', hat: 'monocle' },
-    hello: 'There are two clocks in the sky. I look after the dark one. Take all the time you like. There is none.',
+    hello: 'I look after the dark. Somebody has to. Take as long as you like. Nobody else is coming.',
     gloat: 'You lost this nine moves ago. It seemed rude to interrupt.',
     concede: 'Good. I have waited a very long time to be wrong.',
   },

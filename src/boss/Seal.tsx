@@ -18,8 +18,13 @@ const RIM = (() => {
 })();
 
 const arc = (radius: number, from: number, to: number): string => `M${at(polar(from, radius))}A${radius} ${radius} 0 ${to - from > 180 ? 1 : 0} 1 ${at(polar(to, radius))}`;
-/** A stopped clock runs around the edge, like the two in the sky. */
-const TICKS = Array.from({ length: 12 }, (_, i) => `M${at(polar(i * 30, i % 3 ? 70 : 67))}L${at(polar(i * 30, 76))}`).join('');
+/** Pressed into the edge: a wreath of thorns, two leaves for every rank. */
+const WREATH = Array.from({ length: 16 }, (_, i) => {
+  const from = i * 22.5;
+  const leaf = (reach: number, bow: number) => `M${at(polar(from, 71.5))}Q${at(polar(from + 6, bow))} ${at(polar(from + 13, reach))}`;
+  return `${leaf(78.5, 79.5)}${leaf(65.5, 64.5)}`;
+}).join('');
+const STEM = `M${at(polar(0, 71.5))}A71.5 71.5 0 1 1 ${at(polar(359.9, 71.5))}`;
 
 const SPLIT: Point[] = [[106, -6], [93, 34], [111, 62], [92, 97], [113, 128], [95, 160], [103, 208]];
 const line = (points: readonly Point[]): string => points.map(at).join('L');
@@ -61,8 +66,8 @@ export const Seal = memo(function Seal({ size, emblem, cracks = 0, half }: SealP
         <Path d={arc(80, 205, 305)} stroke={veil('#FFFFFF', 0.3)} strokeWidth={6} strokeLinecap="round" fill="none" />
         <Path d={arc(80, 316, 326)} stroke={veil('#FFFFFF', 0.42)} strokeWidth={6} strokeLinecap="round" fill="none" />
         <Path d={arc(83, 70, 160)} stroke={veil(color.waxDeep, 0.75)} strokeWidth={7} strokeLinecap="round" fill="none" />
-        <Path d={TICKS} stroke={WAX_LIGHT} strokeWidth={3.2} strokeLinecap="round" transform="translate(0.9 1.1)" opacity={0.7} />
-        <Path d={TICKS} stroke={color.waxDeep} strokeWidth={3.2} strokeLinecap="round" />
+        <Path d={WREATH + STEM} stroke={WAX_LIGHT} strokeWidth={2.5} strokeLinecap="round" fill="none" transform="translate(0.9 1.1)" opacity={0.6} />
+        <Path d={WREATH + STEM} stroke={color.waxDeep} strokeWidth={2.5} strokeLinecap="round" fill="none" />
         <Circle cx={100} cy={100} r={60} fill={FLOOR} />
         <Path d={arc(59, 45, 225)} stroke={WAX_LIGHT} strokeWidth={2.6} strokeLinecap="round" fill="none" opacity={0.8} />
         <Path d={arc(59, 225, 405)} stroke={color.waxDeep} strokeWidth={4.5} strokeLinecap="round" fill="none" />

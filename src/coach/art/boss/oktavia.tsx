@@ -9,7 +9,7 @@ import type { Mood } from '../../../types/lesson';
 import { Brows, Eyes, Pupils, type EyeSpot } from '../face';
 import type { Pt } from '../feather';
 import { Fade, Ink, Rig, Solid, blink, chatter, glance, useCanvas, useInkId, usePulse, useSprung, useTalk, wave, type Frame, type Pulse } from '../kit';
-import { Dial } from './dial';
+import { BladeHalo } from './blades';
 import type { BossArtProps } from './piece-boss';
 
 const IVORY = { body: ['#C9BD9E', '#4C4434'], rim: '#FFF8E6', line: '#8A7D61', deep: '#241E15' } as const;
@@ -307,7 +307,7 @@ export const Oktavia = memo(function Oktavia({ mood, blows, talking = false, sti
   return (
     <>
       {arena && <Rig origin={[100, -60]} style={beams}><Beams /></Rig>}
-      {arena && <Dial blows={blows} pulse={pulse} />}
+      {arena && <BladeHalo blows={blows} pulse={pulse} />}
       <Rig origin={[100, 196]} style={root}>
         <Rig style={floor}><Squares hot={angry} /></Rig>
         {LEGS.map((leg, i) => (leg.far ? <LegRig key={i} leg={leg} index={i} {...legs} /> : null))}

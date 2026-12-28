@@ -84,7 +84,7 @@ export const REMARKS: Record<RemarkKind, readonly string[]> = {
     'Doom is buttered and ready.',
     'The next square is right where we left it.',
     'I have been practising my heroic stance. Do not ask how it went.',
-    'Good evening. Or morning. The clock around here is no help.',
+    'Good evening. Or morning. I have asked the bats and they will not commit.',
     'Ah, company. The echo and I had run out of things to say.',
     'Onwards. Slowly, and one square at a time, but onwards.',
     'I polished my helmet while you were out. The dent stays. It is a memory.',
@@ -162,7 +162,7 @@ export const REMARKS: Record<RemarkKind, readonly string[]> = {
   ],
   finale: [
     'It was a pawn\'s move. It always was. I would like to sit down now. Do knights sit?',
-    'The clock is ticking. Listen. I had no idea it was that loud.',
+    'The whole tree is lit. Look at it. I had no idea it went up that far.',
     'I could have become anything. I read the whole list. Then I picked what I had been saying all along.',
     'The sun is up. It goes on for miles. Nobody told me about the miles.',
     'A hundred lanterns, and you lit every one of them. I only carried the knife.',

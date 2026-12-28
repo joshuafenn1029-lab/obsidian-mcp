@@ -7,7 +7,7 @@ import { Brows, Eyes, Mouth, Pupils, type EyeSpot } from '../face';
 import { Fade, Glow, Ink, Rig, SPRY, Solid, blink, chatter, glance, useCanvas, useInkId, useKick, usePulse, useTalk, wave, type Frame } from '../kit';
 import type { Blows } from './blows';
 import { Arm, BODIES, BehindHead, HeadDetail, TorsoDetail, type Body } from './bodies';
-import { Dial } from './dial';
+import { BladeHalo } from './blades';
 import { Finial, Flames, HatBack, HatFront, HatMask, covers, topOf } from './hats';
 import { Drips, Marks, SKINS, Shed, roused, type Skin } from './skins';
 
@@ -192,7 +192,7 @@ export const PieceBoss = memo(function PieceBoss({ look, mood, blows, talking = 
   return (
     <>
       {arena && <Rig origin={[100, 100]} style={aura}><Aura color={raging ? '#FF4A22' : skin.glow} /></Rig>}
-      {arena && <Dial blows={blows} pulse={pulse} />}
+      {arena && <BladeHalo blows={blows} pulse={pulse} />}
       {arena && <Rig origin={[100, 197]} style={shade}><Ink frame={[0, 186, 200, 24]}><Ellipse cx={100} cy={198} rx={84} ry={7} fill="#000000" opacity={0.6} /></Ink></Rig>}
       <Litter skin={look.skin} />
       <Rig origin={FALL.origin} style={fall}>

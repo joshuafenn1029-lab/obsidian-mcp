@@ -11,6 +11,7 @@ import { currentLesson, useCalm, useProgress } from '../../progression';
 import { MAX_WIDTH, WORLDS, worldOfLesson } from '../../theme';
 import { Greeting } from './Greeting';
 import { HUD_HEIGHT, Hud } from './Hud';
+import { Moths } from './Moths';
 import { layClimb } from './path';
 import { Pile } from './Pile';
 import { Sky } from './Sky';
@@ -43,6 +44,8 @@ function Map({ width, screen, navigation }: { width: number; screen: number; nav
   const hearts = useProgress((s) => s.hearts);
   const here = currentLesson(lessons);
   const finale = (lessons[LAST_LESSON]?.stars ?? 0) > 0;
+
+  const lights = useMemo(() => Object.values(lessons).filter(({ stars }) => stars > 0).length, [lessons]);
 
   const climb = useMemo(() => layClimb(width, Math.min(width, MAX_WIDTH)), [width]);
   const range = Math.max(0, climb.height - screen);
@@ -120,7 +123,7 @@ function Map({ width, screen, navigation }: { width: number; screen: number; nav
   return (
     <View style={styles.root}>
       <Beneath covered={tapped !== null || resting || arriving}>
-        <Sky climb={climb} scroll={scroll} start={start} screen={screen} running={finale} still={!focused} />
+        <Sky climb={climb} scroll={scroll} start={start} screen={screen} lights={lights} still={!focused} />
         <Animated.ScrollView
           ref={scroller}
           onScroll={onScroll}
@@ -133,6 +136,7 @@ function Map({ width, screen, navigation }: { width: number; screen: number; nav
         >
           <Stones climb={climb} scroll={scroll} start={start} screen={screen} lessons={lessons} seen={seen} dim={seen !== here && !lit} calm={calm || !focused} onPress={setTapped} />
           <Walker climb={climb} lesson={seen} call={call} hint={`${call}: square ${seen}, ${lessonMeta(seen)?.title ?? ''}`} calm={calm} still={!focused} onCall={begin} />
+          {calm || !focused || finale || seen !== here ? null : <Moths key={seen} climb={climb} lesson={seen} />}
           {pile && dropped ? <Pile x={pile.x + pile.previous * climb.tile * 0.2} y={pile.y + climb.flat * 0.24 * pile.scale} tile={climb.tile} amount={dropped.amount} /> : null}
         </Animated.ScrollView>
         <Greeting

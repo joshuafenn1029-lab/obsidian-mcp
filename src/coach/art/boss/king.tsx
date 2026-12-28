@@ -1,18 +1,18 @@
 /**
- * The King Who Adjourned: polite, tired, holding an envelope, with a clock behind him that stopped when he did.
+ * The King Who Adjourned: polite, tired, holding an envelope, with a halo of bare twigs from the Tree behind him.
  *
- * When he is losing he becomes Zeitnot, the word players use for having no time left. The clock is his face now:
- * its two hands are his brows, its numerals are his teeth, and his arms are clock hands too. All four close on
- * twelve. When they meet, the flag falls. When he falls, he is only a king again.
+ * When he is losing he becomes Zeitnot, the word players use for having no time left. He is candle wax now, burning
+ * down from the crown, with a greatsword in each hand and the envelope alight where other kings keep a heart. The
+ * longer you think, the higher he burns. When he falls, he is only a king again.
  */
 import { memo } from 'react';
 import { View } from 'react-native';
 import { useAnimatedStyle } from 'react-native-reanimated';
-import { Circle, ClipPath, Defs, Ellipse, G, Path } from 'react-native-svg';
+import { Circle, Defs, Ellipse, G, Path } from 'react-native-svg';
 import type { Mood } from '../../../types/lesson';
 import { Brows, Eyes, Mouth, Pupils, type EyeSpot, type MouthSpot } from '../face';
 import { Fade, Glow, Ink, Rig, Solid, blink, chatter, glance, useCanvas, useInkId, usePulse, useTalk, wave } from '../kit';
-import { Dial } from './dial';
+import { BladeHalo } from './blades';
 import { FALL, type BossArtProps } from './piece-boss';
 
 const ROBE = { body: ['#5D4258', '#1A1019'], rim: '#FFE0B8', line: '#94708A', deep: '#120A11' } as const;
@@ -27,16 +27,17 @@ const EYES: readonly EyeSpot[] = [{ x: 85, y: 78, r: 9.5, inner: 1 }, { x: 115, 
 /* ------------------------------------------------------------------ the king */
 
 const Halo = memo(function Halo() {
-  const ticks = Array.from({ length: 12 }, (_, i) => {
-    const a = (i * Math.PI) / 6;
-    return `M${100 + Math.sin(a) * 74} ${88 - Math.cos(a) * 74}L${100 + Math.sin(a) * (i % 3 ? 80 : 84)} ${88 - Math.cos(a) * (i % 3 ? 80 : 84)}`;
+  const at = (degrees: number, r: number) => `${(100 + Math.sin((degrees * Math.PI) / 180) * r).toFixed(1)} ${(88 - Math.cos((degrees * Math.PI) / 180) * r).toFixed(1)}`;
+  const twigs = Array.from({ length: 20 }, (_, i) => {
+    const a = i * 18;
+    const long = i % 2 ? 84 : 91;
+    return `M${at(a, 74)}L${at(a + 3, 80)}L${at(a + 1, long)}M${at(a + 3, 80)}L${at(a + 9, long - 3)}`;
   });
   return (
-    <Ink frame={[4, -8, 192, 192]}>
-      <Circle cx={100} cy={88} r={88} fill="#F6E7C4" opacity={0.13} />
-      <Circle cx={100} cy={88} r={88} stroke="#F6E7C4" strokeWidth={2} fill="none" opacity={0.45} />
-      <Path d={ticks.join('')} stroke="#F6E7C4" strokeWidth={4} strokeLinecap="round" opacity={0.5} />
-      <Path d="M100 88L68 33M100 88L108 18" stroke="#F6E7C4" strokeWidth={5} strokeLinecap="round" opacity={0.32} />
+    <Ink frame={[2, -10, 196, 196]}>
+      <Circle cx={100} cy={88} r={86} fill="#F6E7C4" opacity={0.12} />
+      <Path d={twigs.join('')} stroke="#F6E7C4" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={0.55} />
+      <Circle cx={100} cy={88} r={74} stroke="#F6E7C4" strokeWidth={2} fill="none" opacity={0.45} />
     </Ink>
   );
 });
@@ -127,41 +128,44 @@ const Letter = memo(function Letter() {
 
 /* --------------------------------------------------------------------- Zeitnot */
 
-const DIAL = { x: 100, y: 66, r: 50 } as const;
+const WAX = { body: ['#FFF3D6', '#C99A5B'], rim: '#FFFFFF', shade: '#8A5A2C' } as const;
 
+/** What he wears has begun to run as well. */
 const Shroud = memo(function Shroud() {
   const id = useInkId();
   const { fine } = useCanvas();
   return (
-    <Ink frame={[-10, 84, 220, 124]}>
+    <Ink frame={[-10, 84, 220, 126]}>
       <Defs>
         <Fade id={id} tone={NIGHT} from={90} to={200} />
         <Glow id={`${id}g`} at={[100, 150]} r={64} color="#FFB347" strength={0.75} />
       </Defs>
       <Path d="M70 108H130L142 198H58Z" fill="#1A0D08" />
       <Circle cx={100} cy={150} r={56} fill={`url(#${id}g)`} />
-      <Solid light={2.6} fill={`url(#${id})`} rim={NIGHT.rim} d="M92 104C64 104 40 116 30 146C24 164 18 184 6 200L20 194L26 202L36 192L44 203L54 193L60 202L70 192C80 176 88 160 88 146C88 130 84 120 92 104Z" />
-      <Solid light={2.6} fill={`url(#${id})`} rim={NIGHT.rim} d="M108 104C136 104 160 116 170 146C176 164 182 184 194 200L180 194L174 202L164 192L156 203L146 193L140 202L130 192C120 176 112 160 112 146C112 130 116 120 108 104Z" />
-      {fine && <Path d="M54 120C44 140 40 164 32 184M70 116C62 136 58 160 54 182M146 120C156 140 160 164 168 184M130 116C138 136 142 160 146 182" stroke="#6E4A3A" strokeWidth={1.6} strokeLinecap="round" fill="none" opacity={0.7} />}
+      <Solid light={2.6} fill={`url(#${id})`} rim={NIGHT.rim} d="M92 104C64 104 40 116 30 146C24 164 18 180 8 191C4 197 8 202 14 200C20 197 20 189 26 189C32 190 30 206 37 206C44 206 42 189 49 189C56 190 54 202 60 202C67 201 64 188 70 183C80 172 88 160 88 146C88 130 84 120 92 104Z" />
+      <Solid light={2.6} fill={`url(#${id})`} rim={NIGHT.rim} d="M108 104C136 104 160 116 170 146C176 164 182 180 192 191C196 197 192 202 186 200C180 197 180 189 174 189C168 190 170 206 163 206C156 206 158 189 151 189C144 190 146 202 140 202C133 201 136 188 130 183C120 172 112 160 112 146C112 130 116 120 108 104Z" />
+      {fine && <Path d="M54 120C44 140 40 162 33 180M70 116C62 136 58 158 55 178M146 120C156 140 160 162 167 180M130 116C138 136 142 158 145 178" stroke="#6E4A3A" strokeWidth={1.6} strokeLinecap="round" fill="none" opacity={0.7} />}
     </Ink>
   );
 });
 
 const STREAM = 24;
-const Grains = memo(function Grains() {
+/** It runs down his neck and into the fire. */
+const Drops = memo(function Drops() {
   const drops: string[] = [];
   for (let y = -STREAM; y < 100; y += STREAM) {
     for (const [dx, dy, l] of [[0, 0, 13], [-4, 6, 6], [4.5, 9, 7], [-1.5, 16, 5], [3, 19, 4], [-5.5, 18, 4]] as const) drops.push(`M${100 + dx} ${100 + y + dy}V${100 + y + dy + l}`);
   }
-  return <Ink frame={[88, 70, 24, 140]}><Path d={drops.join('')} stroke="#FFD98A" strokeWidth={2.6} strokeLinecap="round" /></Ink>;
+  return <Ink frame={[88, 70, 24, 140]}><Path d={drops.join('')} stroke="#FFD98A" strokeWidth={3} strokeLinecap="round" /></Ink>;
 });
 
-/** What he was keeping in there: the envelope, up to its seal in sand. */
-const Heap = memo(function Heap() {
+/** What he was keeping in there: the envelope. It burns and burns and is never burnt. */
+const Hearth = memo(function Hearth() {
   const id = useInkId();
   return (
-    <Ink frame={[56, 136, 90, 70]}>
+    <Ink frame={[56, 130, 90, 76]}>
       <Defs><Glow id={id} at={[100, 166]} r={26} color="#FF4A3A" strength={0.9} /></Defs>
+      <Path d="M70 196C62 178 74 170 70 152C84 160 82 172 88 162C94 152 88 144 96 134C112 148 106 160 114 166C118 158 118 154 124 148C134 164 136 182 130 196Z" fill="#FF7A2E" opacity={0.85} />
       <G transform="rotate(-9 100 168)">
         <Path d="M78 154H122V182H78Z" fill="#E4D9BB" stroke="#FFFDF4" strokeWidth={1.6} />
         <Path d="M78 154L100 169L122 154" stroke="#A89A76" strokeWidth={1.6} fill="none" />
@@ -169,40 +173,46 @@ const Heap = memo(function Heap() {
       <Circle cx={100} cy={166} r={26} fill={`url(#${id})`} />
       <Circle cx={100} cy={166} r={7.5} fill="#FF6A5E" />
       <Circle cx={100.8} cy={166.8} r={6} fill="#C2242C" />
-      <Path d="M64 200C74 184 88 177 100 177C112 177 126 184 136 200Z" fill="#E9A94A" />
-      <Path d="M70 200C80 188 90 181 100 180C108 184 118 190 124 200Z" fill="#FFD98A" opacity={0.7} />
+      <Path d="M64 200C70 186 80 192 84 182C90 194 96 184 101 180C106 188 110 194 117 183C121 192 131 186 136 200Z" fill="#FFB347" />
+      <Path d="M76 200C80 192 86 196 90 190C96 198 104 190 108 189C112 196 120 192 124 200Z" fill="#FFE9A8" />
     </Ink>
   );
 });
 
-/** Clock face, clock's face. */
+/** The crown was gold once. Now it is mostly fire. */
+const Blaze = memo(function Blaze() {
+  const id = useInkId();
+  return (
+    <Ink frame={[30, -56, 140, 110]}>
+      <Defs><Glow id={id} at={[100, 8]} r={62} color="#FF7A33" strength={0.8} /></Defs>
+      <Circle cx={100} cy={8} r={62} fill={`url(#${id})`} />
+      <Path d="M100 -26C114 -7 127 0 125 18C131 11 133 4 131 -4C143 9 146 26 139 42H61C54 26 57 9 69 -4C67 4 69 11 75 18C73 0 86 -7 100 -26Z" fill="#FF7A2E" />
+      <Path d="M100 -9C109 5 117 11 115 27C121 22 123 17 122 11C130 20 130 32 126 42H74C70 32 70 20 78 11C77 17 79 22 85 27C83 11 91 5 100 -9Z" fill="#FFC14F" />
+      <Path d="M100 7C105 18 111 23 110 42H90C89 23 95 18 100 7Z" fill="#FFF6DC" />
+    </Ink>
+  );
+});
+
+/** A candle that learned to scowl. */
 const Face = memo(function Face() {
   const id = useInkId();
-  const { x, y, r } = DIAL;
-  const minute = Array.from({ length: 60 }, (_, i) => {
-    const a = (i * Math.PI) / 30;
-    const from = i % 5 ? r - 5 : r - 8;
-    return `M${(x + Math.sin(a) * from).toFixed(1)} ${(y - Math.cos(a) * from).toFixed(1)}L${(x + Math.sin(a) * (r - 2.5)).toFixed(1)} ${(y - Math.cos(a) * (r - 2.5)).toFixed(1)}`;
-  });
   return (
-    <Ink frame={[20, -14, 160, 160]}>
+    <Ink frame={[34, 0, 132, 146]}>
       <Defs>
-        <Glow id={`${id}h`} at={[x, y]} r={78} color="#FF7A33" strength={0.8} />
-        <Fade id={id} tone={{ body: ['#FFF7E0', '#E8C88A'] }} from={y - r} to={y + r} />
-        <ClipPath id={`${id}c`}><Path d="M60 86C74 98 126 98 140 86C138 110 122 116 100 116C78 116 62 110 60 86Z" /></ClipPath>
+        <Glow id={`${id}h`} at={[100, 70]} r={66} color="#FF7A33" strength={0.55} />
+        <Fade id={id} tone={WAX} from={30} to={124} />
       </Defs>
-      <Circle cx={x} cy={y} r={78} fill={`url(#${id}h)`} />
-      <Circle cx={x} cy={y} r={r + 4.5} fill={GOLD.rim} />
-      <Circle cx={x + 1.2} cy={y + 1} r={r + 3} fill="#5A3712" />
-      <Circle cx={x} cy={y} r={r} fill={`url(#${id})`} />
-      <Path d={minute.join('')} stroke="#5A3712" strokeWidth={1.2} opacity={0.8} />
-      <Path d="M100 24V32M96 23L104 33M104 23L96 33M108 24V33M58 62L66 62M134 62L142 62" stroke="#3A1F0C" strokeWidth={2.2} strokeLinecap="round" />
+      <Circle cx={100} cy={70} r={66} fill={`url(#${id}h)`} />
+      <Solid light={2.6} fill={GOLD.fill} rim={GOLD.rim} d="M58 48L51 23L67 35L74 13L88 31L100 9L112 31L126 13L133 35L149 23L142 48C126 55 74 55 58 48Z" />
+      <Path d="M84 110C82 121 84 134 87.500 134C91.500 134 90.500 121 91 112ZM111 112C110 124 112 142 116.500 142C121 142 119.500 122 119 110ZM98 114C97 121 98 129 101 129C104 129 104 121 103 114Z" fill={WAX.shade} />
+      <Solid light={2.2} fill={`url(#${id})`} rim={WAX.rim} d="M59 47C57 60 56 71 61 85C64 97 70 109 82 115C94 120 106 120 118 115C130 109 136 97 139 85C144 71 143 60 141 47C137 41 131 52 127 45C123 38 119 54 113 48C107 42 104 56 98 49C93 43 89 55 83 48C78 42 75 54 70 46C66 40 62 42 59 47Z" />
+      <Solid light={1.6} fill="#F2D6A2" rim={WAX.rim} d="M57 52C50 60 52 76 53 88C54 97 61 97 61 88C61 76 60 64 63 54ZM142 52C150 62 149 82 147 101C146 109 139 108 139 100C139 84 140 66 136 55Z" />
       <Path d="M70 74C76 66 90 70 93 78C90 88 76 90 71 84C69 81 68 77 70 74ZM130 74C124 66 110 70 107 78C110 88 124 90 129 84C131 81 132 77 130 74Z" fill="#1D0C06" />
-      <Path d="M60 86C74 98 126 98 140 86C138 110 122 116 100 116C78 116 62 110 60 86Z" fill="#1D0C06" />
-      <G clipPath={`url(#${id}c)`}>
-        <Path d="M66 89L70 103M71 91L74 105M76 92.5L78 107M81 93.5L83 108M88 95L93 112L97 95M101 95.5V113M106 95L109 113M112 95L116 111L120 94M125 93L125 107M130 91L129 104M135 89L132 100" stroke="#FFF3D0" strokeWidth={3} strokeLinejoin="round" fill="none" />
-      </G>
-      <Path d="M132 30L124 42L130 48L122 60M66 104L72 96" stroke="#5A3712" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <Path d="M63 62C74 60 87 65 96 75L93 80C84 71 74 67 64 69ZM137 62C126 60 113 65 104 75L107 80C116 71 126 67 136 69Z" fill={WAX.shade} />
+      <Path d="M96.500 90L100 82L103.500 90L100 92.500Z" fill="#5A3712" />
+      <Path d="M68 95C80 102 120 102 132 95C131 111 117 116 100 116C83 116 69 111 68 95Z" fill="#3A1206" />
+      <Path d="M80 113C88 107 112 107 120 113C112 117 88 117 80 113Z" fill="#FF7A2E" />
+      <Path d="M72 96.500L75.500 105L79 98.500ZM82 99.500L85.500 109L89 100.500ZM93 101L97 111L101 101ZM105 101L109 109.500L112.500 100.500ZM116 100L120 107L123.500 98.500ZM79 111.500L82 105.500L85 113.500ZM102 116L105 109.500L108 115.500ZM114 113.500L117 107.500L120 111.500Z" fill="#FFF3D0" />
     </Ink>
   );
 });
@@ -217,51 +227,21 @@ const Coals = memo(function Coals() {
   );
 });
 
-/** A clock hand, drawn pointing at twelve from its hub. */
-const Needle = memo(function Needle({ length, wide }: { length: number; wide: number }) {
-  const { x } = DIAL;
-  const hub = 62;
-  const at = (t: number) => hub - length * t;
-  return (
-    <Ink frame={[x - wide * 3, hub - length - 6, wide * 6, length + 18]}>
-      <Path d={`M${x - wide * 0.6} ${hub + 6}L${x - wide * 0.7} ${at(0.45)}C${x - wide * 2} ${at(0.55)} ${x - wide * 1.5} ${at(0.72)} ${x} ${at(1)}C${x + wide * 1.5} ${at(0.72)} ${x + wide * 2} ${at(0.55)} ${x + wide * 0.7} ${at(0.45)}L${x + wide * 0.6} ${hub + 6}Z`} fill="#241007" stroke="#FF9A5C" strokeWidth={1} />
-    </Ink>
-  );
-});
-
-/** His arms, for the same reason. The hub is the shoulder. */
-const Sickle = memo(function Sickle() {
+/** An arm and the greatsword at the end of it, held straight up. It turns about the shoulder, at 100, 110. */
+const Arm = memo(function Arm() {
   const id = useInkId();
   return (
-    <Ink frame={[70, 0, 60, 120]}>
-      <Defs><Fade id={id} tone={{ body: ['#4B3340', '#120A10'] }} from={8} to={116} /></Defs>
-      <Solid light={2} fill={`url(#${id})`} rim={NIGHT.rim} d="M96 112L94.5 62C80 56 78 40 90 32C94 28 97 18 100 4C103 18 106 28 110 32C122 40 120 56 105.5 62L104 112C102 116 98 116 96 112ZM100 40C92 42 90 50 98 54C98 50 98.5 46 100 40ZM100 40C101.5 46 102 50 102 54C110 50 108 42 100 40Z" />
-      <Circle cx={100} cy={110} r={8} fill={GOLD.rim} />
-      <Circle cx={101} cy={111} r={6.2} fill="#5A3712" />
-    </Ink>
-  );
-});
-
-const Shards = memo(function Shards() {
-  return (
-    <Ink frame={[20, -44, 160, 70]}>
-      {[[52, 12, -38], [72, -8, -20], [100, -18, 4], [128, -8, 22], [148, 12, 40]].map(([x, y, turn]) => (
-        <G key={x} transform={`translate(${x} ${y}) rotate(${turn})`}>
-          <Path d="M-8 12L-5 -8L0 -17L5 -8L8 12L2 8Z" fill={GOLD.rim} />
-          <Path d="M-6 11L-4 -6L1 -14L5 -7L8 12L2 8Z" fill={GOLD.fill} />
-        </G>
-      ))}
-    </Ink>
-  );
-});
-
-/** On an old chess clock the minute hand lifts a small red flag, and when it falls you have lost. */
-const Flag = memo(function Flag() {
-  return (
-    <Ink frame={[96, 2, 40, 40]}>
-      <Path d="M101 15L128 15L121 21L128 28L101 27Z" fill="#FF8A80" />
-      <Path d="M102 16.5L126 16.5L120 21.5L126 27L102 26Z" fill="#D2232C" />
-      <Circle cx={101} cy={16} r={3} fill={GOLD.rim} />
+    <Ink frame={[70, -4, 60, 130]}>
+      <Defs>
+        <Fade id={id} tone={{ body: ['#4B3340', '#120A10'] }} from={60} to={118} />
+        <Fade id={`${id}b`} tone={{ body: ['#7A5A5E', '#2B1C24'] }} from={0} to={62} />
+      </Defs>
+      <Solid light={2} fill={`url(#${id}b)`} rim={NIGHT.rim} d="M92.500 58L91 20L100 0L109 20L107.500 58Z" />
+      <Path d="M100 54V16" stroke="#FFB347" strokeWidth={2.2} strokeLinecap="round" />
+      <Solid light={1.6} fill={GOLD.fill} rim={GOLD.rim} d="M78 57C84 61 90 58 94 57H106C110 58 116 61 122 57L119 65H81Z" />
+      <Path d="M97 64H103V84H97Z" fill="#241007" />
+      <Solid light={2} fill={`url(#${id})`} rim={NIGHT.rim} d="M88 116C85 100 90 90 92 82C91 74 109 74 108 82C110 90 115 100 112 116C108 123 92 123 88 116Z" />
+      <Path d="M93 77H107M93 81.500H107" stroke={GOLD.rim} strokeWidth={1.8} strokeLinecap="round" opacity={0.8} />
     </Ink>
   );
 });
@@ -305,25 +285,18 @@ export const King = memo(function King({ mood, blows, talking = false, still = f
   const mouth = useAnimatedStyle(() => ({ transform: [{ scaleY: 1 + talk.value * (chatter(pulse) * 0.7 - 0.2) }] }));
   const white = useAnimatedStyle(() => ({ opacity: flash.value }));
 
-  /* Everything that is a clock hand closes on twelve together. */
-  const closing = (open: number) => {
-    'worklet';
-    return open * (1 - wind.value) * (1 + strike.value * 0.5) + wave(pulse, 3) * 1.2 * (1 - wind.value);
-  };
-  const hour = useAnimatedStyle(() => ({ transform: [{ rotate: `${-closing(58)}deg` }] }));
-  const minute = useAnimatedStyle(() => ({ transform: [{ rotate: `${closing(58)}deg` }] }));
-  const left = useAnimatedStyle(() => ({ transform: [{ translateX: -48 * k }, { translateY: 14 * k }, { rotate: `${-112 * (1 - wind.value) + 26 * wind.value - Math.max(0, strike.value) * 60 + wave(pulse, 4) * 3 * (1 - wind.value)}deg` }] }));
-  const right = useAnimatedStyle(() => ({ transform: [{ translateX: 48 * k }, { translateY: 14 * k }, { rotate: `${112 * (1 - wind.value) - 26 * wind.value + Math.max(0, strike.value) * 60 - wave(pulse, 4, 0.2) * 3 * (1 - wind.value)}deg` }] }));
-  const flag = useAnimatedStyle(() => ({ transform: [{ rotate: `${86 - Math.max(0, wind.value - 0.6) * 230 + wave(pulse, 2) * 3}deg` }] }));
-  const shards = useAnimatedStyle(() => ({ transform: [{ translateY: (wave(pulse, 4) * 3 - wind.value * 8) * k }, { rotate: `${wave(pulse, 8) * 5}deg` }] }));
+  /** The more time you give him, the higher he burns. */
+  const blaze = useAnimatedStyle(() => ({ transform: [{ scaleX: 1 + wave(pulse, 1.5, 0.3) * 0.025 }, { scaleY: 1 + wave(pulse, 2) * 0.045 + wave(pulse, 0.75, 0.2) * 0.02 + wind.value * 0.24 + Math.max(0, strike.value) * 0.12 }, { rotate: `${wave(pulse, 3, 0.1) * 1.6 - hit.value * 9}deg` }] }));
+  const left = useAnimatedStyle(() => ({ transform: [{ translateX: -48 * k }, { translateY: 14 * k }, { rotate: `${-44 * (1 - wind.value) + 16 * wind.value - Math.max(0, strike.value) * 74 + wave(pulse, 4) * 3 * (1 - wind.value)}deg` }] }));
+  const right = useAnimatedStyle(() => ({ transform: [{ translateX: 48 * k }, { translateY: 14 * k }, { rotate: `${44 * (1 - wind.value) - 16 * wind.value + Math.max(0, strike.value) * 74 - wave(pulse, 4, 0.2) * 3 * (1 - wind.value)}deg` }] }));
   const mask = useAnimatedStyle(() => ({ transform: [{ translateY: (wave(pulse, 4, 0.2) * 1.6 - talk.value * chatter(pulse) * 2 + strike.value * 5) * k }, { rotate: `${wave(pulse, 6) * 1.5 - hit.value * 10}deg` }] }));
   const coals = useAnimatedStyle(() => ({ opacity: 0.8 + wave(pulse, 2) * 0.2, transform: [{ scale: 1 + wind.value * 0.16 }, { scaleY: 1 - blink(pulse) * 0.8 }] }));
-  const sand = useAnimatedStyle(() => ({ transform: [{ translateY: ((pulse.t.value * 40) % STREAM) * k }] }));
+  const running = useAnimatedStyle(() => ({ transform: [{ translateY: ((pulse.t.value * 40) % STREAM) * k }] }));
 
   return (
     <>
       {arena && <Rig origin={[100, 88]} style={halo}><Halo /></Rig>}
-      {arena && <Dial blows={blows} pulse={pulse} />}
+      {arena && <BladeHalo blows={blows} pulse={pulse} />}
       <Rig origin={FALL.origin} style={fall}>
         <Rig origin={[100, 196]} style={root}>
           <Rig style={kingly}>
@@ -342,21 +315,17 @@ export const King = memo(function King({ mood, blows, talking = false, still = f
           </Rig>
           {arena && (
             <Rig style={zeitnot}>
-              <Rig origin={[100, 110]} style={left}><Sickle /></Rig>
-              <Rig origin={[100, 110]} style={right}><Sickle /></Rig>
+              <Rig origin={[100, 110]} style={left}><Arm /></Rig>
+              <Rig origin={[100, 110]} style={right}><Arm /></Rig>
               <Shroud />
-              <Heap />
-              <View style={{ position: 'absolute', left: 88 * k, top: 108 * k, width: 24 * k, height: 72 * k, overflow: 'hidden' }}>
-                <View style={{ position: 'absolute', left: -88 * k, top: -108 * k, width: 200 * k, height: 200 * k }}><Rig style={sand}><Grains /></Rig></View>
+              <Hearth />
+              <View style={{ position: 'absolute', left: 88 * k, top: 108 * k, width: 24 * k, height: 46 * k, overflow: 'hidden' }}>
+                <View style={{ position: 'absolute', left: -88 * k, top: -108 * k, width: 200 * k, height: 200 * k }}><Rig style={running}><Drops /></Rig></View>
               </View>
-              <Rig origin={[100, 66]} style={shards}><Shards /></Rig>
               <Rig origin={[100, 112]} style={mask}>
+                <Rig origin={[100, 44]} style={blaze}><Blaze /></Rig>
                 <Face />
                 <Rig origin={[100, 79]} style={coals}><Coals /></Rig>
-                <Rig origin={[100, 62]} style={hour}><Needle length={30} wide={4.4} /></Rig>
-                <Rig origin={[100, 62]} style={minute}><Needle length={40} wide={3.6} /></Rig>
-                <Ink frame={[88, 50, 24, 24]}><Circle cx={100} cy={62} r={5.5} fill={GOLD.rim} /><Circle cx={100.8} cy={62.8} r={4} fill="#5A3712" /></Ink>
-                <Rig origin={[101, 16]} style={flag}><Flag /></Rig>
               </Rig>
             </Rig>
           )}

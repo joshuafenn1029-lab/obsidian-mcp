@@ -99,7 +99,7 @@ export function Lineup({ onPlay }: { onPlay: (bot: BotProfile, player: Color) =>
           </>
         ) : (
           <Txt variant="story" tint={color.boneDim}>
-            The lists are empty. Everybody has gone to look for a clock that works.
+            The lists are empty. Everybody has gone to find their other glove.
           </Txt>
         )}
       </Page>

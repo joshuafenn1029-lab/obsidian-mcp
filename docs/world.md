@@ -23,7 +23,7 @@ Do not spoil that ending before lesson 95. Hints are welcome: the envelope, the 
 
 ## Setting a scene
 
-- Use the place you are in, and a different corner of it each time: a tomb, a toll gate, a flooded reading room, a sword somebody is using as a coat hook. Your brief's angle says which corner is yours.
+- Twenty-four other writers share your region. The table above is the view from the window, not your room. Mention at most one thing from it, once, and set your scene in a place that comes from your own brief's angle and nobody else's. If your first idea is the first example that came to mind, take the second.
 - Grand things first, then the small silly thing standing next to them.
 - **No clocks.** No ticking, no stopped hands, no "since the clock stopped". We had far too many. If someone needs to say how long they have waited, let them measure it in something of their own: moss, candles, unpaid wages, how often the ceiling has fallen in.
 - Real chess terms such as tempo, time trouble and adjournment are fine where the lesson is about them.
@@ -50,7 +50,7 @@ Guests speak rarely, one or two bubbles, and only when the brief suggests it or 
 - **Murrow, the Walled-In** (25). A rook nobody ever developed. He sat in the corner for a thousand years and grew into the dungeon walls. Slow, enormous, more hurt than angry. He only wanted someone to castle.
 - **Oktavia of the Eight Steps** (50). The arena's knight. She practised her eight jumps so long that she now has eight stilted legs, one for each. Proud, precise, theatrical, desperate for an audience.
 - **Magister Incipit, the Opening Wizard** (75). A bishop with a star-lit slit in his mitre and loose pages circling him. He has memorised every beginning ever played and has never finished a game. Endings terrify him, so he talks.
-- **The King Who Adjourned** (100). Polite, tired, holding an envelope, with a wax seal where other kings keep a heart. When he is losing he becomes **Zeitnot**, the word players use for having no time left: a king of black wax burning down from the crown. Then nobody is polite.
+- **The King Who Adjourned** (100). Polite, tired, holding an envelope, with a wax seal where other kings keep a heart. When he is losing he becomes **Zeitnot**, the word players use for having no time left: a king of candle wax, burning down from the crown, with a greatsword in each hand. Then nobody is polite.
 
 ## How the jokes work
 
