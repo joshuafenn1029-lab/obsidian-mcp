@@ -1,0 +1,675 @@
+[
+  {
+    "number": 51,
+    "title": "Stand in the Middle",
+    "skill": "Controlling the centre",
+    "teach": [
+      "The four middle squares are d4, e4, d5 and e5. Pieces near them reach further.",
+      "Begin with a centre pawn: it claims space and opens lines for a bishop and the queen.",
+      "Black fights for the same squares."
+    ],
+    "build": [
+      "Puzzles with goal 'center' for White and for Black, from the first two or three moves of real games.",
+      "Tap 'moves-from' to compare a knight in the middle with one in the corner.",
+      "A wrong move that pushes an edge pawn, with a reply saying what it does not do.",
+      "A quiz on which squares are the centre."
+    ],
+    "angle": "Everyone wants the middle seat. For once they are right.",
+    "boss": {
+      "name": "The Wallflower",
+      "title": "Prefers the Edge",
+      "look": {
+        "piece": "p",
+        "skin": "moonlit",
+        "hat": "hood"
+      },
+      "obsession": "Prefers the edge of any room. Finds the centre rather exposed and would like to go home."
+    }
+  },
+  {
+    "number": 52,
+    "title": "Knights Out First",
+    "skill": "Developing knights",
+    "teach": [
+      "Bring knights out early, towards the centre: Nf3, Nc3, Nf6, Nc6.",
+      "A knight on the rim sees half as much.",
+      "Best of all is a knight move that also threatens something, like Nf3 hitting a pawn on e5."
+    ],
+    "build": [
+      "Puzzles with goal 'develop' where only one knight move is really good, or the prompt says what it should attack.",
+      "Tap 'moves-from' on f3 and then on h3 and compare.",
+      "A short 'line': 1.e4 e5 2.Nf3 Nc6. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move."
+    ],
+    "angle": "The stables at dawn. Everyone else is awake.",
+    "guest": "hobble, already saddled",
+    "boss": {
+      "name": "The Late Stable Boy",
+      "title": "Five More Minutes",
+      "look": {
+        "piece": "p",
+        "skin": "rust",
+        "hat": "none"
+      },
+      "obsession": "Five more minutes. The horses left without him."
+    }
+  },
+  {
+    "number": 53,
+    "title": "Bishops Need Fresh Air",
+    "skill": "Developing bishops",
+    "teach": [
+      "Bishops need open diagonals, and pawns are what stand in the way.",
+      "Moving the e-pawn frees one bishop, the d-pawn the other.",
+      "Good first squares look at the centre or at a weak spot: c4, b5, f4, g5. Do not park a bishop in front of your own centre pawn."
+    ],
+    "build": [
+      "Tap 'moves-from' on a bishop before and after a pawn move, to feel the difference.",
+      "Puzzles with goal 'develop', where the prompt says what the bishop should look at.",
+      "A wrong move that puts a bishop on d3 in front of an unmoved d-pawn, and says why that hurts."
+    ],
+    "angle": "Airing out a bishop who has been in a cupboard since autumn.",
+    "boss": {
+      "name": "The Shut-In Bishop",
+      "title": "Lives Behind His Own Pawns",
+      "look": {
+        "piece": "b",
+        "skin": "bone",
+        "hat": "candles"
+      },
+      "obsession": "Has not been outside in centuries and is deeply suspicious of draughts, light and other bishops."
+    }
+  },
+  {
+    "number": 54,
+    "title": "Every Move Costs",
+    "skill": "No wasted moves",
+    "teach": [
+      "A tempo is one move's worth of time.",
+      "In the opening, move each piece once before moving any piece twice.",
+      "Gain time by developing with a threat, so they must waste a move answering it."
+    ],
+    "build": [
+      "A quiz with a small count: how many pieces has each side developed? Use a 'fact' claim, and make the source the count itself.",
+      "Puzzles with goal 'develop' that also hit something.",
+      "A 'rescue' or 'capture' puzzle where the player who dawdled now loses something.",
+      "Explain that the game's coins are named after this."
+    ],
+    "angle": "Time is money. Here that is literally how the shop works.",
+    "boss": {
+      "name": "The Dawdler",
+      "title": "Same Piece, Again",
+      "look": {
+        "piece": "n",
+        "skin": "stone",
+        "hat": "bandana"
+      },
+      "obsession": "Moves the same piece again. And again. Is nearly ready."
+    }
+  },
+  {
+    "number": 55,
+    "title": "Home Before Dark",
+    "skill": "Castling early",
+    "teach": [
+      "Castle within about ten moves: the king gets safe and a rook wakes up.",
+      "After castling, keep the three pawns in front of him where they are.",
+      "If the other king has not castled, open the middle."
+    ],
+    "build": [
+      "Puzzles with goal 'castle' where another tempting move loses time or material.",
+      "A 'line' that ends in castling: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.O-O. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move.",
+      "One position where castling is legal on one side only.",
+      "The rules of castling were lesson 23, so do not teach them again."
+    ],
+    "angle": "It is getting dark, the door is open, and there is a king standing in it in his socks.",
+    "boss": {
+      "name": "The Shivering King",
+      "title": "Left the Front Door Open",
+      "look": {
+        "piece": "k",
+        "skin": "moonlit",
+        "hat": "crown"
+      },
+      "obsession": "Left the front door open a thousand years ago and has been cold ever since. Blames the weather.",
+      "trait": "dims",
+      "secondPhase": "The wind blows the last candle out."
+    }
+  },
+  {
+    "number": 56,
+    "title": "An Open Road for Rooks",
+    "skill": "Rooks on open files",
+    "teach": [
+      "A file with no pawns on it is open. Rooks belong there.",
+      "Finish developing so your rooks can see each other along the back rank.",
+      "A rook that reaches the seventh rank attacks pawns from the side and traps the king."
+    ],
+    "build": [
+      "Puzzles with goal 'reach' for a rook onto the only open file.",
+      "Lines with 'win-material' where a rook lands on the seventh rank and hits two loose pawns.",
+      "Tap 'moves-from' for a rook on a closed file and one on an open file."
+    ],
+    "angle": "Roadworks. Nobody has worked on them.",
+    "boss": {
+      "name": "The Roadblock",
+      "title": "Closed for Repairs Since Always",
+      "look": {
+        "piece": "p",
+        "skin": "stone",
+        "hat": "candles"
+      },
+      "obsession": "Sits in the middle of the file with a small sign. Closed for repairs since always."
+    }
+  },
+  {
+    "number": 57,
+    "title": "The Librarian's Checklist",
+    "skill": "Choosing an opening move",
+    "teach": [
+      "Before each opening move, run down the list. Is something attacked? Can I take the centre? Which piece is still asleep? Is my king safe?",
+      "Threats come first. The rest can wait a move.",
+      "A good opening move usually does two of those jobs."
+    ],
+    "build": [
+      "Puzzles that each test one item, using goals 'rescue', 'center', 'develop' and 'castle', so the player must first decide which question matters.",
+      "At least two where a natural developing move is wrong because something is hanging.",
+      "Quiz: which item on the list matters most here?"
+    ],
+    "angle": "A checklist that keeps getting longer while you read it.",
+    "guest": "arbiter, who approves of lists",
+    "boss": {
+      "name": "Clerk Addendum",
+      "title": "One More Thing",
+      "look": {
+        "piece": "b",
+        "skin": "ink",
+        "hat": "monocle"
+      },
+      "obsession": "One more thing. And one more. Adds items faster than anyone can tick them."
+    }
+  },
+  {
+    "number": 58,
+    "title": "The Four-Move Ambush",
+    "skill": "Scholar's mate, and stopping it",
+    "teach": [
+      "Queen and bishop both aim at f7, and the queen takes with mate. Four moves.",
+      "To stop it, guard f7 or chase the queen: after Qh5, play ...g6, then ...Nf6.",
+      "Once it fails, White's queen is out early and in the way. That is your reward."
+    ],
+    "build": [
+      "As White, 'line': 1.e4 e5 2.Bc4 Nc6 3.Qh5 Nf6 4.Qxf7. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move.",
+      "As Black, 'line' from the position after 1.e4: ...e5 2.Bc4 Nc6 3.Qh5 g6 4.Qf3 Nf6. This stops it twice.",
+      "Puzzles with 'checkmate' in 1 on f7 and f2 in changed settings, and one where the mate does not work because f7 is guarded."
+    ],
+    "angle": "The oldest trick in the schoolyard, performed with enormous pride.",
+    "guest": "swindle",
+    "boss": {
+      "name": "The Schoolyard Champion",
+      "title": "Knows Exactly One Trick",
+      "look": {
+        "piece": "p",
+        "skin": "ember",
+        "hat": "crown"
+      },
+      "obsession": "Knows exactly one trick. It has worked eleven times. He would like you not to know that."
+    }
+  },
+  {
+    "number": 59,
+    "title": "The Weakest Square",
+    "skill": "Fool's mate and f7",
+    "teach": [
+      "At the start only the king guards f2 and f7. They are the softest squares on the board.",
+      "The fastest mate: 1.f3 e5 2.g4 Qh4. Do not open that diagonal to your own king.",
+      "Two attackers on f7 is a real threat. Count."
+    ],
+    "build": [
+      "Mate in 1 with ...Qh4, and a 'line' as Black from the position after 1.f3: ...e5 2.g4 Qh4. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move.",
+      "Tap 'defenders-of' and 'attackers-of' on f7. Quiz with a 'defended' claim.",
+      "Puzzles where a piece lands on f7 with a fork or wins something ('fork', 'win-material').",
+      "The four-move mate belongs to lesson 58."
+    ],
+    "angle": "A guided tour of the one plank in the floor that has always been loose.",
+    "boss": {
+      "name": "The Fool",
+      "title": "Fastest Loss in the Kingdom",
+      "look": {
+        "piece": "p",
+        "skin": "wax",
+        "hat": "jester-cap"
+      },
+      "obsession": "Holds the record for the fastest loss in the kingdom. Will show you the certificate."
+    }
+  },
+  {
+    "number": 60,
+    "title": "The Quiet Game",
+    "skill": "The Italian Game",
+    "teach": [
+      "1.e4 e5 2.Nf3 Nc6 3.Bc4: centre, knight, bishop, and every move has a point.",
+      "The bishop on c4 looks at f7.",
+      "Then c3 and d4 build a broad centre, or d3 for a quiet game."
+    ],
+    "build": [
+      "The main 'line' as White: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4 exd4 6.cxd4. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move.",
+      "Split it over two steps so it is learned in pieces: first three moves, then the centre.",
+      "Puzzles from typical positions: goals 'center', 'develop', 'castle', or a tactic on f7.",
+      "The knight sacrifice on f7 belongs to lesson 69."
+    ],
+    "angle": "A concert. Everybody whispers, including the coach, who is very bad at it.",
+    "boss": {
+      "name": "Maestro Piano",
+      "title": "Plays Softly, Hits Hard",
+      "look": {
+        "piece": "b",
+        "skin": "moonlit",
+        "hat": "moustache"
+      },
+      "obsession": "Plays softly. Insists on silence. Is about to play loudly.",
+      "trait": "dims",
+      "secondPhase": "Fortissimo. The lights go down and the lid comes up."
+    }
+  },
+  {
+    "number": 61,
+    "title": "The Spanish Question",
+    "skill": "The Ruy Lopez",
+    "teach": [
+      "1.e4 e5 2.Nf3 Nc6 3.Bb5: the bishop leans on the knight that guards e5.",
+      "After ...a6 the usual answer is to step back with Ba4 and keep the pressure.",
+      "Grabbing on e5 too early lets Black strike back with ...Qd4, hitting two things."
+    ],
+    "build": [
+      "The main 'line' as White: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move.",
+      "The punishing idea as Black: after 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6 5.Nxe5 the queen forks from d4 (goal 'fork').",
+      "Tap 'defenders-of' e5 to show why the bishop goes to b5."
+    ],
+    "angle": "Every question is answered with a better question.",
+    "boss": {
+      "name": "The Inquisitive Friar",
+      "title": "Answers Only with Questions",
+      "look": {
+        "piece": "b",
+        "skin": "rust",
+        "hat": "hood"
+      },
+      "obsession": "Is that so? And why would you do that? Has never once made a statement."
+    }
+  },
+  {
+    "number": 62,
+    "title": "Open It With a Bang",
+    "skill": "The Scotch Game",
+    "teach": [
+      "1.e4 e5 2.Nf3 Nc6 3.d4: open the centre straight away.",
+      "After ...exd4 Nxd4 White has space and free pieces, and both sides must hurry.",
+      "Open centres reward whoever develops faster."
+    ],
+    "build": [
+      "The main 'line' as White: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.e5. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move.",
+      "Puzzles from open positions: a quick 'develop', a 'fork', a 'castle' that also attacks.",
+      "A quiz on who is ahead in development after a wasted move ('fact', with the count as the source)."
+    ],
+    "angle": "The coach has been asked to keep the noise down and has chosen this lesson.",
+    "boss": {
+      "name": "The Keeper of Quiet",
+      "title": "Shhh",
+      "look": {
+        "piece": "q",
+        "skin": "ink",
+        "hat": "candles"
+      },
+      "obsession": "Shhh. Shhh. Every capture is far too loud."
+    }
+  },
+  {
+    "number": 63,
+    "title": "A Pawn on Loan",
+    "skill": "The Queen's Gambit",
+    "teach": [
+      "1.d4 d5 2.c4 offers a pawn to pull Black's d-pawn off the centre.",
+      "If Black takes and then tries to keep the pawn with ...b5, it goes wrong.",
+      "Black's solid answer is ...e6, holding the centre."
+    ],
+    "build": [
+      "The main 'line' as White: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move.",
+      "The punishment as White, as a 'line' or in parts: 1.d4 d5 2.c4 dxc4 3.e3 b5 4.a4 c6 5.axb5 cxb5 6.Qf3. The queen hits the rook in the corner and wins at least a knight.",
+      "Puzzles with 'center' and 'win-material' from these structures."
+    ],
+    "angle": "It is not a gift, it is a loan, and the paperwork is remarkable.",
+    "guest": "swindle, a satisfied customer",
+    "boss": {
+      "name": "The Loan Officer",
+      "title": "Reads You the Small Print",
+      "look": {
+        "piece": "k",
+        "skin": "verdigris",
+        "hat": "monocle"
+      },
+      "obsession": "Would like to draw your attention to paragraph nine. Everything is paragraph nine."
+    }
+  },
+  {
+    "number": 64,
+    "title": "The Sensible Setup",
+    "skill": "The London System",
+    "teach": [
+      "1.d4 and 2.Bf4: the same sturdy setup against almost anything.",
+      "Bishop out first, then e3, or he is locked inside.",
+      "The pawns on c3, d4 and e3 make a small pyramid."
+    ],
+    "build": [
+      "The main 'line' as White: 1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 c5 5.c3 Nc6 6.Nbd2 Bd6 7.Bg3. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move.",
+      "Split it over two steps. A wrong move that plays e3 before the bishop comes out.",
+      "Puzzles from the setup: 'castle', 'develop', a loose piece to pick up."
+    ],
+    "angle": "Packing the same bag, in the same order, for every journey including the one to the kitchen.",
+    "boss": {
+      "name": "The Overpacker",
+      "title": "Same Bag, Every Journey",
+      "look": {
+        "piece": "r",
+        "skin": "rust",
+        "hat": "bandana"
+      },
+      "obsession": "Brings three coats to a duel. You never know."
+    }
+  },
+  {
+    "number": 65,
+    "title": "The Dragon's Spine",
+    "skill": "The Sicilian Defence",
+    "teach": [
+      "1.e4 c5: Black fights for d4 from the side instead of copying White.",
+      "Black trades a wing pawn for a centre pawn.",
+      "In the Dragon, the bishop goes to g7 and breathes down the long diagonal."
+    ],
+    "build": [
+      "The main 'line' as Black, from the position after 1.e4: ...c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move.",
+      "A warning as White: after 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Ng4 the check on b5 wins material.",
+      "Puzzles where the g7 bishop's diagonal opens and hits something ('discovered-attack', 'win-material')."
+    ],
+    "angle": "A dragon made of pawns. From the right angle it is terrifying. From the left it is stationery.",
+    "boss": {
+      "name": "The Paper Dragon",
+      "title": "Made Entirely of Pawns",
+      "look": {
+        "piece": "p",
+        "skin": "ink",
+        "hat": "horns"
+      },
+      "obsession": "Made entirely of folded paper and pawns. Terrified of rain, candles and sharp remarks.",
+      "trait": "mends",
+      "secondPhase": "Refolds into something larger and slightly crooked."
+    }
+  },
+  {
+    "number": 66,
+    "title": "The Stubborn Wall",
+    "skill": "The French Defence",
+    "teach": [
+      "1.e4 e6 2.d4 d5: Black builds a wall and invites White to come and look.",
+      "After 3.e5 the pawns lock. Black hits the base of the chain with ...c5.",
+      "The price is the bishop on c8, stuck behind his own wall."
+    ],
+    "build": [
+      "The main 'line' as Black, from the position after 1.e4: ...e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move.",
+      "Tap 'attackers-of' d4 to show what all that pressure is aimed at.",
+      "Puzzles that break the chain ('win-material' on d4) and one that frees the bad bishop."
+    ],
+    "angle": "A very long meeting behind a very thick wall.",
+    "boss": {
+      "name": "The Bad Bishop",
+      "title": "Not Evil, Just Stuck",
+      "look": {
+        "piece": "b",
+        "skin": "stone",
+        "hat": "bandana"
+      },
+      "obsession": "Not evil. Just stuck. Please stop calling him the bad bishop, it is hurtful and also accurate."
+    }
+  },
+  {
+    "number": 67,
+    "title": "The Solid One",
+    "skill": "The Caro-Kann",
+    "teach": [
+      "1.e4 c6 2.d4 d5: like the French, but the bishop gets out first.",
+      "After 3.Nc3 dxe4 4.Nxe4 Bf5 Black is solid and nothing is stuck.",
+      "Solid does not mean asleep. There is a famous mate in here."
+    ],
+    "build": [
+      "The main 'line' as Black, from the position after 1.e4: ...c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move.",
+      "The trap as White: 1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nd7 5.Qe2 Ngf6 6.Nd6 is mate, because the e-pawn is pinned. Use it as 'checkmate' in 1 and explain the pin.",
+      "Puzzles with 'rescue' for the chased bishop, and 'develop'."
+    ],
+    "angle": "Impressive stonework. Nobody present is willing to say so.",
+    "boss": {
+      "name": "The Unimpressed Mason",
+      "title": "Has Seen Worse",
+      "look": {
+        "piece": "r",
+        "skin": "stone",
+        "hat": "moustache"
+      },
+      "obsession": "Has seen worse. Has seen better. Mostly has seen worse."
+    }
+  },
+  {
+    "number": 68,
+    "title": "Lend Them the Centre",
+    "skill": "The King's Indian",
+    "teach": [
+      "Let White build a big centre, tuck your king away, then hit it.",
+      "The setup: ...Nf6, ...g6, ...Bg7, ...d6, castle, and then ...e5.",
+      "The bishop on g7 is the star, and it wants that long diagonal open."
+    ],
+    "build": [
+      "The main 'line' as Black, from the position after 1.d4: ...Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move.",
+      "Why e5 is safe, as Black: after 7.dxe5 dxe5 8.Qxd8 Rxd8 9.Nxe5 the knight takes on e4 and the bishop on g7 wins everything back.",
+      "Puzzles where the long diagonal opens."
+    ],
+    "angle": "You may have the whole middle. We will be back for it on Tuesday.",
+    "boss": {
+      "name": "The Smug Landowner",
+      "title": "All of This Is Mine",
+      "look": {
+        "piece": "k",
+        "skin": "ember",
+        "hat": "laurel"
+      },
+      "obsession": "Owns the centre and all the hedges in it. Would like you to admire the hedges."
+    }
+  },
+  {
+    "number": 69,
+    "title": "The Fried Liver",
+    "skill": "The Fried Liver Attack",
+    "teach": [
+      "1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 attacks f7 twice.",
+      "If Black takes back on d5 with the knight, White sacrifices on f7 and drags the king into the open.",
+      "Black's better answer is ...Na5, chasing the bishop first."
+    ],
+    "build": [
+      "As White, 'line': 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7 7.Qf3. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move.",
+      "Then 8.Nc3 after ...Ke6, piling onto the pinned knight on d5.",
+      "As Black: the safe reply 5...Na5, with a prompt that says to chase the bishop.",
+      "Tap 'attackers-of' f7 after 4.Ng5."
+    ],
+    "angle": "It is named after a dinner. Nobody has ever finished the dinner.",
+    "boss": {
+      "name": "The Queasy King",
+      "title": "Regrets the Menu",
+      "look": {
+        "piece": "k",
+        "skin": "ember",
+        "hat": "candles"
+      },
+      "obsession": "Ordered the special. Regrets the special. Is about to be the special."
+    }
+  },
+  {
+    "number": 70,
+    "title": "The Queen's Goodbye",
+    "skill": "Legal's mate",
+    "teach": [
+      "A pin on the queen can be broken by something bigger than the queen: mate.",
+      "The pattern: knight takes in the centre, the bishop grabs the queen, and three small pieces mate the king.",
+      "Check it works first. If Black takes the knight instead, you should still come out ahead."
+    ],
+    "build": [
+      "As White, 'line': 1.e4 e5 2.Nf3 d6 3.Bc4 Bg4 4.Nc3 g6 5.Nxe5 Bxd1 6.Bxf7 Ke7 7.Nd5. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move.",
+      "The finish on its own as 'checkmate' in 2 from the position after 5...Bxd1.",
+      "A position that looks the same but where one detail makes the trick fail, so the player learns to check it."
+    ],
+    "angle": "Goodbye, Your Majesty. You were wonderful. Please hold still.",
+    "boss": {
+      "name": "The Greedy Regent",
+      "title": "Takes Queens, Asks Later",
+      "look": {
+        "piece": "k",
+        "skin": "wax",
+        "hat": "crown"
+      },
+      "obsession": "Takes every queen he is offered. Asks later. There is never a later.",
+      "trait": "mends",
+      "secondPhase": "He is offered a second queen and, incredibly, reaches for it."
+    }
+  },
+  {
+    "number": 71,
+    "title": "Shut the Bishop Out",
+    "skill": "The Noah's Ark trap",
+    "teach": [
+      "A bishop can be walled in by three pawns, one step at a time.",
+      "Black plays ...a6, ...b5 and ...c4, and the bishop on b3 has no squares.",
+      "The queen checks on the way are what give Black the time."
+    ],
+    "build": [
+      "As Black: from the position after 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 d6 5.d4, the 'line' ...b5 6.Bb3 Nxd4 7.Nxd4 exd4 8.Qxd4 c5 9.Qd5 Be6 10.Qc6 Bd7 11.Qd5 c4. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move.",
+      "Split it: the capture sequence, then the closing of the door.",
+      "Goal 'trap' for the last pawn move. A quiz on White's mistake, taking with the queen."
+    ],
+    "angle": "It is starting to rain and the bishop is on the wrong boat.",
+    "guest": "swindle, selling umbrellas",
+    "boss": {
+      "name": "The Seasick Bishop",
+      "title": "Boarded the Wrong Boat",
+      "look": {
+        "piece": "b",
+        "skin": "verdigris",
+        "hat": "bandana"
+      },
+      "obsession": "Gets seasick on dry land. Boarded the wrong boat and is being very polite about it."
+    }
+  },
+  {
+    "number": 72,
+    "title": "The Pin That Wasn't",
+    "skill": "The Elephant trap",
+    "teach": [
+      "A pin against the queen is not a law. Someone may simply break it.",
+      "White thinks the knight on f6 is stuck and grabs a pawn. Black takes anyway.",
+      "The point is a check at the end that wins the queen back, with a piece extra."
+    ],
+    "build": [
+      "As Black: from the position after 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.cxd5 exd5 6.Nxd5, the 'line' ...Nxd5 7.Bxd8 Bb4 8.Qd2 Bxd2 9.Kxd2 Kxd8. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move.",
+      "The key moment alone: Black to move after 7.Bxd8 with goal 'check'.",
+      "A quiz with a 'legal' claim that is true: may the pinned knight move?",
+      "One fresh position where a pin that looks solid is broken the same way."
+    ],
+    "angle": "You are stuck. You are definitely stuck. Why are you moving.",
+    "guest": "swindle, who lost a good hat to this one",
+    "boss": {
+      "name": "The Overconfident Pin",
+      "title": "Quite Sure You're Stuck",
+      "look": {
+        "piece": "p",
+        "skin": "rust",
+        "hat": "moustache"
+      },
+      "obsession": "Quite sure you are pinned. Has never considered what happens if you simply leave."
+    }
+  },
+  {
+    "number": 73,
+    "title": "Chase Her Home",
+    "skill": "Punishing the early queen",
+    "teach": [
+      "A queen out early is a target, not a weapon.",
+      "Every time you attack her while developing, you gain a move.",
+      "Queens who go pawn-hunting can run out of squares."
+    ],
+    "build": [
+      "As White: 1.e4 d5 2.exd5 Qxd5 3.Nc3 as a 'line' or goal 'develop': out comes a knight and she must run. Use goal 'line' for the moves below, from the starting position (\"start\" in chess-lab). When the player is Black, begin from the position after White's first move. Every later player move needs an 'ask' that points to exactly that move.",
+      "Puzzles with goal 'develop' that hit a queen, and goal 'trap' with a queen as the target.",
+      "A quiz counting developed pieces after three chases ('fact' claim)."
+    ],
+    "angle": "Someone left the house before breakfast and is now lost, hungry and extremely valuable.",
+    "boss": {
+      "name": "The Wandering Queen",
+      "title": "Left Before Breakfast",
+      "look": {
+        "piece": "q",
+        "skin": "moonlit",
+        "hat": "bandana"
+      },
+      "obsession": "Sightseeing. Left before breakfast. Knows exactly where she is, roughly."
+    }
+  },
+  {
+    "number": 74,
+    "title": "Stuck in the Doorway",
+    "skill": "King caught in the centre",
+    "teach": [
+      "A king in the middle with open lines around him is in trouble.",
+      "Open the e-file, put a rook on it, and look for pins and checks.",
+      "Each check that stops him castling is worth a lot."
+    ],
+    "build": [
+      "Puzzles with 'pin' against a king on e8 or e1, 'win-material' down the open file, and 'checkmate' in 2.",
+      "A beautiful real finish from the nineteenth century, White to move: 4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 1 16. Queen sacrifice on b8, then the rook mates on d8.",
+      "Do not teach how to castle or why; those are 23 and 55."
+    ],
+    "angle": "In or out. You are letting the cold in.",
+    "boss": {
+      "name": "The King in the Doorway",
+      "title": "Neither In nor Out",
+      "look": {
+        "piece": "k",
+        "skin": "stone",
+        "hat": "candles"
+      },
+      "obsession": "Cannot decide whether to go in or stay out and has opinions about anyone who tries to shut the door."
+    }
+  },
+  {
+    "number": 75,
+    "title": "The Unfinished Book",
+    "skill": "Library final",
+    "teach": [
+      "Nothing new. Every opening idea from the library, in one sitting.",
+      "The habit to take away: centre, pieces, king, and always check what they threaten."
+    ],
+    "build": [
+      "Each lesson step names the idea it revisits.",
+      "Boss rounds in this order: 'center', 'develop' with a threat, 'castle', stopping the four-move mate, punishing an early queen, a pinned king in the middle, and a 'checkmate' in 2.",
+      "The rounds should feel like one game moving further and further from the opening."
+    ],
+    "angle": "Every book here stops after chapter one. The coach asks, gently, why.",
+    "boss": {
+      "name": "Magister Incipit",
+      "title": "The Opening Wizard",
+      "look": {
+        "piece": "b",
+        "skin": "moonlit",
+        "hat": "pointed-hat",
+        "portrait": "incipit"
+      },
+      "obsession": "Talks about beginnings, beautifully, without stopping, because if he stops there will be an ending.",
+      "trait": "dims",
+      "secondPhase": "Rename him 'Incipit, Past Move Ten'. He has never been this far. The candles go out one by one. When he falls he asks how it ends, and the coach says: come and see."
+    }
+  }
+]

@@ -1,0 +1,702 @@
+[
+  {
+    "number": 76,
+    "title": "Nobody Left to Stop You",
+    "skill": "Passed pawns",
+    "teach": [
+      "A pawn with no enemy pawn ahead of it, on its own file or next door, is passed.",
+      "Passed pawns want to run. Every step makes them scarier.",
+      "You can make one by trading or by pushing at the right moment."
+    ],
+    "build": [
+      "Puzzles with goal 'passed-pawn': create one by a capture or a trade.",
+      "Lines with goal 'promote' where the pawn simply outruns everyone.",
+      "Tap 'squares' naming passed pawns, or a quiz with an 'outcome' claim for king and pawn against king."
+    ],
+    "angle": "The road ahead is empty. The coach looks at it for slightly too long.",
+    "boss": {
+      "name": "The Last Fence",
+      "title": "There Used to Be More of Us",
+      "look": {
+        "piece": "p",
+        "skin": "stone",
+        "hat": "laurel"
+      },
+      "obsession": "There used to be a whole row of him. Now there is just the one post, guarding nothing, very well."
+    }
+  },
+  {
+    "number": 77,
+    "title": "Will He Catch It?",
+    "skill": "The rule of the square",
+    "teach": [
+      "Draw a square from the pawn to its last rank, as wide as it is long.",
+      "If the king is inside it, or can step in on his move, he catches the pawn.",
+      "A pawn on its starting square counts as one step further, because it can jump two."
+    ],
+    "build": [
+      "Quiz with 'outcome' claims: does he catch it? Change only whose move it is, or one square, between two of them.",
+      "Tap 'squares' naming corners of the square.",
+      "Use goal 'hold' for king and pawn against king: the tool 'chess-lab ending' shows exactly which moves win or draw. Choose positions where only one or two do."
+    ],
+    "angle": "A race between someone who cannot turn round and someone who cannot run.",
+    "boss": {
+      "name": "The Breathless King",
+      "title": "Always One Step Behind",
+      "look": {
+        "piece": "k",
+        "skin": "rust",
+        "hat": "none"
+      },
+      "obsession": "Always one step behind. Would have caught the last nine pawns if they had only waited."
+    }
+  },
+  {
+    "number": 78,
+    "title": "The Ladder",
+    "skill": "Ladder mate",
+    "teach": [
+      "Two rooks take turns: one holds a rank, the other gives check on the next.",
+      "Step by step the king is walked to the edge.",
+      "If he comes close to a rook, slide it to the far side and carry on."
+    ],
+    "build": [
+      "Mates in 1 and 2 with two rooks, on ranks and on files.",
+      "A puzzle where the right move is swinging a rook away to safety ('rescue' or 'reach').",
+      "The duel."
+    ],
+    "angle": "The coach has found some stairs and will not stop narrating them.",
+    "duel": {
+      "fen": "8/8/8/4k3/8/8/R7/1R4K1 w - - 0 1",
+      "objective": "checkmate",
+      "maxMoves": 14,
+      "botLevel": 2
+    },
+    "boss": {
+      "name": "The Cellar King",
+      "title": "Does Not Care for Stairs",
+      "look": {
+        "piece": "k",
+        "skin": "stone",
+        "hat": "bucket-helm"
+      },
+      "obsession": "Lives in the cellar. Does not care for stairs. Is about to be shown some."
+    }
+  },
+  {
+    "number": 79,
+    "title": "Box Him In",
+    "skill": "Queen and king mate",
+    "teach": [
+      "The queen boxes the king in from a knight's jump away, and the box shrinks as he moves.",
+      "She cannot finish alone. Bring your king.",
+      "When he is on the edge, stop shrinking and check that he still has a move. Stalemate is a draw."
+    ],
+    "build": [
+      "Mates in 1 and 2 with king and queen, with the stalemating move as a wrong move.",
+      "Tap 'king-escapes' to see how small the box is.",
+      "The duel."
+    ],
+    "angle": "He has slipped out of every box ever built. This one has a queen on top.",
+    "duel": {
+      "fen": "8/8/8/3k4/8/8/8/Q3K3 w - - 0 1",
+      "objective": "checkmate",
+      "maxMoves": 20,
+      "botLevel": 2
+    },
+    "boss": {
+      "name": "The Escape Artist",
+      "title": "Slips Every Box but One",
+      "look": {
+        "piece": "k",
+        "skin": "ink",
+        "hat": "eyepatch"
+      },
+      "obsession": "Escape artist. Ropes, chains, trunks. Has never tried escaping from arithmetic."
+    }
+  },
+  {
+    "number": 80,
+    "title": "The Shrinking Room",
+    "skill": "Rook and king mate",
+    "teach": [
+      "One rook makes a wall. The king pushes from the other side.",
+      "When the kings face each other, the rook gives check and he must step back.",
+      "Sometimes you must wait one move. That is not losing time, that is the technique."
+    ],
+    "build": [
+      "Mates in 1 and 2 with king and rook, on different edges.",
+      "A puzzle where a quiet waiting move is the only one that keeps a mate in 2.",
+      "Tap 'king-escapes'. The duel."
+    ],
+    "angle": "The walls are moving in. He keeps apologising to them.",
+    "duel": {
+      "fen": "8/3k4/8/3K4/8/8/8/R7 w - - 0 1",
+      "objective": "checkmate",
+      "maxMoves": 18,
+      "botLevel": 2
+    },
+    "boss": {
+      "name": "Lord Elbowroom",
+      "title": "Of the Shrinking Room",
+      "look": {
+        "piece": "k",
+        "skin": "wax",
+        "hat": "monocle"
+      },
+      "obsession": "Values his personal space above everything. Has less of it every minute.",
+      "trait": "hastens",
+      "secondPhase": "The room is now one square wide and he is being extremely brave about it."
+    }
+  },
+  {
+    "number": 81,
+    "title": "Don't Spill the Win",
+    "skill": "Avoiding stalemate",
+    "teach": [
+      "Far ahead? Then the only danger left is stalemate.",
+      "Before every quiet move, ask: does he have a legal move?",
+      "Queens stalemate cornered kings very easily. Give check, or leave a square."
+    ],
+    "build": [
+      "Quiz with 'status' claims on near-identical positions.",
+      "Mates in 1 and 2 where the most natural move stalemates; list it as a wrong move and explain.",
+      "A 'promote' puzzle where one way of doing it stalemates."
+    ],
+    "angle": "Carrying a very full cup across a very long room.",
+    "boss": {
+      "name": "The Sleeping King",
+      "title": "Loses Nothing by Lying Still",
+      "look": {
+        "piece": "k",
+        "skin": "bone",
+        "hat": "moustache"
+      },
+      "obsession": "Lies perfectly still and loses nothing. Hopes you will tuck him in."
+    }
+  },
+  {
+    "number": 82,
+    "title": "The King Rolls Up His Sleeves",
+    "skill": "The active king",
+    "teach": [
+      "With the queens gone, the king is a fighting piece. Use him.",
+      "Walk to the middle first, then towards the weak pawns.",
+      "He can attack two pawns at once, and he can escort your own."
+    ],
+    "build": [
+      "Puzzles with goal 'reach' for the king to a central square, and 'win-material' where he attacks loose pawns.",
+      "A collect step with the king through guarded squares.",
+      "A puzzle where the king forks two loose pawns."
+    ],
+    "angle": "He has spent the whole game behind a curtain. Now he is rolling up his sleeves.",
+    "boss": {
+      "name": "The Armchair King",
+      "title": "Directs from a Distance",
+      "look": {
+        "piece": "k",
+        "skin": "verdigris",
+        "hat": "moustache"
+      },
+      "obsession": "Directs the battle from an armchair, with a blanket, in considerable detail."
+    }
+  },
+  {
+    "number": 83,
+    "title": "Staring Contest",
+    "skill": "The opposition",
+    "teach": [
+      "Kings facing each other with one square between, on a file or rank: that is the opposition.",
+      "Whoever does not have to move has it. The other must step aside.",
+      "It is the most important small idea in all of king and pawn endings."
+    ],
+    "build": [
+      "Puzzles with goal 'opposition' on files and on ranks, for both colours.",
+      "Quiz with 'outcome' claims: same position, different side to move, different result.",
+      "Using it to promote is lesson 84. Distant opposition is 88."
+    ],
+    "angle": "Two kings staring at each other. Whoever blinks has to move.",
+    "guest": "arbiter, for the definition",
+    "boss": {
+      "name": "The Unblinking King",
+      "title": "You First",
+      "look": {
+        "piece": "k",
+        "skin": "ink",
+        "hat": "none"
+      },
+      "obsession": "Has not blinked since the clock stopped."
+    }
+  },
+  {
+    "number": 84,
+    "title": "Push Past Him",
+    "skill": "Winning with the opposition",
+    "teach": [
+      "Lead with the king, not the pawn. He should walk in front.",
+      "Take the opposition, he steps aside, you step past.",
+      "Push only when it keeps the opposition, or when the way is clear."
+    ],
+    "build": [
+      "Use goal 'hold' for king and pawn against king: the tool 'chess-lab ending' shows exactly which moves win or draw. Choose positions where only one or two do.",
+      "Lines with goal 'promote' for the last few moves.",
+      "A wrong move that pushes the pawn too early and draws.",
+      "The duel."
+    ],
+    "angle": "Getting past someone in a narrow corridor who insists he is not in the way.",
+    "duel": {
+      "fen": "4k3/8/8/4K3/8/8/4P3/8 w - - 0 1",
+      "objective": "promote",
+      "maxMoves": 18,
+      "botLevel": 3
+    },
+    "boss": {
+      "name": "The Doorstop",
+      "title": "Heavy, Round and in the Way",
+      "look": {
+        "piece": "p",
+        "skin": "stone",
+        "hat": "bucket-helm"
+      },
+      "obsession": "Heavy, round and in the way, professionally."
+    }
+  },
+  {
+    "number": 85,
+    "title": "Three Magic Squares",
+    "skill": "Key squares",
+    "teach": [
+      "Every pawn has key squares. If your king reaches one, the pawn promotes, whoever is to move.",
+      "For a pawn that has not reached the fifth rank they are three squares, two ranks ahead of it.",
+      "From the fifth rank on there are six: the two rows in front.",
+      "So aim the king at a square, not at the pawn."
+    ],
+    "build": [
+      "Tap 'key-squares' for pawns on different ranks and for a black pawn.",
+      "Use goal 'hold' for king and pawn against king: the tool 'chess-lab ending' shows exactly which moves win or draw. Choose positions where only one or two do.",
+      "A collect or 'reach' step walking the king to a key square by the right route."
+    ],
+    "angle": "Hidden spots on the floor that open doors. The coach has been standing on one all along.",
+    "boss": {
+      "name": "The Key-Warden",
+      "title": "Every Square but Yours",
+      "look": {
+        "piece": "r",
+        "skin": "rust",
+        "hat": "hood"
+      },
+      "obsession": "Guards every square but yours. Carries an enormous ring of keys, none of them labelled.",
+      "trait": "dims",
+      "secondPhase": "Drops the whole ring in the dark. You can hear it bounce for a while."
+    }
+  },
+  {
+    "number": 86,
+    "title": "How Not to Lose",
+    "skill": "Holding the draw",
+    "teach": [
+      "A pawn down is not lost. Get your king in front of the pawn.",
+      "When you must step back, step straight back, so you can take the opposition next.",
+      "A draw from a lost position is a small victory."
+    ],
+    "build": [
+      "Use goal 'hold' for king and pawn against king: the tool 'chess-lab ending' shows exactly which moves win or draw. Choose positions where only one or two do. Here the player is the defender, so the goal's result is 'draw'.",
+      "Quiz with 'outcome' claims. Tap 'king-escapes'.",
+      "Wrong moves that step back to the wrong side."
+    ],
+    "angle": "The noble art of standing in a doorway and being very annoying.",
+    "guest": "nona",
+    "boss": {
+      "name": "The Impatient Winner",
+      "title": "Has Already Ordered the Cake",
+      "look": {
+        "piece": "q",
+        "skin": "ember",
+        "hat": "laurel"
+      },
+      "obsession": "Has already ordered the cake, the band and the statue."
+    }
+  },
+  {
+    "number": 87,
+    "title": "The Edge of the World",
+    "skill": "Rook pawns",
+    "teach": [
+      "Pawns on the a-file and h-file are different. If the defender reaches the corner, it is a draw.",
+      "He cannot be squeezed out: there is no room on the far side.",
+      "Even your own king can get stuck in front of his pawn."
+    ],
+    "build": [
+      "Use goal 'hold' for king and pawn against king: the tool 'chess-lab ending' shows exactly which moves win or draw. Choose positions where only one or two do. Use a-pawns and h-pawns, for both attacker and defender.",
+      "Quiz with 'outcome' claims comparing a rook pawn with a knight pawn in the same setup.",
+      "Quiz with a 'status' claim on the stalemate in the corner."
+    ],
+    "angle": "The very last square of the world. Someone lives there.",
+    "boss": {
+      "name": "The Corner Hermit",
+      "title": "Cannot Be Evicted",
+      "look": {
+        "piece": "k",
+        "skin": "bone",
+        "hat": "hood"
+      },
+      "obsession": "Moved into the corner and cannot be evicted. Has a kettle."
+    }
+  },
+  {
+    "number": 88,
+    "title": "Staring From Far Away",
+    "skill": "Distant opposition",
+    "teach": [
+      "The opposition works from far away too: three or five squares between the kings, on the same line.",
+      "The odd number is what matters. Keep it odd with the other side to move.",
+      "As the kings come closer, distant opposition turns into the ordinary kind."
+    ],
+    "build": [
+      "Puzzles with goal 'opposition' and 'distant': true, on files and ranks.",
+      "Use goal 'hold' for king and pawn against king: the tool 'chess-lab ending' shows exactly which moves win or draw. Choose positions where only one or two do.",
+      "One pair of positions showing the direct step losing and the patient one winning."
+    ],
+    "angle": "They have been staring at each other across a valley for a very long time. Neither will wave first.",
+    "boss": {
+      "name": "The Faraway King",
+      "title": "Still Staring",
+      "look": {
+        "piece": "k",
+        "skin": "moonlit",
+        "hat": "monocle"
+      },
+      "obsession": "Still staring. Uses a telescope. Suspects you are doing the same."
+    }
+  },
+  {
+    "number": 89,
+    "title": "Your Turn, Unfortunately",
+    "skill": "Zugzwang",
+    "teach": [
+      "Sometimes having to move is the whole problem. That is zugzwang.",
+      "If every move makes things worse, being asked to go is the punishment.",
+      "A spare waiting move can be worth more than a piece."
+    ],
+    "build": [
+      "Use goal 'hold' for king and pawn against king: the tool 'chess-lab ending' shows exactly which moves win or draw. Choose positions where only one or two do.",
+      "'checkmate' in 2 where the first move is quiet and any reply allows mate.",
+      "A puzzle where the enemy must give way after a waiting move ('win-material', line of three).",
+      "Put the word on the board only after the player has felt it."
+    ],
+    "angle": "Your turn. No, really. We insist.",
+    "boss": {
+      "name": "The Patient Host",
+      "title": "No, Please, After You",
+      "look": {
+        "piece": "b",
+        "skin": "moonlit",
+        "hat": "top-hat"
+      },
+      "obsession": "The perfect host. Always lets you go first, especially when you would rather not."
+    }
+  },
+  {
+    "number": 90,
+    "title": "Three Against Three",
+    "skill": "Pawn breakthroughs",
+    "teach": [
+      "Three pawns against three can break through on their own if the kings are far away.",
+      "Push the middle pawn and offer it. Whichever way they take, offer another.",
+      "Count the race before you start. It only works if nobody can catch the last one."
+    ],
+    "build": [
+      "The classic, White to move: 7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1. As a 'line': 1.b6 axb6 2.c6 bxc6 3.a6. The other way is 1.b6 cxb6 2.a6 bxa6 3.c6.",
+      "The same idea mirrored for Black, and on the other wing.",
+      "A position where the breakthrough fails because a king is close, and something calmer is right.",
+      "Goal 'passed-pawn' or 'promote' for the shorter puzzles."
+    ],
+    "angle": "Three brothers in a doorway, shoulder to shoulder, extremely sure of themselves.",
+    "boss": {
+      "name": "The Brothers Palisade",
+      "title": "Shoulder to Shoulder",
+      "look": {
+        "piece": "p",
+        "skin": "rust",
+        "hat": "horns"
+      },
+      "obsession": "Speak in turn, one word each. Shoulder to shoulder since birth. Never leave a gap. Never.",
+      "trait": "mends",
+      "secondPhase": "The middle one has wandered off to look at something."
+    }
+  },
+  {
+    "number": 91,
+    "title": "The Pawn Who Ran Away",
+    "skill": "Outside passed pawns",
+    "teach": [
+      "A passed pawn far from the others is a decoy.",
+      "Their king has to chase it. While he is away, yours eats everything else.",
+      "It does not need to promote. It only needs to be annoying."
+    ],
+    "build": [
+      "A model position, White to move: 8/8/4k1p1/P4p1p/5P1P/4K1P1/8/8 w - - 0 1. The a-pawn runs and Black's king must follow.",
+      "Lines with 'win-material' where the king collects the pawns left behind.",
+      "A puzzle that creates an outside passed pawn ('passed-pawn').",
+      "A quiz: which pawn is the decoy?"
+    ],
+    "angle": "One small pawn sprints for the horizon. Everyone else is about to be robbed.",
+    "boss": {
+      "name": "The Torn King",
+      "title": "Needed in Two Places",
+      "look": {
+        "piece": "k",
+        "skin": "verdigris",
+        "hat": "crown"
+      },
+      "obsession": "Needed in two places at once and arrives, sweating, in neither."
+    }
+  },
+  {
+    "number": 92,
+    "title": "Hand in Hand",
+    "skill": "Connected passed pawns",
+    "teach": [
+      "Two passed pawns side by side guard each other.",
+      "On the sixth rank, together, they usually beat a rook.",
+      "Move them as a pair. Push the one that is not being watched."
+    ],
+    "build": [
+      "A model position, White to move: 6k1/8/1PP5/8/8/8/1r6/6K1 w - - 0 1. Pushing the c-pawn wins; pushing the b-pawn first is worse; waiting loses.",
+      "Lines with goal 'promote', for both colours.",
+      "A wrong move that pushes one pawn too far ahead of its friend."
+    ],
+    "angle": "Two small friends walking home in the dark, holding hands, unstoppable.",
+    "guest": "nona",
+    "boss": {
+      "name": "The Divider",
+      "title": "Splits Up Friends",
+      "look": {
+        "piece": "r",
+        "skin": "ink",
+        "hat": "horns"
+      },
+      "obsession": "Splits up friends. Cannot bear to see two of anything standing next to each other."
+    }
+  },
+  {
+    "number": 93,
+    "title": "Push From Behind",
+    "skill": "Rooks behind passed pawns",
+    "teach": [
+      "Put your rook behind your passed pawn. Every step it takes gives the rook more room.",
+      "Put your rook behind their passed pawn too.",
+      "A rook in front of its own pawn is a cork in a bottle."
+    ],
+    "build": [
+      "Model positions, White to move: 8/5pk1/6p1/P7/8/1r4P1/5PK1/3R4 w - - 0 1 and 6k1/5p2/6p1/P7/8/6P1/1r3PK1/3R4 w - - 0 1. In both only Ra1 keeps real winning chances. Use goal 'reach'.",
+      "The same idea for the defender: get behind the enemy pawn.",
+      "A line with goal 'promote' where the rook escorts it home."
+    ],
+    "angle": "A very small driver and a very large passenger who knows the way.",
+    "boss": {
+      "name": "The Backseat Rook",
+      "title": "Would Have Turned Left",
+      "look": {
+        "piece": "r",
+        "skin": "verdigris",
+        "hat": "moustache"
+      },
+      "obsession": "Would have turned left. Would have pushed sooner. Has never actually driven."
+    }
+  },
+  {
+    "number": 94,
+    "title": "The Invisible Fence",
+    "skill": "Cutting off the king",
+    "teach": [
+      "A rook can cut the enemy king off from the pawn, along a file or a rank.",
+      "The further away he is held, the better.",
+      "Set up the fence first, then bring your own king."
+    ],
+    "build": [
+      "Puzzles with goal 'reach' for the rook onto the file or rank that fences him off.",
+      "Tap 'king-escapes' before and after, to see the fence work.",
+      "A line where the fence holds and the pawn walks through ('promote').",
+      "The Lucena and Philidor positions are lessons 95 and 96."
+    ],
+    "angle": "A fence nobody can see and nobody can cross.",
+    "boss": {
+      "name": "The Pacing King",
+      "title": "Back and Forth, Back and Forth",
+      "look": {
+        "piece": "k",
+        "skin": "wax",
+        "hat": "none"
+      },
+      "obsession": "Paces. Turns. Paces. Has worn a groove in the floor and is starting to like it."
+    }
+  },
+  {
+    "number": 95,
+    "title": "Building a Bridge",
+    "skill": "The Lucena position",
+    "teach": [
+      "The most useful winning position in all of rook endings.",
+      "Your king sits in front of the pawn and cannot get out without being checked forever.",
+      "The answer is a bridge: check their king away, lift the rook to the fourth rank, walk out, and block the last check."
+    ],
+    "build": [
+      "The position, White to move: 1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1. As a 'line': 1.Rd1 Ke7 2.Rd4 Ra1 3.Kc7 Rc1 4.Kb6 Rb1 5.Kc6 Rc1 6.Kb5 Rb1 7.Rb4. Every player move needs an 'ask'.",
+      "Teach it in pieces: first the check that pushes him away, then the lift to the fourth rank, then the walk, then the block.",
+      "The same bridge on another file, and for Black.",
+      "You may let slip here that the king at the top of the climb has an envelope."
+    ],
+    "angle": "Building a bridge while someone throws rocks at it.",
+    "boss": {
+      "name": "The Bridgewright",
+      "title": "Has Never Finished One",
+      "look": {
+        "piece": "r",
+        "skin": "moonlit",
+        "hat": "bucket-helm"
+      },
+      "obsession": "Has begun four hundred bridges. Has finished none. This one is going very well, thank you.",
+      "trait": "hastens",
+      "secondPhase": "The far end starts to fall. He keeps building."
+    }
+  },
+  {
+    "number": 96,
+    "title": "The Third-Rank Wall",
+    "skill": "The Philidor position",
+    "teach": [
+      "The most useful defence in rook endings.",
+      "Hold the rank in front of their pawn with your rook so their king cannot come forward.",
+      "The moment the pawn steps onto that rank, drop your rook far behind and give checks from the back."
+    ],
+    "build": [
+      "The position, Black to move and hold: 4k3/7R/r7/3KP3/8/8/8/8 b - - 0 1. As a 'line': 1...Rb6 2.e6 Rb1 3.Kd6 Rd1 4.Ke5 Re1.",
+      "Teach it in two parts: hold the rank, then run behind.",
+      "A quiz on why the king has nowhere to hide from the checks ('fact' claim).",
+      "A wrong move that leaves the rank too early."
+    ],
+    "angle": "A wall three ranks high and one very stubborn rook behind it.",
+    "boss": {
+      "name": "The Battering Ram",
+      "title": "Only Knows Forwards",
+      "look": {
+        "piece": "r",
+        "skin": "ember",
+        "hat": "horns"
+      },
+      "obsession": "Only knows forwards. Has never once considered going round."
+    }
+  },
+  {
+    "number": 97,
+    "title": "Not a Queen, Thank You",
+    "skill": "Underpromotion",
+    "teach": [
+      "A pawn may become a rook, bishop or knight instead of a queen.",
+      "Choose a knight when it gives check, a fork or mate on the spot.",
+      "Choose a rook when a queen would give stalemate."
+    ],
+    "build": [
+      "Puzzles with goal 'promote' to 'n' where the knight forks king and queen or gives mate, and to 'r' where a queen stalemates.",
+      "The queen promotion must always be listed as the wrong move, with exactly what goes wrong.",
+      "Run 'chess-lab best' on every one: the unusual choice must really be the best move."
+    ],
+    "angle": "The coach is asked, casually, what he would become. He drops his butter knife.",
+    "guest": "nona, who knows",
+    "boss": {
+      "name": "The Hatmaker",
+      "title": "One Crown Fits All",
+      "look": {
+        "piece": "p",
+        "skin": "wax",
+        "hat": "top-hat"
+      },
+      "obsession": "Sells one hat. It is a crown. One crown fits all and there are no returns."
+    }
+  },
+  {
+    "number": 98,
+    "title": "A Draw Stolen at Dawn",
+    "skill": "Stalemate swindles",
+    "teach": [
+      "When you are losing, look for stalemate. It is worth half a point and all of their dignity.",
+      "Find positions where your king cannot move, then throw away everything else that can.",
+      "A check they must answer by capturing is the usual trick."
+    ],
+    "build": [
+      "Puzzles with goal 'stalemate': a queen or rook thrown in with check, where every capture is stalemate.",
+      "Quiz with 'status' claims.",
+      "Wrong moves that play on sensibly and just lose.",
+      "The goal needs every legal reply to give stalemate, so choose sacrifices they cannot decline."
+    ],
+    "angle": "Robbery, but very quietly, and at the last possible second.",
+    "guest": "swindle, in her element",
+    "boss": {
+      "name": "The Premature Victor",
+      "title": "Has Already Written the Speech",
+      "look": {
+        "piece": "k",
+        "skin": "ember",
+        "hat": "crown"
+      },
+      "obsession": "Has already written the victory speech and is on page six."
+    }
+  },
+  {
+    "number": 99,
+    "title": "The Last Pawn Standing",
+    "skill": "Queen against pawn",
+    "teach": [
+      "A queen usually beats a pawn on its seventh rank. Usually.",
+      "Check until the king has to step in front of his own pawn. Each time he does, bring your king one step closer.",
+      "Against a bishop's pawn or rook's pawn he hides in the corner and it is a draw."
+    ],
+    "build": [
+      "The winning way, White to move: 3Q4/8/8/8/8/1K6/4p3/5k2 w - - 0 1. Use short lines ending in 'win-material' or 'checkmate', and check each with chess-lab.",
+      "The draw: 3Q4/8/8/8/8/1K6/5p2/6k1 w - - 0 1. Use it in a quiz with a 'fact' claim or a story step.",
+      "Mates in 2 and 3 from the final phase.",
+      "Treat the pawn with respect. So does the coach."
+    ],
+    "angle": "One pawn, one step from everything. The coach is on the wrong side of this fight and he knows it.",
+    "boss": {
+      "name": "The Cornered Pawn",
+      "title": "One Step from Glory",
+      "look": {
+        "piece": "p",
+        "skin": "moonlit",
+        "hat": "crown"
+      },
+      "obsession": "One step from glory for a thousand years. Not vain, just very tired of almost."
+    }
+  },
+  {
+    "number": 100,
+    "title": "The Sealed Move",
+    "skill": "The final",
+    "teach": [
+      "Everything. Nothing new except the ending.",
+      "The habit to take away: look at every move, even the small ones. Especially the small ones."
+    ],
+    "build": [
+      "The steps climb back through all four worlds, one idea each, getting harder, with short quiet story steps between them. The envelope, the clock, the pawn.",
+      "Boss rounds in this order: a safe capture under pressure, a fork line of three, a mate in 2 with a sacrifice, king and pawn 'hold', a stalemate trap to avoid (mate in 1), a mate in 2, and the last move.",
+      "The last round must be exactly this position, White to move: 8/4R1P1/5K1k/7q/8/8/8/2n5 w - - 0 1, goal 'checkmate' in 1, answer g8=N. A queen only draws and a rook loses. List g8=Q and g8=R as the wrong moves and say so.",
+      "The prompt for that round is the sealed move being read aloud, without naming the piece. In 'victory' Sir Pawnsalot has become a knight and the clock ticks. Let it be moving. One joke, small."
+    ],
+    "angle": "The coach is not joking. He is on the seventh rank.",
+    "boss": {
+      "name": "The King Who Adjourned",
+      "title": "He Knew the Move",
+      "look": {
+        "piece": "k",
+        "skin": "bone",
+        "hat": "crown",
+        "portrait": "king"
+      },
+      "obsession": "Tired, polite, holding the envelope. He knew the move was a pawn's and could not bear to be saved by one.",
+      "trait": "hastens",
+      "secondPhase": "Rename him 'Zeitnot', the players' word for having no time left. Nobody is polite any more. At the very end he is only a king again, and he sees who saved him."
+    }
+  }
+]

@@ -1,0 +1,670 @@
+[
+  {
+    "number": 26,
+    "title": "One Hoof, Two Problems",
+    "skill": "Knight forks",
+    "teach": [
+      "A fork is one piece attacking two things at once. They can only save one.",
+      "A knight's fork with check is the strongest: the king must move first.",
+      "A fork only works if the knight cannot simply be taken."
+    ],
+    "build": [
+      "Puzzles with goal 'fork' on king and rook, king and queen, for both colours.",
+      "Then lines of three with 'win-material': fork, the king moves, collect the prize.",
+      "A wrong move where the fork square is guarded.",
+      "Finding hidden fork squares is lesson 27."
+    ],
+    "angle": "Being torn between two appointments, except one of them is your king.",
+    "guest": "hobble, delighted",
+    "boss": {
+      "name": "Lord Eitheror",
+      "title": "Cannot Save Both",
+      "look": {
+        "piece": "k",
+        "skin": "wax",
+        "hat": "eyepatch"
+      },
+      "obsession": "Cannot save both. Cannot choose. Asks to be asked again."
+    }
+  },
+  {
+    "number": 27,
+    "title": "Where Would the Horse Land?",
+    "skill": "Finding fork squares",
+    "teach": [
+      "Work backwards. From each target, which squares could a knight hit it from? Where the two sets meet is your fork.",
+      "Targets must stand on the same colour for a knight to hit both.",
+      "Sometimes you must drag a piece onto the right square first, with a check or a trade."
+    ],
+    "build": [
+      "Tap steps on the fork square ('squares' named in the prompt, or 'attacked-by' for each target's side).",
+      "Puzzles with 'fork' on queen and rook, with no check involved.",
+      "Lines of three with 'win-material' where the first move is a check or capture that pulls a target into place."
+    ],
+    "angle": "Detective work with hoofprints.",
+    "boss": {
+      "name": "The Stable Master",
+      "title": "Locks Up the Good Squares",
+      "look": {
+        "piece": "p",
+        "skin": "rust",
+        "hat": "hood"
+      },
+      "obsession": "Keeps the good squares behind padlocks and has lost the list of which key is which."
+    }
+  },
+  {
+    "number": 28,
+    "title": "The Smallest Fork",
+    "skill": "Pawn forks",
+    "teach": [
+      "A pawn attacks two squares at once, so pushing it between two pieces forks them.",
+      "It is the cheapest piece, so anything it wins is profit.",
+      "Make sure it cannot be captured, or that something guards it."
+    ],
+    "build": [
+      "Puzzles with 'fork' by a pawn, for both colours: knight and bishop, rook and knight, queen and rook.",
+      "One line of three where a trade first lures a piece onto the forking square.",
+      "A wrong move where the pawn goes one square too far or is simply taken."
+    ],
+    "angle": "Very small, very rude cutlery.",
+    "guest": "nona",
+    "boss": {
+      "name": "The Cutlery Thief",
+      "title": "Has Every Fork but One",
+      "look": {
+        "piece": "p",
+        "skin": "verdigris",
+        "hat": "jester-cap"
+      },
+      "obsession": "Has stolen every fork in the arena except the one you are holding, and it is making him unwell."
+    }
+  },
+  {
+    "number": 29,
+    "title": "Her Majesty Multitasks",
+    "skill": "Queen forks",
+    "teach": [
+      "The queen looks in eight directions, so she forks better than anyone.",
+      "She is expensive: her targets must be loose, or be the king.",
+      "Check plus a loose piece is the pattern to hunt for."
+    ],
+    "build": [
+      "Puzzles with 'fork' using king plus a loose rook, bishop or knight, on diagonals, files and ranks.",
+      "A step that first asks which pieces are loose ('loose-pieces'), then uses the answer.",
+      "Wrong moves that attack two guarded things and win nothing."
+    ],
+    "angle": "Her Majesty has two meetings at the same time and intends to win both.",
+    "boss": {
+      "name": "The Duchess of Errands",
+      "title": "Everywhere but Here",
+      "look": {
+        "piece": "q",
+        "skin": "verdigris",
+        "hat": "laurel"
+      },
+      "obsession": "Late for everything, attending nothing, extremely busy."
+    }
+  },
+  {
+    "number": 30,
+    "title": "Everybody Can Fork",
+    "skill": "Rook, bishop and king forks",
+    "teach": [
+      "Every piece can fork.",
+      "Rooks fork along a rank or file, bishops along two diagonals.",
+      "In the endgame even the king forks: walk between two loose pieces and one falls."
+    ],
+    "build": [
+      "Puzzles with 'fork': at least one each by a rook, a bishop and a king.",
+      "Use loose targets and check them.",
+      "One boss round is a line of three with 'win-material'."
+    ],
+    "angle": "Cutlery drawer, all of it, thrown down the stairs.",
+    "boss": {
+      "name": "Tine and Tyne",
+      "title": "Two Heads, One Appetite",
+      "look": {
+        "piece": "b",
+        "skin": "ember",
+        "hat": "horns"
+      },
+      "obsession": "Twins sharing one mitre who finish each other's sentences, wrongly, and fight over who eats first.",
+      "trait": "mends",
+      "secondPhase": "They stop agreeing about anything, including which of them is attacking."
+    }
+  },
+  {
+    "number": 31,
+    "title": "Nailed to the King",
+    "skill": "Pins against the king",
+    "teach": [
+      "A piece is pinned when moving it would expose something behind it.",
+      "Pinned to the king, it may not move at all. The rules forbid it.",
+      "Bishops, rooks and queens pin, along a clear line."
+    ],
+    "build": [
+      "Puzzles with goal 'pin' where 'behind' is the king: bishop, rook and queen, both colours.",
+      "Tap 'pinned-pieces'. Quiz with a 'legal' claim that is false: the pinned knight cannot jump.",
+      "Pins to the queen are lesson 32."
+    ],
+    "angle": "Someone has been standing very still for a very long time and calls it etiquette.",
+    "boss": {
+      "name": "The Stiff Courtier",
+      "title": "Has Not Moved Since the Coronation",
+      "look": {
+        "piece": "b",
+        "skin": "stone",
+        "hat": "laurel"
+      },
+      "obsession": "Has not moved since the coronation. Considers this loyalty. It is a pin."
+    }
+  },
+  {
+    "number": 32,
+    "title": "Frozen by Good Manners",
+    "skill": "Pins against the queen",
+    "teach": [
+      "Pinned to the queen, a piece may legally move. It is just very expensive.",
+      "Know which kind of pin you are looking at: forbidden, or merely foolish.",
+      "The classic: a bishop pins a knight to the queen."
+    ],
+    "build": [
+      "Puzzles with 'pin' where 'behind' is a queen or rook.",
+      "Quiz with a 'legal' claim that is true: yes, it may move. The replies explain why it should not.",
+      "One position where the pinner can be chased, to show the pin is not forever."
+    ],
+    "angle": "Excellent manners, terrible tactics.",
+    "guest": "arbiter, on the difference between may and should",
+    "boss": {
+      "name": "The Polite Knight",
+      "title": "After You, Your Majesty",
+      "look": {
+        "piece": "n",
+        "skin": "moonlit",
+        "hat": "top-hat"
+      },
+      "obsession": "After you. No, after you. Would never step out in front of a lady, even to save himself."
+    }
+  },
+  {
+    "number": 33,
+    "title": "Kick It While It's Stuck",
+    "skill": "Attacking pinned pieces",
+    "teach": [
+      "A pinned piece is a sitting target. Attack it again.",
+      "Attack it with a pawn if you can: it cannot run and must be lost.",
+      "Pile up: more attackers than guards wins it."
+    ],
+    "build": [
+      "Lines and single moves with 'win-material' or 'trap' where a pawn push hits a pinned knight or bishop.",
+      "Count attackers and guards on the pinned piece, then add one more.",
+      "A wrong move that takes at once and only trades, when one more attacker would have won it."
+    ],
+    "angle": "Not a fair fight. The coach has decided to feel fine about that.",
+    "boss": {
+      "name": "The Moth Baron",
+      "title": "Collects Things That Can't Move",
+      "look": {
+        "piece": "k",
+        "skin": "ink",
+        "hat": "candles"
+      },
+      "obsession": "Collects things that cannot move, pins them in glass cases and visits them in the evenings."
+    }
+  },
+  {
+    "number": 34,
+    "title": "The Guard Who Can't",
+    "skill": "Pinned defenders",
+    "teach": [
+      "A pinned piece does not really guard anything.",
+      "Things that look protected may be free.",
+      "It works for mates too: the only defender may be nailed to the spot."
+    ],
+    "build": [
+      "Puzzles with 'capture' or 'win-material' where the only guard is pinned.",
+      "Mate in 1 where the piece that could block or take is pinned.",
+      "Quiz with a 'legal' claim: can the guard take back? No."
+    ],
+    "angle": "He looks magnificent. He is a coat stand.",
+    "boss": {
+      "name": "The Decorative Guard",
+      "title": "Strictly Ornamental",
+      "look": {
+        "piece": "p",
+        "skin": "verdigris",
+        "hat": "bucket-helm"
+      },
+      "obsession": "Strictly ornamental. Polished hourly. Has never once stopped anybody."
+    }
+  },
+  {
+    "number": 35,
+    "title": "Pulling Out the Nail",
+    "skill": "Breaking pins",
+    "teach": [
+      "Four ways out of a pin: chase the pinner away, block the line, move what stands behind, or capture the pinner.",
+      "A little pawn move often asks the pinning bishop a question it cannot answer.",
+      "Sometimes the pinned piece moves anyway, because the threat is bigger."
+    ],
+    "build": [
+      "Puzzles with goal 'rescue' using different 'how' values, and 'win-material' where a chased pinner is lost.",
+      "One where the pinned piece breaks out with a check or a bigger threat.",
+      "Say each time which of the four ways it was."
+    ],
+    "angle": "Pulling out a nail while its owner insists it is decorative.",
+    "boss": {
+      "name": "The Pinned Duke",
+      "title": "Held Up by One Long Nail",
+      "look": {
+        "piece": "k",
+        "skin": "rust",
+        "hat": "crown"
+      },
+      "obsession": "Held to the wall by one long nail through the cape. Maintains that he is standing here on purpose.",
+      "trait": "hastens",
+      "secondPhase": "The nail comes loose. Nobody is more surprised than he is, and he has a thousand years of stretching to do."
+    }
+  },
+  {
+    "number": 36,
+    "title": "Mind Your Back, King",
+    "skill": "Skewers against the king",
+    "teach": [
+      "A skewer is a pin turned around: the big piece is in front.",
+      "Check the king along a line. When he steps aside, whatever stood behind him is yours.",
+      "Look for a king and a loose piece on the same rank, file or diagonal."
+    ],
+    "build": [
+      "Puzzles with goal 'skewer' where 'front' is the king: rook, bishop and queen, both colours.",
+      "Then lines of three with 'win-material': skewer, he steps aside, take.",
+      "A wrong move that checks from the wrong side, so there is nothing behind him."
+    ],
+    "angle": "The arena kitchen. Everything here is served on a stick.",
+    "boss": {
+      "name": "Old Spit-and-Turn",
+      "title": "The Arena Cook",
+      "look": {
+        "piece": "p",
+        "skin": "ember",
+        "hat": "candles"
+      },
+      "obsession": "Cook of the arena. There is always room for one more on the skewer."
+    }
+  },
+  {
+    "number": 37,
+    "title": "Big Piece, Step Aside",
+    "skill": "Skewers against pieces",
+    "teach": [
+      "It works without check: attack a queen with a rook behind her, or a rook with a bishop behind it.",
+      "Bigger piece in front is a skewer. Smaller in front is a pin.",
+      "The attacker must be safe, and the piece behind must be loose or worth more than the attacker."
+    ],
+    "build": [
+      "Puzzles with 'skewer' where 'front' is a queen or a rook.",
+      "A quiz comparing a pin and a skewer on two boards.",
+      "One line of three where the prize behind is collected."
+    ],
+    "angle": "Everyone in this lesson is hiding behind someone larger.",
+    "guest": "swindle, who has used the same trick on customs officers",
+    "boss": {
+      "name": "Count Behind-Me",
+      "title": "Hides Behind Bigger People",
+      "look": {
+        "piece": "k",
+        "skin": "bone",
+        "hat": "hood"
+      },
+      "obsession": "Never seen without somebody bigger standing in front of him. Compliments their shoulders."
+    }
+  },
+  {
+    "number": 38,
+    "title": "The Curtain Opens",
+    "skill": "Discovered attacks",
+    "teach": [
+      "Move one piece and you open a line for the one behind it. That is a discovered attack.",
+      "The piece that moves gets a free turn, so it should threaten something too.",
+      "Look for your own pieces standing in each other's way. That is a loaded spring."
+    ],
+    "build": [
+      "Puzzles with goal 'discovered-attack' on a queen, then on a rook.",
+      "Lines of three with 'win-material' where the moving piece also threatens, so two things hang.",
+      "When the uncovered attack is check, that is lesson 39."
+    ],
+    "angle": "Backstage at the arena. Someone keeps opening the wrong curtain.",
+    "boss": {
+      "name": "The Stagehand",
+      "title": "Forgot to Close the Curtain",
+      "look": {
+        "piece": "p",
+        "skin": "ink",
+        "hat": "hood"
+      },
+      "obsession": "In charge of the curtain and opens it at the worst possible moment, every night, to gasps."
+    }
+  },
+  {
+    "number": 39,
+    "title": "Surprise, It's a Check",
+    "skill": "Discovered checks",
+    "teach": [
+      "If the uncovered line hits the king, it is a discovered check.",
+      "He must deal with the check, so the piece that moved can do nearly anything, even take something guarded.",
+      "Ask what the greediest move of the front piece would be."
+    ],
+    "build": [
+      "Puzzles with 'discovered-attack' where the target is the king, and lines with 'win-material' where the mover grabs a queen or rook.",
+      "One wrong move that gives the discovered check but wins nothing, when a queen was available.",
+      "Two checks at once is lesson 40."
+    ],
+    "angle": "A very loud surprise party for someone who hates surprises.",
+    "boss": {
+      "name": "The Jumpy Herald",
+      "title": "Hates Surprises",
+      "look": {
+        "piece": "n",
+        "skin": "wax",
+        "hat": "jester-cap"
+      },
+      "obsession": "Announces everything and startles at each announcement, including his own."
+    }
+  },
+  {
+    "number": 40,
+    "title": "Two Knocks at Once",
+    "skill": "Double check",
+    "teach": [
+      "Double check: two pieces attack the king at once.",
+      "You cannot block two lines or capture two pieces, so the king has to move.",
+      "If he has nowhere to go, it is mate, even with both checkers hanging."
+    ],
+    "build": [
+      "Puzzles with goal 'double-check', and 'checkmate' in 1 delivered by a double check.",
+      "Tap 'king-escapes' under double check.",
+      "One mate in 2 where the double check comes first."
+    ],
+    "angle": "Knock, knock. Knock, knock.",
+    "boss": {
+      "name": "Echo",
+      "title": "Who Strikes, Strikes Twice",
+      "look": {
+        "piece": "b",
+        "skin": "moonlit",
+        "hat": "none"
+      },
+      "obsession": "Says everything twice. Strikes twice. Apologises once, twice.",
+      "trait": "hastens",
+      "secondPhase": "The echo starts answering first."
+    }
+  },
+  {
+    "number": 41,
+    "title": "Trouble on the Back Row",
+    "skill": "Back-rank mates",
+    "teach": [
+      "A castled king can be trapped by his own three pawns.",
+      "Any rook or queen landing safely on that back rank is mate.",
+      "Give your own king a window: one pawn one step, early enough."
+    ],
+    "build": [
+      "Puzzles with 'checkmate' in 1 on both back ranks, with rook and with queen, in different corners.",
+      "One where a guard makes the obvious mate fail and another square works.",
+      "A quiz on which small pawn move gives the king air. Mates that need the guard removed first are lesson 42."
+    ],
+    "angle": "The cosiest room in the arena. It has no windows. This will come up.",
+    "boss": {
+      "name": "The Cosy King",
+      "title": "Never Opens a Window",
+      "look": {
+        "piece": "k",
+        "skin": "wax",
+        "hat": "candles"
+      },
+      "obsession": "Snug behind three pawns with a blanket. Never opens a window. Why would he?"
+    }
+  },
+  {
+    "number": 42,
+    "title": "Lure the Night Watch",
+    "skill": "Back-rank mate in two",
+    "teach": [
+      "If one piece guards the back rank, make it leave or make it capture.",
+      "Offer something it must take, then mate.",
+      "Count guards: with two attackers against one guard, just start taking."
+    ],
+    "build": [
+      "Mainly puzzles with 'checkmate' in 2 around the back rank: a sacrifice on the rank, a lure away from it.",
+      "Tap 'defenders-of' the key square first, so the player sees the single guard.",
+      "Wrong moves that attack the rank while the guard is still there."
+    ],
+    "angle": "One lantern. Two corridors. One very tired man.",
+    "boss": {
+      "name": "The Night Watchman",
+      "title": "Owns Exactly One Lantern",
+      "look": {
+        "piece": "r",
+        "skin": "ink",
+        "hat": "bucket-helm"
+      },
+      "obsession": "Owns exactly one lantern and can only light one corridor at a time. Please do not make him choose."
+    }
+  },
+  {
+    "number": 43,
+    "title": "Take the Bodyguard First",
+    "skill": "Removing the defender",
+    "teach": [
+      "Before taking a guarded piece, look at its guard.",
+      "Capture the guard, or chase it away, and the prize is free.",
+      "Even an equal trade is worth it if it removes the only guard."
+    ],
+    "build": [
+      "Lines of three with 'win-material': take the guard, they take back, take the prize.",
+      "One where a pawn chases the guard away.",
+      "Tap 'defenders-of' to name the guard first. A wrong move that grabs the prize at once and loses the piece."
+    ],
+    "angle": "There is a bodyguard. The bodyguard has a bodyguard. It goes up quite high.",
+    "boss": {
+      "name": "The Bodyguard's Bodyguard",
+      "title": "It Goes Up Quite High",
+      "look": {
+        "piece": "r",
+        "skin": "stone",
+        "hat": "eyepatch"
+      },
+      "obsession": "Bodyguard to a bodyguard. Proud of the chain of command and slightly unsure what is at the top."
+    }
+  },
+  {
+    "number": 44,
+    "title": "Look Over There",
+    "skill": "Deflection and decoy",
+    "teach": [
+      "Deflection: force a guard away from its job.",
+      "Decoy: lure a piece, often the king, onto a bad square.",
+      "Both start with an offer that is hard to refuse. Check what happens if they refuse."
+    ],
+    "build": [
+      "Puzzles with 'checkmate' in 2 and lines with 'win-material' in 3, some of each kind.",
+      "Name the trick after it works: that was a deflection, that was a decoy.",
+      "Back-rank versions belong to 42, so set these elsewhere."
+    ],
+    "angle": "Look over there! It keeps working. The coach is a little ashamed.",
+    "guest": "swindle, a professional",
+    "boss": {
+      "name": "The Gullible Rook",
+      "title": "Falls for It Every Time",
+      "look": {
+        "piece": "r",
+        "skin": "wax",
+        "hat": "jester-cap"
+      },
+      "obsession": "Falls for it every single time, and thanks you for pointing it out."
+    }
+  },
+  {
+    "number": 45,
+    "title": "Too Many Jobs",
+    "skill": "Overloaded pieces",
+    "teach": [
+      "A piece guarding two things cannot really guard both.",
+      "List each guard's jobs. Two jobs means trouble.",
+      "Take one, and when it takes back, the other falls."
+    ],
+    "build": [
+      "Tap 'defenders-of' for two targets with the same guard, then the puzzle.",
+      "Lines of three with 'win-material', and one 'checkmate' in 2 where the overworked piece guards the mating square.",
+      "Wrong moves that take the prize the guard would still have covered."
+    ],
+    "angle": "A staffing problem.",
+    "boss": {
+      "name": "The Overworked Steward",
+      "title": "Seven Jobs, Two Hands",
+      "look": {
+        "piece": "r",
+        "skin": "bone",
+        "hat": "candles"
+      },
+      "obsession": "Steward, porter, cook, gatekeeper, treasurer, gardener and lookout. Two hands. Many lists.",
+      "trait": "hastens",
+      "secondPhase": "Drops everything at once, then tries to pick it all up at once."
+    }
+  },
+  {
+    "number": 46,
+    "title": "Wait, One Thing First",
+    "skill": "In-between moves",
+    "teach": [
+      "Before you take back, stop. Is there something stronger to do first?",
+      "An in-between check must be answered, and then you can still take back.",
+      "Your opponent can do it to you as well."
+    ],
+    "build": [
+      "Lines of three with 'win-material' where the obvious recapture is the listed wrong move and an in-between check or bigger threat wins more.",
+      "Set each one up with a story line saying what has just been captured.",
+      "Make sure the recapture really is worse, by enough to matter."
+    ],
+    "angle": "Hold on. One thing first. The coach has never let anyone finish a sentence and today it is a virtue.",
+    "boss": {
+      "name": "The Interrupter",
+      "title": "Sorry, Just Quickly",
+      "look": {
+        "piece": "b",
+        "skin": "ember",
+        "hat": "moustache"
+      },
+      "obsession": "Sorry, just quickly. Interrupts everyone, including himself, including this."
+    }
+  },
+  {
+    "number": 47,
+    "title": "Nowhere to Go",
+    "skill": "Trapping pieces",
+    "teach": [
+      "A piece with no safe squares is already lost. It only needs to be attacked.",
+      "Bishops get boxed in by pawns, knights get stuck on the rim, queens wander too far.",
+      "Close the door first, then attack."
+    ],
+    "build": [
+      "Puzzles with goal 'trap': a bishop, a knight on the edge, a queen or rook.",
+      "Tap 'moves-from' to see the exits, and how each is covered.",
+      "A wrong move that attacks too early and lets it slip out."
+    ],
+    "angle": "It went in for one little pawn.",
+    "boss": {
+      "name": "The Greedy Bishop",
+      "title": "Ate a Pawn, Regrets It",
+      "look": {
+        "piece": "b",
+        "skin": "verdigris",
+        "hat": "crown"
+      },
+      "obsession": "Ate a pawn in the corner and cannot get out. Has regrets. Would still like another."
+    }
+  },
+  {
+    "number": 48,
+    "title": "Smothered by Friends",
+    "skill": "Smothered mate",
+    "teach": [
+      "A king surrounded by his own pieces can be mated by a knight, because knights jump.",
+      "The classic: a queen sacrifice next to the king forces a rook to block him in, then the knight finishes.",
+      "Look for it when the king is in the corner and the knight is near."
+    ],
+    "build": [
+      "Puzzles with 'checkmate' in 1 by the knight, in different corners and for Black too.",
+      "The classic queen sacrifice as 'checkmate' in 2.",
+      "If you include one in 3 with a double check first, keep the board very sparse so it can be proved."
+    ],
+    "angle": "Everyone loves him. Everyone is hugging him. Nobody can move.",
+    "guest": "hobble",
+    "boss": {
+      "name": "The Well-Loved King",
+      "title": "Please, a Little Room",
+      "look": {
+        "piece": "k",
+        "skin": "moonlit",
+        "hat": "laurel"
+      },
+      "obsession": "The most popular king in the arena. Just a little room, please. Please."
+    }
+  },
+  {
+    "number": 49,
+    "title": "An Expensive Gift",
+    "skill": "Sacrifices that mate",
+    "teach": [
+      "Material does not matter if the game ends.",
+      "Look at every check, even the silly-looking ones, and follow it to the end.",
+      "If you cannot see the mate, do not give the queen."
+    ],
+    "build": [
+      "Puzzles with 'checkmate' in 2 starting with a sacrifice: queen, rook and a minor piece, all different patterns.",
+      "One mate in 3 if it proves.",
+      "Wrong moves that sacrifice the right piece in the wrong order.",
+      "Avoid the back rank (42) and smothered mates (48)."
+    ],
+    "angle": "The most expensive present anyone has ever been given, wrapped badly.",
+    "boss": {
+      "name": "The Miser",
+      "title": "Never Gave Anything Away",
+      "look": {
+        "piece": "q",
+        "skin": "rust",
+        "hat": "hood"
+      },
+      "obsession": "Has never given anything away and cannot understand why you would."
+    }
+  },
+  {
+    "number": 50,
+    "title": "The Eight-Step Dance",
+    "skill": "Arena final",
+    "teach": [
+      "Nothing new. Every tactic from the arena, one after another.",
+      "The habit to take away: checks, captures, threats, in that order, on every move."
+    ],
+    "build": [
+      "Each lesson step names the tactic it revisits and gives it a twist.",
+      "Boss rounds in this order: knight fork, pin, skewer, discovered attack, back-rank mate in 2, smothered mate, a sacrifice that mates in 2.",
+      "Round one is a knight fork because that is how she says hello."
+    ],
+    "angle": "The stands are full of nobody and she is bowing to all of them. The coach is, for once, impressed.",
+    "boss": {
+      "name": "Oktavia",
+      "title": "Of the Eight Steps",
+      "look": {
+        "piece": "n",
+        "skin": "bone",
+        "hat": "none",
+        "portrait": "oktavia"
+      },
+      "obsession": "Practised her eight jumps until she grew a leg for each. Wants an audience more than she wants to win.",
+      "trait": "hastens",
+      "secondPhase": "Rename her 'Oktavia, All Eight at Once'. The performance of her life. When she falls, the coach applauds, and means it."
+    }
+  }
+]

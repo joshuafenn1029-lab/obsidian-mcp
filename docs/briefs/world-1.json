@@ -1,0 +1,689 @@
+[
+  {
+    "number": 1,
+    "title": "The Board Wakes Up",
+    "skill": "Squares and coordinates",
+    "teach": [
+      "Files are the columns a to h, ranks are the rows 1 to 8. A square's name is its file, then its rank: e4.",
+      "White begins on ranks 1 and 2, Black on ranks 7 and 8.",
+      "Turn the board so there is a light square in each player's right-hand corner. The queens start on their own colour.",
+      "The six kinds of piece by name and by sight."
+    ],
+    "build": [
+      "The player does not know how anything moves yet, so use only tap and quiz steps, in the lesson and the boss.",
+      "Tap with rule 'squares' (name the squares in the prompt, two or three at a time) and rule 'pieces' (tap both white knights, tap the black queen). The starting position and sparse boards both work.",
+      "Boss rounds get trickier by naming squares far from the edges, or by turning the board so Black sits at the bottom."
+    ],
+    "angle": "Sir Pawnsalot gives a confident guided tour of a place he is clearly lost in.",
+    "guest": "arbiter, to state how squares are named",
+    "boss": {
+      "name": "The Lost Cartographer",
+      "title": "Has Never Once Found e4",
+      "look": {
+        "piece": "p",
+        "skin": "bone",
+        "hat": "monocle"
+      },
+      "obsession": "Draws beautiful maps with no letters or numbers on them, and is too proud to ask where he is."
+    }
+  },
+  {
+    "number": 2,
+    "title": "One Small Step",
+    "skill": "How pawns move",
+    "teach": [
+      "Pawns walk straight ahead, one square at a time, and never go back.",
+      "On its first move a pawn may take one step or two.",
+      "Anything standing directly in front stops it, friend or foe.",
+      "White pawns go up the board, black pawns go down."
+    ],
+    "build": [
+      "Tap steps with 'moves-from' for a fresh pawn, a moved pawn and a blocked pawn's free neighbour.",
+      "A collect step: march one pawn up its file to two stars.",
+      "Quiz with a 'legal' claim: may this blocked pawn move forward? Puzzles with goal 'reach'.",
+      "No captures (lesson 3), no promotion or en passant (lesson 24)."
+    ],
+    "angle": "He narrates a single step as if it were a great expedition, with supplies.",
+    "boss": {
+      "name": "Corporal Shuffle",
+      "title": "Marches on the Spot",
+      "look": {
+        "piece": "p",
+        "skin": "rust",
+        "hat": "bucket-helm"
+      },
+      "obsession": "Drills all day, marching smartly on the spot. Has never actually gone anywhere and will not discuss it."
+    }
+  },
+  {
+    "number": 3,
+    "title": "Pawns Bite Sideways",
+    "skill": "How pawns capture",
+    "teach": [
+      "A pawn captures one square diagonally forward, and only there.",
+      "It cannot capture straight ahead, so two pawns nose to nose are stuck.",
+      "It cannot move diagonally unless it is capturing.",
+      "A pawn always guards the two squares diagonally in front of it, even when they are empty."
+    ],
+    "build": [
+      "Tap with 'captures-from' and 'attacked-by', for white and for black pawns.",
+      "Quiz with a 'legal' claim that is false: taking the piece straight in front.",
+      "Puzzles with goal 'capture', where the tempting wrong move pushes past the prize.",
+      "A collect step where one pawn zigzags up the board capturing starred enemies."
+    ],
+    "angle": "Pawns are polite until you stand next to them at an angle.",
+    "guest": "nona, for one eerie remark about a pawn everyone forgets",
+    "boss": {
+      "name": "The Toll Pawn",
+      "title": "Stands in Every Road",
+      "look": {
+        "piece": "p",
+        "skin": "ember",
+        "hat": "bandana"
+      },
+      "obsession": "Stands directly in front of everyone and charges a toll. Has not noticed you can take him from the side."
+    }
+  },
+  {
+    "number": 4,
+    "title": "Straight Lines Only",
+    "skill": "How rooks move",
+    "teach": [
+      "Rooks move in straight lines along ranks and files, as far as they like.",
+      "They cannot jump. A friend blocks them; an enemy can be captured, and the rook stops there.",
+      "On an empty board a rook always reaches 14 squares, wherever it stands."
+    ],
+    "build": [
+      "Tap 'moves-from' with a few blockers, so the answer stays under about ten squares.",
+      "Collect steps through a small maze of pawns, first easy, then one needing a detour.",
+      "Puzzles with 'capture': several enemies in sight, only one in a straight clear line, or only one that is not guarded."
+    ],
+    "angle": "The rook refuses to believe in diagonals. Sir Pawnsalot tries to talk it round. It turns ninety degrees and leaves.",
+    "boss": {
+      "name": "The Round Baron",
+      "title": "Cannot Abide a Corner",
+      "look": {
+        "piece": "k",
+        "skin": "wax",
+        "hat": "top-hat"
+      },
+      "obsession": "Loves everything round: tables, pies, arguments. Corners and straight lines make him ill."
+    }
+  },
+  {
+    "number": 5,
+    "title": "The Slanted Truth",
+    "skill": "How bishops move",
+    "teach": [
+      "Bishops move diagonally, as far as they like, and cannot jump.",
+      "A bishop never leaves the colour it starts on. Each side has one for light squares and one for dark.",
+      "Two bishops side by side cover both colours. One alone is blind to half the board."
+    ],
+    "build": [
+      "Tap 'moves-from' in a corner, on the edge and in the middle.",
+      "Collect steps with every star on the bishop's own colour. A quiz about a square it can never reach.",
+      "Puzzles with 'capture' down a long diagonal, where a piece on the wrong colour is the tempting mistake."
+    ],
+    "angle": "The coach explains loyalty to one colour. It starts as praise and slowly becomes a cry for help.",
+    "boss": {
+      "name": "Sister Oblique",
+      "title": "Who Has Only Seen Dark Squares",
+      "look": {
+        "piece": "b",
+        "skin": "ink",
+        "hat": "hood"
+      },
+      "obsession": "Has only ever seen dark squares and holds that light squares are a rumour spread by the other bishop.",
+      "trait": "dims",
+      "secondPhase": "She glimpses a light square at last, is badly shaken, and decides to put the lights out."
+    }
+  },
+  {
+    "number": 6,
+    "title": "The Queen Does As She Likes",
+    "skill": "How the queen moves",
+    "teach": [
+      "The queen moves like a rook and a bishop together: any straight line, any distance.",
+      "She cannot jump and cannot move like a knight.",
+      "She is the strongest piece, so look at who could capture her before she lands."
+    ],
+    "build": [
+      "Tap 'moves-from' with enough blockers to keep the answer under fourteen squares.",
+      "Collect steps with two or three stars and a tight move limit.",
+      "Quiz with a 'legal' claim that is false: a knight's jump.",
+      "Puzzles with 'capture' where she sees several enemies but only one is safe to take."
+    ],
+    "angle": "Sir Pawnsalot has been asked to manage Her Majesty's diary. She does not consult it.",
+    "boss": {
+      "name": "The Understudy",
+      "title": "Queen for One Night",
+      "look": {
+        "piece": "p",
+        "skin": "moonlit",
+        "hat": "crown"
+      },
+      "obsession": "A pawn in a borrowed gown who insists she is the real queen, and hopes nobody asks her to move diagonally."
+    }
+  },
+  {
+    "number": 7,
+    "title": "Jump First, Look Later",
+    "skill": "How knights jump",
+    "teach": [
+      "A knight moves in an L: two squares one way, then one square to the side.",
+      "It is the only piece that jumps over others.",
+      "It always lands on the opposite colour from where it stood.",
+      "In the middle it has eight jumps, in a corner only two."
+    ],
+    "build": [
+      "Tap 'moves-from' in the centre, on the edge and in a corner.",
+      "Puzzles with 'capture' where the knight hops over a full wall of pieces.",
+      "One quiz or tap that contrasts a knight in the corner with one in the middle.",
+      "One jump at a time here. Planning several is lesson 8."
+    ],
+    "angle": "Dame Hobble demonstrates jumping. Sir Pawnsalot takes notes from under a table.",
+    "guest": "hobble",
+    "boss": {
+      "name": "Old Lintel",
+      "title": "The Lowest Doorway in the World",
+      "look": {
+        "piece": "r",
+        "skin": "stone",
+        "hat": "none"
+      },
+      "obsession": "The lowest doorway in the world. Expects everyone to duck, and takes jumping as a personal insult."
+    }
+  },
+  {
+    "number": 8,
+    "title": "The Long Way Round",
+    "skill": "Planning knight routes",
+    "teach": [
+      "Plan two or three jumps ahead instead of drifting closer.",
+      "Work backwards: which squares could jump to the target? Can you reach one of those?",
+      "Next door can be far away: a square right beside a knight usually takes three jumps."
+    ],
+    "build": [
+      "Mostly collect steps: two, three, then four jumps, at least one with 'sneak' past guards.",
+      "Tap steps that find the stepping stone: which squares does the knight attack from here?",
+      "One puzzle where the knight captures something loose after spotting the route. Boss rounds can use taps on stepping stones and 'capture' puzzles."
+    ],
+    "angle": "Every route is longer than it looks and Dame Hobble has opinions about shortcuts.",
+    "guest": "hobble",
+    "boss": {
+      "name": "Postmaster Detour",
+      "title": "Always Three Moves Late",
+      "look": {
+        "piece": "n",
+        "skin": "verdigris",
+        "hat": "top-hat"
+      },
+      "obsession": "Delivers every letter by the longest possible route. Mentions, once, an envelope he never managed to deliver."
+    }
+  },
+  {
+    "number": 9,
+    "title": "A King Walks Carefully",
+    "skill": "How the king moves",
+    "teach": [
+      "The king moves one square in any direction.",
+      "He may never step onto a square the enemy attacks.",
+      "Two kings can never stand next to each other.",
+      "If the king is lost the game is lost, so he is never actually captured."
+    ],
+    "build": [
+      "Tap 'king-escapes' with enemy rooks, bishops and pawns cutting off squares.",
+      "Collect steps with the king, who has to walk around lines of fire.",
+      "Quiz with 'legal' claims that are false: stepping next to the other king, or into an attack.",
+      "Puzzles with 'capture': he may take what nobody guards, and only that."
+    ],
+    "angle": "The most important person on the board moves like someone crossing a dark kitchen barefoot.",
+    "boss": {
+      "name": "The Tiptoe Regent",
+      "title": "Afraid of His Own Floor",
+      "look": {
+        "piece": "k",
+        "skin": "bone",
+        "hat": "candles"
+      },
+      "obsession": "Convinced every floor tile is a trap. Usually right."
+    }
+  },
+  {
+    "number": 10,
+    "title": "Takers and Keepers",
+    "skill": "Capturing pieces",
+    "teach": [
+      "To capture, move onto an enemy's square. It leaves the board and you stand there.",
+      "Capturing is a choice, not a duty.",
+      "Before taking, ask two things: what else could I take, and who could take me back?"
+    ],
+    "build": [
+      "Tap 'captures-from' for several kinds of piece.",
+      "Puzzles with 'capture' where two prizes are possible and one is guarded by something small.",
+      "A collect step where one piece eats three pawns in the right order.",
+      "One position where the right answer is taking with the right piece out of two."
+    ],
+    "angle": "Everyone in this lesson wants something that belongs to somebody else and has a very good reason.",
+    "boss": {
+      "name": "The Collector",
+      "title": "Everything Has a Shelf",
+      "look": {
+        "piece": "q",
+        "skin": "bone",
+        "hat": "monocle"
+      },
+      "obsession": "Labels and shelves everything it takes. Has already cleared a space for you, between two bishops.",
+      "trait": "mends",
+      "secondPhase": "The shelves begin to rattle. Everything it ever collected would like to leave."
+    }
+  },
+  {
+    "number": 11,
+    "title": "What Is a Queen Worth?",
+    "skill": "Piece values",
+    "teach": [
+      "Pawn 1, knight 3, bishop 3, rook 5, queen 9. The king has no price.",
+      "Count points before you trade. Give little, get big.",
+      "Equal trades are fine; giving a rook for a knight is not."
+    ],
+    "build": [
+      "Quiz with 'material' claims: who is ahead here?",
+      "Puzzles with 'capture' or 'win-material' where the best prize is not the nearest one.",
+      "At most two 'fact' quizzes about the values themselves.",
+      "Undefended pieces get their own lesson next, so keep the focus on worth."
+    ],
+    "angle": "A market stall. Everything has a price and Sir Pawnsalot keeps asking what he is worth.",
+    "guest": "swindle, haggling",
+    "boss": {
+      "name": "Honest Abacus",
+      "title": "The Pawnbroker",
+      "look": {
+        "piece": "r",
+        "skin": "rust",
+        "hat": "top-hat"
+      },
+      "obsession": "Runs a pawnshop and takes the name literally. Offers terrible prices with great sympathy."
+    }
+  },
+  {
+    "number": 12,
+    "title": "Nobody Is Watching That One",
+    "skill": "Spotting undefended pieces",
+    "teach": [
+      "A piece no friend is guarding is loose. Loose pieces get lost.",
+      "Every turn, look for enemy pieces nobody protects.",
+      "Then look at your own."
+    ],
+    "build": [
+      "Tap 'loose-pieces' and 'hanging-pieces', for both sides.",
+      "Puzzles with 'capture' where three things can be taken and only one is free.",
+      "Have the loose piece far away at least once, seen down a long diagonal."
+    ],
+    "angle": "A night-time stroll past sentries who are not, strictly speaking, awake.",
+    "boss": {
+      "name": "The Napping Sentry",
+      "title": "On Duty, Technically",
+      "look": {
+        "piece": "p",
+        "skin": "stone",
+        "hat": "bucket-helm"
+      },
+      "obsession": "Asleep standing up. Was only resting his eyes, for the ninth time tonight."
+    }
+  },
+  {
+    "number": 13,
+    "title": "Stand Behind Me",
+    "skill": "Protecting your pieces",
+    "teach": [
+      "If a friend guards a piece, whoever takes it can be taken back.",
+      "When something of yours is attacked, one answer is to guard it.",
+      "Guard with the cheapest piece that can do the job. Queens make poor bodyguards."
+    ],
+    "build": [
+      "Puzzles with goal 'rescue' and how 'defend'. Make sure only one or two moves really guard it.",
+      "Tap 'defenders-of'. Quiz with 'defended' claims.",
+      "Moving away is lesson 14, so give the attacked piece a reason to stay, or nowhere good to go."
+    ],
+    "angle": "Sir Pawnsalot has stood behind many people. Usually to hide. Today it counts as strategy.",
+    "boss": {
+      "name": "Sir Solo",
+      "title": "Needs No One, Apparently",
+      "look": {
+        "piece": "n",
+        "skin": "rust",
+        "hat": "none"
+      },
+      "obsession": "Refuses all help. Has never lost a friend because he has never had one, which he says proudly."
+    }
+  },
+  {
+    "number": 14,
+    "title": "Run, But Run Well",
+    "skill": "Moving a piece to safety",
+    "teach": [
+      "When something cheaper attacks your piece, moving away is often best.",
+      "Check the landing square first. Out of the pan is not the same as out of the fire.",
+      "The best escape also does something useful."
+    ],
+    "build": [
+      "Puzzles with goal 'rescue' and how 'move', where most squares are covered and one or two are safe.",
+      "A collect step with 'sneak': keep moving without ever being seen.",
+      "Late in the lesson, an escape square that also attacks something."
+    ],
+    "angle": "The art of leaving a party with dignity.",
+    "boss": {
+      "name": "The Patient Hound",
+      "title": "Fetches Whatever Runs",
+      "look": {
+        "piece": "n",
+        "skin": "bone",
+        "hat": "bandana"
+      },
+      "obsession": "Chases whatever runs and brings it back, very politely, over and over."
+    }
+  },
+  {
+    "number": 15,
+    "title": "Count the Swords",
+    "skill": "Counting attackers and defenders",
+    "teach": [
+      "On a square both sides want, count attackers and count guards.",
+      "More attackers than guards usually wins the piece.",
+      "Take with your cheapest piece first.",
+      "Values still matter: three attackers are no help if the first one is a queen taking a guarded pawn."
+    ],
+    "build": [
+      "Tap 'attackers-of' and 'defenders-of' on the same position, then a puzzle that uses the count.",
+      "Puzzles with 'win-material' and lines of three moves: take, take back, take again.",
+      "At least one position where the count says no, and the right move is something else."
+    ],
+    "angle": "Accountancy, but with swords. The coach is worryingly good at it.",
+    "guest": "arbiter, for the rule about counting",
+    "boss": {
+      "name": "The Tallyman",
+      "title": "Who Has Already Counted You",
+      "look": {
+        "piece": "p",
+        "skin": "ink",
+        "hat": "monocle"
+      },
+      "obsession": "Counts everything out loud: attackers, defenders, your blinks, how long you have been staring.",
+      "trait": "hastens",
+      "secondPhase": "He loses count, panics, and starts again from one, faster."
+    }
+  },
+  {
+    "number": 16,
+    "title": "Knock, Knock",
+    "skill": "Giving check",
+    "teach": [
+      "Check is an attack on the king. It must be answered at once.",
+      "Every piece can give check except the king.",
+      "A check is only good if it helps you. A check that loses the checking piece is a gift."
+    ],
+    "build": [
+      "Puzzles with goal 'check': one for each of several pieces. The goal rejects checks that hang the piece, so make a tempting bad check the wrong move.",
+      "Tap 'attackers-of' the king's square. Quiz with 'status' claims, check or none.",
+      "Getting out of check is lesson 17 and checkmate is 18. Do not go there."
+    ],
+    "angle": "Knocking on a door where somebody is clearly holding their breath.",
+    "boss": {
+      "name": "Baron Not-Home",
+      "title": "Pretends the House Is Empty",
+      "look": {
+        "piece": "k",
+        "skin": "stone",
+        "hat": "hood"
+      },
+      "obsession": "Pretends nobody is home. Answers, through the door, to say so."
+    }
+  },
+  {
+    "number": 17,
+    "title": "Three Doors Out",
+    "skill": "Getting out of check",
+    "teach": [
+      "There are three ways out of check: move the king, block the line, or capture the attacker.",
+      "Knights and pawns cannot be blocked. Neither can a piece standing right next to the king.",
+      "Look at all three every time, then choose the one that loses least."
+    ],
+    "build": [
+      "Puzzles with goal 'escape-check': one each for 'move', 'block' and 'capture', then ones where only one of the three exists.",
+      "Tap 'king-escapes' while in check.",
+      "Quiz: can this check be blocked? Use a 'legal' claim about a specific blocking move."
+    ],
+    "angle": "Three doors. One is locked, one is painted on, and one is behind the coach, who is leaning on it.",
+    "guest": "arbiter, to name the three ways",
+    "boss": {
+      "name": "The Locksmith",
+      "title": "Has Already Sealed Two of Them",
+      "look": {
+        "piece": "r",
+        "skin": "rust",
+        "hat": "eyepatch"
+      },
+      "obsession": "Has sealed every exit but always forgets one, and gets very interested in the ceiling when you look at it."
+    }
+  },
+  {
+    "number": 18,
+    "title": "No Door At All",
+    "skill": "What checkmate is",
+    "teach": [
+      "Checkmate is check with no way to run, block or capture.",
+      "It ends the game at once. Nothing else on the board matters.",
+      "Before you claim it, try all three doors yourself."
+    ],
+    "build": [
+      "Quiz with 'status' claims on positions that are mate and positions that only look like it.",
+      "Very simple puzzles with goal 'checkmate' in 1: two rooks on the edge, queen next to the king with a guard.",
+      "Tap 'king-escapes' on a position with exactly one square left, to show why it is not mate yet.",
+      "Stalemate is lesson 19."
+    ],
+    "angle": "The coach explains the end of the game with the solemnity of a man who has never got that far.",
+    "boss": {
+      "name": "Lord Loophole",
+      "title": "Insists There Is a Way Out",
+      "look": {
+        "piece": "k",
+        "skin": "ink",
+        "hat": "monocle"
+      },
+      "obsession": "A lawyer. There is always a technicality. There is not."
+    }
+  },
+  {
+    "number": 19,
+    "title": "Mate, Check or Oops",
+    "skill": "Check, checkmate and stalemate",
+    "teach": [
+      "Check: attacked, with a way out. Checkmate: attacked, no way out. Stalemate: not attacked, but no legal move at all.",
+      "Stalemate is a draw, however far ahead you are.",
+      "When winning, always leave the king a move, unless it is mate."
+    ],
+    "build": [
+      "Quiz with 'status' claims covering all of checkmate, stalemate, check and none on different boards.",
+      "Puzzles with 'checkmate' in 1 where the most tempting other move gives stalemate. List that as a wrong move and say so.",
+      "Keep it to recognising them. Winning technique is lesson 81."
+    ],
+    "angle": "Three very similar envelopes. One contains victory, one contains a warning, one contains a long silence.",
+    "boss": {
+      "name": "The Undecided Judge",
+      "title": "Rules Both Ways",
+      "look": {
+        "piece": "b",
+        "skin": "bone",
+        "hat": "laurel"
+      },
+      "obsession": "Cannot reach a verdict. Rules for both sides, adjourns, comes back, reads it again."
+    }
+  },
+  {
+    "number": 20,
+    "title": "The Queen Needs a Friend",
+    "skill": "Checkmate with the queen",
+    "teach": [
+      "The queen cannot mate alone. She needs a friend guarding the square she lands on.",
+      "The kiss of death: queen right next to the king, protected, with him against the edge.",
+      "Any piece can be the friend: king, pawn, bishop, knight or rook."
+    ],
+    "build": [
+      "Puzzles with 'checkmate' in 1 using a different helper each time, in different corners and edges, for both colours.",
+      "One mate in 2 near the end.",
+      "Wrong moves should show the same queen landing without a guard, and just being taken.",
+      "Rook mates are lesson 21."
+    ],
+    "angle": "Her Majesty has finally admitted she needs help. Nobody is to mention it.",
+    "boss": {
+      "name": "Queen Nearly",
+      "title": "Always One Square Short",
+      "look": {
+        "piece": "q",
+        "skin": "wax",
+        "hat": "crown"
+      },
+      "obsession": "Always one square short. Once almost mated someone and has told the story every night since.",
+      "trait": "mends",
+      "secondPhase": "She decides that this time it will be perfect, and overreaches."
+    }
+  },
+  {
+    "number": 21,
+    "title": "Rooks Close the Room",
+    "skill": "Checkmate with rooks",
+    "teach": [
+      "A rook on the edge gives mate if the king cannot step off that edge.",
+      "The walls can be his own pawns, your other rook, or your king standing opposite.",
+      "A rook right next to the king, with no guard, just gets eaten."
+    ],
+    "build": [
+      "Puzzles with 'checkmate' in 1: walls made of pawns, of a second rook, of your king, along files as well as ranks.",
+      "One mate in 2 where the first rook takes away a rank and the second finishes.",
+      "Long ladder technique is lesson 78 and back-rank tricks are 41, so keep these as clean pictures."
+    ],
+    "angle": "Closing a room, one wall at a time, while the occupant comments on the draught.",
+    "boss": {
+      "name": "The Draughty Castellan",
+      "title": "Leaves Every Window Open",
+      "look": {
+        "piece": "r",
+        "skin": "stone",
+        "hat": "candles"
+      },
+      "obsession": "Leaves every window open, then complains about the wind. The wind is you."
+    }
+  },
+  {
+    "number": 22,
+    "title": "Small Helpers, Big Finish",
+    "skill": "Checkmate with helpers",
+    "teach": [
+      "The piece that gives check gets the glory. The helpers take away the exits.",
+      "Knights and bishops are superb at covering the squares a queen or rook misses.",
+      "Sometimes the small piece gives the mate itself."
+    ],
+    "build": [
+      "Puzzles with 'checkmate' in 1: rook with knight, queen with bishop, two bishops, a mate given by a knight, a mate given by a pawn.",
+      "Tap steps that show which exits the helper covers ('attacked-by').",
+      "Vary corners and colours."
+    ],
+    "angle": "An awards ceremony for people standing slightly to the left of the hero.",
+    "guest": "nona, quietly proud",
+    "boss": {
+      "name": "The Snob of the Back Row",
+      "title": "Does Not Speak to Pawns",
+      "look": {
+        "piece": "b",
+        "skin": "moonlit",
+        "hat": "top-hat"
+      },
+      "obsession": "Will not speak to pawns, or about pawns, even while being mated by one."
+    }
+  },
+  {
+    "number": 23,
+    "title": "The King Moves House",
+    "skill": "Castling",
+    "teach": [
+      "The king moves two squares towards a rook and the rook hops to his other side.",
+      "Only if neither has moved, nothing stands between them, and the king is not in check.",
+      "He may not pass through or land on an attacked square. The rook does not mind being attacked.",
+      "It is the only move where two pieces go at once."
+    ],
+    "build": [
+      "Puzzles with goal 'castle', both sides of the board and both colours. FENs need the castling rights.",
+      "Quiz with 'legal' claims, breaking one rule at a time: in check, through check, piece in between. Use uci e1g1 and friends.",
+      "One where only one side is allowed.",
+      "Why to castle early is lesson 55. Here it is the rules."
+    ],
+    "angle": "Moving house with one very large piece of furniture.",
+    "guest": "arbiter, reading the conditions",
+    "boss": {
+      "name": "The Stubborn Landlord",
+      "title": "No Moving Out Before Noon",
+      "look": {
+        "piece": "k",
+        "skin": "rust",
+        "hat": "bandana"
+      },
+      "obsession": "Landlord of the middle squares. No moving out before noon, no moving in after, deposit not returned."
+    }
+  },
+  {
+    "number": 24,
+    "title": "Strange Pawn Magic",
+    "skill": "En passant and promotion",
+    "teach": [
+      "A pawn that reaches the last rank becomes a queen, rook, bishop or knight. Usually a queen.",
+      "En passant: if an enemy pawn jumps two squares and lands beside yours, you may capture it as if it had moved one.",
+      "Only pawns can do it, and only on the very next move."
+    ],
+    "build": [
+      "Puzzles with goal 'promote' (to a queen) and goal 'en-passant'. An en passant FEN needs the target square in its fourth field.",
+      "Quiz with a 'legal' claim that is false because the moment has passed: same position, no en passant square in the FEN.",
+      "A choice between pushing and capturing to promote. Why you would ever want a knight is lesson 97, so only a wink."
+    ],
+    "angle": "The coach lowers his voice. Pawns have secrets and one of them is written on his face.",
+    "guest": "nona",
+    "boss": {
+      "name": "The Doubting Scholar",
+      "title": "That Is Not a Real Move",
+      "look": {
+        "piece": "b",
+        "skin": "ink",
+        "hat": "pointed-hat"
+      },
+      "obsession": "Refuses to believe en passant is a real move. Has written a very long book against it."
+    }
+  },
+  {
+    "number": 25,
+    "title": "The Walled-In Rook",
+    "skill": "Dungeon final",
+    "teach": [
+      "Nothing new. The player puts the whole dungeon together: moving, seeing, counting, guarding, castling, mating.",
+      "The habit to take away: before every move, what can they take, what can I take, is my king safe?"
+    ],
+    "build": [
+      "Each lesson step revisits one earlier skill with a small twist and says which one it is.",
+      "Boss rounds in this order: safe capture, counting on a square (line of three), out of check, castling, promotion or en passant, mate in 1 with a helper, mate in 2 with rooks.",
+      "Castling in round four should land as an emotional moment. It is the only thing he ever wanted."
+    ],
+    "angle": "They have reached the oldest corner of the dungeon. The coach stops joking for almost a full sentence.",
+    "boss": {
+      "name": "Murrow",
+      "title": "The Walled-In",
+      "look": {
+        "piece": "r",
+        "skin": "stone",
+        "hat": "none",
+        "portrait": "murrow"
+      },
+      "obsession": "Never developed. He waited a thousand years for someone to castle and the wall grew over him. More hurt than angry.",
+      "trait": "mends",
+      "secondPhase": "Rename him 'The Undercroft'. The whole dungeon wakes: he is not in the wall, he is the wall. When he falls, he is relieved."
+    }
+  }
+]
