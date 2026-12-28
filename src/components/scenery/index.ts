@@ -1,4 +1,5 @@
 export * from './Backdrop';
+export * from './Campfire';
 export * from './FarScenery';
 export * from './Floating';
 export * from './Mist';

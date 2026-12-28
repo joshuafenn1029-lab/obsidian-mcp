@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Portrait, Speech, remark } from '../../coach';
 import { Button, HeartCount, clockText, useHearts } from '../../components';
+import { Campfire } from '../../components/scenery/Campfire';
 import { lessonMeta } from '../../data/curriculum';
 import { HEARTS_PRICE, useProgress } from '../../progression';
 import { Txt, color, space } from '../../theme';
@@ -74,15 +75,19 @@ export function HeartClock() {
 export function NoHearts({ room, ...choices }: HeartChoicesProps & { room: number }) {
   const { hearts } = useHearts();
   const [comfort] = useState(() => remark('no-hearts'));
+  const seat = Math.min(176, room * 0.25);
   return (
-    <ScrollView contentContainerStyle={[styles.page, { minHeight: room }]} showsVerticalScrollIndicator={false}>
+    <ScrollView style={styles.wide} contentContainerStyle={[styles.page, { minHeight: room }]} showsVerticalScrollIndicator={false}>
       <View style={styles.top}>
         <Txt variant="title">{hearts > 0 ? 'A heart is back' : 'Out of hearts'}</Txt>
         <HeartClock />
       </View>
       <View style={styles.scene}>
         <Speech text={comfort} who="coach" mood="sad" portrait={false} />
-        <Portrait who="coach" mood="sad" size={Math.min(200, room * 0.26)} />
+        <View style={styles.hearth}>
+          <Portrait who="coach" mood={hearts > 0 ? 'happy' : 'sad'} size={seat} />
+          <Campfire width={seat * 0.92} />
+        </View>
       </View>
       <HeartChoices {...choices} />
     </ScrollView>
@@ -90,9 +95,12 @@ export function NoHearts({ room, ...choices }: HeartChoicesProps & { room: numbe
 }
 
 const styles = StyleSheet.create({
-  page: { justifyContent: 'space-between', gap: space.l, paddingTop: space.m },
+  /** Up to the edges of the screen, so the firelight is not cut off by a margin. */
+  wide: { marginHorizontal: -space.l },
+  page: { justifyContent: 'space-between', gap: space.l, paddingTop: space.m, paddingHorizontal: space.l },
   top: { gap: space.s },
   clock: { flexDirection: 'row', alignItems: 'center', gap: space.m },
-  scene: { gap: space.m },
+  scene: { gap: space.l },
+  hearth: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center' },
   choices: { gap: space.m },
 });
