@@ -1,0 +1,623 @@
+{
+  "schema": 1,
+  "id": "lesson-042",
+  "number": 42,
+  "world": "tactical-arena",
+  "title": "Lure the Night Watch",
+  "subtitle": "One guard, one lantern, two doors",
+  "objectives": [
+    "Find the only guard of the back rank",
+    "Lure or force that guard off with a sacrifice",
+    "Mate in two when attackers outnumber guards"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "happy",
+          "text": "Night in the Broken Lists. One guard, one lantern, and a whole back rank to watch."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "A king stuck behind three pawns has one hope: somebody else watching his back door."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "So we make that somebody leave, or make him take something. Then we walk in. Two moves."
+        }
+      ],
+      "board": {
+        "fen": "3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+        "marks": [
+          {
+            "square": "d8",
+            "color": "gold"
+          },
+          {
+            "square": "g8",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Your rooks are staring at d8. Tap the only black piece guarding the rook there.",
+      "board": {
+        "fen": "3r2k1/5ppp/1q6/8/8/8/3R1PPP/3R2K1 w - - 0 1"
+      },
+      "rule": {
+        "kind": "defenders-of",
+        "square": "d8"
+      },
+      "answer": [
+        "b6"
+      ],
+      "wrongSquares": [
+        {
+          "square": "g8",
+          "text": "The king is three squares from d8. He can shout encouragement, nothing more."
+        },
+        {
+          "square": "f7",
+          "text": "That pawn walks down the board. It has never looked sideways at d8 in its life."
+        }
+      ],
+      "hints": [
+        "One of them stayed up to watch the rook. Only one. She yawned a lot.",
+        "Look for a black piece with a clear diagonal to d8.",
+        "The queen on b6 looks through c7 to d8."
+      ],
+      "success": "The queen, alone. One guard against your two rooks. Remember that sum.",
+      "oops": [
+        "That one is not guarding anything tonight. Follow the lines that end on d8.",
+        "A guard must be able to take back on d8. That one cannot."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Two rooks, one guard. Mate in two.",
+      "board": {
+        "fen": "3r2k1/5ppp/1q6/8/8/8/3R1PPP/3R2K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rxd8+",
+          "uci": "d2d8",
+          "say": "No speeches. Just start taking."
+        },
+        {
+          "by": "opponent",
+          "san": "Qxd8",
+          "uci": "b6d8"
+        },
+        {
+          "by": "player",
+          "san": "Rxd8#",
+          "uci": "d1d8",
+          "ask": "The only guard is now standing on d8. Who else is on that file?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "d2d7",
+          "san": "Rd7",
+          "text": "One square short. The rook on d8 takes it, and your plan goes home without its lantern."
+        },
+        {
+          "uci": "d2e2",
+          "san": "Re2",
+          "text": "You left the file. The rook on d8 takes on d1, and now your king is the one with no way out."
+        },
+        {
+          "uci": "h2h3",
+          "san": "h3",
+          "text": "Black takes on d2 first. Your lovely ambush becomes an ordinary trade."
+        }
+      ],
+      "hints": [
+        "Counted two of mine and one of theirs. Then I made tea. Do not make tea.",
+        "You attack d8 twice and it is guarded once. Who goes first?",
+        "Take on d8 with the front rook, then take back with the other."
+      ],
+      "success": "Two attackers, one guard. No trick needed, just arithmetic with rooks.",
+      "oops": [
+        "The d-file is open, loaded and waiting. You went somewhere else.",
+        "That gives the tired guard a whole free move. She will use it to stop being tired."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Only one attacker can reach first. Offer something she must take. Mate in two.",
+      "board": {
+        "fen": "1q4k1/5ppp/8/8/8/8/2Q2PPP/2R3K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qc8+",
+          "uci": "c2c8",
+          "say": "Yes, the whole queen. She has been briefed."
+        },
+        {
+          "by": "opponent",
+          "san": "Qxc8",
+          "uci": "b8c8"
+        },
+        {
+          "by": "player",
+          "san": "Rxc8#",
+          "uci": "c1c8",
+          "ask": "She had to take it. What is still looking at c8?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c2h7",
+          "san": "Qxh7+",
+          "text": "The king simply eats her. You traded a queen for one pawn and a short burp."
+        },
+        {
+          "uci": "c2c7",
+          "san": "Qc7",
+          "text": "Black swaps queens on c7. Very civil, and the mate has gone to bed."
+        }
+      ],
+      "hints": [
+        "She had to take it. It was her job. I felt bad for almost a second.",
+        "Which check on the back rank can only be answered by taking?",
+        "Put the queen on c8. The rook on c1 is right behind her."
+      ],
+      "success": "A sacrifice on the rank. The guard did her duty, and her duty was the mistake.",
+      "oops": [
+        "The queen looks nervous. She is right to, but send her anyway.",
+        "Find a check that leaves Black exactly one reply."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Sometimes the guard does not take. He runs to block, and leaves his old corridor dark."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "He has one lantern. The moment he carries it somewhere else, you check where he was."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Make the bishop leave its post. Mate in two.",
+      "board": {
+        "fen": "6k1/5ppp/3b4/8/8/B7/5PPP/4R1K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Re8+",
+          "uci": "e1e8",
+          "say": "Knock loudly. He has to get up."
+        },
+        {
+          "by": "opponent",
+          "san": "Bf8",
+          "uci": "d6f8"
+        },
+        {
+          "by": "player",
+          "san": "Rxf8#",
+          "uci": "e8f8",
+          "ask": "The bishop on d6 has moved. What can your bishop see now?"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "a3d6",
+          "san": "Bxd6",
+          "text": "You win a bishop and the king gets a free move. f6 opens him a door. Lovely bishop, though."
+        },
+        {
+          "uci": "a3b4",
+          "san": "Bb4",
+          "text": "The bishop on d6 takes it. You walked your own lantern into the dark."
+        },
+        {
+          "uci": "h2h3",
+          "san": "h3",
+          "text": "The bishop on d6 takes your bishop on a3. Somebody was not being watched."
+        }
+      ],
+      "hints": [
+        "He got up to block. Look where he got up from. I did not.",
+        "Check on the back rank first. Then watch which line the blocker leaves open.",
+        "Play Re8+. When the bishop blocks on f8, take it with the rook."
+      ],
+      "success": "He blocked on f8 and uncovered your bishop on a3. One lantern, two corridors.",
+      "oops": [
+        "The back rank is open for visitors. You did not visit.",
+        "Your rook can give check right now. The bishop's answer is the whole point."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "The rook has arrived with check. Is it mate?",
+      "board": {
+        "fen": "4R1k1/5ppp/8/2b5/8/8/5PPP/6K1 b - - 0 1",
+        "orientation": "w"
+      },
+      "options": [
+        {
+          "text": "No. The bishop can block on f8",
+          "correct": true,
+          "reply": "Right. A check is only mate when nobody can run, block or take."
+        },
+        {
+          "text": "Yes. The pawns trap the king",
+          "correct": false,
+          "reply": "The pawns do trap him. The bishop on c5 is still awake and can step to f8."
+        },
+        {
+          "text": "No. The king can step to f8",
+          "correct": false,
+          "reply": "The rook on e8 sees f8. The king is not going anywhere by himself."
+        }
+      ],
+      "claim": {
+        "kind": "legal",
+        "uci": "c5f8",
+        "is": true
+      },
+      "hints": [
+        "I shouted mate. A bishop coughed politely. We do not discuss it.",
+        "The king cannot move. Can anyone get between him and the rook?",
+        "Follow the diagonal from c5 up to f8."
+      ],
+      "success": "Check, not mate yet. Count who can still reach the corridor before you celebrate.",
+      "oops": [
+        "Run, block, capture. Try all three before you answer.",
+        "Look again at every black piece, including the sleepy one."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "Count the guards on c8, then start. Mate in two.",
+      "board": {
+        "fen": "2r3k1/1q3ppp/8/8/8/8/2R2PPP/2R3K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "checkmate",
+        "in": 2
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rxc8+",
+          "uci": "c2c8",
+          "say": "In you go."
+        },
+        {
+          "by": "opponent",
+          "san": "Qxc8",
+          "uci": "b7c8"
+        },
+        {
+          "by": "player",
+          "san": "Rxc8#",
+          "uci": "c1c8",
+          "ask": "Her turn is over. Yours is not."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "c2c7",
+          "san": "Rc7",
+          "text": "The rook on c8 takes it. You stopped one step before the door and handed over the key."
+        },
+        {
+          "uci": "c2e2",
+          "san": "Re2",
+          "text": "You left the file. The rook on c8 takes on c1, and it is your king who gets mated."
+        },
+        {
+          "uci": "h2h3",
+          "san": "h3",
+          "text": "The rook on c8 takes on c2 first. Your two against one is now one against one."
+        }
+      ],
+      "hints": [
+        "Two in, one out. I wrote it on the wall so I would stop dithering.",
+        "How many black pieces could take back on c8? How many of yours attack it?",
+        "Capture on c8 with the front rook, then recapture with the back one."
+      ],
+      "success": "One guard, two attackers. You did not look for anything clever, which was clever.",
+      "oops": [
+        "The guard is outnumbered. She would like you not to notice. Notice.",
+        "Your rooks are stacked for a reason. Use the file."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Night Watchman",
+    "title": "Owns Exactly One Lantern",
+    "tier": "mini",
+    "look": {
+      "piece": "r",
+      "skin": "ink",
+      "hat": "bucket-helm"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "determined",
+        "text": "Who goes there? Wait. I can only light one corridor. Please go there one at a time."
+      },
+      {
+        "speaker": "coach",
+        "mood": "smug",
+        "text": "He has one lantern and two doors. We are going to knock on both."
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "Do not make me choose. I was bad at choosing before I was tired."
+      }
+    ],
+    "taunts": [
+      "I lit the RIGHT corridor! For once!",
+      "You went where the lantern was. How considerate.",
+      "One corridor, well guarded. I am nearly proud.",
+      "Ha! I did not even have to get up.",
+      "My lantern and I saw all of that."
+    ],
+    "ouches": [
+      "The other corridor! I knew there was another one!",
+      "I cannot be in two places. I can barely be in one.",
+      "Wait, wait, I am still carrying it over!",
+      "Who put that door there?"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You have Black. Offer what must be taken. Mate in two.",
+        "board": {
+          "fen": "4r1k1/4qppp/8/8/8/8/5PPP/3RR1K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qxe1+",
+            "uci": "e7e1",
+            "say": "She goes first. The crown does not excuse her."
+          },
+          {
+            "by": "opponent",
+            "san": "Rxe1",
+            "uci": "d1e1"
+          },
+          {
+            "by": "player",
+            "san": "Rxe1#",
+            "uci": "e8e1",
+            "ask": "His guard has moved to e1. Who is behind you on that file?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e7a3",
+            "san": "Qa3",
+            "text": "The rook takes on e8 with check. Your queen can only block on f8, and she is lost too."
+          },
+          {
+            "uci": "e7e2",
+            "san": "Qe2",
+            "text": "The rook on e1 takes her. Take back, and the other rook lands on d8 with mate. That was a donation."
+          },
+          {
+            "uci": "e7d8",
+            "san": "Qd8",
+            "text": "The rook on d1 takes her. You get a rook back and lose the queen and the moment."
+          }
+        ],
+        "hints": [
+          "The front one goes in first. I was the back one. Very comfortable.",
+          "Two of your pieces bear down on e1. Count White's guards there.",
+          "Capture on e1 with the queen, then recapture with the rook."
+        ],
+        "success": "Queen first, rook second. The guard was dragged over and nobody was left.",
+        "oops": [
+          "He has one rook free to answer on e1. You have two pieces pointed at it.",
+          "The queen is allowed to die for this. She has discussed it with the rook."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "Still Black. Make his bishop get up. Mate in two.",
+        "board": {
+          "fen": "4r1k1/5ppp/b7/8/8/3B4/5PPP/6K1 b - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Re1+",
+            "uci": "e8e1",
+            "say": "Wake him."
+          },
+          {
+            "by": "opponent",
+            "san": "Bf1",
+            "uci": "d3f1"
+          },
+          {
+            "by": "player",
+            "san": "Rxf1#",
+            "uci": "e1f1",
+            "ask": "His bishop left d3. What can your bishop see now?"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "a6d3",
+            "san": "Bxd3",
+            "text": "You win the bishop, and he gets time to push a pawn and make room. The mate was waiting."
+          },
+          {
+            "uci": "a6c4",
+            "san": "Bc4",
+            "text": "The bishop on d3 takes it. You handed him a piece and got nothing to light your way."
+          },
+          {
+            "uci": "h7h6",
+            "san": "h6",
+            "text": "The bishop on d3 takes your bishop on a6. He was looking that way after all."
+          }
+        ],
+        "hints": [
+          "He carried the lamp downstairs. Nobody was upstairs. Think about it.",
+          "Give check on the first rank and see which line the blocker abandons.",
+          "Play Re1+. When the bishop blocks on f1, take it with the rook."
+        ],
+        "success": "He blocked, the diagonal opened, and your bishop on a6 held the door for the rook.",
+        "oops": [
+          "Your rook has a check on the back rank. Try knocking.",
+          "The bishop on d3 is in your bishop's way. Persuade it to move."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "His last corridor is on the far side. Mate in two.",
+        "board": {
+          "fen": "1k3q2/ppp5/8/8/8/8/3Q1PPP/3R2K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "checkmate",
+          "in": 2
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Qd8+",
+            "uci": "d2d8",
+            "say": "Right into the lamplight."
+          },
+          {
+            "by": "opponent",
+            "san": "Qxd8",
+            "uci": "f8d8"
+          },
+          {
+            "by": "player",
+            "san": "Rxd8#",
+            "uci": "d1d8",
+            "ask": "She took the bait. Collect."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d2d6",
+            "san": "Qd6",
+            "text": "The pawn on c7 takes her. Even a sleepy pawn can manage that."
+          },
+          {
+            "uci": "d2d7",
+            "san": "Qd7",
+            "text": "No check, so he has a free move. a6 makes the king a window to climb out of."
+          },
+          {
+            "uci": "d2f4",
+            "san": "Qf4",
+            "text": "No check. The queen on f8 shuffles to g8 and the night carries on without you."
+          }
+        ],
+        "hints": [
+          "Other side of the castle, same tired man. He never learns. Nor did I.",
+          "Which check can only be answered by his queen leaving f8?",
+          "Put your queen on d8, then let the rook on d1 finish."
+        ],
+        "success": "Different corner, same problem. His one guard had to take, and then there was none.",
+        "oops": [
+          "Look for a check on the back rank, even if it looks expensive.",
+          "Your rook on d1 is backing someone who has not moved yet."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "I lit one corridor. You walked down the other. Every single time."
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Go to bed, friend. We will watch the door. Well, we will walk through it."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "One lantern was enough! I shall tell everyone, when I wake."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He got lucky with his corridor. Count the guards, and we go again."
+      }
+    ]
+  },
+  "recap": [
+    "If one piece guards the back rank, make it capture or make it leave. Then mate.",
+    "A sacrifice works when the guard must take it and your next piece is ready behind.",
+    "Two attackers against one guard: just start taking. But check for blocks first."
+  ]
+}

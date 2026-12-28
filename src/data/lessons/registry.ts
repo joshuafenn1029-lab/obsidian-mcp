@@ -43,6 +43,7 @@ export const LESSON_FILES: Readonly<Record<number, () => unknown>> = {
   39: () => require('./lesson-039.json'),
   40: () => require('./lesson-040.json'),
   41: () => require('./lesson-041.json'),
+  42: () => require('./lesson-042.json'),
   43: () => require('./lesson-043.json'),
   44: () => require('./lesson-044.json'),
   45: () => require('./lesson-045.json'),
