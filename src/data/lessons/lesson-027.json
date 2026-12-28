@@ -1,0 +1,708 @@
+{
+  "schema": 1,
+  "id": "lesson-027",
+  "number": 27,
+  "world": "tactical-arena",
+  "title": "Where Would the Horse Land?",
+  "subtitle": "Follow the hoofprints back to the fork.",
+  "objectives": [
+    "Work backwards from two targets to find the fork square",
+    "Rule out targets that stand on different colours",
+    "Drag a piece onto a fork square with a check or capture"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "determined",
+          "text": "Detective Sir Pawnsalot. I put on a second helmet for this. There has been a fork. Not yet. Soon."
+        },
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Start at the victim. Which squares could a knight hit it from? Those are the hoofprints, run backwards."
+        },
+        {
+          "speaker": "coach",
+          "mood": "smug",
+          "text": "These gold squares all attack d4. A knight's jump works both ways. I have a notebook. It is mostly drawings."
+        }
+      ],
+      "board": {
+        "fen": "7k/8/8/8/3Q4/8/8/6K1 b - - 0 1",
+        "orientation": "w",
+        "marks": [
+          {
+            "square": "b3",
+            "color": "gold"
+          },
+          {
+            "square": "b5",
+            "color": "gold"
+          },
+          {
+            "square": "c2",
+            "color": "gold"
+          },
+          {
+            "square": "c6",
+            "color": "gold"
+          },
+          {
+            "square": "e2",
+            "color": "gold"
+          },
+          {
+            "square": "e6",
+            "color": "gold"
+          },
+          {
+            "square": "f3",
+            "color": "gold"
+          },
+          {
+            "square": "f5",
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "A white knight is standing in for the victim on a8. Tap every square it attacks.",
+      "board": {
+        "fen": "N7/7k/8/8/8/8/8/4K3 w - - 0 1"
+      },
+      "rule": {
+        "kind": "attacked-by",
+        "square": "a8"
+      },
+      "answer": [
+        "b6",
+        "c7"
+      ],
+      "wrongSquares": [
+        {
+          "square": "b7",
+          "text": "b7 is right next door. A knight next door cannot touch a thing."
+        },
+        {
+          "square": "c6",
+          "text": "From a8 that is two and two. Knights do two and one, and complain about both."
+        }
+      ],
+      "hints": [
+        "Corners get few visitors. I counted two.",
+        "Jump from the knight: two one way, then one the other.",
+        "Two files over and one rank down, or one file over and two ranks down."
+      ],
+      "success": "b6 and c7. Those are also the only places a knight can attack a8 from. The trip works both ways.",
+      "oops": [
+        "No hoofprint there. Start on a8 and jump outwards.",
+        "I wrote that square in my notebook too. Then I crossed it out, loudly."
+      ]
+    },
+    {
+      "type": "tap",
+      "id": "t2",
+      "difficulty": 1,
+      "prompt": "A second victim, on e8. The blue squares hit a8. Tap every square that hits e8.",
+      "board": {
+        "fen": "4N3/7k/8/8/8/8/8/4K3 w - - 0 1",
+        "marks": [
+          {
+            "square": "b6",
+            "color": "blue"
+          },
+          {
+            "square": "c7",
+            "color": "blue"
+          }
+        ]
+      },
+      "rule": {
+        "kind": "attacked-by",
+        "square": "e8"
+      },
+      "answer": [
+        "c7",
+        "d6",
+        "f6",
+        "g7"
+      ],
+      "wrongSquares": [
+        {
+          "square": "e7",
+          "text": "Straight ahead is a rook's idea. A knight always turns a corner."
+        },
+        {
+          "square": "b6",
+          "text": "b6 is blue, so it hits a8. It never hears of e8."
+        }
+      ],
+      "hints": [
+        "Second set of prints. I stepped in it.",
+        "Same jump as before, from e8 this time. There is room on both sides.",
+        "Two squares on rank 7 and two on rank 6."
+      ],
+      "success": "Now look: c7 is in both sets. A knight there hits a8 and e8 at once. That is your fork square.",
+      "oops": [
+        "That square cannot reach e8. Two one way, one the other.",
+        "One trail at a time, detective. Start on e8."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 2,
+      "prompt": "A knight wants to fork the queen on d6 and one rook. Which rook can it be?",
+      "board": {
+        "fen": "6k1/8/r2q1r2/8/8/8/8/6K1 w - - 0 1"
+      },
+      "options": [
+        {
+          "text": "The rook on a6",
+          "correct": false,
+          "reply": "a6 is light, d6 is dark. One knight square can never attack both colours at once."
+        },
+        {
+          "text": "The rook on f6",
+          "correct": true,
+          "reply": "Both dark. From e4 or e8, a jump reaches the pair of them."
+        },
+        {
+          "text": "Either one will do",
+          "correct": false,
+          "reply": "Look at the floor under them. a6 is light, and the queen stands on dark."
+        }
+      ],
+      "claim": {
+        "kind": "fact",
+        "source": "A knight always attacks squares of the colour opposite to its own, so both targets share a colour."
+      },
+      "hints": [
+        "Look at the floor, said nobody. I say it.",
+        "A knight on a light square only attacks dark squares, and the reverse.",
+        "Pick the rook standing on the same colour as the queen."
+      ],
+      "success": "Same colour, or no fork. It rules out half your suspects before breakfast.",
+      "oops": [
+        "The colour of the square is the clue. Check it under each piece.",
+        "A knight cannot attack a light square and a dark one in the same breath."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 2,
+      "prompt": "Queen on c5, rook on e5. Find the square where both trails meet, and jump there.",
+      "board": {
+        "fen": "7k/6p1/7p/2q1r3/1N6/6P1/5P1P/6K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "c5",
+          "e5"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nd3",
+          "uci": "b4d3"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "b4c6",
+          "san": "Nc6",
+          "text": "The queen checks you from c1 first, then takes the knight on c6. She had time. You gave it to her."
+        },
+        {
+          "uci": "b4d5",
+          "san": "Nd5",
+          "text": "The rook on e5 takes d5. You visited one suspect and he was home."
+        },
+        {
+          "uci": "b4c2",
+          "san": "Nc2",
+          "text": "The queen on c5 simply takes c2. The knight walked into the interview room alone."
+        }
+      ],
+      "hints": [
+        "Both of them stand on dark squares. Suspicious. I left.",
+        "List the knight squares around the rook. Which also reaches c5?",
+        "Jump to d3. It reaches c5 and e5, and nothing can take it."
+      ],
+      "success": "d3 reaches both. Only one of them can leave, and the rook is going to be late.",
+      "oops": [
+        "That square touches one suspect at most. Trace both trails.",
+        "The knight on b4 has one good address tonight, and that was not it."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "You are Black. Fork the queen on f1 and the rook on f3.",
+      "board": {
+        "fen": "6k1/5p1p/6p1/8/6n1/1P3R2/P1P5/1K3Q2 b - - 0 1"
+      },
+      "goal": {
+        "kind": "fork",
+        "targets": [
+          "f3",
+          "f1"
+        ]
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Nh2",
+          "uci": "g4h2"
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "g4e3",
+          "san": "Ne3",
+          "text": "The rook on f3 takes e3. It was watching its own rank the whole time."
+        },
+        {
+          "uci": "g4f6",
+          "san": "Nf6",
+          "text": "The rook on f3 takes the knight on f6. You delivered it up the file yourself."
+        },
+        {
+          "uci": "g4e5",
+          "san": "Ne5",
+          "text": "That only bothers the rook, so it leaves for f6 and starts eating your pawns."
+        }
+      ],
+      "hints": [
+        "I solved this one upside down. The clues were at the edge.",
+        "Which squares hit f1? Which of those also hit f3?",
+        "The square on the h-file, next to the bottom."
+      ],
+      "success": "h2. Out at the edge, where nobody dusts for hoofprints.",
+      "oops": [
+        "One victim is not enough. Both f1 and f3, or keep looking.",
+        "The knight on g4 is one jump from the answer. Just not that jump."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        {
+          "speaker": "coach",
+          "mood": "thinking",
+          "text": "Sometimes the trails cross on an empty square. The victim is simply standing in the wrong place."
+        },
+        {
+          "speaker": "hobble",
+          "mood": "happy",
+          "text": "So invite them over, dear. A check or a capture. They have to answer, and they answer where you like."
+        },
+        {
+          "speaker": "coach",
+          "mood": "excited",
+          "text": "Entrapment. I have wanted to commit it for years."
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "The fork square is waiting, but the king is not. Drag him there, then fork.",
+      "board": {
+        "fen": "3q2k1/6p1/8/4N3/8/8/8/1K5R w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 4
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Rh8+",
+          "uci": "h1h8",
+          "say": "A rook, delivered to his door."
+        },
+        {
+          "by": "opponent",
+          "san": "Kxh8",
+          "uci": "g8h8"
+        },
+        {
+          "by": "player",
+          "san": "Nf7+",
+          "uci": "e5f7",
+          "ask": "He is on h8 now. Where does a knight hit both him and the queen?",
+          "say": "Caught, both of them."
+        },
+        {
+          "by": "opponent",
+          "san": "Kg8",
+          "uci": "h8g8"
+        },
+        {
+          "by": "player",
+          "san": "Nxd8",
+          "uci": "f7d8",
+          "ask": "The king stepped away. Collect the evidence."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "e5f7",
+          "san": "Nf7",
+          "text": "Too early. h8 is empty, so the queen just checks you from b6 and walks off."
+        },
+        {
+          "uci": "e5c6",
+          "san": "Nc6",
+          "text": "The queen checks from b6, then takes the knight on c6. Never hurry a detective."
+        },
+        {
+          "uci": "h1d1",
+          "san": "Rd1",
+          "text": "The queen on d8 takes d1 with check. You walked up and introduced your rook."
+        }
+      ],
+      "hints": [
+        "He moved in the end. I should have made him.",
+        "Nf7 would hit d8 and h8. Get the king onto h8 first.",
+        "Check him with the rook on h8. He has to take it."
+      ],
+      "success": "A rook for a queen. The king took the bait because he had nothing else to take.",
+      "oops": [
+        "The fork on f7 needs someone standing on h8. Arrange that.",
+        "A check gets an answer. A polite move gets ignored."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 3,
+      "prompt": "A knight on e7 would check the king. Swap queens so a second victim lands where e7 reaches.",
+      "board": {
+        "fen": "6k1/3r1ppp/8/3q1N2/8/8/5PPP/3Q2K1 w - - 0 1"
+      },
+      "goal": {
+        "kind": "win-material",
+        "atLeast": 5
+      },
+      "line": [
+        {
+          "by": "player",
+          "san": "Qxd5",
+          "uci": "d1d5",
+          "say": "A trade offer. Very suspicious."
+        },
+        {
+          "by": "opponent",
+          "san": "Rxd5",
+          "uci": "d7d5"
+        },
+        {
+          "by": "player",
+          "san": "Ne7+",
+          "uci": "f5e7",
+          "ask": "The rook is on d5 and no longer guards e7. Spring it.",
+          "say": "Both trails, one hoof."
+        },
+        {
+          "by": "opponent",
+          "san": "Kf8",
+          "uci": "g8f8"
+        },
+        {
+          "by": "player",
+          "san": "Nxd5",
+          "uci": "e7d5",
+          "ask": "The rook is still on d5. Arrest it."
+        }
+      ],
+      "wrongMoves": [
+        {
+          "uci": "f5e7",
+          "san": "Ne7+",
+          "text": "The rook on d7 guards e7. Your knight arrives, gets eaten and files no report."
+        },
+        {
+          "uci": "d1e2",
+          "san": "Qe2",
+          "text": "Very cautious. The queen on d5 is free to leave, and your crime scene leaves with her."
+        },
+        {
+          "uci": "h2h3",
+          "san": "h3",
+          "text": "The queen on d5 takes yours on d1 with check. The detective has been burgled."
+        }
+      ],
+      "hints": [
+        "A swap moved him. I was looking at my feet.",
+        "From e7 a knight reaches g8 and d5. Which black piece could be made to stand on d5?",
+        "Take the queen on d5. When the rook takes back, check on e7."
+      ],
+      "success": "The trade pulled the rook onto d5 and off guard duty. That is a fork you build yourself.",
+      "oops": [
+        "Nothing is on a fork square yet. Make something come to one.",
+        "The queen on d5 is begging to be swapped. Someone will have to take back."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "The Stable Master",
+    "title": "Locks Up the Good Squares",
+    "tier": "mini",
+    "look": {
+      "piece": "p",
+      "skin": "rust",
+      "hat": "hood"
+    },
+    "windup": 45,
+    "intro": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Halt. Every good square in this stable is padlocked. For its own safety. From you."
+      },
+      {
+        "speaker": "coach",
+        "mood": "thinking",
+        "text": "Which key opens which?"
+      },
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "There was a list. A beautiful list. It is somewhere very safe."
+      }
+    ],
+    "taunts": [
+      "Locked! Probably. I did not check.",
+      "That square is mine. I have a key. Somewhere.",
+      "No list, no entry.",
+      "You jiggled the wrong lock.",
+      "I have four hundred keys and great confidence."
+    ],
+    "ouches": [
+      "That one was supposed to be locked!",
+      "Who left that square open? Was it me?",
+      "My list! It would have warned me!",
+      "Stop finding them! I cannot find them!"
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "Fork the queen on f6 and the rook on e7. One meeting square is locked.",
+        "board": {
+          "fen": "1k6/ppp1r3/4pq1N/8/8/4N3/PPP5/1KR5 w - - 0 1"
+        },
+        "goal": {
+          "kind": "fork",
+          "targets": [
+            "e7",
+            "f6"
+          ]
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Ng8",
+            "uci": "h6g8"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "e3d5",
+            "san": "Nd5",
+            "text": "d5 reaches both, but the pawn on e6 guards it and takes your knight. That is the padlock."
+          },
+          {
+            "uci": "e3c4",
+            "san": "Nc4",
+            "text": "Nothing forked, and the queen on f6 takes your other knight on h6."
+          },
+          {
+            "uci": "h6g4",
+            "san": "Nhg4",
+            "text": "It pokes the queen only. She steps to g7 and the rook stays safe."
+          }
+        ],
+        "hints": [
+          "The obvious door was shut. I kicked it anyway.",
+          "Two squares reach both targets. A black pawn guards one of them.",
+          "Jump the knight on h6 to the far edge: g8."
+        ],
+        "success": "g8, the square he forgot to lock. Check every meeting square for a guard.",
+        "oops": [
+          "Find both squares that hit e7 and f6, then see which one is guarded.",
+          "Rattling the wrong lock. Which black piece watches your square?"
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 2,
+        "prompt": "King e8, queen b7, rook f5. Jump to the one square that attacks all three.",
+        "board": {
+          "fen": "4k3/1q6/8/5r2/2N5/8/8/6K1 w - - 0 1"
+        },
+        "goal": {
+          "kind": "fork",
+          "targets": [
+            "b7",
+            "e8",
+            "f5"
+          ]
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Nd6+",
+            "uci": "c4d6"
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "c4b6",
+            "san": "Nb6",
+            "text": "No check, so Black moves first: the queen checks on g7 and the rook on h5 delivers mate."
+          },
+          {
+            "uci": "c4e3",
+            "san": "Ne3",
+            "text": "You poke the rook only, and the queen checks you from g7. The chance walks out."
+          },
+          {
+            "uci": "c4e5",
+            "san": "Ne5",
+            "text": "The queen checks from g7, you block on g6, and she takes your knight."
+          }
+        ],
+        "hints": [
+          "Three victims, one stall. I only spotted two.",
+          "All three stand on light squares, so look for a dark one between them.",
+          "It is on the d-file, and your knight can jump there with check."
+        ],
+        "success": "d6, three trails crossing. He padlocked everything around it and sat on the key to that one.",
+        "oops": [
+          "Count the victims from that square. All three, or it is just a stroll.",
+          "Work backwards from each victim. Only one square is on all three lists."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "You are Black. A knight on c2 would check the king. Drag the queen to where c2 also reaches.",
+        "board": {
+          "fen": "6k1/5ppp/8/8/3n4/6Q1/PP2r3/K7 b - - 0 1"
+        },
+        "goal": {
+          "kind": "win-material",
+          "atLeast": 4
+        },
+        "line": [
+          {
+            "by": "player",
+            "san": "Re1+",
+            "uci": "e2e1",
+            "say": "A gift with a check attached."
+          },
+          {
+            "by": "opponent",
+            "san": "Qxe1",
+            "uci": "g3e1"
+          },
+          {
+            "by": "player",
+            "san": "Nc2+",
+            "uci": "d4c2",
+            "ask": "The queen has arrived on e1. Spring the fork.",
+            "say": "King and queen, one jump."
+          },
+          {
+            "by": "opponent",
+            "san": "Kb1",
+            "uci": "a1b1"
+          },
+          {
+            "by": "player",
+            "san": "Nxe1",
+            "uci": "c2e1",
+            "ask": "Take what you came for."
+          }
+        ],
+        "wrongMoves": [
+          {
+            "uci": "d4c2",
+            "san": "Nc2+",
+            "text": "Too soon. e1 is empty, so the king just walks to b1 and the queen is not involved."
+          },
+          {
+            "uci": "e2e3",
+            "san": "Re3",
+            "text": "Your rook leaves the second rank, the queen checks on b8, and your back rank is mate."
+          },
+          {
+            "uci": "d4f3",
+            "san": "Nf3",
+            "text": "It teases the queen. She checks on b8 instead, and it ends in mate on your back rank."
+          }
+        ],
+        "hints": [
+          "She would not come by herself. Send a rook to fetch her.",
+          "From c2 a knight reaches a1 and e1. Make the queen go to e1.",
+          "Check on e1 with the rook. Only the queen can answer."
+        ],
+        "success": "A check forced her onto e1, and c2 did the rest. You built that crime scene yourself.",
+        "oops": [
+          "The queen is in the wrong place. Change her address with a check.",
+          "e1 is where you want her. Find something that makes her go."
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "boss",
+        "mood": "sad",
+        "text": "You did not need my keys. You read the hoofprints. Backwards. Who taught you backwards?"
+      },
+      {
+        "speaker": "coach",
+        "mood": "proud",
+        "text": "Start at the targets, walk back, mind the colour. Case closed. I am keeping the second helmet."
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "boss",
+        "mood": "smug",
+        "text": "Locked out. Come back when you have a key. I would lend you one, if I knew which."
+      },
+      {
+        "speaker": "coach",
+        "mood": "determined",
+        "text": "He cannot lock what you find first. Back to the targets, and jump backwards from each."
+      }
+    ]
+  },
+  "recap": [
+    "Work backwards: list the knight squares around each target. Where they meet is your fork.",
+    "A knight can only hit two pieces at once if they stand on the same colour.",
+    "Before you jump, make sure nothing can simply take your knight there.",
+    "If a target is on the wrong square, drag it over with a check or a capture."
+  ]
+}

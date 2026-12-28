@@ -188,6 +188,11 @@ export function checkLesson(lesson, brief) {
     } else if (goal.kind !== 'line') {
       const verdict = achievesGoal(beforeLast, last.uci, goal);
       if (!verdict.ok) error(where, `${last.san} does not achieve "${goal.kind}": ${verdict.why}`, { fen: beforeLast, move: last.san });
+      // The app looks two half-moves ahead when it judges a tactic. Here there is time to look further for a hidden defence.
+      if (verdict.ok && ['fork', 'skewer', 'discovered-attack', 'trap'].includes(goal.kind)) {
+        const net = balanceAfter(fens.at(-1), us, 4) - (pointsFor(start, us) - pointsFor(start, opposite(us)));
+        if (net < 1) error(where, `${last.san} looks like a ${goal.kind}, but the best defence leaves you with ${net > 0 ? `only ${net}` : 'nothing'} (chess-lab why)`, { fen: fens.at(-1), move: last.san });
+      }
       const instant = movesAchieving(fen, goal);
       if (single) {
         accepted = new Set([...accepted, ...instant]);
@@ -402,7 +407,7 @@ export function checkLesson(lesson, brief) {
   for (const s of all) {
     if (s.type === 'story' || !s.board) continue;
     // Looking at one board in two ways is good teaching: count attackers, then defenders, then play. Asking the same thing twice is not.
-    const key = [...s.board.fen.split(' ').slice(0, 2), s.type, s.goal?.kind ?? s.rule?.kind ?? s.claim?.kind].join(' ');
+    const key = [...s.board.fen.split(' ').slice(0, 2), s.type, JSON.stringify(s.goal ?? s.rule ?? s.claim)].join(' ');
     if (seen.has(key) && !/^rnbqkbnr\/pppppppp/.test(key)) error(s.id, `asks the same thing about the same position as ${seen.get(key)}`);
     seen.set(key, s.id);
   }

@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "id": "lesson-037",
+  "number": 37,
+  "world": "tactical-arena",
+  "title": "Big Piece, Step Aside",
+  "subtitle": "Everyone is hiding behind somebody larger.",
+  "objectives": [
+    "Skewer a queen or a rook and collect what hides behind it",
+    "Tell a skewer from a pin by who stands in front",
+    "Check that your attacker is safe and the prize is worth taking"
+  ],
+  "steps": [
+    {
+      "type": "story",
+      "id": "s1",
+      "lines": [
+        { "speaker": "coach", "mood": "happy", "text": "Welcome to the Lists, where the brave stand in front. Not by choice. Somebody small is behind them." },
+        { "speaker": "coach", "mood": "thinking", "text": "My bishop attacks that rook. When the rook steps aside, the bishop behind it is left holding nothing." },
+        { "speaker": "coach", "mood": "excited", "text": "That is a skewer. No check needed. Just a big piece with somewhere urgent to be." }
+      ],
+      "board": {
+        "fen": "2k5/6b1/8/4r3/8/8/1B3PPP/6K1 b - - 0 1",
+        "orientation": "w",
+        "arrows": [{ "from": "b2", "to": "g7", "color": "gold" }],
+        "marks": [
+          { "square": "e5", "color": "red" },
+          { "square": "g7", "color": "blue" }
+        ]
+      }
+    },
+    {
+      "type": "tap",
+      "id": "t1",
+      "difficulty": 1,
+      "prompt": "Tap the black queen on e6, then the rook on g8 hiding behind her.",
+      "board": { "fen": "6r1/k7/4q3/8/8/1P3PP1/4B1KP/8 w - - 0 1" },
+      "rule": { "kind": "squares" },
+      "answer": ["e6", "g8"],
+      "wrongSquares": [
+        { "square": "a7", "text": "The king is hiding too, but behind nobody. He simply moved very far away." },
+        { "square": "e2", "text": "That bishop is yours. He is not hiding. He is about to be rude." }
+      ],
+      "hints": [
+        "She stood in front. He called it loyalty.",
+        "Find the queen, then keep going up and to the right.",
+        "The queen is on e6 and the rook is on g8."
+      ],
+      "success": "Queen in front, rook behind. She is very large and he is very grateful. For now.",
+      "oops": [
+        "Too brave. We want the two standing in one slanted line.",
+        "Follow the diagonal through the queen until somebody is cowering on it."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p1",
+      "difficulty": 1,
+      "prompt": "Move your bishop to attack the queen with the rook behind her.",
+      "board": { "fen": "6r1/k7/4q3/8/8/1P3PP1/4B1KP/8 w - - 0 1" },
+      "goal": { "kind": "skewer", "front": "e6", "behind": "g8" },
+      "line": [{ "by": "player", "san": "Bc4", "uci": "e2c4" }],
+      "wrongMoves": [
+        { "uci": "e2d3", "san": "Bd3", "text": "Nothing on d3 touches her diagonal. She ignores you and helps herself to the pawn on b3." },
+        { "uci": "e2b5", "san": "Bb5", "text": "The bishop went visiting. The queen uses the free time to eat your pawn on b3." },
+        { "uci": "e2f1", "san": "Bf1", "text": "A bold retreat. She takes the pawn on b3 and sends no thank-you note." }
+      ],
+      "hints": [
+        "Get on the slant. Stand where a pawn can hold your coat.",
+        "Which square on her diagonal does your pawn on b3 protect?",
+        "Put the bishop on c4."
+      ],
+      "success": "If she takes, the pawn takes her. If she steps aside, the rook is yours. Splendid manners, awful day.",
+      "oops": [
+        "That leaves the queen perfectly comfortable. We cannot have that.",
+        "Look along the line from g8 towards your side of the board."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q1",
+      "difficulty": 1,
+      "prompt": "White's bishop on b5 looks through the knight at the queen. What is this?",
+      "board": { "fen": "4q1k1/5ppp/2n5/1B6/P7/8/5PPP/6K1 b - - 0 1", "orientation": "w" },
+      "options": [
+        { "text": "A pin", "correct": true, "reply": "Small one in front. If the knight leaves, his queen pays for it." },
+        { "text": "A skewer", "correct": false, "reply": "A skewer has the big one in front. Here the queen is at the back, peeking." },
+        { "text": "A fork", "correct": false, "reply": "A fork points two ways. This is one line with two tenants." }
+      ],
+      "claim": { "kind": "fact", "source": "A line attack with the less valuable piece (knight) in front of the more valuable one (queen) is a pin." },
+      "hints": [
+        "Who is in front? Size him up. I did not.",
+        "Compare the knight on c6 with what stands behind it."
+      ],
+      "success": "A pin. The knight stays put because someone important is using him as a curtain.",
+      "oops": [
+        "Look at the order: knight first, queen second.",
+        "Read the line from b5 upwards and say who you meet first."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q2",
+      "difficulty": 1,
+      "prompt": "Same line, new tenants: queen on c6, rook on e8. What is this?",
+      "board": { "fen": "4r1k1/5ppp/2q5/1B6/P7/8/5PPP/6K1 b - - 0 1", "orientation": "w" },
+      "options": [
+        { "text": "A pin", "correct": false, "reply": "A pin keeps the front piece still. This queen very much wants to leave." },
+        { "text": "A skewer", "correct": true, "reply": "Big one in front. She moves, and the rook behind her is found out." },
+        { "text": "A discovered attack", "correct": false, "reply": "Nothing of White's is hiding behind the bishop. The hiding is all Black's." }
+      ],
+      "claim": { "kind": "fact", "source": "A line attack with the more valuable piece (queen) in front of the less valuable one (rook) is a skewer." },
+      "hints": [
+        "Swapped places. Changed names. Nobody told me.",
+        "This time the bigger piece is the one getting poked first."
+      ],
+      "success": "Skewer. Bigger in front is a skewer, smaller in front is a pin.",
+      "oops": [
+        "Who does the bishop meet first, and how much is she worth?",
+        "Compare this with the last board. Only the order has flipped."
+      ]
+    },
+    {
+      "type": "story",
+      "id": "s2",
+      "lines": [
+        { "speaker": "swindle", "mood": "smug", "text": "I walked a teaspoon past customs behind a wardrobe. They asked the wardrobe to move. Lost me the spoon." },
+        { "speaker": "coach", "mood": "thinking", "text": "Rooks count as wardrobes. Attack one with a bishop and it must move, even with no check anywhere." }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p2",
+      "difficulty": 2,
+      "prompt": "Skewer the rook on d5. Someone small is behind it.",
+      "board": { "fen": "8/1bp2ppk/1p6/3r4/8/6P1/5PKP/3B4 w - - 0 1" },
+      "goal": { "kind": "skewer", "front": "d5", "behind": "b7" },
+      "line": [{ "by": "player", "san": "Bf3", "uci": "d1f3" }],
+      "wrongMoves": [
+        { "uci": "d1b3", "san": "Bb3", "text": "Nothing but air and a pawn behind that line, and the rook slides to b5 with check, then takes your bishop." },
+        { "uci": "d1c2", "san": "Bc2+", "text": "A check, very loud. The pawn steps to f5, blocks it, and the rook goes on sunbathing." },
+        { "uci": "d1g4", "san": "Bg4", "text": "Wrong diagonal. The rook steps off the long line and the bishop on b7 checks your king." }
+      ],
+      "hints": [
+        "The little bishop had his back to the wall. I looked at the wall.",
+        "Trace the long diagonal from b7 through the rook. Where can you join it?",
+        "Bring the bishop to f3."
+      ],
+      "success": "No check, no noise. The rook has to move and the bishop on b7 has run out of wardrobe.",
+      "oops": [
+        "The rook is not bothered yet. Bother it from the right direction.",
+        "You need the bishop, the rook and the thing behind it all on one slant."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p3",
+      "difficulty": 2,
+      "prompt": "Your queen can skewer too. Attack the rook on g4 from a safe distance.",
+      "board": { "fen": "1k6/1p6/p7/7n/4p1r1/8/KP6/1Q6 w - - 0 1" },
+      "goal": { "kind": "skewer", "front": "g4", "behind": "h5" },
+      "line": [{ "by": "player", "san": "Qd1", "uci": "b1d1" }],
+      "wrongMoves": [
+        { "uci": "b1d3", "san": "Qd3", "text": "The pawn on e4 takes her. Nine points, delivered by the smallest man in the building." },
+        { "uci": "b1c2", "san": "Qc2", "text": "You glare at the pawn on e4. The rook strolls to h4, and nobody has been skewered." },
+        { "uci": "b1e1", "san": "Qe1", "text": "Pointing at e4 again. The knight hops to g7 and the whole hiding place is gone." }
+      ],
+      "hints": [
+        "He hid a horse behind a tower. Tidy work. Wrong shape of tower.",
+        "A rook cannot capture along a diagonal. Which diagonal runs through g4 to h5?",
+        "Drop the queen back to d1."
+      ],
+      "success": "The rook cannot bite on a diagonal, so it must leave. The knight was never brave.",
+      "oops": [
+        "A big queen needs room. Attack from somewhere the rook cannot answer.",
+        "Start at the knight on h5 and walk the slant backwards through the rook."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "p4",
+      "difficulty": 2,
+      "prompt": "You are Black. Skewer the queen, then collect what she was covering.",
+      "board": { "fen": "8/3b1p1k/6pp/8/8/3Q2P1/5PKP/1R6 b - - 0 1" },
+      "goal": { "kind": "win-material", "atLeast": 2 },
+      "line": [
+        { "by": "player", "san": "Bf5", "uci": "d7f5", "say": "Three in a row: your bishop, her majesty, and a very quiet rook." },
+        { "by": "opponent", "san": "Qb5", "uci": "d3b5" },
+        { "by": "player", "san": "Bxb1", "uci": "f5b1", "ask": "She moved, and still guards the rook. Take him anyway: what is he worth?" }
+      ],
+      "wrongMoves": [
+        { "uci": "d7e6", "san": "Be6", "text": "This looks at nothing that matters. The rook slips to c1 and the hiding party breaks up." },
+        { "uci": "d7b5", "san": "Bb5", "text": "The rook on b1 takes it. You walked up to the person in hiding and introduced yourself." },
+        { "uci": "d7g4", "san": "Bg4", "text": "Wrong diagonal. White moves the rook to c1 and the queen never has to choose anything." }
+      ],
+      "hints": [
+        "Three on one slope. I counted two and went to lunch.",
+        "Follow the line from b1 through the queen. Your pawn on g6 protects a square on it.",
+        "Play the bishop to f5, then take the rook on b1."
+      ],
+      "success": "A rook for a bishop, even with her guarding him. Attacker, victim, prize: one line of three.",
+      "oops": [
+        "The queen is standing in front of something. Use that against her.",
+        "Find the diagonal that holds both the white queen and the white rook."
+      ]
+    }
+  ],
+  "boss": {
+    "name": "Count Behind-Me",
+    "title": "Hides Behind Bigger People",
+    "tier": "mini",
+    "look": { "piece": "k", "skin": "bone", "hat": "hood" },
+    "windup": 45,
+    "intro": [
+      { "speaker": "boss", "mood": "smug", "text": "Good evening. Do not look at me. Look at this gentleman in front of me. Such shoulders." },
+      { "speaker": "coach", "mood": "determined", "text": "We will look at the shoulders. Then we will ask them politely to move." }
+    ],
+    "taunts": [
+      "You cannot see me. I have checked from your side.",
+      "Look at the width on this fellow. Magnificent cover.",
+      "My shoulders today are rented, and worth every coin.",
+      "Missed. I was behind the large one the whole time."
+    ],
+    "ouches": [
+      "Shoulders! Where are you going, shoulders?",
+      "He moved. You said you would never move.",
+      "I am visible. How perfectly dreadful."
+    ],
+    "rounds": [
+      {
+        "type": "puzzle",
+        "id": "boss-1",
+        "difficulty": 2,
+        "prompt": "You are Black. The rook has a knight hiding behind it. Skewer them.",
+        "board": { "fen": "3b4/5ppk/7p/8/3R4/1P6/1NP2PPP/6K1 b - - 0 1" },
+        "goal": { "kind": "skewer", "front": "d4", "behind": "b2" },
+        "line": [{ "by": "player", "san": "Bf6", "uci": "d8f6" }],
+        "wrongMoves": [
+          { "uci": "d8b6", "san": "Bb6", "text": "That line runs on to a pawn the king guards. The rook slides to e4 and nobody is embarrassed." },
+          { "uci": "d8g5", "san": "Bg5", "text": "The bishop attacks no rook from g5. The knight tiptoes to a4 while you admire the view." },
+          { "uci": "d8e7", "san": "Be7", "text": "Not on the right line yet. The knight leaves for a4 and takes the Count's alibi with it." }
+        ],
+        "hints": [
+          "He was behind the tall one. I was behind him. Long day.",
+          "Draw the slant from b2 through d4 and keep going.",
+          "Move the bishop to f6."
+        ],
+        "success": "The rook must move, and the knight on b2 has nobody left to compliment.",
+        "oops": [
+          "He is still comfortably hidden. Find the diagonal through both of them.",
+          "Start at the knight and look through the rook."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-2",
+        "difficulty": 3,
+        "prompt": "Two ways to attack the rook on e5. Only one wins something. Choose.",
+        "board": { "fen": "1k5r/2n5/8/4r3/8/8/K1P5/4B3 w - - 0 1" },
+        "goal": { "kind": "skewer", "front": "e5", "behind": "h8" },
+        "line": [{ "by": "player", "san": "Bc3", "uci": "e1c3" }],
+        "wrongMoves": [
+          { "uci": "e1g3", "san": "Bg3", "text": "The knight on c7 is guarded. The rook moves, you take the knight, the king takes you. A swap." },
+          { "uci": "e1b4", "san": "Bb4", "text": "That line does not touch e5. The rook wanders to f5 and the other rook stays tucked in." },
+          { "uci": "e1a5", "san": "Ba5", "text": "The rook on e5 takes your bishop along the rank, with check. It was not hiding at all." }
+        ],
+        "hints": [
+          "Two hiding places. One had a bodyguard. I picked that one.",
+          "Look behind the rook both ways. Which prize has no king beside it?",
+          "Attack from c3, pointing at h8."
+        ],
+        "success": "You ignored the guarded knight and went for the rook in the corner. Very discerning.",
+        "oops": [
+          "Check who is guarding the thing at the back before you get excited.",
+          "The bigger prize is in the far corner."
+        ]
+      },
+      {
+        "type": "puzzle",
+        "id": "boss-3",
+        "difficulty": 3,
+        "prompt": "Find the skewer that pays, then collect, even if she guards it.",
+        "board": { "fen": "8/1kn3r1/8/4q3/8/8/1PP3PP/1K2B3 w - - 0 1" },
+        "goal": { "kind": "win-material", "atLeast": 2 },
+        "line": [
+          { "by": "player", "san": "Bc3", "uci": "e1c3", "say": "A pawn holds your coat. Now let her worry." },
+          { "by": "opponent", "san": "Qe7", "uci": "e5e7" },
+          { "by": "player", "san": "Bxg7", "uci": "c3g7", "ask": "She guards the rook from the side. Is it still worth more than your bishop?" }
+        ],
+        "wrongMoves": [
+          { "uci": "e1g3", "san": "Bg3", "text": "Behind her that way is a knight the king guards. She steps aside and you only get to swap." },
+          { "uci": "e1b4", "san": "Bb4", "text": "You are not attacking her. The rook drops to g2 and starts collecting your pawns instead." },
+          { "uci": "e1d2", "san": "Bd2", "text": "Nothing is on that line for you. The rook takes the pawn on g2 and then eyes the next one." }
+        ],
+        "hints": [
+          "She had two shadows. One was a decoy. I hugged it.",
+          "Two diagonals reach the queen. Follow each past her and ask who is guarded.",
+          "Bishop to c3, then take on g7 when she moves."
+        ],
+        "success": "A rook for a bishop, guard or no guard. The Count is running out of furniture.",
+        "oops": [
+          "He is waving from behind her. Find which side of her he is on.",
+          "Attack the queen from a square your own pawn protects, with a prize beyond."
+        ]
+      }
+    ],
+    "victory": [
+      { "speaker": "boss", "mood": "sad", "text": "There is nobody left in front of me. Is this what weather feels like?" },
+      { "speaker": "coach", "mood": "proud", "text": "You made the big ones move and picked up what they were hiding. Very sharp. Do not tell him." }
+    ],
+    "defeat": [
+      { "speaker": "boss", "mood": "smug", "text": "Unseen again. Thank you, shoulders. You were marvellous." },
+      { "speaker": "coach", "mood": "determined", "text": "Every big piece has to move sometime. Line them up and we go again." }
+    ]
+  },
+  "recap": [
+    "Skewer: attack a big piece, and when it moves you take the one behind it. No check required.",
+    "Bigger piece in front is a skewer. Smaller piece in front is a pin.",
+    "Your attacker must be safe, and the piece behind must be loose or worth more than your attacker."
+  ]
+}

@@ -32,7 +32,7 @@
         }
       ],
       "board": {
-        "fen": "1n1r2k1/5ppp/8/3b4/8/3P4/5PBP/1R4K1 w - - 0 1",
+        "fen": "1n1r2k1/5pp1/7p/3b4/8/3P4/5PBP/1R4K1 w - - 0 1",
         "arrows": [
           {
             "from": "d8",
@@ -59,7 +59,7 @@
       "difficulty": 1,
       "prompt": "Job one. Tap the black piece that guards the bishop on d5.",
       "board": {
-        "fen": "1n1r2k1/5ppp/8/3b4/8/3P4/5PBP/1R4K1 w - - 0 1"
+        "fen": "1n1r2k1/5pp1/7p/3b4/8/3P4/5PBP/1R4K1 w - - 0 1"
       },
       "rule": {
         "kind": "defenders-of",
@@ -95,7 +95,8 @@
       "difficulty": 1,
       "prompt": "Job two. Tap the black piece that guards the knight on b8.",
       "board": {
-        "fen": "1n1r2k1/5ppp/8/3b4/8/3P4/5PBP/1R4K1 w - - 0 1"
+        "fen": "1n1r2k1/5pp1/7p/3b4/8/3P4/5PBP/1R4K1 b - - 0 1",
+        "orientation": "w"
       },
       "rule": {
         "kind": "defenders-of",
@@ -131,7 +132,7 @@
       "difficulty": 1,
       "prompt": "The rook has two jobs. Take one thing, then collect the other.",
       "board": {
-        "fen": "1n1r2k1/5ppp/8/3b4/8/3P4/5PBP/1R4K1 w - - 0 1"
+        "fen": "1n1r2k1/5pp1/7p/3b4/8/3P4/5PBP/1R4K1 w - - 0 1"
       },
       "goal": {
         "kind": "win-material",
@@ -185,7 +186,7 @@
       "difficulty": 1,
       "prompt": "The rook answered the call on d5. Is the knight on b8 still guarded?",
       "board": {
-        "fen": "1n4k1/5ppp/8/3r4/8/3P4/5P1P/1R4K1 w - - 0 1"
+        "fen": "1n4k1/5pp1/7p/3r4/8/3P4/5P1P/1R4K1 w - - 0 1"
       },
       "options": [
         {
@@ -483,7 +484,7 @@
           }
         ],
         "hints": [
-          "Even a pawn can be overworked. Ask me how I know.",
+          "One pawn, two chores. I should have asked which it liked less.",
           "The pawn on e6 guards the knight on d5 and the bishop on f5.",
           "Take the knight with your bishop first, then the bishop with your rook."
         ],
@@ -494,39 +495,43 @@
         ]
       },
       {
-        "type": "tap",
+        "type": "quiz",
         "id": "boss-2",
         "difficulty": 2,
-        "prompt": "His lookout is the queen. Tap both black pieces that only she is guarding.",
+        "prompt": "His lookout: which black piece is the only guard of two others?",
         "board": {
-          "fen": "6k1/2q2ppp/4p3/n2n4/5b2/8/5PPP/6K1 w - - 0 1"
+          "fen": "6k1/2q2ppp/4p3/n2p4/5b2/8/5PPP/6K1 w - - 0 1"
         },
-        "rule": {
-          "kind": "squares"
-        },
-        "answer": [
-          "a5",
-          "f4"
-        ],
-        "wrongSquares": [
+        "options": [
           {
-            "square": "d5",
-            "text": "The knight on d5 has the pawn on e6 behind it. It is properly staffed."
+            "text": "The queen on c7",
+            "correct": true,
+            "reply": "She alone guards the knight on a5 and the bishop on f4. One lookout, two windows."
           },
           {
-            "square": "e6",
-            "text": "The pawn on e6 is guarded by the pawn on f7, not only the queen."
+            "text": "The pawn on e6",
+            "correct": false,
+            "reply": "The pawn on e6 has one thing to mind here, the pawn on d5. Very restful."
+          },
+          {
+            "text": "The king on g8",
+            "correct": false,
+            "reply": "The king minds the pawns beside him. The pieces out west are not his department."
           }
         ],
+        "claim": {
+          "kind": "fact",
+          "source": "On this board the queen on c7 is the only defender of both the knight on a5 and the bishop on f4."
+        },
         "hints": [
-          "Her list was short. Two names. Both forgot to thank her.",
-          "Follow her diagonals from c7, in both directions.",
-          "The knight on a5 and the bishop on f4."
+          "She never looked both ways at once. Nobody can.",
+          "Trace the diagonals from c7, left and right.",
+          "The queen holds both the knight on a5 and the bishop on f4."
         ],
         "success": "Two dependants, one queen. That is her job list, and your shopping list.",
         "oops": [
-          "Check who else protects it. A pawn counts.",
-          "Trace the queen's lines and see where each one ends."
+          "For each black piece, ask who would take back.",
+          "Look for two pieces that have the same single helper."
         ]
       },
       {
@@ -678,7 +683,7 @@
           }
         ],
         "hints": [
-          "He locked one door by standing in it. Get him to move.",
+          "Two doors, one doorman. Should have rung the far bell first.",
           "The bishop on b3 guards a2. Give it something urgent to do on the back rank.",
           "Check on d1 with the rook. When the bishop takes it, the queen goes to a2."
         ],
@@ -713,7 +718,7 @@
       {
         "speaker": "coach",
         "mood": "proud",
-        "text": "It is. Sit down, Steward. You found out who minds the soup: nobody. It is fine."
+        "text": "It is. Sit down, Steward. The soup can guard itself for one afternoon."
       }
     ],
     "defeat": [
