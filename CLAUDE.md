@@ -42,6 +42,7 @@ node scripts/validate-lessons.mjs --all                              # everythin
 
 - `docs/world.md`: story, cast and how the jokes work. `docs/art-direction.md`: how it looks and moves.
 - `src/components/scenery/`: the four places, one file each (`undercroft`, `arena`, `library`, `citadel`), put together in `Backdrop.tsx` for screens and in `src/screens/climb/Sky.tsx` for the map. Give a screen with words on it a `shade`.
+- `docs/play/`: the built website that GitHub Pages serves to players. Never edit it by hand. After changing the game, the Lead rebuilds it with `rm -rf docs/play && node scripts/build-web-page.mjs docs/play` and commits it.
 - `src/types/lesson.ts`: the lesson format. The validator type-checks every lesson against it.
 - `src/rules/`: the chess behind the format, shared by the app and the Node tools. Erasable TypeScript only, `.ts` imports, no React.
 - Files marked `CONTRACT` in their first line are what other modules build against. The owner may change everything behind the exported names and types, but not the names and types themselves.

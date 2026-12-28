@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, shrink-to-fit=no" />
+    <title>ChessQuest</title>
+    <meta name="claude:search" content="A chess-learning adventure game. The player climbs a hundred squares through four painted worlds, solves short funny puzzles with a small pawn knight as coach, and fights a boss at the end of every lesson. Dark fantasy look, map of lanterns, hearts, streaks and a shop.">
+    <style>body { background: #15141A }</style>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ChessQuest">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('worker.js').catch(() => {}));</script>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <meta name="theme-color" content="#15141A">
+<link rel="icon" href="favicon.ico"/></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="game.6fabef54318f.js" defer></script>
+</body>
+</html>

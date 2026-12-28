@@ -1,0 +1,1 @@
+{"name":"ChessQuest","short_name":"ChessQuest","description":"Learn chess one lantern at a time.","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#15141A","theme_color":"#15141A","icons":[{"src":"icon.png","sizes":"1024x1024","type":"image/png"}]}
