@@ -1,0 +1,65 @@
+/**
+ * Silhouettes for the ruins: chess pieces the size of cathedrals. Every shape stands on y = 200 in a box
+ * 120 wide, with its broken parts already broken. `slits` are windows, there to show how big it all is.
+ */
+import type { PieceSymbol } from 'chess.js';
+
+export interface Ruin {
+  body: string;
+  slits: string;
+  /** Hairline cracks and courses of stone, engraved into the body. */
+  lines: string;
+}
+
+export const RUINS: Record<PieceSymbol, Ruin> = {
+  r: {
+    body: 'M14 200 L20 176 L30 166 L35 74 L24 62 L24 30 L38 30 L38 41 L50 41 L50 30 L64 30 L65 43 L72 47 L77 60 L84 58 L88 67 L82 76 L88 166 L99 176 L106 200 Z',
+    slits: 'M57 92 a4 4 0 0 1 8 0 V108 H57 Z M56 132 a5 5 0 0 1 10 0 V152 H56 Z M43 118 h4 v11 h-4 Z M76 112 h4 v11 h-4 Z',
+    lines: 'M35 74 H82 M33 118 H44 M70 100 H84 M31 150 H52 M68 158 H87 M65 43 L60 56 L66 66 L61 76 M20 176 H99 M30 166 H88',
+  },
+  b: {
+    body: 'M18 200 L24 178 L34 168 C37 140 44 122 46 104 L35 98 L37 90 L46 87 C30 74 33 46 55 24 C50 18 53 10 59 10 C66 10 68 18 63 24 C69 30 74 37 77 45 L59 64 L65 70 L82 54 C88 70 82 81 72 87 L81 90 L84 98 L73 104 C75 122 82 140 85 168 L96 178 L102 200 Z',
+    slits: 'M55 122 a4.500 4.500 0 0 1 9 0 V140 H55 Z M50 74 h3.500 v9 h-3.500 Z M44 146 h3.500 v11 h-3.500 Z M73 146 h3.500 v11 h-3.500 Z',
+    lines: 'M46 87 H72 M46 104 H73 M42 126 H53 M66 134 H79 M37 156 H60 M34 168 H85 M24 178 H96 M50 40 L46 52 L50 62',
+  },
+  n: {
+    body: 'M18 200 L24 178 L35 168 C37 146 50 132 56 114 C46 118 37 124 29 123 C20 122 14 113 17 105 C22 94 34 88 37 74 C39 59 47 47 58 41 L54 22 L69 37 C80 41 87 50 91 62 L85 66 L93 74 C97 92 93 108 88 122 L92 130 C87 144 84 154 86 168 L97 178 L103 200 Z',
+    slits: 'M50 70 a3.500 3.500 0 0 1 7 0 V74 H50 Z M66 128 a4.500 4.500 0 0 1 9 0 V146 H66 Z M54 148 h4 v11 h-4 Z',
+    lines: 'M69 37 L66 50 L74 62 L70 78 L80 92 M85 66 L76 72 M88 122 L78 118 M60 158 H86 M35 168 H86 M24 178 H97 M24 112 L34 108',
+  },
+  q: {
+    body: 'M16 200 L22 178 L32 168 C36 140 43 120 45 98 L34 92 L36 84 L45 81 L29 48 L42 60 L45 34 L55 57 L62 30 L68 57 L76 44 L74 62 L82 60 L79 70 L74 81 L83 84 L86 92 L75 98 C77 120 84 140 88 168 L98 178 L104 200 Z M24 45 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M40 31 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M57 26 a5.500 5.500 0 1 0 11 0 a5.500 5.500 0 1 0 -11 0 Z',
+    slits: 'M55 116 a4.500 4.500 0 0 1 9 0 V136 H55 Z M46 142 h3.500 v11 h-3.500 Z M71 142 h3.500 v11 h-3.500 Z M56 65 a3 3 0 0 1 6 0 V75 H56 Z',
+    lines: 'M45 81 H74 M45 98 H75 M41 122 H52 M66 128 H81 M35 154 H58 M32 168 H88 M22 178 H98 M74 62 L67 68 L71 77',
+  },
+  k: {
+    body: 'M16 200 L22 178 L32 168 C36 142 43 122 44 100 L33 94 L35 86 L44 83 C31 73 27 55 35 47 C42 41 51 44 54 50 L54 36 L45 36 L45 27 L54 27 L54 15 L63 15 L63 27 L72 27 L72 36 L63 36 L63 50 C67 45 73 42 79 44 L74 56 L82 62 C82 70 79 77 74 83 L83 86 L86 94 L75 100 C77 122 84 142 88 168 L98 178 L104 200 Z',
+    slits: 'M55 118 a4.500 4.500 0 0 1 9 0 V138 H55 Z M46 144 h3.500 v11 h-3.500 Z M71 144 h3.500 v11 h-3.500 Z',
+    lines: 'M44 83 H74 M44 100 H75 M41 124 H52 M66 130 H81 M35 156 H58 M32 168 H88 M22 178 H98 M74 56 L66 62 L70 74',
+  },
+  p: {
+    body: 'M24 200 L30 180 L40 170 C43 150 49 138 50 122 L39 116 L42 108 L50 105 C36 96 34 78 43 68 C52 58 68 58 76 67 L71 78 L80 84 C80 93 75 101 68 105 L77 108 L80 116 L69 122 C70 138 76 150 79 170 L89 180 L95 200 Z',
+    slits: 'M56 134 a4 4 0 0 1 8 0 V150 H56 Z M54 82 a3.500 3.500 0 0 1 7 0 V92 H54 Z',
+    lines: 'M50 105 H68 M50 122 H69 M46 142 H54 M66 156 H77 M40 170 H79 M30 180 H89 M71 78 L62 74 L58 66',
+  },
+};
+
+/** One bay of a vaulted cellar whose roof has come down, 100 wide and 160 tall. Repeats side by side with a hair of overlap. */
+export const VAULT = 'M0 12 L9 8 L14 -3 L31 -6 L36 3 L48 5 L55 -4 L70 -1 L74 9 L88 6 L101 12 V160 H88 V84 C88 58 72 40 50 22 C28 40 12 58 12 84 V160 H0 Z';
+
+/** One bay of the arena's seating, 60 wide and 74 tall. Repeats side by side with a hair of overlap, and in rows. */
+export const ARCADE = 'M0 0 H61 V75 H50 V36 C50 24 42 16 30 16 C18 16 10 24 10 36 V74 H0 Z';
+
+/** A tower of shelves, 90 wide and 220 tall, with `BOOKS` standing on it. */
+export const SHELVES = 'M0 220 V10 L8 0 H82 L90 10 V220 Z';
+export const BOOKS =
+  'M10 20 h5 v24 h-5 Z M17 24 h7 v20 h-7 Z M26 18 h4 v26 h-4 Z M32 22 h8 v22 h-8 Z M50 23 l5 -2 l8 21 l-5 2 Z M68 20 h5 v24 h-5 Z M75 25 h5 v19 h-5 Z ' +
+  'M10 56 h7 v24 h-7 Z M19 60 h5 v20 h-5 Z M36 54 h5 v26 h-5 Z M43 58 h8 v22 h-8 Z M53 55 h4 v25 h-4 Z M59 60 h7 v20 h-7 Z M73 56 h6 v24 h-6 Z ' +
+  'M10 94 h4 v22 h-4 Z M16 90 h8 v26 h-8 Z M26 95 h5 v21 h-5 Z M44 91 l5 -2 l9 25 l-5 2 Z M62 92 h7 v24 h-7 Z M71 96 h4 v20 h-4 Z M77 90 h4 v26 h-4 Z ' +
+  'M10 128 h6 v24 h-6 Z M18 132 h4 v20 h-4 Z M24 126 h8 v26 h-8 Z M34 130 h5 v22 h-5 Z M55 128 h6 v24 h-6 Z M63 131 h8 v21 h-8 Z ' +
+  'M10 166 h5 v22 h-5 Z M27 162 h7 v26 h-7 Z M36 167 h5 v21 h-5 Z M43 163 h5 v25 h-5 Z M50 166 h8 v22 h-8 Z M70 162 h5 v26 h-5 Z';
+export const BOARDS = 'M6 46 H84 M6 82 H84 M6 118 H84 M6 154 H84 M6 190 H84';
+
+/** A torn banner on a pole, 40 wide and 120 tall. */
+export const BANNER_POLE = 'M4 0 h3 v120 h-3 Z M1 0 h9 l-4.500 -7 Z';
+export const BANNER_CLOTH = 'M7 6 C18 2 26 11 38 7 L34 22 L39 30 L30 36 L33 47 L24 45 L25 56 L16 50 L7 58 Z';

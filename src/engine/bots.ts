@@ -1,0 +1,55 @@
+import type { BotProfile } from './types.ts';
+
+/** Friendly games, as far as that goes down here. Nobody in this list guards a door. */
+export const BOTS: BotProfile[] = [
+  {
+    id: 'wick',
+    name: 'Wick',
+    title: 'Still Asking Which Way Pawns Go',
+    level: 1,
+    look: { piece: 'p', skin: 'wax', hat: 'candles' },
+    hello: 'I know all the rules. The horse goes in an L. I forget which L.',
+    gloat: 'I won? Put it back the way it was. Nobody is going to believe me.',
+    concede: 'Oh, that was checkmate. I thought you were just standing close.',
+  },
+  {
+    id: 'gristle',
+    name: 'Gristle',
+    title: 'Eats First, Counts Later',
+    level: 2,
+    look: { piece: 'r', skin: 'rust', hat: 'eyepatch' },
+    hello: 'House rule: if I can reach it, it is mine. I have never once read the other rules.',
+    gloat: 'I took everything that moved. In the end that included your king.',
+    concede: 'Took a pawn. Took another pawn. Took my eye off the king.',
+  },
+  {
+    id: 'harrow',
+    name: 'Harrow',
+    title: 'Charges First, Asks the Way Later',
+    level: 3,
+    look: { piece: 'n', skin: 'ember', hat: 'horns' },
+    hello: 'They say check is not a plan. A thousand years on, nobody has shown me a better one.',
+    gloat: 'Check, check, check, mate. It was always going to be one of them.',
+    concede: 'I had you surrounded on one side.',
+  },
+  {
+    id: 'portcullis',
+    name: 'The Widow Portcullis',
+    title: 'Has Not Left a Gap Since the Siege',
+    level: 4,
+    look: { piece: 'q', skin: 'stone', hat: 'hood' },
+    hello: 'I castle, I lock the door, and I wait for you to get bored. People do get bored.',
+    gloat: 'Nothing happened to me. Several things happened to you. That is the whole method.',
+    concede: 'You found the one loose brick. I shall think about that brick for a century.',
+  },
+  {
+    id: 'vesper',
+    name: 'Vesper',
+    title: 'Winds the Dark Clock',
+    level: 5,
+    look: { piece: 'b', skin: 'moonlit', hat: 'monocle' },
+    hello: 'There are two clocks in the sky. I look after the dark one. Take all the time you like. There is none.',
+    gloat: 'You lost this nine moves ago. It seemed rude to interrupt.',
+    concede: 'Good. I have waited a very long time to be wrong.',
+  },
+];
