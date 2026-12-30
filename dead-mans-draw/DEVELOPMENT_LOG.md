@@ -11,3 +11,17 @@
 - The game turns itself when the phone is upright, because iOS ignores the manifest's orientation and many people play with rotation locked.
 - Head and chest kill, everything else changes the fight. Making an outlaw yield pays more than killing him.
 - "Dead man's draw": both mortally hit in one exchange. It gives the title a meaning.
+
+**The team.** The lead wrote the foundation (contracts, simulation, skeleton, pen, stage, content catalogue); eight specialists then worked in parallel on their own paths. Twenty minutes of that used up one of the plan's five-hour allowances (about a fifth of a week), and everybody stopped in the middle of something. Nothing was lost. Since then: three or four at a time, most visible work first, large steps, frequent commits.
+
+**Bugs found and fixed on the way**
+- Pausing, or a call coming in, while the gun was up counted as letting go: it fired and spent the bullet. The simulation has `cancel()` for a lost touch now.
+- The muzzle sat 5 units below the fist instead of above it.
+- The Widow's darkness ended at the signal, the one moment it was meant for.
+- A trick shooter aiming at a hat or a gun that was not there would have hit the chest (being fixed by combat).
+
+**Order of the second round**
+1. Characters, places, systems, interface: together they make the main loop playable and good to look at.
+2. Enemies (brains, names, bosses, legends), animation (acting, deaths, finishing shots), sound (guns are there; impacts, places, music and the player are not).
+3. Combat again: painted revolvers and holster, sights and iron, shooting gallery, quick-draw drill, balance.
+4. QA on the integrated game, then the first build for a phone.

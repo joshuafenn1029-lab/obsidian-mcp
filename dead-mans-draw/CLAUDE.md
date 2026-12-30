@@ -38,7 +38,7 @@ node tools/shot.mjs "index.html?duel&manual=1&seed=3&env=town&time=dusk&level=8&
 node tests/e2e/touch-duel.mjs               # a real thumb plays a duel, upright and sideways
 ```
 
-A dev server is already running on port 5173 for everybody; the tools find it. Do not start another or stop it. The machine has four cores: run one browser at a time and let the tools close it.
+The tools start a small server for themselves and close it again (or use one on port 5173 if it is there). The machine has four cores: run one browser at a time.
 
 ## Working rules
 
