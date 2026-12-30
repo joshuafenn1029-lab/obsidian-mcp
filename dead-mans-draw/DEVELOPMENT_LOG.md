@@ -25,3 +25,10 @@
 2. Enemies (brains, names, bosses, legends), animation (acting, deaths, finishing shots), sound (guns are there; impacts, places, music and the player are not).
 3. Combat again: painted revolvers and holster, sights and iron, shooting gallery, quick-draw drill, balance.
 4. QA on the integrated game, then the first build for a phone.
+
+**Budget (owner's decision, 30 December).** The whole weekly allowance may be used, but the game has to be finished inside it (resets 2 January, 08:00 UTC). At 23:22 UTC it stood at 72 %. Rules:
+- At 90 % no new features start: only joining, fixing, testing and the phone build. That last tenth is reserved.
+- Agents run to the end of their list in one go; waking a stopped one costs about 3 % of a five-hour allowance before it does anything.
+- No status rounds. An agent reports once, when finished, or when truly blocked.
+- The lead does the QA work with the existing touch and WebKit tests instead of briefing a tenth agent from nothing.
+- Cut variants before quality: one painted time of day per place comes first, more only if they are nearly free.
