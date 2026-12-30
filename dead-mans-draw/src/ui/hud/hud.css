@@ -1,0 +1,101 @@
+/* At 16-20 paces a hat comes within 10rem of the right edge and 8rem of the left: everything here stays inside that. */
+.hud { position: absolute; inset: 0; pointer-events: none; --halo: 0 0 .12rem var(--ink), .07rem .07rem 0 var(--ink), -.07rem .07rem 0 var(--ink), .07rem -.07rem 0 var(--ink), -.07rem -.07rem 0 var(--ink); }
+.hud .side { position: absolute; top: calc(var(--safe-top, 0px) + .5rem); width: max-content; transition: opacity 120ms, transform 160ms var(--settle); text-shadow: var(--halo), 0 .13rem 0 var(--ink); }
+.hud .player { left: calc(var(--safe-left, 0px) + .9rem); }
+.hud .enemy { right: calc(var(--safe-right, 0px) + .9rem); text-align: right; }
+.hud .name { font-size: var(--t-label); line-height: 1.15; max-width: 9.4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: .1rem; margin: -.1rem; }
+.hud .sub { font-size: var(--t-fine); line-height: 1.25; color: var(--linen); }
+.hud .side .stars { margin-top: .12rem; }
+.hud .side .stars svg { width: .76rem; height: .76rem; }
+.hud .kit { display: flex; align-items: flex-start; gap: .4rem; margin-top: .3rem; }
+.hud .enemy .kit { flex-direction: row-reverse; }
+.hud .body { width: 1.95rem; height: 2.9rem; overflow: visible; }
+/* The camera pushes your own figure to the left edge while you aim, so your side steps aside. */
+.hud.aiming .player { opacity: 0; transform: translateX(-2rem); }
+.hud.aiming .pause { opacity: 0; }
+
+.belt { position: relative; display: flex; gap: .06rem; padding: 0 .3rem; margin-top: .1rem; height: 2.1rem; }
+.belt::before { content: ''; position: absolute; left: 0; right: 0; top: .52rem; height: 1.25rem; border: .06rem solid transparent; border-image: url(../assets/belt.webp) 48 fill / .55rem stretch; }
+.belt i { position: relative; width: .84rem; height: 2.1rem; }
+.belt img { position: absolute; left: .07rem; top: 0; width: .7rem; height: 1.9rem; }
+.belt b { position: absolute; left: -.04rem; top: .74rem; width: .92rem; height: .78rem; background: url(../assets/loop.webp) center / 100% 100%; }
+.belt .gone img { animation: eject 420ms cubic-bezier(.3, 0, .8, .5) forwards; }
+.belt .gone b { transform: scaleY(.8); opacity: .75; }
+@keyframes eject { 20% { transform: translateY(-.7rem); opacity: 1; } to { transform: translate(.8rem, 1.6rem) rotate(150deg); opacity: 0; } }
+
+.hud .middle { position: absolute; top: calc(var(--safe-top, 0px) + .3rem); left: 50%; translate: -50% 0; display: grid; justify-items: center; gap: .15rem; }
+#ui .pause { pointer-events: auto; width: 2.75rem; height: 2.75rem; opacity: .86; transition: opacity 120ms; }
+.pips { display: flex; gap: .34rem; }
+.pips i { width: .72rem; height: .72rem; border-radius: 50%; border: .13rem solid var(--bone); background: #1a121699; box-shadow: 0 0 0 .08rem var(--ink); opacity: .75; }
+.pips .now { opacity: 1; background: var(--bone); }
+.pips .done { width: 1.15rem; height: 1.15rem; margin: -.2rem; border: 0; opacity: 1; box-shadow: none; background: url(../assets/hole.webp) center / 100% 100%; }
+
+.zone, .hint { position: absolute; bottom: calc(var(--safe-bottom, 0px) + .6rem); font-size: 1.1rem; padding: .12rem .85rem .24rem; background: #1a1216cc; border-radius: .2rem .3rem .24rem .34rem; }
+.zone { left: 50%; translate: -50% 0; }
+.hint { right: calc(var(--safe-right, 0px) + 7.6rem); animation: in-fade 200ms; }
+.hud.left .hint { right: auto; left: calc(var(--safe-left, 0px) + 7.6rem); }
+
+/* ----------------------------------------------------------------- the calls */
+.calls { position: absolute; left: 0; right: 0; top: 0; display: grid; justify-items: center; }
+.calls.leaving { animation: call-off 100ms forwards; }
+@keyframes call-off { to { opacity: 0; transform: scale(1.06); } }
+.call small { font-size: var(--t-text); text-shadow: var(--halo); }
+.call.draw { margin-top: 2.3rem; display: grid; justify-items: center; animation: slam 520ms linear both; will-change: transform, opacity; }
+.call.draw small { margin-top: -1.4rem; font-size: 1rem; }
+.shout { position: relative; width: 25rem; height: 12.25rem; }
+.shout canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.shout canvas + canvas { animation: boil 130ms steps(1) infinite; }
+@keyframes boil { 50% { opacity: 0; } }
+@keyframes slam {
+  0% { transform: scale(2.5) rotate(-7deg); opacity: 0; }
+  7% { opacity: 1; }
+  13% { transform: scale(.9) rotate(1.4deg); }
+  20% { transform: scale(1.05) rotate(-.6deg); }
+  27%, 74% { transform: none; opacity: 1; }
+  100% { transform: scale(1.16) rotate(.8deg); opacity: 0; }
+}
+.call.dirty { margin-top: 4.6rem; font-size: 3.5rem; color: var(--blood-bright); -webkit-text-stroke: .5rem var(--bone); paint-order: stroke fill; animation: lunge 620ms both; }
+@keyframes lunge { 0% { transform: translateX(16rem) skewX(-24deg); opacity: 0; } 14% { transform: translateX(-1.4rem) skewX(12deg); opacity: 1; } 24% { transform: translateX(.4rem) skewX(-5deg) rotate(-2deg); } 34%, 82% { transform: skewX(-4deg) rotate(-2deg); opacity: 1; } 100% { transform: skewX(-4deg) rotate(-2deg) scale(1.05); opacity: 0; } }
+.call.foul { margin-top: 3.6rem; display: grid; justify-items: center; gap: .9rem; animation: call-out 1500ms both; }
+.fallen { min-height: 3.7rem; display: flex; align-items: center; padding: .2rem 2.4rem .5rem; font-size: 2.1rem; border: .06rem solid transparent; border-image: url(../assets/board.webp) 45 102 54 102 fill / .94rem 2.125rem 1.125rem 2.125rem stretch; transform-origin: 1.2rem .9rem; animation: one-nail 900ms cubic-bezier(.3, 0, .3, 1) both; text-shadow: -.05rem .1rem 0 var(--ink); }
+@keyframes one-nail { 0%, 12% { transform: none; } 34% { transform: rotate(17deg); } 52% { transform: rotate(7deg); } 68% { transform: rotate(13deg); } 84%, 100% { transform: rotate(10.4deg); } }
+@keyframes call-out { 0% { opacity: 0; } 5%, 82% { opacity: 1; } 100% { opacity: 0; } }
+.call.grade, .call.info { margin-top: 4.4rem; display: grid; justify-items: center; gap: .3rem; animation: rise 1300ms var(--settle) both; }
+.call.grade .show { position: relative; font-size: 2.3rem; padding-bottom: .5rem; -webkit-text-stroke: .36rem var(--ink); paint-order: stroke fill; }
+.call.info .show { font-size: 1.5rem; -webkit-text-stroke: .3rem var(--ink); paint-order: stroke fill; }
+.call.info svg { display: none; }
+.call.grade svg { position: absolute; left: -.4rem; bottom: -.1rem; width: calc(100% + .8rem); height: .5rem; fill: var(--brass-lit); stroke: var(--ink); stroke-width: 1.2; paint-order: stroke; animation: underline 260ms 140ms var(--settle) backwards; transform-origin: 0 50%; }
+@keyframes underline { from { transform: scaleX(0); } }
+@keyframes rise { 0% { transform: translateY(1.6rem); opacity: 0; } 14%, 78% { transform: none; opacity: 1; } 100% { transform: translateY(-.8rem); opacity: 0; } }
+.call.spoken { margin-top: 4rem; animation: call-out 2600ms both; }
+.call.spoken .note { font-size: 2rem; text-shadow: var(--halo); }
+.call.card { margin-top: 3.6rem; display: flex; align-items: center; animation: call-out 2600ms both; }
+.playing { position: relative; z-index: 1; width: 4.1rem; height: 5.7rem; display: grid; place-content: center; justify-items: center; background: #f2e6c8; color: var(--ink); border: .14rem solid var(--ink); border-radius: .4rem; box-shadow: -.2rem .3rem 0 #1a121699; font: 400 2.6rem/.9 Sancreek, serif; animation: deal 420ms var(--settle) both; }
+.playing i { font: 400 1.7rem/1 'Arbutus Slab', serif; }
+.playing.warm { color: var(--madder); }
+@keyframes deal { from { transform: translate(9rem, -6rem) rotate(80deg); } to { transform: rotate(-5deg); } }
+.says { margin-left: -.4rem; padding: .6rem 1.2rem .7rem 1.3rem; max-width: 17rem; font-size: var(--t-text); animation: in-fade 160ms 260ms backwards; }
+.says strong { display: block; font-weight: 400; font-size: var(--t-label); }
+
+/* --------------------------------------------------------------- the buttons */
+.paused { width: 26rem; display: grid; gap: .7rem; text-align: center; }
+#ui .paused h2 { font-size: 2.2rem; margin: 0; }
+.paused .walk { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+#ui .fire { pointer-events: auto; touch-action: none; position: absolute; bottom: calc(var(--safe-bottom, 0px) * .5 + .8rem); left: max(.9rem, calc(var(--safe-left, 0px) - 1.6rem)); width: 5.8rem; height: 5.8rem; display: grid; place-items: center; background: url(../assets/rivet-iron.webp) center / 100% 100% no-repeat; opacity: .6; font-size: 1.6rem; color: var(--linen); }
+#ui .hud.left .fire { left: auto; right: max(.9rem, calc(var(--safe-right, 0px) - 1.6rem)); }
+#ui .fire.ready { opacity: 1; background-image: url(../assets/rivet.webp); color: var(--ink); }
+#ui .fire.down { background-image: url(../assets/rivet-down.webp); transform: translate(-.06rem, .14rem); }
+
+/* ------------------------------------------------------------ the challenges */
+.challenge .name { max-width: 16rem; font-size: 1.05rem; }
+.cylinder { width: 5rem; height: 5rem; margin-top: .4rem; }
+.cylinder.turning { animation: turn 500ms linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.points { font-size: 2.1rem; line-height: 1; }
+.clock { font-size: 1.3rem; }
+.clock.late { color: #ff9a80; font-size: 1.6rem; }
+.combo { font-size: 1.3rem; color: var(--brass-lit); animation: toast-in 180ms var(--snap); }
+#ui .times { font-size: var(--t-text); display: grid; gap: .08rem; }
+.times .todo { opacity: .5; }
+.times .early { color: #ff9a80; }
+@media (prefers-reduced-motion: reduce) { .call.draw, .call.dirty { animation: call-out 520ms both; } .fallen, .playing, .shout canvas + canvas { animation: none; } }

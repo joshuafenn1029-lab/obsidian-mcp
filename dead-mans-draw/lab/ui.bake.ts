@@ -353,6 +353,19 @@ const puff: Piece = { w: 160, h: 60, scale: 2, seed: 19, paint(pen) {
   }
 } };
 
+/** The post at the crossroads, with the grain running up. */
+const post: Piece = { w: 48, h: 464, scale: 2, seed: 41, paint(pen) {
+  const t = tone('#5b3f2a');
+  const shape = curve(cut([[14, 10], [24, 4], [35, 11], [37, 230], [39, 460], [9, 460], [11, 230]], 41, 1.2, 40));
+  cast(pen, shape, -4, 3, 0.45);
+  pen.form(shape, t, { depth: 7, outline: 2.4, rim: 1.6 });
+  pen.inside(shape, () => {
+    for (let i = 0; i < 7; i++) { const x = 13 + i * 3.6; pen.line(Array.from({ length: 9 }, (_, k): P => [x + pen.rng.range(-1.2, 1.2), k * 60]), pen.rng.range(0.6, 1.4), { color: pen.rng.chance(0.3) ? t.light : t.deep, alpha: 0.55, taper: [0.5, 0.4] }); }
+    for (const [x, y, len] of [[22, 40, 60], [30, 190, 74], [18, 330, 66]] as const) pen.line([[x, y], [x + 1.4, y + len / 2], [x - 0.6, y + len]], 1.9, { taper: [0.1, 0.05] });
+    pen.hatch({ x: 8, y: 380, w: 34, h: 90 }, { angle: 0.4, gap: 3, w: 0.8, alpha: 0.5 });
+  });
+} };
+
 export const PIECES: Record<string, Piece> = {
   brass: plate('#c08f3c', false, 0.5), 'brass-down': plate('#c08f3c', true, 0.5),
   iron: plate('#55504e', false, 0.2), 'iron-down': plate('#55504e', true, 0.2),
@@ -362,7 +375,7 @@ export const PIECES: Record<string, Piece> = {
   'mark-common': tack, 'mark-uncommon': stud, 'mark-rare': concho('#a9b0b3', 8, 'dot'), 'mark-epic': concho('#cf9f43', 6, 'star'), 'mark-legendary': crown, 'mark-boss': markBoss,
   'seal-skull': sealSkull, 'seal-star': sealStar, 'seal-tick': sealTick,
   tag: tag('#d8c08d', 3), 'tag-on': tag('#e9cd8a', 3), ticket, strip, cubby: cubby(false), 'cubby-on': cubby(true),
-  lantern, chain, target, hole, dice, mirror, peg, bell, puff,
+  lantern, chain, target, hole, dice, mirror, peg, bell, puff, post,
 };
 void rgba; void mix; void BLOOD; void BONE;
 

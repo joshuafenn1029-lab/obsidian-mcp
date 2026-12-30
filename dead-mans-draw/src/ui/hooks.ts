@@ -14,3 +14,16 @@ export function useStore<T, R = T>(store: Store<T>, select: (s: T) => R = (s) =>
   }, [store]);
   return value;
 }
+
+/** Counts 0..n with a pause between, for things that are told one after the other. `finish` jumps to the end. */
+export function useSteps(n: number, ms: number, onStep?: (i: number) => void): [number, () => void] {
+  const [i, setI] = useState(0);
+  const tell = useRef(onStep);
+  tell.current = onStep;
+  useEffect(() => {
+    if (i >= n) return;
+    const t = setTimeout(() => { tell.current?.(i); setI(i + 1); }, i === 0 ? ms * 2 : ms);
+    return () => clearTimeout(t);
+  }, [i, n, ms]);
+  return [i, () => setI(n)];
+}

@@ -7,13 +7,14 @@ import { hashSeed } from '../core/rng';
 import type { FaceShape, HandShape } from '../rig/skeleton';
 import type { Appearance, CosmeticItem, Slot } from '../types/appearance';
 import { measure, type Body } from './body';
+import { GUN_BOX } from './guns';
 import { HAIR_COLORS, SKIN_TONES } from './palette';
 
 export const HANDS: readonly HandShape[] = ['loose', 'ready', 'grip', 'fist', 'clutch', 'dead'];
 export const FACE_SHAPES: readonly FaceShape[] = ['calm', 'narrow', 'grit', 'pain', 'shout', 'smirk', 'wide', 'dead'];
 
 type Plain =
-  | 'trunk' | 'collar' | 'armN' | 'armF' | 'legN' | 'legF' | 'footN' | 'footF' | 'hairBack' | 'shade' | 'hat' | 'mask'
+  | 'trunk' | 'collar' | 'armN' | 'armF' | 'legN' | 'legF' | 'footN' | 'footF' | 'hairBack' | 'hairFront' | 'shade' | 'hat' | 'gun'
   | 'skirtB' | 'skirtN' | 'skirtF' | 'tailA' | 'tailB' | 'drape' | 'holster';
 export type RegionId = Plain | `handN.${HandShape}` | `handF.${HandShape}` | `head.${FaceShape}`;
 
@@ -33,13 +34,15 @@ const BOXES: Record<Plain | 'handN' | 'handF' | 'head', Box> = {
   // Wrist at the origin, fingers towards +y, thumb side +x.
   handN: { x: -16, y: -13, w: 32, h: 40 }, handF: { x: -16, y: -13, w: 32, h: 40 },
   // Head joint at the origin, facing right.
-  head: { x: -26, y: -52, w: 56, h: 76 }, hairBack: { x: -30, y: -48, w: 60, h: 70 }, shade: { x: -26, y: -52, w: 56, h: 76 }, mask: { x: -26, y: -52, w: 56, h: 76 },
+  head: { x: -26, y: -52, w: 56, h: 76 }, hairBack: { x: -30, y: -48, w: 60, h: 70 }, shade: { x: -26, y: -52, w: 56, h: 76 }, hairFront: { x: -26, y: -52, w: 56, h: 76 },
   hat: { x: -54, y: -88, w: 116, h: 104 },
   // Pelvis joint at the origin, hanging straight down.
   skirtB: { x: -46, y: -22, w: 92, h: 124 }, skirtN: { x: -44, y: -22, w: 60, h: 124 }, skirtF: { x: -8, y: -22, w: 56, h: 124 },
   // Loose ends: the root at the origin, hanging straight down.
   tailA: { x: -16, y: -6, w: 32, h: 84 }, tailB: { x: -16, y: -6, w: 32, h: 84 },
   drape: { x: -44, y: -26, w: 88, h: 92 },
+  // Gun space, see guns.ts.
+  gun: GUN_BOX,
   // Grip of the holstered revolver at the origin.
   holster: { x: -22, y: -16, w: 40, h: 62 },
 };

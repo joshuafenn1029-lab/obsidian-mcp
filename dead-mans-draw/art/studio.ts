@@ -1,11 +1,26 @@
 /** Where everything that ships as a picture is painted. tools/bake-art.mjs opens this page and asks for things by name. */
+import type { TimeOfDay } from '../src/types/common';
+import { bake, type Place } from './places/place';
+
 export interface Picture { path: string; canvas: HTMLCanvasElement; type?: 'image/webp' | 'image/png'; quality?: number }
 export interface Text { path: string; text: string }
 export type Output = Picture | Text;
 export type Painter = (args: string[]) => Promise<Output[]> | Output[];
 
+const place = (load: () => Promise<Place>): (() => Promise<Painter>) => async () => {
+  const p = await load();
+  const times = Object.keys(p.looks) as TimeOfDay[];
+  return async (args) => {
+    const wanted = args.filter((a) => a !== 'preview') as TimeOfDay[];
+    const out: Output[] = [];
+    for (const time of wanted.length ? wanted : times) out.push(...await bake(p, time, args.includes('preview')));
+    return out;
+  };
+};
+/** Places take their hours as arguments, all of them if there are none; `preview` adds one picture of everything together. */
 const painters: Record<string, () => Promise<Painter>> = {
   ui: async () => (await import('./ui/surfaces')).surfaces,
+  town: place(async () => (await import('./places/town')).town),
 };
 
 async function encode(p: Picture): Promise<string> {

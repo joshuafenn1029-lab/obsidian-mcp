@@ -223,7 +223,9 @@ export class Easel {
           const ll = Math.hypot(lx, ly, lz);
           const c = (n[0] * lx + n[1] * ly + n[2] * lz) / ll;
           if (c > 0) {
-            const raw = c * rake * (1 + touch.bump) + brush * 0.1;
+            // Light that only grazes a wall breaks up along its boards.
+            const drag = Math.abs(n[1]) > 0.5 ? brush * 0.1 : noise.at(u * 0.0065 + n[0] * 3, v * 0.055) * 0.11 + noise.at(u * 0.03, v * 0.3) * 0.05;
+            const raw = c * rake * (1 + touch.bump) + drag;
             const amount = smooth(0.12, 0.3, raw) * 0.62 + smooth(0.36, 0.62, raw) * 0.38;
             if (amount > 0) {
               const o = 1.6 + z * 0.0012;

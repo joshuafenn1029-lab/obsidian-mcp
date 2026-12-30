@@ -1,0 +1,42 @@
+.versus { background: var(--ink); cursor: pointer; --halo: 0 0 .1rem var(--ink), .08rem .08rem 0 var(--ink), -.08rem .08rem 0 var(--ink), .08rem -.08rem 0 var(--ink), -.08rem -.08rem 0 var(--ink); }
+.versus .rays { position: absolute; inset: -20%; background: repeating-conic-gradient(from 3deg at var(--at, 50%) 78%, var(--ray) 0 5deg, transparent 5deg 10deg); }
+.half { position: absolute; inset: 0; overflow: hidden; }
+.half.mine { --ray: #dc9c4e; background: #c67f35; clip-path: polygon(0 0, 55% 0, 43% 100%, 0 100%); --at: 32%; animation: half-l 300ms var(--settle) backwards; }
+.half.his { --ray: #5c6a76; background: #4a5560; clip-path: polygon(56.4% 0, 100% 0, 100% 100%, 44.4% 100%); --at: 68%; animation: half-r 300ms var(--settle) backwards; }
+.r-uncommon .half.his { --ray: #72805a; background: #5a6343; } .r-rare .half.his { --ray: #4c7f7a; background: #37605c; } .r-epic .half.his { --ray: #6b4058; background: #4f2c40; }
+@keyframes half-l { from { transform: translateX(-40%); } } @keyframes half-r { from { transform: translateX(40%); } }
+.half .figure { position: absolute; bottom: -1.2rem; }
+.half.mine .figure { left: 13%; } .half.his .figure { right: 13%; }
+.gutter { position: absolute; inset: 0; background: var(--bone); clip-path: polygon(55% 0, 56.4% 0, 44.4% 100%, 43% 100%); animation: in-fade 100ms 260ms backwards; }
+.who { position: absolute; max-width: 19rem; font-size: var(--t-label); text-shadow: var(--halo); animation: in-fade 200ms 300ms backwards; }
+.who .show { font-size: 2.5rem; }
+.who.mine { left: var(--edge-l); top: calc(var(--safe-top, 0px) + 1rem); }
+.who.his { right: var(--edge-r); bottom: calc(var(--safe-bottom, 0px) + 1.1rem); text-align: right; }
+.who .stars svg, .bill .stars svg { width: 1.3rem; height: 1.3rem; }
+.pair .words { position: absolute; left: 33%; top: 58%; max-width: 17rem; rotate: -2deg; animation: in-sheet 260ms 620ms var(--settle) backwards; }
+.versus .words { padding: .7rem 1.3rem .75rem; } .versus .words .note { font-size: 1.55rem; }
+.place { position: absolute; right: var(--edge-r); top: calc(var(--safe-top, 0px) + .8rem); padding: .25rem .9rem .35rem; background: var(--ink); font-size: var(--t-text); animation: in-fade 200ms 420ms backwards; }
+.versus .foot { position: absolute; left: var(--edge-l); bottom: calc(var(--safe-bottom, 0px) + .9rem); font-size: var(--t-text); text-shadow: var(--halo); }
+.versus.leaving { animation: walk-out 260ms forwards; }
+@keyframes walk-out { to { opacity: .55; } }
+
+.versus.boss, .versus.legend { background: var(--ground, #7a5410); }
+.versus.boss .rays, .versus.legend .rays { --at: 74%; animation: in-fade 500ms 900ms backwards; }
+.boss .figure, .boss .shade { position: absolute; right: calc(var(--safe-right, 0px) + 1rem); bottom: -2rem; }
+.boss .shade { animation: shade-out 200ms 1150ms forwards; } @keyframes shade-out { to { visibility: hidden; } }
+.boss .figure { clip-path: inset(0); animation: lit 180ms 1100ms steps(3) backwards; } @keyframes lit { from { clip-path: inset(0 0 0 100%); } }
+.bill { position: absolute; left: calc(var(--safe-left, 0px) + 1.6rem); top: 50%; translate: 0 -50%; width: 27rem; display: grid; gap: .55rem; justify-items: start; text-shadow: var(--halo); }
+.giant { font-size: 4.9rem; line-height: .92; text-shadow: var(--halo), -.12rem .2rem 0 var(--ink); animation: name-slam 340ms 1150ms cubic-bezier(.2, 1.4, .4, 1) backwards; }
+@keyframes name-slam { from { transform: scale(1.7) rotate(-3deg); opacity: 0; } }
+.epithet { font-size: 1.25rem; color: var(--brass-lit); animation: in-fade 240ms 1500ms backwards; }
+.bill .stars { animation: in-fade 240ms 1600ms backwards; } .bill .words { margin-top: .5rem; animation: in-sheet 300ms 1900ms var(--settle) backwards; text-shadow: none; }
+.boss.glint::after { content: ''; position: absolute; inset: 0; background: #fff; pointer-events: none; animation: flash 900ms 1050ms both; } @keyframes flash { 0% { opacity: 0; } 8% { opacity: .9; } 100% { opacity: 0; } }
+.boss.lamps::after { content: ''; position: absolute; inset: 0; background: var(--ink); pointer-events: none; animation: lamps 1500ms 700ms both; } @keyframes lamps { 0%, 14% { opacity: 0; } 15%, 28% { opacity: .85; } 29%, 44% { opacity: 0; } 45%, 62% { opacity: .92; } 63%, 100% { opacity: 0; } }
+.boss.dust::after { content: ''; position: absolute; left: 20%; bottom: -1rem; width: 60rem; height: 16rem; background: url(../assets/puff.webp) center / 100% 100% no-repeat; pointer-events: none; animation: gust 1700ms 700ms ease-out both; } @keyframes gust { from { transform: translateX(-70%) scale(.7); opacity: .95; } to { transform: translateX(40%) scale(1.5); opacity: 0; } }
+
+.legend { --ray: #8f6417; } .legend .bill { left: auto; right: calc(var(--safe-right, 0px) + 1.4rem); width: 25rem; } .legend .giant { font-size: 3.9rem; } .legend .rays { --at: 28% !important; }
+.lead { font-size: 1.15rem; animation: in-fade 300ms 1000ms backwards; }
+.unroll { position: absolute; left: calc(var(--safe-left, 0px) + 3.6rem); top: 50%; translate: 0 -50%; rotate: -2deg; animation: unroll 900ms 200ms cubic-bezier(.3, .1, .2, 1) backwards; }
+@keyframes unroll { from { clip-path: inset(0 -1rem 96% -1rem); } to { clip-path: inset(0 -1rem -1rem -1rem); } }
+.unroll .roll { position: absolute; left: .2rem; right: .2rem; height: 1.5rem; top: 0; background: #b98e55; border: .14rem solid var(--ink); border-radius: .7rem; animation: roll 900ms 200ms cubic-bezier(.3, .1, .2, 1) both; } @keyframes roll { 95% { opacity: 1; } to { top: 96%; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .half, .giant, .unroll, .roll { animation: in-fade 200ms backwards !important; } .unroll .roll { display: none; } .boss::after { display: none; } }

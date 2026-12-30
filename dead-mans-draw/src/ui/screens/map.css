@@ -1,0 +1,20 @@
+.chart { position: absolute; left: calc(var(--safe-left, 0px) + 1.4rem); right: calc(var(--safe-right, 0px) + 1.4rem); top: 1rem; bottom: 1.2rem; }
+.painted-map { position: absolute; inset: .5rem; background: center / 100% 100% no-repeat; mix-blend-mode: multiply; }
+.chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.chart path { fill: none; stroke: var(--faded); stroke-width: 3; stroke-dasharray: 3 9; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .7; } .chart path.ridden { stroke: var(--madder); stroke-width: 4; stroke-dasharray: 11 8; opacity: 1; }
+#ui .town { position: absolute; translate: -50% -1.4rem; display: grid; justify-items: center; min-width: 5.5rem; min-height: 3.6rem; text-align: center; font-size: 1rem; line-height: 1.1; }
+.town img { width: 2rem; height: 2rem; object-fit: contain; }
+.town span { padding: .1rem .5rem .2rem; text-shadow: 0 0 .25rem #dcbf87, 0 0 .25rem #dcbf87, 0 0 .4rem #dcbf87, 0 0 .4rem #dcbf87; } .town small { display: block; font-size: var(--t-fine); color: var(--madder); }
+.town.shut { opacity: .72; font-size: var(--t-text) !important; } .town.shut img { width: 1.4rem; height: 1.7rem; }
+.town.now img { width: 3rem; height: 3rem; margin-bottom: -.2rem; } .town.now span { font: 400 1.4rem/1 Sancreek, serif; background: #f6e8c4; padding: .3rem .8rem .4rem; border: .12rem solid var(--ink); box-shadow: -.15rem .22rem 0 #1a121688; rotate: -1.5deg; } .town.now small { font: 400 var(--t-fine)/1.2 'Arbutus Slab', serif; margin-top: .15rem; }
+.map .back { left: calc(var(--safe-left, 0px) + 2rem); top: calc(var(--safe-top, 0px) + 1.4rem); }
+
+.territory .ledger-page { position: absolute; top: .9rem; bottom: 1.1rem; }
+.territory .left { left: calc(var(--safe-left, 0px) + 1.2rem); right: 53%; padding: 3.2rem 1.4rem 1rem 1.5rem; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: .35rem; }
+.territory .right { left: 47%; right: calc(var(--safe-right, 0px) + 1.2rem); padding: .8rem 1.1rem .8rem 1.4rem; }
+#ui .territory h1 { font-size: 2.2rem; } .territory .tagline { font-size: 1.05rem; color: var(--madder); } .territory .story { color: var(--pencil); margin-top: .2rem; }
+.tally { display: flex; align-items: center; gap: .5rem; font-size: var(--t-text); } .tally div { display: flex; gap: .1rem; } .tally i { width: 1.35rem; height: 1.35rem; border: .12rem solid var(--faded); border-radius: 50%; margin: .1rem; } .tally i.hit { border: 0; width: 1.75rem; height: 1.75rem; margin: -.1rem; background: url(../assets/hole.webp) center / 100% 100%; }
+.territory .go { display: flex; gap: .5rem; margin-left: -.5rem; }
+.lord { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center; } .lord .words-of { display: grid; gap: .4rem; } .lord .show { font-size: 1.7rem; }
+.locals { display: grid; grid-template-columns: repeat(8, 1fr); gap: .1rem; margin-top: .5rem; } #ui .locals button { display: grid; justify-items: center; }
+.territory .found-here { font-size: var(--t-text); color: var(--pencil); margin-top: .4rem; }

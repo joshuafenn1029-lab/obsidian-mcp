@@ -8,6 +8,7 @@ import { weaponById } from '../content/weapons';
 import { DuelScene } from '../duel/scene';
 import { bossProfile, drifter } from '../enemies';
 import { stage } from '../stage/stage';
+import { nav } from './router';
 import type { BossId, EnvironmentId, TerritoryId, TimeOfDay } from '../types/common';
 import { STANDARD_RULES } from '../types/duel';
 import type { Encounter } from '../types/modes';
@@ -28,6 +29,7 @@ export async function devDuel(q: URLSearchParams): Promise<void> {
       onOver: (result) => { console.info('RESULT', JSON.stringify({ outcome: result.outcome, how: result.how, zones: result.zones, best: result.bestShotTime })); if (!q.has('manual')) { seed += 1; setTimeout(() => void next(), 900); } },
     });
     stage.show(scene);
+    nav.set({ route: { at: 'duel' } });
     if (q.has('manual')) stage.stop();
     (window as unknown as Record<string, unknown>).__dmd = { stage, scene, sim: scene.sim, step: (t: number, dt = 1 / 60) => { for (let i = 0; i < t; i += dt) stage.step(dt); } };
     if (q.has('opening')) scene.begin(); else scene.sim.begin();

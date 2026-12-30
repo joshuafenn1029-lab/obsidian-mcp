@@ -1,0 +1,24 @@
+#ui .yourself { position: absolute; left: 15%; top: 12%; width: 24%; bottom: 0; }
+.trunk { position: absolute; right: calc(var(--safe-right, 0px) + 15.6rem); bottom: -1rem; width: 3rem; height: 29rem; }
+.crossroads { position: absolute; right: calc(var(--safe-right, 0px) + .6rem); top: 50%; translate: 0 -50%; width: 31rem; height: 23.4rem; }
+#ui .crossroads .sign { position: absolute; transform-origin: 50% 0; }
+#ui .crossroads .play { left: 7.6rem; top: .5rem; width: 23rem; min-height: 5rem; font-size: 2.5rem; padding-left: 2rem; rotate: -1.2deg; }
+.play span { display: grid; gap: .3rem; }
+.play small { font: 400 var(--t-text)/1 'Arbutus Slab', serif; color: var(--brass-lit); }
+#ui .crossroads .b1 { left: .2rem; top: 6.3rem; width: 16.4rem; min-height: 3.7rem; font-size: 1.68rem; rotate: 1deg; --i: 1; }
+#ui .crossroads .b2 { left: 15rem; top: 6rem; width: 12rem; rotate: 1.6deg; --i: 2; }
+#ui .crossroads .b3 { left: 3.2rem; top: 10.4rem; width: 13.2rem; rotate: -1.6deg; --i: 3; }
+#ui .crossroads .b4 { left: 14.6rem; top: 9.6rem; width: 13rem; rotate: -1.4deg; --i: 4; }
+#ui .crossroads .b5 { left: 5rem; top: 14rem; width: 11.6rem; rotate: 1.4deg; --i: 5; }
+#ui .crossroads .b6 { left: 14.8rem; top: 13.2rem; width: 10.4rem; rotate: 1.8deg; --i: 6; }
+#ui .crossroads .b7 { left: 4.6rem; top: 17.6rem; width: 11.8rem; rotate: -1deg; --i: 7; }
+.lamp { position: absolute; left: 27.9rem; top: 4.5rem; width: 2.9rem; transform-origin: 50% 0; animation: swing 4.6s ease-in-out infinite; pointer-events: none; }
+.lamp::before { content: ''; position: absolute; left: 50%; top: 62%; width: 14rem; height: 14rem; translate: -50% -50%; background: radial-gradient(#ffc45c70, #ffb04826 45%, transparent 68%); }
+.lamp img { position: relative; width: 100%; }
+@keyframes swing { 0%, 100% { transform: rotate(-3.4deg); } 50% { transform: rotate(3.4deg); } }
+.purse { position: absolute; right: calc(var(--safe-right, 0px) + 9.6rem); bottom: calc(var(--safe-bottom, 0px) + .3rem); display: flex; align-items: flex-end; --i: 6; }
+.purse > img { width: 4.2rem; }
+.purse .ticket { margin: 0 0 .5rem -.9rem; }
+#ui .yours { position: absolute; right: calc(var(--safe-right, 0px) + .9rem); bottom: calc(var(--safe-bottom, 0px) + .25rem); rotate: 3deg; --i: 7; }
+.yours .nail { position: absolute; left: 50%; top: -.35rem; width: 1.7rem; translate: -50% 0; }
+@media (prefers-reduced-motion: reduce) { .lamp { animation: none; } }

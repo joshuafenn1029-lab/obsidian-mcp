@@ -1,0 +1,96 @@
+/* Slices are in source pixels (three per unit), widths in rem (a sixteenth of a unit). */
+
+/* ---------------------------------------------------------------- plates */
+#ui .plate {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 3.2rem; min-width: 6.5rem; padding: .3rem 1.9rem .55rem 1.9rem;
+  border: .06rem solid transparent; border-image: url(../assets/brass.webp) 54 78 60 78 fill / 1.125rem 1.625rem 1.25rem 1.625rem stretch;
+  color: var(--ink); font-size: 1.06rem; line-height: 1.1; white-space: nowrap; text-shadow: 0 .06rem 0 #f3d999;
+}
+#ui .plate.down { border-image-source: url(../assets/brass-down.webp); text-shadow: none; }
+#ui .plate.iron { border-image-source: url(../assets/iron.webp); color: var(--bone); text-shadow: 0 .06rem 0 var(--ink); }
+#ui .plate.iron.down { border-image-source: url(../assets/iron-down.webp); }
+#ui .plate.big { min-height: 3.8rem; min-width: 10rem; font-size: 1.32rem; padding: .3rem 2.4rem .6rem; }
+#ui .plate[aria-disabled='true'] { border-image-source: url(../assets/iron-down.webp); color: var(--dust); text-shadow: none; }
+
+/* ---------------------------------------------------------------- boards */
+#ui .sign {
+  position: relative; display: inline-flex; align-items: center; min-height: 3rem; padding: .2rem 1.9rem .4rem 1.75rem;
+  border: .06rem solid transparent; border-image: url(../assets/board.webp) 45 102 54 102 fill / .94rem 2.125rem 1.125rem 2.125rem stretch;
+  color: var(--bone); font: 400 1.42rem/1 Sancreek, 'Arbutus Slab', serif; white-space: nowrap; text-shadow: -.04rem .08rem 0 var(--ink);
+}
+#ui .sign.right { border-image: url(../assets/sign-right.webp) 45 138 54 102 fill / .94rem 2.875rem 1.125rem 2.125rem stretch; padding-right: 2.7rem; }
+#ui .sign.left { border-image: url(../assets/sign-left.webp) 45 102 54 138 fill / .94rem 2.125rem 1.125rem 2.875rem stretch; padding-left: 2.7rem; justify-content: flex-end; }
+.sign .star { position: absolute; width: 1.7rem; height: 1.7rem; top: -.5rem; right: .9rem; }
+.sign.left .star { right: auto; left: 1.4rem; }
+
+/* ----------------------------------------------------------- round buttons */
+#ui .round { position: relative; display: inline-grid; place-items: center; width: 2.9rem; height: 2.9rem; padding: 0 0 .1rem .06rem; background: url(../assets/rivet-iron.webp) center / 100% 100% no-repeat; color: var(--bone); }
+#ui .round.down { background-image: url(../assets/rivet-iron-down.webp); }
+#ui .round.brass { background-image: url(../assets/rivet.webp); color: var(--ink); }
+#ui .round.brass.down { background-image: url(../assets/rivet-down.webp); }
+.round img { width: 62%; height: 62%; object-fit: contain; }
+
+/* The way out: the printer's fist, pointing home. */
+#ui .back { position: absolute; z-index: 5; left: calc(var(--safe-left, 0px) + .55rem); top: calc(var(--safe-top, 0px) + .3rem); display: flex; align-items: center; gap: .3rem; min-width: 5rem; min-height: 3rem; padding: 0 .6rem 0 .3rem; font-size: var(--t-label); text-shadow: 0 .08rem 0 var(--ink); }
+.back img { width: 2.9rem; height: auto; }
+#ui .back.on-paper { color: var(--ink); text-shadow: none; }
+
+/* ------------------------------------------------------------- tags, slips */
+#ui .tag {
+  position: relative; display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: .1rem 1rem .3rem 2.05rem;
+  border: .06rem solid transparent; border-image: url(../assets/tag.webp) 45 42 54 102 fill / .94rem .875rem 1.125rem 2.125rem stretch;
+  color: var(--ink); font-size: var(--t-text); white-space: nowrap;
+}
+#ui .tag.on { border-image-source: url(../assets/tag-on.webp); }
+#ui .tag.on::after { content: ''; position: absolute; left: 2rem; right: .9rem; bottom: .55rem; height: .12rem; background: var(--blood); border-radius: 50% / 100%; transform: rotate(-.6deg); }
+#ui .ticket {
+  display: inline-flex; align-items: center; justify-content: center; gap: .3rem; min-height: 2.25rem; padding: 0 1.15rem .35rem;
+  border: .06rem solid transparent; border-image: url(../assets/ticket.webp) 51 51 54 51 fill / 1.06rem 1.06rem 1.125rem 1.06rem stretch;
+  color: var(--ink); font-size: var(--t-label); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums;
+}
+#ui button.ticket { min-height: 2.9rem; padding-bottom: .5rem; }
+#ui .ticket[aria-disabled='true'] { opacity: .72; }
+.strip {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2rem; padding: .1rem 1.1rem .3rem;
+  border: .06rem solid transparent; border-image: url(../assets/strip.webp) 45 60 51 60 fill / .94rem 1.25rem 1.06rem 1.25rem stretch;
+  color: var(--ink); font-size: var(--t-fine); line-height: 1.2; text-align: center;
+}
+.strip img { width: 1.1rem; }
+
+/* ---------------------------------------------------------- numbers as things */
+.coins { display: inline-flex; align-items: center; gap: .28rem; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.coins img { width: 1.35em; height: 1.35em; margin: -.1em 0; }
+.stars { display: inline-flex; gap: .08rem; vertical-align: middle; }
+.stars svg { width: .92rem; height: .92rem; overflow: visible; }
+.mark { width: 1.6rem; height: 1.6rem; flex: none; }
+
+/* Notches cut in a rule. The bright ones are gained; hollow ones you would give up. */
+.gauge { position: relative; height: .82rem; }
+.gauge i { position: absolute; inset: 0; background-size: 5% 100%; }
+.gauge .cut { background-image: linear-gradient(90deg, transparent 0 14%, #0008 14% 86%, transparent 86%); }
+.gauge .full { background-image: linear-gradient(90deg, transparent 0 14%, var(--ink) 14% 22%, var(--brass) 22% 64%, var(--brass-lit) 64% 78%, var(--ink) 78% 86%, transparent 86%); }
+.gauge .more { background-image: linear-gradient(90deg, transparent 0 10%, var(--ink) 10% 20%, #fff0c8 20% 80%, var(--ink) 80% 90%, transparent 90%); }
+.gauge .less { background-image: linear-gradient(90deg, transparent 0 14%, #cf8468 14% 28%, transparent 28% 72%, #cf8468 72% 86%, transparent 86%); }
+.gauge .at { inset: auto; bottom: -.36rem; width: 0; height: 0; border: .2rem solid transparent; border-top-width: 0; border-bottom: .3rem solid var(--bone); translate: -.2rem 0; }
+
+/* ----------------------------------------------------- things said in passing */
+.toasts { position: absolute; z-index: 60; left: 50%; bottom: calc(var(--safe-bottom, 0px) + .8rem); translate: -50% 0; display: grid; justify-items: center; pointer-events: none; }
+.toast { padding: .55rem 1.3rem .65rem; display: flex; align-items: center; gap: .55rem; max-width: 34rem; animation: toast-in 240ms var(--snap) backwards; }
+.toast.leaving { animation: toast-out 180ms forwards; }
+.toast img { width: 1.6rem; height: 1.6rem; object-fit: contain; }
+@keyframes toast-in { from { transform: translateY(3rem) rotate(2deg); opacity: 0; } }
+@keyframes toast-out { to { transform: translateY(3.5rem) rotate(-2deg); opacity: 0; } }
+
+.over { position: absolute; inset: 0; z-index: 50; display: grid; place-items: center; pointer-events: auto; }
+.over::before { content: ''; position: absolute; inset: 0; background: var(--ink); opacity: .72; animation: in-fade 140ms; }
+.sheet { position: relative; padding: 1.3rem 1.6rem 1.2rem; max-width: 30rem; animation: in-sheet 220ms var(--settle); }
+#ui .sheet h2 { font-size: var(--t-head); margin-bottom: .5rem; }
+.sheet .row { display: flex; justify-content: flex-end; gap: .7rem; margin-top: 1rem; }
+@keyframes in-sheet { from { transform: translateY(2.4rem) rotate(1.6deg); opacity: 0; } }
+
+#ui .tip { position: absolute; z-index: 40; display: flex; align-items: center; padding: .6rem 1.1rem .7rem 1rem; max-width: 20rem; min-height: 2.75rem; pointer-events: auto; text-align: left; color: var(--ink); animation: toast-in 280ms var(--snap) backwards; }
+.surface.cover { position: absolute; inset: 0; z-index: -1; }
+.painted { opacity: 0; transition: opacity 140ms; }
+.painted.done { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .toast, #ui .tip, .sheet { animation: in-fade 140ms; } }

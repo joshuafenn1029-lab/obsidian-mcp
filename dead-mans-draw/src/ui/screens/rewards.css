@@ -1,0 +1,11 @@
+.found { position: absolute; inset: 0; display: grid; grid-template-columns: 24.5rem 20rem; justify-content: center; align-items: center; gap: 1.8rem; padding: 0 var(--edge-r) 0 var(--edge-l); }
+.tray { height: 17.5rem; display: grid; place-items: center; animation: in-sheet 240ms var(--settle); }
+.thing { animation: thud 420ms 160ms cubic-bezier(.4, 0, .6, 1) backwards; } .heap { width: 9rem; }
+@keyframes thud { 0% { transform: translateY(-11rem) rotate(-9deg); opacity: 0; } 55% { transform: none; opacity: 1; } 68% { transform: translateY(-.7rem) rotate(1.4deg); } 82%, 100% { transform: none; } }
+.f-legendary .tray, .f-boss .tray { animation-duration: 420ms; } .f-legendary .thing, .f-boss .thing { animation-duration: 760ms; animation-delay: 340ms; }
+.tray::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: 1.4rem; height: 6rem; background: url(../assets/puff.webp) center / 100% 100% no-repeat; animation: settle-dust 700ms 380ms both; pointer-events: none; } @keyframes settle-dust { from { transform: scale(.5, .3); opacity: 0; } 20% { opacity: .8; } to { transform: scale(1.3, 1); opacity: 0; } }
+.told-of { display: grid; gap: .6rem; animation: in-fade 240ms 480ms backwards; } #ui .told-of h1 { font-size: 2.3rem; line-height: .98; text-wrap: balance; }
+.worth { display: flex; align-items: center; gap: .45rem; } .again { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.told-of .row { display: flex; gap: .6rem; margin-top: .5rem; margin-left: -.4rem; }
+.rewards .count { position: absolute; right: var(--edge-r); top: var(--edge-t); }
+.job-done { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 28rem; padding: 1.4rem 1.8rem; display: grid; gap: .5rem; } #ui .job-done h1 { font-size: 2.1rem; } .job-done img { position: absolute; right: 1.2rem; top: -1.2rem; width: 5rem; } .job-done .row { justify-self: end; }

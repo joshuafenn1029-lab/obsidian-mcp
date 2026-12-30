@@ -179,7 +179,7 @@ export class DuelScene implements Scene {
     const person = (who: 'player' | 'enemy') => (who === 'player' ? sim.player : sim.enemy);
     this.o.onEvent?.(e);
     switch (e.type) {
-      case 'exchange': fx.settle(); this.dark.target = 0; this.lastRecord = { ...this.lastRecord, n: e.n, reaction: null, zone: null }; hud.set({ hint: e.n === 1 ? 'Hold the iron' : null, call: null }); if (e.plan.banner) call('card', e.plan.banner); break;
+      case 'exchange': fx.settle(); this.env.settle(); this.dark.target = 0; this.lastRecord = { ...this.lastRecord, n: e.n, reaction: null, zone: null }; hud.set({ hint: e.n === 1 ? 'Hold the iron' : null, call: null }); if (e.plan.banner) call('card', e.plan.banner); break;
       case 'grip': if (e.on) hud.set({ hint: null }); break;
       case 'signal': this.env.signal(); call(e.dirty ? 'dirty' : 'draw', e.dirty ? 'He’s drawing!' : 'Draw!', e.dirty ? undefined : SIGNALS[sim.cfg.signal]); camera.shake(0.25); this.buzz(30); break;
       case 'foul': call('foul', 'Too soon', e.forgiven ? 'Forgiven, once' : e.bulletLost ? 'You fumble, and lose a round' : 'You fumble the grip'); this.buzz([20, 40, 20]); break;
@@ -263,7 +263,9 @@ export class DuelScene implements Scene {
     director.update(real);
     const slow = real * director.timeScale;
     audio.setTimeScale(director.timeScale);
-    audio.setTension(sim.phase === 'standoff' ? sim.tension : 0);
+    const held = sim.phase === 'standoff' ? sim.tension : 0;
+    audio.setTension(held);
+    this.env.hush(held);
     sim.advance(slow);
     // Between two steps of the simulation, so that slow motion glides.
     this.me.apply(sim.player.animator.between(sim.alpha), sim.player.animator.pose, slow, this.env.wind);
