@@ -79,3 +79,16 @@ Interfaces are **things**: boards, posters, ledgers, leather, brass plates, rece
 ## Violence
 
 Mature and graphic, never comic. Blood is dark, wet and directional: it goes the way the bullet went. Holes are small, stains grow. No gore for its own sake: no exposed organs, no severed parts, no lingering on suffering. A death is a full stop. The blood setting (full, less, off) is honoured everywhere.
+
+## What the owner's second set of pictures asks for (30 December)
+
+Mood and proportion only; none of it is to be copied, and no real company or place names on signs.
+
+**People: heavier.** Broad, sloping shoulders, thick coats that flare from the waist, feet planted wide. Leather in layers: two belts, a bandolier, straps round the thigh, gauntlets with deep cuffs, tall boots folded at the knee, spurs. The brim hides the eyes; below it scars, stubble, lank long hair. Clothes nearly all dark and dusty, with **one** strong accent: a sash with a long fringed tail, a vest, a scarf. Torn hems on long coats. Women exactly as dangerous: cropped hair and crossed bandoliers, a braid over a duster, a bodice and hitched skirt with a full gun belt.
+
+**Places: bigger and with more dark in them.**
+- High Pines: a wall of huge pale granite peaks, mist round the feet of the trees, a grey dead trunk framing one lower corner.
+- Badlands: one canyon wall in deep violet-brown shade, the other blazing orange in stacked blocks, a strip of hard blue sky with flat clouds.
+- Railroad: a wooden depot with a deep porch roof, a water tower, telegraph poles running to the vanishing point, the engine coming with its lamp lit and its smoke leaning, low sun.
+- Saloon: heavy beams, the long bar with its shelves of bottles, separate pools of lamplight with real darkness between them, a barman who has stopped polishing.
+- Main Street at night: an enormous moon in a ring of torn cloud, blue-black fronts, two porches burning lamp-orange. Sheriff on one side, saloon on the other.

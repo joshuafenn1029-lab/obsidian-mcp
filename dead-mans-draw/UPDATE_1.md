@@ -10,7 +10,7 @@ Nothing yet. For each: what happened, where, which phone.
 
 ## 2. Left out for certain
 
-- [ ] Second and third times of day for the nine places (14 of 23 paintings). First version: one each. `ENVIRONMENTS` and the territories list them all; the loader falls back to the first.
+- [ ] Second and third times of day for the nine places (14 of 23 paintings). First version: one each, plus Main Street at night if it fits, because the owner asked for that mood and the first boss fights there. `ENVIRONMENTS` and the territories list them all; the loader falls back to the first.
 - [ ] An independent QA engineer (agent 10). First version: tested by the lead with the touch and WebKit tests.
 - [ ] A full pass on a real iPhone and a real Android phone: sound, silent switch, notch, home-screen icon, saving, heat and battery over half an hour.
 - [ ] Something to spend money on after training is bought out (around duel 250): finishes sold by the gunsmith.
