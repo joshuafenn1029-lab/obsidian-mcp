@@ -114,11 +114,16 @@ export interface BrainView {
 }
 export interface Brain { plan(view: BrainView): ExchangePlan }
 
+/** How somebody carries himself. Acting only, no rules. */
+export type Posture = 'upright' | 'slouched' | 'coiled' | 'swaggering' | 'stiff' | 'drunk';
+
 export interface DuelistSetup {
   name: string;
   body: BodyType;
   build: Build;
   hasHat: boolean;
+  /** Left out: one is picked from the seed. */
+  style?: Posture;
   stats: CombatStats;
   traits: Traits;
   wounds?: Partial<Wounds>;
@@ -208,6 +213,8 @@ export type DuelEvent =
   | { type: 'kneel'; who: Side }
   | { type: 'doubled'; who: Side }
   | { type: 'rise'; who: Side }
+  /** A part of somebody met the ground, at the moment the picture shows it. Sound, dust and the buzz in the hand follow this. */
+  | { type: 'contact'; who: Side; what: 'foot' | 'knee' | 'hand' | 'body' | 'head'; at: Vec; power: number }
   | { type: 'click'; by: Side }
   | { type: 'exchange-over'; n: number }
   | { type: 'down'; who: Side; manner: DownManner; zone: Zone }

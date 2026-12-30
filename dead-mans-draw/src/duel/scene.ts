@@ -92,7 +92,7 @@ export class DuelScene implements Scene {
     this.sim = new DuelSim({
       seed: o.seed ?? freshSeed(), distance: e.distance, signal: ENVIRONMENTS[e.environment].signal, rules: e.rules,
       aim: { sensitivity: 1.35 * settings.sensitivity, assist: settings.assist, trigger: settings.trigger },
-      player: { name: p.name, body: p.appearance.body, build: p.appearance.build, hasHat: Boolean(p.appearance.items.hat), stats: p.stats, traits: {}, ...(e.playerWounds ? { wounds: e.playerWounds } : {}) },
+      player: { name: p.name, body: p.appearance.body, build: p.appearance.build, hasHat: Boolean(p.appearance.items.hat), style: 'upright', stats: p.stats, traits: {}, ...(e.playerWounds ? { wounds: e.playerWounds } : {}) },
       enemy: enemySetup(e.enemy, { seed: freshSeed(), familiarity: o.familiarity ?? 0, ...(o.shadow ? { shadow: o.shadow } : {}) }),
     });
     this.camera.shakeAllowed = settings.shake;
@@ -207,8 +207,7 @@ export class DuelScene implements Scene {
       }
       case 'hat-off': { view(e.who).setHat(false); const d = person(e.who); fx.toss(view(e.who).hatSprite(), d.toWorld(fromBone(d.animator.solved, 'head', { x: 3, y: -38 })), e.vel, 7 * Math.sign(e.vel.x)); if (e.who === 'enemy') call('grade', 'Hat off'); break; }
       case 'gun-lost': { if (e.why === 'stomach') break; const d = person(e.who); fx.toss(view(e.who).gunSprite(), d.toWorld(fromBone(d.animator.solved, d.hand === 'N' ? 'handN' : 'handF', { x: 0, y: 8 })), { x: -d.face * 60, y: -190 }, -d.face * 9); break; }
-      case 'kneel': fx.dust({ x: person(e.who).x, y: -2 }); break;
-      case 'down': fx.dust({ x: person(e.who).x - person(e.who).face * 40, y: -2 }, 2); break;
+      case 'contact': if (e.what === 'body' && e.who === 'player') this.buzz(70); break;
       case 'exchange-over': this.report(); break;
       case 'over':
         this.outcome = e.result;
@@ -217,7 +216,7 @@ export class DuelScene implements Scene {
         else if (e.result.outcome === 'loss') sim.enemy.animator.gesture('tip-hat');
         break;
     }
-    if (e.type !== 'grip' && e.type !== 'nerve') this.publish();
+    if (e.type !== 'grip' && e.type !== 'nerve' && e.type !== 'contact') this.publish();
   }
 
   private publish(): void {
