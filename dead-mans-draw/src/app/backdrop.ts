@@ -8,6 +8,7 @@ import { Camera } from '../stage/camera';
 import { stage, type Scene } from '../stage/stage';
 import { viewport } from '../stage/viewport';
 import { systems } from '../systems';
+import { TERRITORIES } from '../content/world';
 import type { EnvironmentId, TimeOfDay } from '../types/common';
 import { EnvironmentView } from '../world/view';
 
@@ -27,6 +28,7 @@ class Backdrop implements Scene {
   private wearing = '';
   private busy = false;
   private dead = false;
+  private away = 0;
   private readonly off: () => void;
   constructor(private readonly place: { env: EnvironmentId; time: TimeOfDay }) {
     this.root.addChild(this.world);
@@ -61,7 +63,8 @@ class Backdrop implements Scene {
     this.update(0);
     void this.dress();
   }
-  setFraming(f: Framing): void { this.framing = f; }
+  setFraming(f: Framing): void { this.framing = f; this.away = 0; }
+  hidden(): boolean { return this.framing === 'away' && this.away > 0.8; }
   gesture(g: Gesture): void { this.animator?.gesture(g); }
   private frame(cut: boolean): void {
     const f = FRAMES[this.framing];
@@ -70,6 +73,7 @@ class Backdrop implements Scene {
     if (cut) this.camera.cut(x, f.y, f.zoom); else this.camera.look(x, f.y, f.zoom, 5);
   }
   update(dt: number): void {
+    if (this.framing === 'away') this.away += dt;
     this.frame(false);
     this.camera.update(dt);
     this.env?.update(dt, this.camera);
@@ -79,11 +83,22 @@ class Backdrop implements Scene {
   destroy(): void { this.dead = true; this.off(); this.view?.destroy(); this.env?.destroy(); this.root.destroy({ children: true }); }
 }
 
+/** The menu stands wherever the road has got to. */
+function whereabouts(): { env: EnvironmentId; time: TimeOfDay } {
+  const { territories } = systems.profile.get();
+  const furthest = [...TERRITORIES].reverse().find((t) => territories[t.id]?.open) ?? TERRITORIES[0]!;
+  const place = furthest.places[0]!;
+  return { env: place.env, time: place.time };
+}
 let current: Backdrop | null = null;
+let standing = '';
 let framing: Framing = 'menu';
 export function showBackdrop(): void {
-  if (current && stage.scene === current) return;
-  current = new Backdrop({ env: 'town', time: 'dusk' });
+  const place = whereabouts();
+  const key = `${place.env}/${place.time}`;
+  if (current && stage.scene === current && standing === key) return;
+  standing = key;
+  current = new Backdrop(place);
   current.setFraming(framing);
   stage.show(current);
 }

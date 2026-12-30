@@ -10,11 +10,13 @@ import { freshSeed } from '../core/rng';
 import { enemySetup, type PlayerShadow } from '../enemies';
 import { Fx } from '../fx';
 import { muzzleOffset } from '../rig/hit';
+import type { Gesture } from '../rig/animator';
 import { fromBone } from '../rig/skeleton';
 import { Camera } from '../stage/camera';
 import type { Scene } from '../stage/stage';
 import { toGame, viewport } from '../stage/viewport';
 import type { Appearance } from '../types/appearance';
+import type { ArchetypeId } from '../types/common';
 import type { CombatStats, DuelEvent, DuelResult, TrickId } from '../types/duel';
 import { fullName } from '../types/enemies';
 import type { Encounter } from '../types/modes';
@@ -24,6 +26,12 @@ import { Director } from './director';
 import { call, gradeReaction, hud } from './hud';
 import { Grip, Sights, type GripMode } from './sights';
 import { wireSound } from './sound';
+
+/** What somebody does with himself while he waits for you to stop walking. */
+const GREETING: Partial<Record<ArchetypeId, Gesture>> = {
+  drunk: 'drink', kid: 'flex-fingers', outlaw: 'spit', gunslinger: 'crack-neck', showman: 'bow', heavy: 'crack-neck', bountyhunter: 'flex-fingers',
+  trickshooter: 'spin-gun', sheriff: 'tip-hat', gambler: 'roll-coin', preacher: 'pray', veteran: 'flex-fingers', duelist: 'bow', marksman: 'spit',
+};
 
 export interface DuelOptions {
   encounter: Encounter;
@@ -57,6 +65,8 @@ export class DuelScene implements Scene {
   private told = false;
   private outcome: DuelResult | null = null;
   private dead = false;
+  /** Seconds left of the walk-up before the first exchange; null when it is over. */
+  private opening: number | null = null;
 
   static async create(options: DuelOptions): Promise<DuelScene> {
     const { encounter: e, player: p } = options;
@@ -100,8 +110,22 @@ export class DuelScene implements Scene {
     this.update(0);
   }
 
-  /** The talking is over. */
-  begin(): void { this.sim.begin(); }
+  /** The talking is over: his boots, his hand, his face, then both of them. A touch cuts it short. */
+  begin(): void {
+    const { enemy } = this.sim;
+    const boss = this.o.encounter.enemy.kind === 'boss' || this.o.encounter.enemy.kind === 'legendary';
+    if (this.o.settings.finishers === 'off') { this.sim.begin(); return; }
+    this.opening = boss ? 3.6 : 2.1;
+    this.camera.cut(enemy.x - 18, -34, 2.3);
+    this.camera.look(enemy.x - 14, boss ? -196 : -186, 2.3, boss ? 0.9 : 1.6);
+    enemy.animator.gesture(GREETING[this.o.encounter.enemy.archetype] ?? 'crack-neck');
+  }
+  private open(dt: number): void {
+    if (this.opening === null) return;
+    this.opening -= dt;
+    if (this.opening <= 0) { this.opening = null; this.sim.begin(); return; }
+    if (this.opening < 0.95) this.frame(false);
+  }
 
   /* ---------------------------------------------------------------- the thumb */
 
@@ -112,6 +136,7 @@ export class DuelScene implements Scene {
       e.preventDefault();
       audio.unlock();
       if (this.paused) return;
+      if (this.opening !== null) this.opening = Math.min(this.opening, 0.35);
       // A second finger is the trigger for those who asked for one.
       if (this.pointer !== null) { if (this.o.settings.trigger === 'button') this.sim.fire(); return; }
       this.pointer = e.pointerId;
@@ -177,7 +202,12 @@ export class DuelScene implements Scene {
       case 'gun-lost': { if (e.why === 'stomach') break; const d = person(e.who); fx.toss(view(e.who).gunSprite(), d.toWorld(fromBone(d.animator.solved, d.hand === 'N' ? 'handN' : 'handF', { x: 0, y: 8 })), { x: -d.face * 60, y: -190 }, -d.face * 9); break; }
       case 'kneel': fx.dust({ x: person(e.who).x, y: -2 }); break;
       case 'down': fx.dust({ x: person(e.who).x - person(e.who).face * 40, y: -2 }, 2); break;
-      case 'over': this.outcome = e.result; this.overAt = 0; break;
+      case 'over':
+        this.outcome = e.result;
+        this.overAt = 0;
+        if (e.result.outcome === 'win') sim.player.animator.gesture(e.result.quality > 0.6 ? 'spin-gun' : 'tip-hat');
+        else if (e.result.outcome === 'loss') sim.enemy.animator.gesture('tip-hat');
+        break;
     }
     if (e.type !== 'grip' && e.type !== 'nerve') this.publish();
   }
@@ -218,7 +248,8 @@ export class DuelScene implements Scene {
     this.me.apply(sim.player.animator.solved, sim.player.animator.pose, slow, this.env.wind);
     this.him.apply(sim.enemy.animator.solved, sim.enemy.animator.pose, slow, -this.env.wind);
     this.ground();
-    if (!director.busy) this.frame(false);
+    this.open(real);
+    if (!director.busy && this.opening === null) this.frame(false);
     camera.update(real);
     this.env.update(slow, camera);
     camera.apply(this.world, 1);

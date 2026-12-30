@@ -8,6 +8,8 @@ export interface Scene {
   /** `dt` is seconds since the last frame, at most 1/20. */
   update(dt: number): void;
   resize?(w: number, h: number): void;
+  /** True while something opaque covers the stage: no updates, no drawing, no battery. */
+  hidden?(): boolean;
   destroy(): void;
 }
 
@@ -59,6 +61,7 @@ export class Stage {
   }
   /** One frame. Tests call this directly to step time by hand. */
   step(dt: number): void {
+    if (this.scene?.hidden?.()) return;
     this.scene?.update(dt);
     this.app.renderer.render(this.app.stage);
   }

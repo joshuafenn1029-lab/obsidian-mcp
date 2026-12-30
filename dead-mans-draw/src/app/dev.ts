@@ -1,7 +1,7 @@
 /**
  * Straight into a duel, for building and testing:
  *   ?duel&env=town&time=dusk&level=8&distance=20&weapon=frontier&boss=widow&seed=7&auto=1&manual=1
- * manual=1 stops the clock; tests then call window.__dmd.step(dt). auto=1 lets the bot's thumb play.
+ * opening=1 plays the walk-up first. manual=1 stops the clock; tests then call window.__dmd.step(dt). auto=1 lets the bot's thumb play.
  */
 import { combatStats } from '../combat';
 import { weaponById } from '../content/weapons';
@@ -30,7 +30,7 @@ export async function devDuel(q: URLSearchParams): Promise<void> {
     stage.show(scene);
     if (q.has('manual')) stage.stop();
     (window as unknown as Record<string, unknown>).__dmd = { stage, scene, sim: scene.sim, step: (t: number, dt = 1 / 60) => { for (let i = 0; i < t; i += dt) stage.step(dt); } };
-    scene.begin();
+    if (q.has('opening')) scene.begin(); else scene.sim.begin();
   };
   await next();
   (window as unknown as { __ready: boolean }).__ready = true;
