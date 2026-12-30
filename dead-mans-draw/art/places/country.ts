@@ -75,7 +75,7 @@ export const badlands: Place = {
     day: () => ({ ...day({ eye: BAD, weather: ['dust', 'tumbleweed'], sun: { x: 30, y: -300, r: 30 }, seed: 8,
       bands: [[-640, '#236f97'], [-460, '#3a8bab'], [-330, '#62abba'], [-220, '#9bccc4'], [-140, '#d8e2c6'], [-70, '#f6e3bc'], [0, '#f2d2a2']],
       clouds: [{ y: -400, tall: 110, sx: 520, sy: 34, cover: 0.46, dark: '#8fb0b4', body: '#d8e2d4', lit: '#fffaf0', seed: 3 }, { y: -190, tall: 44, sx: 340, sy: 14, cover: 0.38, dark: '#b9cfc4', body: '#e9e8d2', lit: '#fffaf0', seed: 6, alpha: 0.8 }],
-      mood: { sun: { at: [-4600, 4300, 100], rake: 1.7 }, ambient: '#b296ac', shade: '#5c3252', deep: '#2c1430', fill: 0.02, haze: { color: '#e3b594', glow: '#f8e2bc', density: 0.00013, height: 900 } } }), moving: () => crowOn(BAD, 0xffffff) }),
+      mood: { sun: { at: [-4600, 4300, 100], rake: 1.7, lean: '#ffb060', hot: '#ffdca6' }, ambient: '#b296ac', shade: '#5c3252', deep: '#2c1430', fill: 0.02, haze: { color: '#e3b594', glow: '#f8e2bc', density: 0.00013, height: 900 } } }), moving: () => crowOn(BAD, 0xffffff) }),
     dusk: () => ({ ...dusk({ eye: BAD, weather: ['dust', 'crows'], sun: { x: -4, y: -150, r: 50 }, seed: 12,
       bands: [[-640, '#3d3a66'], [-500, '#6d4a72'], [-380, '#a95f6c'], [-270, '#d97f60'], [-170, '#f3a964'], [-100, '#ffd48e'], [0, '#f7bf80']],
       clouds: [{ y: -430, tall: 130, sx: 460, sy: 60, cover: 0.52, dark: '#4f3c68', body: '#8a5270', lit: '#f59a72', seed: 5 }, { y: -240, tall: 60, sx: 420, sy: 20, cover: 0.45, dark: '#a5586a', body: '#cf7462', lit: '#ffd090', seed: 7 }],
@@ -136,7 +136,7 @@ const bough = (filter: string): HTMLCanvasElement => blurred(sprite(300, 170, 0.
 export const wilderness: Place = {
   id: 'wilderness', eye: PINE, bounds: { x: 1900, y1: 1000, z0: -600, z1: 4600 },
   build(w) {
-    floor(w, '#d3dae2', ground({ patch: '#7a6a58', much: 0.06, size: 0.8, front: '#5b5f74', grain: 0.7, stage: 0.03 }));
+    floor(w, '#d3dae2', ground({ patch: '#a9b8d0', much: 0.17, size: 0.9, front: '#5b6484', grain: 0.8, stage: 0.03 }));
     const rng = new Rng(4);
     const stand = (n: number, z0: number, z1: number, gap: number, color: string, tall: number, far = 1500): void => { const list = Array.from({ length: n }, (_, i) => ({ z: z1 - ((i + rng.next()) / n) * (z1 - z0), s: i % 2 ? 1 : -1 })); for (const { z, s } of list) { const h = tall * rng.range(0.72, 1.22); w.card([s * (gap + rng.next() ** 1.2 * (far - gap)), -8, z], h * 0.48, h, pineArt(rng.pick([color, mix(color, '#24343a', 0.3)]), rng.int(1, 5), 0.42), { what: 'wood' }, { casts: true }); } };
     w.layer = 'far';

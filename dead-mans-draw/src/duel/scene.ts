@@ -203,7 +203,7 @@ export class DuelScene implements Scene {
         const dir = Math.atan2(hit.at.y - hit.from.y, hit.at.x - hit.from.x);
         if (hit.zone === 'miss') { const what = this.env.strike(hit.at); fx.debris(hit.at, what); }
         else if (hit.armored || hit.zone === 'gun') fx.sparks(hit.at, dir);
-        else if (hit.zone !== 'hat') { fx.blood(hit.at, dir, hit.lethal ? 1 : 0.6); view(hit.victim).wound(hit, person(hit.victim).animator.solved); }
+        else if (hit.zone !== 'hat') { fx.blood(hit.at, dir, hit.lethal ? 1 : 0.6); if (this.o.settings.blood !== 'off') view(hit.victim).wound(hit, person(hit.victim).animator.solved); }
         if (hit.victim === 'player' && hit.zone !== 'miss') { camera.shake(0.6); fx.flash(0xa3120f, 0.4, 0.5, viewport.get().w, viewport.get().h); this.buzz([60, 30, 60]); }
         break;
       }

@@ -57,7 +57,7 @@ export function tube(world: World, path: V3[], radii: number[], skin: Skin, o: {
     for (const [ring, p, n] of [[rings[rings.length - 1], path[path.length - 1], path[path.length - 2]]] as [V3[], V3, V3][]) for (let i = 0; i < sides; i++) world.face([ring[i], ring[(i + 1) % sides], p], skin, undefined, n);
   });
 }
-export const bark = (color: string, seed = 1): Skin => ({ color, finish: boards({ size: 7, gap: 1.5, tall: true, length: 130, seed, patch: 1.3 }), what: 'wood' });
+export const bark = (color: string, seed = 1): Skin => ({ color, finish: boards({ size: 7, gap: 1.5, tall: true, length: 9000, seed, patch: 1.3 }), what: 'wood' });
 
 /** A bare old tree. `arms`: thick branches in the picture's plane, from the trunk at a height, with a direction and a length. */
 export function tree(world: World, at: V3, skin: Skin, o: { h: number; r: number; seed: number; lean?: number; arms: { y: number; dx: number; dy: number; len: number; dz?: number }[]; twigs?: number }): (arm: number, t: number) => V3 {

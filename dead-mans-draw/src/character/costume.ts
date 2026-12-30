@@ -30,11 +30,11 @@ const BOXES: Record<Plain | 'handN' | 'handF' | 'head', Box> = {
   // Hip at the origin; the ankle is at y = 101.
   legN: { x: -26, y: -12, w: 52, h: 128 }, legF: { x: -26, y: -12, w: 52, h: 128 },
   // Ankle at the origin, toe to +x, sole at y = 9.
-  footN: { x: -18, y: -16, w: 48, h: 30 }, footF: { x: -18, y: -16, w: 48, h: 30 },
+  footN: { x: -25, y: -16, w: 66, h: 30 }, footF: { x: -25, y: -16, w: 66, h: 30 },
   // Wrist at the origin, fingers towards +y, thumb side +x.
-  handN: { x: -16, y: -13, w: 32, h: 40 }, handF: { x: -16, y: -13, w: 32, h: 40 },
+  handN: { x: -20, y: -19, w: 42, h: 50 }, handF: { x: -20, y: -19, w: 42, h: 50 },
   // Head joint at the origin, facing right.
-  head: { x: -26, y: -52, w: 56, h: 76 }, hairBack: { x: -30, y: -48, w: 60, h: 70 }, shade: { x: -26, y: -52, w: 56, h: 76 }, hairFront: { x: -26, y: -52, w: 56, h: 76 },
+  head: { x: -26, y: -52, w: 56, h: 76 }, hairBack: { x: -30, y: -48, w: 60, h: 76 }, shade: { x: -26, y: -52, w: 56, h: 76 }, hairFront: { x: -26, y: -52, w: 56, h: 76 },
   hat: { x: -54, y: -88, w: 116, h: 104 },
   // Pelvis joint at the origin, hanging straight down.
   skirtB: { x: -62, y: -22, w: 122, h: 124 }, skirtN: { x: -62, y: -22, w: 98, h: 124 }, skirtF: { x: -8, y: -22, w: 66, h: 124 },

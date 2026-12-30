@@ -16,6 +16,8 @@ Nothing yet. For each: what happened, where, which phone.
 - [ ] Something to spend money on after training is bought out (around duel 250): finishes sold by the gunsmith.
 - [ ] Survival tuned for a real thumb with carried wounds and bullets. The rules are tested, the difficulty is not.
 - [ ] A survival or endless run continues after the app was closed. Now the run is lost, its records are kept.
+- [ ] Figures: a serape or half-cape that drapes over a raised arm, hair pressed flat where a hat has just been shot off, the gun arm's shadow crossing the chest, more variety in women's calm faces.
+- [ ] Blood setting 'less' shows fewer drops but the same stains; paint smaller ones.
 
 ## 3. Planned for the first version, first to slip if the allowance runs short
 

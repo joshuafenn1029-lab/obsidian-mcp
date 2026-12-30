@@ -4,7 +4,7 @@ import { ellipse, type Pen, type P } from '../../src/art/pen';
 import { Rng } from '../../src/core/rng';
 import { barrel, beamSkin, crate, house, metal, opening, plain, shakes, stone, trough, wagon, wheel, wood } from '../kit/build';
 import { horseArt, tuftArt } from '../kit/drawings';
-import { flat } from '../kit/finish';
+import { flat, strata } from '../kit/finish';
 import { crag, floor, ground, tube } from '../kit/land';
 import { sprite } from '../kit/nature';
 import { Noise, smooth } from '../kit/noise';
@@ -222,7 +222,7 @@ const mill = (filter: string) => () => {
 
 const MINE = { h: 108, d: 900, x: 0 };
 const HEAD: V3 = [-24, 0, 1860];
-const slate = (seed: number): Skin => { const rock = stone('#000000', { w: 120, h: 46, gap: 1.6, seed, rough: 3 }).finish as Finish; return { color: '#6b7078', finish: (u, v, fp, out, p) => { rock(u, v + p[0] * 0.2, fp, out, p); out.v += noise.fbm(u * 0.004, p[1] * 0.012, 3) * 0.16; if (noise.fbm(u * 0.006 + seed, p[1] * 0.004, 3) > 0.26) { out.mix = 0.55; out.r = 150; out.g = 134; out.b = 66; } }, what: 'dirt' }; };
+const slate = (seed: number): Skin => { const rock = strata({ band: 74, seed, tilt: seed % 2 ? 0.34 : -0.3, crack: 1.6 }); return { color: '#5f6570', finish: (u, v, fp, out, p) => { rock(u, v, fp, out, p); out.v += noise.fbm(u * 0.004, p[1] * 0.012, 3) * 0.16; if (noise.fbm(u * 0.006 + seed, p[1] * 0.004, 3) > 0.26) { out.mix = 0.55; out.r = 150; out.g = 134; out.b = 66; } }, what: 'dirt' }; };
 function tent(w: World, s: Spot, len: number, r: number, h: number, seed: number): void {
   const c: Skin = { color: '#b9a884', what: 'wood', thin: 0.22, finish: (u, v, fp, out) => { out.v += noise.at(u * 0.02 + seed, v * 0.02) * 0.09; if (Math.abs((u / 62) % 1) < 0.03 && fp < 3) out.ink = 0.4; } };
   w.slab(s, [[-r, 46], [r, 46], [0, h]], -len, 0, { front: c, edge: c }); w.slab(s, [[-r, 0], [r, 0], [r, 48], [-r, 48]], -len + 3, -3, { front: c, edge: c });

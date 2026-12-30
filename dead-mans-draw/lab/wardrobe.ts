@@ -55,5 +55,18 @@ if (mode === 'boss') {
   for (const [name, who] of Object.entries(bosses)) { show(await portrait(who, { w: size, h: Math.round(size * 2.05), crop: 'full', face: 'narrow' }), size, Math.round(size * 2.05), name); }
   for (const [name, who] of Object.entries(bosses)) show(await portrait(who, { w: size, h: Math.round(size * 1.1), crop: 'bust', face: 'narrow' }), size, Math.round(size * 1.1), name);
 }
+if (mode === 'edges') {
+  // Paint that touches the edge of its canvas has been cut off. Every item, on every body it fits.
+  const { dress } = await import('../src/character/dress');
+  const bad = new Map<string, Set<string>>();
+  for (const i of ITEMS) for (const body of ['male', 'female'] as const) for (const build of ['lean', 'heavy'] as const) {
+    if (i.fits && !i.fits.includes(body)) continue;
+    const who = base(body === 'female', 0); who.build = build; who.items[i.slot] = i.id; if (i.slot === 'trinket') who.items.hat = 'hat.plainsman-tan';
+    const c = await dress(who, null, 2, ['calm']);
+    for (const [id, s] of c.sheets) { const { width: w, height: h } = s.canvas; const d = s.ctx.getImageData(0, 0, w, h).data; const a = (x: number, y: number) => d[(y * w + x) * 4 + 3]! > 40; let sides = ''; for (let y = 0; y < h; y++) { if (a(0, y) && !sides.includes('L')) sides += 'L'; if (a(w - 1, y) && !sides.includes('R')) sides += 'R'; } for (let x = 0; x < w; x++) { if (a(x, 0) && !sides.includes('T')) sides += 'T'; if (a(x, h - 1) && !sides.includes('B')) sides += 'B'; } if (sides) { const key = `${id} ${sides}`; if (!bad.has(key)) bad.set(key, new Set()); bad.get(key)!.add(i.id); } }
+    c.destroy();
+  }
+  for (const [k, v] of bad) console.info('EDGE', k, v.size > 12 ? `${v.size} items` : [...v].join(' '));
+}
 console.info('took', Math.round(performance.now() - t0), 'ms for', g.children.length);
 (window as unknown as Record<string, unknown>).__ready = true;

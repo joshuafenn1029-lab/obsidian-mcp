@@ -112,7 +112,7 @@ export const saloon: Place = {
     w.solid({ ink: 0.8, casts: false }, () => w.face([b.at(-196, 140, 14), b.at(196, 140, 14), b.at(196, 350, 14), b.at(-196, 350, 14)], { color: '#5b6a62', art: { ...mirror(), w: 392, h: 210 }, what: 'glass' }, { o: b.at(-196, 140, 14), u: [1, 0, 0], v: [0, 1, 0] }, b.at(0, 200, -50)));
     for (const x of [-414, 218]) for (const [i, y] of [[0, 136], [1, 212], [2, 288]]) { if (i) w.box(b, x, x + 196, y - 8, y, 8, 34, m); const art = bottles(196, 62, x + i * 7 + 500); w.solid({ ink: 0, casts: false }, () => w.face([b.at(x, y, 26), b.at(x + 196, y, 26), b.at(x + 196, y + 62, 26), b.at(x, y + 62, 26)], { color: '#ffffff', art, what: 'glass', lift: 0.06 }, { o: b.at(x, y, 26), u: [1, 0, 0], v: [0, 1, 0] }, undefined, true)); }
     opening(w, b, { kind: 'plain', at: -590, w: 112, h: 244, color: '#5a3224' }, '#6b3a2a', 8); opening(w, b, { kind: 'plain', at: 590, w: 112, h: 244, color: '#5a3224' }, '#6b3a2a', 8);
-    w.card([-104, 0, 1208], 150, 250, barman(), { what: 'wood', lift: 0.05 }, { casts: false });
+    w.card([-104, 24, 1208], 150, 250, barman(), { what: 'wood', lift: 0.12 }, { casts: false });
     // The bar itself.
     const f = new Spot([0, 0, 1140]);
     w.box(f, -480, 480, 0, 134, -56, 0, wood('#6b3524', { size: 200, seed: 6 }));
@@ -173,9 +173,9 @@ export const saloon: Place = {
   looks: { night: () => room(true), day: () => room(false) },
 };
 function room(late: boolean): Look {
-  const lamps: Lamp[] = [[560, 1.05], [560, 1.05], [900, 0.9], [640, 1.05], [640, 1.05]].map(([reach, power], i) => ({ at: i === 2 ? [0, 338, 860] : [lampAt[i][0], lampAt[i][1] + 18, lampAt[i][2]], reach, power }));
+  const lamps: Lamp[] = [[620, 1.7], [620, 1.7], [960, 2.1], [720, 1.8], [720, 1.8]].map(([reach, power], i) => ({ at: i === 2 ? [0, 338, 860] : [lampAt[i][0], lampAt[i][1] + 18, lampAt[i][2]], reach, power }));
   const mood: Mood = late ? {
-    sun: null, ambient: '#8f7074', shade: '#3c2230', deep: '#140a14', fill: 0.015,
+    sun: null, ambient: '#8f7074', shade: '#3c2230', deep: '#140a14', fill: 0.045,
     haze: { color: '#5e3a28', glow: '#e8a850', at: { x: 0, y: -210 }, reach: 200, density: 0.0002, from: 1200, height: 500, most: 0.3 },
     lamps, lampTint: '#ffb45e', windows: 0.7, windowTint: '#6f8fc4',
   } : {

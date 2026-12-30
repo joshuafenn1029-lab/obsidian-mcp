@@ -268,7 +268,9 @@ export class Easel {
           lr += a * lampTint[0]; lg += a * lampTint[1]; lb += a * lampTint[2];
         }
         const [br, bg, bb] = [r, g, b];
-        r = br * steps[e] + steps[e + 3]; g = bg * steps[e + 1] + steps[e + 4]; b = bb * steps[e + 2] + steps[e + 5];
+        // Light bleaches pale things. Iron and pine stay dark in it.
+        const dim = 1 - smooth(0.4, 0.72, t) * (1 - Math.min(1, 0.22 + (br * 0.3 + bg * 0.59 + bb * 0.11) / 190));
+        r = br * steps[e] + steps[e + 3] * dim; g = bg * steps[e + 1] + steps[e + 4] * dim; b = bb * steps[e + 2] + steps[e + 5] * dim;
         if (lr > 0) {
           const lift = 1 + touch.v * 1.4;
           r += (br * 0.86 + 26) * lr * lift; g += (bg * 0.86 + 20) * lg * lift; b += (bb * 0.86 + 12) * lb * lift;
