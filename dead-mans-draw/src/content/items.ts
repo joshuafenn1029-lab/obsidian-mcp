@@ -56,6 +56,7 @@ export const ITEMS: CosmeticItem[] = [
   it('hat.hangman-hood', 'The Hangman’s wide-brim', 'boss', 'boss', ['#3b322b', '#a58d62', D.coal], 'Banded with thirteen turns of rope.'),
   it('hat.undertaker-tall', 'The Undertaker’s tall hat', 'boss', 'boss', ['#201c22', '#0f0d11', '#6f6a78'], 'Crepe trails from it, for whoever is next.'),
   it('hat.reckoning-bone', 'The Last Reckoning', 'boss', 'boss', ['#d8cfb8', '#1a1216', '#8a1a14'], 'It fits you perfectly. It always did.'),
+  it('hat.tengallon-white', 'Bare-wood white', 'legendary', 'milestone', [D.white, D.coal, D.gold], 'There is nobody left to get it dirty.'),
 
   /* ------------------------------------------------------ hat trinkets: [main, second] */
   it('trinket.feather-eagle', 'Eagle feather', 'uncommon', 'loot', ['#efe6d2', '#4a3527'], 'Dropped, not taken. Ask the eagle.'),
@@ -102,6 +103,7 @@ export const ITEMS: CosmeticItem[] = [
   it('eyewear.patch-leather', 'Eyepatch', 'uncommon', 'loot', [D.coffee, D.soot], 'The other one is the good one.'),
   it('eyewear.monocle-gold', 'Gold monocle', 'epic', 'loot', [D.gold, '#d9e2dc'], 'Pops out at the worst moment, magnificently.'),
   it('eyewear.goggles-dust', 'Dust goggles', 'uncommon', 'loot', [D.saddle, '#4a4a3a'], 'Sand-proof. Bring two pairs to Cinder Gorge.'),
+  it('eyewear.spectacles-gold', 'Gold-rimmed spectacles', 'epic', 'milestone', [D.gold, '#dfe6df'], 'For seeing who it was, afterwards.'),
 
   /* ------------------------------------------------------------------ mouth: [main, tip] */
   it('mouth.cigar-fat', 'Fat cigar', 'uncommon', 'loot', ['#5a3a22', '#e8884a'], 'Lit by the last man who lost.'),
@@ -111,6 +113,7 @@ export const ITEMS: CosmeticItem[] = [
   it('mouth.pipe-corncob', 'Corncob pipe', 'uncommon', 'loot', [D.ochre, D.coffee], 'Draws better than its owner did.'),
   it('mouth.match-chewed', 'Chewed match', 'common', 'loot', [D.dust, '#8d3a28'], 'Striking.'),
   it('mouth.cigar-legend', 'The Outlaw’s last cigar', 'legendary', 'legendary', ['#3b2417', '#ffb25a'], 'It has never gone out. Nobody discusses it.'),
+  it('mouth.cigar-banded', 'Banker’s cigar', 'epic', 'milestone', ['#4a2e1a', '#ffb25a'], 'The band costs more than the leaf. That is banking.'),
 
   /* -------------------------------------------------------------- bandanas: [cloth, pattern] */
   it('bandana.kerchief-brick', 'Brick kerchief', 'common', 'loot', [D.brick, D.cream], 'Napkin, tourniquet, flag of truce.'),
@@ -121,6 +124,7 @@ export const ITEMS: CosmeticItem[] = [
   it('bandana.mask-paisley', 'Paisley mask', 'rare', 'loot', [D.madder, D.cream], 'Stolen from a bank, along with the bank.'),
   it('bandana.scarf-wool', 'Trail scarf', 'common', 'loot', [D.sage, D.pine], 'Somebody’s grandmother is looking for you.'),
   it('bandana.scarf-crimson', 'Long crimson scarf', 'epic', 'loot', ['#7c2320', '#4d1516'], 'Arrives a second after you do.'),
+  it('bandana.scarf-white', 'Unspotted scarf', 'epic', 'milestone', [D.white, D.ash], 'White on purpose.'),
 
   /* --------------------------------------------------------------------- neck: [main, second] */
   it('neck.string-black', 'String tie', 'common', 'loot', [D.coal], 'Black ribbon. Doubles as a fuse.'),
@@ -132,6 +136,7 @@ export const ITEMS: CosmeticItem[] = [
   it('neck.bones-string', 'Bone string', 'rare', 'loot', [D.bone, D.coffee], 'Chicken. Probably.'),
   it('neck.pearls-choker', 'Pearl choker', 'epic', 'loot', [D.white, D.coal], 'A gift from three husbands.', F),
   it('neck.noose-cut', 'The rope that broke', 'legendary', 'legendary', ['#a58d62', '#6f5a38'], 'They tried. It was a very good rope, too.'),
+  it('neck.string-red', 'Sunset ribbon', 'rare', 'milestone', [D.madder], 'One for every fifty. Laundry not included.'),
 
   /* ------------------------------------------------------------------ shirts: [cloth, trim, buttons] */
   it('shirt.work-white', 'Worn white shirt', 'common', 'start', [D.bone, '#c9bb9a', D.umber], 'White, historically.'),
@@ -146,6 +151,7 @@ export const ITEMS: CosmeticItem[] = [
   it('shirt.buckskin-tan', 'Buckskin shirt', 'uncommon', 'loot', ['#b98a55', '#8d6337', D.umber], 'Softer than the man who made it.'),
   it('shirt.blouse-cream', 'Cream blouse', 'common', 'start', [D.cream, D.linen, D.umber], 'Sleeves enough to hide an ace.', F),
   it('shirt.black-silk', 'Black silk shirt', 'epic', 'loot', ['#27232c', '#3d3744', D.silver], 'Cool to the touch. So is he, now.'),
+  it('shirt.bib-black', 'Buttoned black', 'epic', 'milestone', [D.coal, D.silver, D.silver], 'All fourteen buttons. Not one replaced.'),
 
   /* ------------------------------------------------------------------- vests: [front, trim, buttons] */
   it('vest.plain-brown', 'Plain vest', 'common', 'loot', ['#6b4a30', '#4b3322', D.brass], 'Pockets. Four. The height of luxury.'),
@@ -157,6 +163,7 @@ export const ITEMS: CosmeticItem[] = [
   it('vest.fringe-suede', 'Fringed suede', 'uncommon', 'shop', ['#a8763f', '#7d5227', D.umber], 'Arrives, then arrives again.', { price: 420 }),
   it('vest.leather-black', 'Oiled leather vest', 'rare', 'loot', ['#2e2624', '#4d3b32', D.iron], 'Creaks at exactly the wrong moments.'),
   it('vest.silver-thread', 'Silver-thread vest', 'legendary', 'legendary', ['#3a3f4a', D.silver, D.silver], 'Moonlight, tailored.'),
+  it('vest.brocade-black', 'Four-wall brocade', 'epic', 'milestone', ['#29252c', D.gold, D.gold], 'Cut from a curtain in a town that no longer needs one.'),
 
   /* -------------------------------------------------------------------- coats: [cloth, lining, trim] */
   it('coat.duster-tan', 'Trail duster', 'uncommon', 'loot', ['#a98a5c', '#7a6040', D.umber], 'Ankle-length, for people who like entrances.'),
@@ -175,6 +182,8 @@ export const ITEMS: CosmeticItem[] = [
   it('coat.jackal-hide', 'Jackal-collar coat', 'boss', 'boss', ['#3a312c', '#8d7f66', D.bone], 'The collar still bristles.'),
   it('coat.undertaker-tails', 'Mourning tailcoat', 'boss', 'boss', ['#211d25', '#4b4658', '#7d788a'], 'Measured for a taller man. They all were.'),
   it('coat.reckoning-ash', 'Coat of ash', 'boss', 'boss', ['#8d877b', '#2a2023', '#a3120f'], 'Leaves no footprints, only a chill.'),
+  it('coat.duster-bone', 'Bone duster', 'epic', 'milestone', ['#d6c8a8', '#7a6040', D.umber], 'Pale enough to be seen coming. They still did not leave.'),
+  it('coat.caped-campfire', 'Campfire greatcoat', 'legendary', 'milestone', ['#4b3a3a', '#c08a3a', D.gold], 'Smells of twelve stories, all of them yours now.'),
 
   /* ------------------------------------------------------------------- straps: [leather, metal] */
   it('strap.bandolier-single', 'Bandolier', 'uncommon', 'loot', [D.umber, D.brass], 'Thirty rounds. You get three.'),
@@ -183,6 +192,7 @@ export const ITEMS: CosmeticItem[] = [
   it('strap.satchel-worn', 'Post satchel', 'common', 'loot', ['#7d5633', D.brass], 'Eleven undelivered letters.'),
   it('strap.rope-coil', 'Coil of rope', 'uncommon', 'loot', ['#b79c6d', D.umber], 'Forty feet. Never asked what for.'),
   it('strap.shoulder-rig', 'Shoulder rig', 'rare', 'loot', [D.coffee, D.iron], 'The empty holster is the worrying part.'),
+  it('strap.bandolier-odd', 'One of each', 'epic', 'milestone', ['#6a4a34', D.silver], 'No two rounds alike. Neither were they.'),
 
   /* --------------------------------------------------------------------- chest: [main, second] */
   it('chest.star-sheriff', 'Sheriff’s star', 'rare', 'loot', [D.silver, D.iron], 'Worn by better men and worse ones.'),
@@ -191,6 +201,7 @@ export const ITEMS: CosmeticItem[] = [
   it('chest.rose-lapel', 'Lapel rose', 'rare', 'loot', [D.rose, D.moss], 'Pinned on by somebody who meant it.'),
   it('chest.medal-valor', 'Valor medal', 'epic', 'achievement', [D.gold, D.navy], 'For conspicuous stubbornness.'),
   it('chest.star-shot', 'Star with a hole in it', 'legendary', 'legendary', [D.silver, D.coal], 'It almost worked.'),
+  it('chest.badge-marshal', 'Honorary marshal', 'rare', 'milestone', [D.gold, D.iron], 'Honorary means unpaid.'),
 
   /* -------------------------------------------------------------------- gloves: [leather, trim] */
   it('gloves.work-tan', 'Work gloves', 'common', 'loot', [D.saddle, D.umber], 'Honest gloves. Third owner.'),
@@ -199,6 +210,7 @@ export const ITEMS: CosmeticItem[] = [
   it('gloves.gauntlet-fringe', 'Fringed gauntlets', 'rare', 'loot', ['#a8763f', D.umber], 'Wave slowly for full effect.'),
   it('gloves.lace-black', 'Black lace gloves', 'boss', 'boss', ['#231d26', '#4b3b48'], 'She never took them off. Not even to shoot.'),
   it('gloves.stud-silver', 'Studded gloves', 'epic', 'loot', [D.coal, D.silver], 'Shake hands once.'),
+  it('gloves.riding-white', 'Clean hands', 'epic', 'milestone', [D.white, D.linen], 'The judge asked to shake one.'),
 
   /* --------------------------------------------------------------------- belts: [leather, metal] */
   it('belt.plain-leather', 'Basic belt', 'common', 'start', ['#5f4028', D.brass], 'Holds up the trousers. That is the whole pitch.'),
@@ -208,6 +220,7 @@ export const ITEMS: CosmeticItem[] = [
   it('belt.studded-dark', 'Studded belt', 'uncommon', 'shop', [D.coffee, D.silver], 'Weighs as much as a small regret.', { price: 340 }),
   it('belt.sash-madder', 'Madder sash', 'uncommon', 'loot', ['#80332b', '#5b221f'], 'Silk, wound twice, for luck and lumbago.'),
   it('belt.snake-skin', 'Rattler belt', 'rare', 'loot', ['#a08b5c', D.brass], 'He was longer in person.'),
+  it('belt.cartridge-notched', 'Notched cartridge belt', 'epic', 'milestone', ['#4e3422', D.gold], 'Thirty notches. It holds up trousers with difficulty.'),
 
   /* ----------------------------------------------------------------------- buckles: [metal, detail] */
   it('buckle.square-brass', 'Square brass buckle', 'common', 'start', [D.brass, D.umber], 'Square. Brass. A buckle.'),
@@ -244,6 +257,7 @@ export const ITEMS: CosmeticItem[] = [
   it('boots.moccasin-tall', 'Tall moccasins', 'uncommon', 'loot', ['#a87a4a', '#8a5e36', D.bone], 'Not a sound. Check behind you.'),
   it('boots.laced-tall', 'Tall laced boots', 'uncommon', 'loot', ['#4a352a', '#3a2920', D.brass], 'Nineteen eyelets. Leave early.'),
   it('boots.silver-toe', 'Silver-toed boots', 'epic', 'loot', [D.coal, '#2e282e', '#cfd3d4'], 'The last thing several people saw.'),
+  it('boots.spurred-gold', 'Gold spurs', 'epic', 'milestone', ['#3a2920', '#2e2119', D.gold], 'They hear you coming and start packing.'),
 ];
 
 const byId = new Map(ITEMS.map((i) => [i.id, i]));

@@ -1,4 +1,5 @@
 /** Changing the saved game: write plainly on a copy, then hand back the old object wherever nothing moved. */
+import type { DuelResult } from '../types/duel';
 import type { Profile } from '../types/profile';
 
 /** What the systems need to remember that no screen ever shows. Saved beside the profile. */
@@ -11,13 +12,12 @@ export interface Backstage {
   places: string[];
   /** The last few people met, newest first. */
   faces: string[];
-  /** Losses in a row. */
-  slump: number;
-  /** Days on which a duel was finished, counted, and the last of them. */
-  days: number;
-  lastDay: number;
+  /** The last few drifters beaten, so the same one is not paid for twice. */
+  beaten: string[];
+  /** How the last duel ended. Some revolvers care. */
+  last: Pick<DuelResult, 'outcome' | 'how' | 'shots'> | null;
 }
-export const newBackstage = (): Backstage => ({ dry: 0, sinceLegend: 0, places: [], faces: [], slump: 0, days: 0, lastDay: 0 });
+export const newBackstage = (): Backstage => ({ dry: 0, sinceLegend: 0, places: [], faces: [], beaten: [], last: null });
 
 /** Free to change, except outlaw records: those are shared until `record` copies one. */
 export const copy = (p: Profile): Profile => ({

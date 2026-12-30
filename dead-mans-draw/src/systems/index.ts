@@ -1,3 +1,6 @@
-// CONTRACT: `systems`. Placeholder until the systems engineer builds it.
+// CONTRACT: `systems`. Everything between two duels, wired to this browser. The rules are in game.ts and run without one.
 import type { GameSystems } from '../types/systems';
-export const systems: GameSystems = new Proxy({} as GameSystems, { get: (_t, key) => { throw new Error(`systems.${String(key)} is not built yet`); } });
+import { createSystems } from './game';
+import { browserPorts } from './ports';
+
+export const systems: GameSystems = createSystems(browserPorts());

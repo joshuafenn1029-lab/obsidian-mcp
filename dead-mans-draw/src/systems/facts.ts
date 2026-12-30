@@ -5,6 +5,7 @@ import type { EnemyProfile } from '../types/enemies';
 import type { Encounter } from '../types/modes';
 import type { Profile } from '../types/profile';
 import type { WeaponClass } from '../types/weapons';
+import type { Backstage } from './state';
 
 export interface Facts {
   encounter: Encounter;
@@ -35,7 +36,7 @@ export interface Facts {
   minute: number;
 }
 
-export function readDuel(p: Profile, encounter: Encounter, result: DuelResult, minute: number): Facts {
+export function readDuel(p: Profile, back: Backstage, encounter: Encounter, result: DuelResult, minute: number): Facts {
   const { enemy } = encounter;
   const win = result.outcome === 'win';
   const killed = win && (result.how === 'killed' || result.how === 'bled-out');
@@ -47,7 +48,8 @@ export function readDuel(p: Profile, encounter: Encounter, result: DuelResult, m
     clean: win && result.shots > 0 && result.hits >= result.shots, oneShot: win && result.shots === 1,
     shot: hits.length ? Math.min(...hits) : null, opener: first && first.shotTime !== null && first.zone !== null && first.zone !== 'miss' ? first.shotTime : null,
     weaponId: p.weapons.equipped, weaponClass: weaponById(p.weapons.equipped).class,
-    firstWin: win && !(p.registry[enemy.id]?.wins ?? 0),
+    // Common drifters have no record, only a short memory of who has just been beaten.
+    firstWin: win && !(p.registry[enemy.id]?.wins ?? 0) && !back.beaten.includes(enemy.id),
     wrongHand: win && w.armN > 0, onOneKnee: win && w.legN + w.legF > 0, gutShot: win && w.stomach > 0, minute,
   };
 }

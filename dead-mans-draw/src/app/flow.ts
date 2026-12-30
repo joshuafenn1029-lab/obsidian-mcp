@@ -130,6 +130,8 @@ export function walkAway(): void {
   const wasRun = last && last.mode !== 'frontier' && last.mode !== 'practice' && duel;
   if (challenge) { leaveDuel(); home({ at: 'modes' }); return; }
   if (wasRun) { abandonRun(); return; }
+  const result = last?.mode === 'frontier' ? duel?.quit() : null;
+  if (last && result) systems.settle(last, result);
   leaveDuel();
   home({ at: 'map' });
 }

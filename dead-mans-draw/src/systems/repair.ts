@@ -18,6 +18,8 @@ import { newBackstage, type Backstage } from './state';
 type Raw = Record<string, unknown>;
 export const isObject = (v: unknown): v is Raw => typeof v === 'object' && v !== null && !Array.isArray(v);
 const MOST = 1e12;
+/** How many places, faces and beaten drifters are remembered. */
+export const MEMORY = 8;
 const itemIds = new Set(ITEMS.map((i) => i.id));
 const weaponIds = new Set(WEAPONS.map((w) => w.id));
 const skinIds = new Set(SKINS.map((s) => s.id));
@@ -230,7 +232,8 @@ export function repairProfile(v: unknown, o: { seed: number; now: number; rescue
 export function repairBackstage(v: unknown): Backstage {
   const m = new Mender();
   const r = m.object(v, 'backstage');
-  const d = newBackstage();
-  const words = (key: 'places' | 'faces'): string[] => m.list(r[key], key).filter((s): s is string => typeof s === 'string').slice(0, 8);
-  return { dry: m.int(r.dry, 'dry', d.dry, 0, 1000), sinceLegend: m.int(r.sinceLegend, 'sinceLegend', d.sinceLegend, 0, 1e6), places: words('places'), faces: words('faces'), slump: m.int(r.slump, 'slump', 0, 0, 1e6), days: m.int(r.days, 'days', 0, 0, 1e6), lastDay: m.int(r.lastDay, 'lastDay', 0, 0, 1e9) };
+  const words = (key: 'places' | 'faces' | 'beaten'): string[] => m.list(r[key], key).filter((s): s is string => typeof s === 'string').slice(0, MEMORY);
+  const l = r.last;
+  const last = isObject(l) && typeof l.shots === 'number' && ['win', 'loss', 'draw'].includes(l.outcome as string) && typeof l.how === 'string' ? ({ outcome: l.outcome, how: l.how, shots: l.shots } as Backstage['last']) : null;
+  return { ...newBackstage(), dry: m.int(r.dry, 'dry', 0, 0, 1000), sinceLegend: m.int(r.sinceLegend, 'sinceLegend', 0, 0, 1e6), places: words('places'), faces: words('faces'), beaten: words('beaten'), last };
 }

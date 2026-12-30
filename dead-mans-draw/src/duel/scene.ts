@@ -92,7 +92,7 @@ export class DuelScene implements Scene {
     this.sim = new DuelSim({
       seed: o.seed ?? freshSeed(), distance: e.distance, signal: ENVIRONMENTS[e.environment].signal, rules: e.rules,
       aim: { sensitivity: 1.35 * settings.sensitivity, assist: settings.assist, trigger: settings.trigger },
-      player: { name: p.name, body: p.appearance.body, build: p.appearance.build, hasHat: Boolean(p.appearance.items.hat), style: 'upright', stats: p.stats, traits: {}, ...(e.playerWounds ? { wounds: e.playerWounds } : {}) },
+      player: { name: p.name, body: p.appearance.body, build: p.appearance.build, hasHat: Boolean(p.appearance.items.hat), style: 'upright', stats: p.stats, traits: e.playerTraits ?? {}, ...(e.playerWounds ? { wounds: e.playerWounds } : {}) },
       enemy: enemySetup(e.enemy, { seed: freshSeed(), familiarity: o.familiarity ?? 0, ...(o.shadow ? { shadow: o.shadow } : {}) }),
     });
     this.camera.shakeAllowed = settings.shake;
@@ -330,6 +330,15 @@ export class DuelScene implements Scene {
     this.grip.update(dt, home, this.thumb, mode, sim.nerve, sim.nerve < 1 && sim.gripping && player.stateT > 3, size);
   }
 
+  /** Leaving in the middle of it: a loss, and everybody saw. Null once the duel has its own result. */
+  quit(): DuelResult | null {
+    const { sim } = this;
+    if (sim.result) return null;
+    return {
+      outcome: 'loss', how: 'quit', exchanges: [], shots: 0, hits: 0, zones: [], headshots: 0, bestReaction: null, bestShotTime: null, fouls: 0, hatShot: false, disarmed: false, untouched: false,
+      quality: 0, playerWounds: sim.player.wounds, enemyWounds: sim.enemy.wounds, bulletsLeft: sim.player.bullets, distance: sim.cfg.distance, duration: sim.time,
+    };
+  }
   setPaused(on: boolean): void {
     if (this.paused === on || this.sim.phase === 'over') return;
     this.paused = on;
