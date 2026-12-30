@@ -2,9 +2,9 @@
 import { Emitter } from '../core/emitter';
 import { approach, clamp, lerp, wander, type Vec } from '../core/math';
 import { Rng } from '../core/rng';
-import { Animator, idleIntent, type Intent } from '../rig/animator';
+import { Animator, idleIntent, RISE_TIME, type Contact, type Intent } from '../rig/animator';
 import { centerOf, distanceTo, hitShapes, hitTest, muzzleOffset, type HitShape } from '../rig/hit';
-import { bodySpec, fromBone } from '../rig/skeleton';
+import { bodySpec, fromBone, type Pose } from '../rig/skeleton';
 import { other, type Side } from '../types/common';
 import { NO_WOUNDS, type DownManner, type DuelConfig, type DuelEvent, type DuelistSetup, type DuelPhase, type DuelResult, type ExchangePlan, type ExchangeRecord, type GunState, type HitPart, type Impact, type Wounds, type Zone } from '../types/duel';
 import { finished, handFor, handicap, isLethal, TRAUMA, wound, zoneOf, type Handicap } from './wounds';
@@ -16,9 +16,14 @@ const FOUL_PULL = 24;
 const DRAW_PULL = 7;
 const FUMBLE = 0.55;
 const AFTERMATH = 1.7;
+/** Seconds a man who gets back up lies there first. Long enough to believe it. */
+const LIE_STILL = 1.1;
+const STANCE: Record<GunState, Intent['stance']> = { waiting: 'idle', hover: 'hover', fumble: 'idle', drawing: 'draw', aiming: 'aim', fired: 'fired', lost: 'lost', holstering: 'holster', down: 'down' };
 
 /** World distance between the two for a number of paces. */
 export const separation = (paces: number): number => 330 + (clamp(paces, 5, 80) - 8) * 10.8;
+
+const NOTHING: readonly Contact[] = [];
 
 export class Duelist {
   state: GunState = 'waiting';
@@ -37,6 +42,8 @@ export class Duelist {
   rattled = 0;
   readonly animator: Animator;
   readonly intent: Intent = idleIntent();
+  private cached: { shapes: HitShape[]; hat: boolean; gun: Pose['gun'] } | null = null;
+  private heard = 0;
 
   constructor(readonly side: Side, readonly setup: DuelistSetup, readonly x: number, bullets: number, seed: number) {
     this.wounds = { ...NO_WOUNDS, ...setup.wounds };
@@ -44,13 +51,32 @@ export class Duelist {
     this.hat = setup.hasHat;
     this.armor = { ...setup.traits.armor };
     this.undying = setup.traits.undying ?? 0;
-    this.animator = new Animator(bodySpec(setup.body, setup.build), seed);
+    this.animator = new Animator(bodySpec(setup.body, setup.build), seed, setup.style);
   }
   /** +1 looks right, -1 looks left. */
   get face(): 1 | -1 { return this.side === 'player' ? 1 : -1; }
   toLocal(p: Vec): Vec { return { x: (p.x - this.x) * this.face, y: p.y }; }
   toWorld(p: Vec): Vec { return { x: this.x + p.x * this.face, y: p.y }; }
-  shapes(): HitShape[] { return hitShapes(this.animator.solved, this.animator.body, { hat: this.hat, gun: this.animator.pose.gun }); }
+  /** Where he can be hit in the pose he is in now. Worked out once per pose, however often it is asked for. */
+  shapes(): HitShape[] {
+    const { hat, animator: { solved, body, pose: { gun } } } = this;
+    if (!this.cached || this.cached.hat !== hat || this.cached.gun !== gun) this.cached = { shapes: hitShapes(solved, body, { hat, gun }), hat, gun };
+    return this.cached.shapes;
+  }
+  /** Steps the body. The only place that may, because the hit shapes go stale with it. */
+  move(h: number): void { this.animator.update(h, this.intent); this.cached = null; }
+  /** What met the ground since the last time somebody asked. */
+  landed(): readonly Contact[] {
+    const { contacts } = this.animator;
+    if (contacts.length < this.heard) this.heard = 0;
+    if (contacts.length === this.heard) return NOTHING;
+    const news = contacts.slice(this.heard);
+    this.heard = contacts.length;
+    return news;
+  }
+  /** Shot dead to all appearances, but he is not done. */
+  get playingDead(): boolean { return this.intent.down !== null && this.down === null; }
+  getUp(): void { this.animator.revive(); this.intent.down = null; this.heard = this.animator.contacts.length; }
   set(state: GunState): void { this.state = state; this.stateT = 0; }
   get active(): boolean { return this.state !== 'fired' && this.state !== 'lost' && this.state !== 'down' && this.state !== 'holstering'; }
 }
@@ -91,6 +117,8 @@ export class DuelSim {
   private readonly rng: Rng;
   private readonly aimRng: Rng;
   private acc = 0;
+  /** Time the bodies have not lived through yet. Always one step, except headless. */
+  private owed = 0;
   private wait = 3;
   private held = 0;
   private shaking = false;
@@ -101,10 +129,12 @@ export class DuelSim {
   private hipPending = false;
   private fumbleLeft = 0;
   private fouls = 0;
-  private fakesDone = 0;
+  private fakes: ExchangePlan['fakes'] = [];
   private flights: Flight[] = [];
   private shotId = 0;
   private spentT = 0;
+  /** Earliest moment of the aftermath at which the next exchange may start: somebody is still getting to his feet. */
+  private notBefore = 0;
   private ropeAt = -1;
   private enemyShots = 0;
   private enemyAim = { left: 0, target: 'chest' as Zone };
@@ -112,7 +142,11 @@ export class DuelSim {
   private tally = { shots: 0, hits: 0, zones: [] as Zone[], hat: false, disarmed: false, quality: 0 };
   private lastEnemyZone: Zone | null = null;
 
-  constructor(readonly cfg: DuelConfig) {
+  /**
+   * `headless`: nobody is watching. The rules and the clock stay exactly the same, but while no bullet can fly the bodies are only
+   * brought up to date ten times a second, which makes a duel several times cheaper. For bots and balancing.
+   */
+  constructor(readonly cfg: DuelConfig, private readonly headless = false) {
     this.rng = new Rng(cfg.seed);
     this.aimRng = this.rng.fork('aim');
     const half = separation(cfg.distance) / 2;
@@ -133,6 +167,9 @@ export class DuelSim {
     while (this.acc >= STEP) { this.acc -= STEP; this.tick(STEP); }
   }
 
+  /** 0-1: how far the clock stands between the last step and the next. Pictures are drawn between the two, so slow motion stays smooth. */
+  get alpha(): number { return this.acc / STEP; }
+
   /** For interruptions (phone call, app switch): the current exchange starts over with a new wait. */
   restartExchange(): void {
     if (this.phase === 'standoff' || (this.phase === 'draw' && !this.player.shotThisExchange && !this.enemy.shotThisExchange && !this.flights.length)) {
@@ -151,9 +188,15 @@ export class DuelSim {
     else if (this.phase === 'draw') this.drawPhase(h);
     else if (this.phase === 'aftermath') this.aftermath();
     this.fly(h);
-    this.pose(this.player, h);
-    this.pose(this.enemy, h);
+    this.bodies(h);
     this.speed = approach(this.speed, 0, 14, h);
+  }
+  private bodies(h: number): void {
+    this.owed += h;
+    if (this.headless && this.phase !== 'draw' && this.owed < 0.1) return;
+    this.pose(this.player, this.owed);
+    this.pose(this.enemy, this.owed);
+    this.owed = 0;
   }
 
   /* --------------------------------------------------------------- input */
@@ -199,6 +242,14 @@ export class DuelSim {
     else if (player.state === 'aiming' && this.cfg.aim.trigger === 'release') this.playerShoots(false);
   }
 
+  /** The system took the touch away (a call, a notification, the pause button). Never a shot: a raised gun stays up and the next touch takes it over. */
+  cancel(): void {
+    if (!this.gripping) return;
+    this.gripping = false;
+    this.events.emit({ type: 'grip', on: false });
+    if (this.player.state === 'hover') { this.player.set('waiting'); this.nerve = 0; }
+  }
+
   /** The separate trigger, for players who prefer one. */
   fire(): void {
     if (this.player.state === 'aiming') this.playerShoots(false);
@@ -214,7 +265,6 @@ export class DuelSim {
     this.sinceSignal = null;
     this.tension = 0;
     this.danger = 0;
-    this.fakesDone = 0;
     this.spentT = 0;
     this.enemyShots = 0;
     this.hipPending = false;
@@ -241,6 +291,7 @@ export class DuelSim {
       playerTimes: this.records.map((r) => r.shotTime).filter((t): t is number => t !== null),
       playerFouls: this.fouls, lastEnemyZone: this.lastEnemyZone,
     });
+    this.fakes = [...this.plan.fakes].sort((a, b) => a.at - b.at);
     this.records.push({ n: this.exchange, reaction: null, shotTime: null, zone: null, enemyShotTime: null, enemyZone: null, foul: false, nerve: 0 });
     this.events.emit({ type: 'exchange', n: this.exchange, plan: this.plan });
     for (const trick of this.plan.tricks) if (trick !== 'sand' && trick !== 'rope') this.events.emit({ type: 'trick', trick });
@@ -260,10 +311,9 @@ export class DuelSim {
     } else if (this.gripping && this.player.state === 'hover') this.steady(h);
     this.tension = plan.dirtyAt === undefined ? clamp((this.phaseT - (this.wait - 1.35)) / 1.35) : 0;
 
-    const fakes = [...plan.fakes].sort((a, b) => a.at - b.at);
-    const next = fakes[this.fakesDone];
+    const next = this.fakes[0];
     if (next && this.phaseT >= next.at * this.wait) {
-      this.fakesDone += 1;
+      this.fakes.shift();
       this.enemy.animator.fake(next.kind);
       this.events.emit({ type: 'fake', kind: next.kind });
     }
@@ -499,7 +549,7 @@ export class DuelSim {
     by.shotThisExchange = true;
     if (by.side === 'player' || this.enemyShots <= 1) by.bullets = Math.max(0, by.bullets - 1);
     by.set('fired');
-    by.animator.recoil();
+    by.animator.recoil(by.setup.stats.power);
     this.flights.push({ hit, left: flight });
     this.events.emit({ type: 'shot', id, by: by.side, from, to, flight, hip, outcome: hit });
   }
@@ -512,7 +562,8 @@ export class DuelSim {
     const zone: Zone = part ? zoneOf(part, victim.hand) : 'miss';
     const armored = (victim.armor[zone] ?? 0) > 0;
     const mortal = isLethal(zone) && !armored;
-    const undying = mortal && zone !== 'head' && victim.undying > 0;
+    // Without another exchange there is nothing to get up for.
+    const undying = mortal && zone !== 'head' && victim.undying > 0 && this.exchange < this.cfg.rules.exchanges;
     const tough = 1 - clamp(victim.setup.stats.toughness) * 0.6;
     const trauma = armored ? 8 : mortal ? 100 : Math.round((TRAUMA[zone] ?? 0) * by.setup.stats.power * tough);
     return { shot, by: by.side, victim: victim.side, zone, part, at, local, from, armored, lethal: mortal && !undying, undying, trauma: undying ? 45 : trauma, quality: this.grade(by, zone, armored) };
@@ -547,6 +598,7 @@ export class DuelSim {
     const calm = 1 - (victim.setup.traits.composure ?? 0) * 0.8;
     if (hit.zone === 'miss' || !hit.part) {
       victim.rattled = Math.min(1.5, victim.rattled + 0.18 * calm);
+      victim.animator.flinch('miss', 0.6);
       this.events.emit({ type: 'impact', hit });
       return;
     }
@@ -563,7 +615,12 @@ export class DuelSim {
       return;
     }
     if (hit.lethal) { this.fall(victim, 'killed', hit.zone); return; }
-    if (hit.undying) { victim.undying -= 1; victim.intent.doubled = true; this.events.emit({ type: 'doubled', who: victim.side }); }
+    if (hit.undying) {
+      victim.undying -= 1;
+      victim.intent.down = { manner: 'killed', zone: hit.zone };
+      victim.set('lost');
+      return;
+    }
     if (hit.armored) { this.jolt(victim, 0.5 * calm); return; }
 
     const armed = victim.state === 'drawing' || victim.state === 'aiming';
@@ -615,28 +672,28 @@ export class DuelSim {
   private endExchange(): void {
     this.phase = 'aftermath';
     this.phaseT = 0;
+    this.notBefore = 0;
     this.danger = 0;
     this.aim.ready = 0;
     for (const d of [this.player, this.enemy]) {
       const over = finished(d.wounds);
-      if (d.state !== 'down' && over) this.fall(d, over, d.wounds.stomach ? 'stomach' : d.wounds.legN && d.wounds.legF ? 'leg' : 'gunArm');
+      if (d.state !== 'down' && !d.playingDead && over) this.fall(d, over, d.wounds.stomach ? 'stomach' : d.wounds.legN && d.wounds.legF ? 'leg' : 'gunArm');
     }
     this.events.emit({ type: 'exchange-over', n: this.exchange });
   }
 
   private aftermath(): void {
-    for (const d of [this.player, this.enemy]) if (d.state !== 'down' && d.state !== 'holstering' && d.stateT > 0.5 && this.phaseT > 0.5) d.set('holstering');
-    if (this.phaseT < AFTERMATH) return;
-    const done = this.player.state === 'down' || this.enemy.state === 'down' || this.exchange >= this.cfg.rules.exchanges;
-    if (done) this.finish();
-    else {
-      for (const d of [this.player, this.enemy]) {
-        // The worst of a gut wound passes; the wound does not.
-        if (d.intent.doubled && d.wounds.stomach > 0) d.intent.doubled = true;
-        else if (d.intent.doubled) { d.intent.doubled = false; this.events.emit({ type: 'rise', who: d.side }); }
-      }
-      this.startExchange();
+    for (const d of [this.player, this.enemy]) {
+      if (d.playingDead) {
+        if (this.phaseT <= LIE_STILL) continue;
+        d.getUp();
+        this.notBefore = this.phaseT + RISE_TIME;
+        this.events.emit({ type: 'rise', who: d.side });
+      } else if (d.state !== 'down' && d.state !== 'holstering' && d.stateT > 0.5 && this.phaseT > 0.5) d.set('holstering');
     }
+    if (this.phaseT < AFTERMATH) return;
+    if (this.player.state === 'down' || this.enemy.state === 'down' || this.exchange >= this.cfg.rules.exchanges) this.finish();
+    else if (this.phaseT >= this.notBefore) this.startExchange();
   }
 
   private finish(): void {
@@ -679,6 +736,9 @@ export class DuelSim {
     intent.hurtF = d.wounds.armF > 0;
     if (d.wounds.stomach > 0) intent.doubled = true;
     if (d.wounds.legN + d.wounds.legF > 0) intent.kneeling = true;
+    intent.tension = this.tension;
+    intent.hip = d.side === 'player' && this.hipPending;
+    intent.nerve = d.side === 'player' ? this.nerve : 1;
     intent.shake = d.side === 'player' ? (this.shaking && d.state === 'hover' ? 1 - this.nerve : 0) + d.wounds.trauma / 220 : d.wounds.trauma / 220;
     if (d.side === 'player' && (d.state === 'drawing' || d.state === 'aiming')) intent.aimAt = d.toLocal(this.aim);
     else if (d.side === 'enemy' && (d.state === 'drawing' || d.state === 'aiming')) {
@@ -686,11 +746,11 @@ export class DuelSim {
       const w = foe.toWorld(p);
       intent.aimAt = d.toLocal(w);
     }
-    const map: Record<GunState, Intent['stance']> = { waiting: 'idle', hover: 'hover', fumble: 'idle', drawing: 'draw', aiming: 'aim', fired: 'fired', lost: 'lost', holstering: 'holster', down: 'down' };
-    intent.stance = map[d.state];
+    intent.stance = STANCE[d.state];
     // The enemy's hand drifts to his iron while the wait runs down.
     if (d.side === 'enemy' && d.state === 'waiting' && this.phase === 'standoff' && this.phaseT > 0.6) intent.stance = 'hover';
-    d.animator.update(h, intent);
+    d.move(h);
+    for (const c of d.landed()) this.events.emit({ type: 'contact', who: d.side, what: c.what, at: d.toWorld({ x: c.x, y: 0 }), power: c.power });
   }
 }
 

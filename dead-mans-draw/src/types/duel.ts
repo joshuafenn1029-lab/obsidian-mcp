@@ -202,7 +202,7 @@ export type DuelEvent =
   | { type: 'fake'; kind: FakeKind }
   | { type: 'trick'; trick: TrickId }
   | { type: 'signal'; dirty: boolean }
-  | { type: 'foul'; count: number; bulletLost: boolean }
+  | { type: 'foul'; count: number; bulletLost: boolean; /** The gun he carries lets the first one go. */ forgiven?: boolean }
   | { type: 'draw'; by: Side; reaction: number }
   | { type: 'level'; by: Side }
   | { type: 'shot'; id: number; by: Side; from: Vec; to: Vec; flight: number; hip: boolean; outcome: Impact }

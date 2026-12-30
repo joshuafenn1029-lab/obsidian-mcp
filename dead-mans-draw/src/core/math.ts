@@ -7,7 +7,7 @@ export const lerp = (a: number, b: number, t: number): number => a + (b - a) * t
 export const invLerp = (a: number, b: number, v: number): number => (a === b ? 0 : clamp((v - a) / (b - a)));
 export const remap = (v: number, a: number, b: number, c: number, d: number): number => lerp(c, d, invLerp(a, b, v));
 export const dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
-export const rotate = (p: Vec, r: number): Vec => ({ x: p.x * Math.cos(r) - p.y * Math.sin(r), y: p.x * Math.sin(r) + p.y * Math.cos(r) });
+export const rotate = (p: Vec, r: number): Vec => { const c = Math.cos(r); const s = Math.sin(r); return { x: p.x * c - p.y * s, y: p.x * s + p.y * c }; };
 export const deg = (d: number): number => (d * Math.PI) / 180;
 /** Shortest way round from a to b. */
 export const angleTo = (a: number, b: number): number => ((((b - a) % TAU) + TAU * 1.5) % TAU) - Math.PI;

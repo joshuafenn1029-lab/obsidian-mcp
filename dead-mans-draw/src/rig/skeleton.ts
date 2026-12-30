@@ -14,7 +14,8 @@ import type { BodyType, Build } from '../types/appearance';
 export const BONES = ['pelvis', 'spine', 'chest', 'neck', 'head', 'armN1', 'armN2', 'handN', 'armF1', 'armF2', 'handF', 'legN1', 'legN2', 'footN', 'legF1', 'legF2', 'footF'] as const;
 export type BoneId = (typeof BONES)[number];
 
-const PARENT: Record<BoneId, BoneId | null> = {
+/** Who hangs from whom. `solve` below is the same thing written out for speed. */
+export const PARENT: Record<BoneId, BoneId | null> = {
   pelvis: null, spine: 'pelvis', chest: 'spine', neck: 'chest', head: 'neck',
   armN1: 'chest', armN2: 'armN1', handN: 'armN2', armF1: 'chest', armF2: 'armF1', handF: 'armF2',
   legN1: 'pelvis', legN2: 'legN1', footN: 'legN2', legF1: 'pelvis', legF2: 'legF1', footF: 'legF2',
@@ -75,41 +76,38 @@ export const restPose = (): Pose => ({
 export interface Joint { x: number; y: number; r: number }
 export type Solved = Record<BoneId, Joint>;
 
-const offsetOf = (bone: BoneId, body: BodySpec): Vec => {
-  switch (bone) {
-    case 'pelvis': return { x: 0, y: -body.hipHeight };
-    case 'spine': return body.spine;
-    case 'chest': return body.chest;
-    case 'neck': return body.neck;
-    case 'head': return body.head;
-    case 'armN1': return body.shoulderN;
-    case 'armF1': return body.shoulderF;
-    case 'armN2': case 'armF2': return { x: 0, y: body.upperArm };
-    case 'handN': case 'handF': return { x: 0, y: body.foreArm };
-    case 'legN1': return body.hipN;
-    case 'legF1': return body.hipF;
-    case 'legN2': case 'legF2': return { x: 0, y: body.thigh };
-    case 'footN': case 'footF': return { x: 0, y: body.shin };
-  }
-};
-
-/** Forward kinematics. BONES is ordered parents first. */
+/** Forward kinematics, written out: it runs several hundred times a second, and the sine of a bone serves all its children. */
 export function solve(pose: Pose, body: BodySpec): Solved {
-  const out = {} as Solved;
-  for (const bone of BONES) {
-    const parent = PARENT[bone];
-    const at = offsetOf(bone, body);
-    if (!parent) {
-      const p = rotate({ x: at.x + pose.dx, y: at.y + pose.dy }, pose.tilt);
-      out[bone] = { x: p.x, y: p.y, r: pose.rot[bone] + pose.tilt };
-    } else {
-      const from = out[parent];
-      const p = rotate(at, from.r);
-      out[bone] = { x: from.x + p.x, y: from.y + p.y, r: from.r + pose.rot[bone] };
-    }
-  }
-  return out;
+  const { rot, tilt } = pose;
+  const px = pose.dx;
+  const py = -body.hipHeight + pose.dy;
+  const ct = Math.cos(tilt);
+  const st = Math.sin(tilt);
+  const pelvis: Joint = { x: px * ct - py * st, y: px * st + py * ct, r: rot.pelvis + tilt };
+  let c = Math.cos(pelvis.r);
+  let s = Math.sin(pelvis.r);
+  const spine = hang(pelvis, body.spine.x, body.spine.y, c, s, rot.spine);
+  const legN1 = hang(pelvis, body.hipN.x, body.hipN.y, c, s, rot.legN1);
+  const legF1 = hang(pelvis, body.hipF.x, body.hipF.y, c, s, rot.legF1);
+  c = Math.cos(spine.r); s = Math.sin(spine.r);
+  const chest = hang(spine, body.chest.x, body.chest.y, c, s, rot.chest);
+  c = Math.cos(chest.r); s = Math.sin(chest.r);
+  const neck = hang(chest, body.neck.x, body.neck.y, c, s, rot.neck);
+  const armN1 = hang(chest, body.shoulderN.x, body.shoulderN.y, c, s, rot.armN1);
+  const armF1 = hang(chest, body.shoulderF.x, body.shoulderF.y, c, s, rot.armF1);
+  const head = hang(neck, body.head.x, body.head.y, Math.cos(neck.r), Math.sin(neck.r), rot.head);
+  const armN2 = along(armN1, body.upperArm, rot.armN2);
+  const handN = along(armN2, body.foreArm, rot.handN);
+  const armF2 = along(armF1, body.upperArm, rot.armF2);
+  const handF = along(armF2, body.foreArm, rot.handF);
+  const legN2 = along(legN1, body.thigh, rot.legN2);
+  const footN = along(legN2, body.shin, rot.footN);
+  const legF2 = along(legF1, body.thigh, rot.legF2);
+  const footF = along(legF2, body.shin, rot.footF);
+  return { pelvis, spine, chest, neck, head, armN1, armN2, handN, armF1, armF2, handF, legN1, legN2, footN, legF1, legF2, footF };
 }
+const hang = (from: Joint, x: number, y: number, c: number, s: number, turn: number): Joint => ({ x: from.x + (x * c - y * s), y: from.y + (x * s + y * c), r: from.r + turn });
+const along = (from: Joint, length: number, turn: number): Joint => hang(from, 0, length, Math.cos(from.r), Math.sin(from.r), turn);
 
 /** A point given in a bone's own space, in character space. */
 export function fromBone(s: Solved, bone: BoneId, p: Vec): Vec {
