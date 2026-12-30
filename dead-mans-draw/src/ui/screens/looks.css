@@ -3,7 +3,7 @@
 .register > p { position: absolute; right: 1.4rem; top: 1.25rem; font-size: var(--t-fine); }
 .sign-here { display: flex; align-items: center; gap: .7rem; margin-top: .15rem; }
 .sign-here label { font-size: var(--t-text); color: var(--faded); width: 2.6rem; }
-#ui .sign-here input { flex: 1; min-width: 0; height: 2.75rem; padding: .3rem .2rem 0; border: 0; border-bottom: .12rem solid var(--pencil); border-radius: 0; background: none; font-size: 2rem; line-height: 1; color: #22314d; -webkit-user-select: text; user-select: text; }
+#ui .sign-here input { flex: 1; min-width: 0; height: 2.75rem; padding: .3rem .2rem 0; border: 0; border-bottom: .12rem solid var(--pencil); border-radius: 0; background: none; font-family: 'La Belle Aurore', cursive; font-size: 2.2rem; line-height: 1; color: #22314d; -webkit-user-select: text; user-select: text; }
 .looks { display: grid; align-content: space-evenly; }
 .looks .line { display: flex; align-items: center; gap: .3rem; min-height: 2.75rem; }
 #ui .looks b { font-weight: 400; font-size: var(--t-text); color: var(--faded); width: 3.1rem; flex: none; }
@@ -12,7 +12,7 @@
 .swatch i { width: 1.8rem; height: 1.8rem; border: .12rem solid var(--ink); border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%; box-shadow: -.1rem .16rem 0 #1a121666; transition: transform 100ms var(--snap); }
 .swatch.on i { transform: scale(1.26); box-shadow: 0 0 0 .14rem var(--paper), 0 0 0 .27rem var(--ink); }
 .stepper { display: flex; align-items: center; }
-.stepper span { min-width: 6.4rem; text-align: center; font-size: var(--t-text); }
+.stepper span { min-width: 5.5rem; text-align: center; font-size: var(--t-text); }
 #ui .turn { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; }
 .turn img { width: 2rem; }
 .turn.right img { transform: scaleX(-1); }

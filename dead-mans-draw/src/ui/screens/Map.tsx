@@ -42,7 +42,7 @@ export function MapScreen() {
           return (
             <Bare key={t.def.id} class={`town ${t.open ? '' : 'shut'} ${now ? 'now' : ''}`} style={`left:${x * 100}%;top:${y * 100}%`} cue={t.open ? 'ui.pin' : 'ui.deny'} label={`${t.def.name}${t.open ? '' : `, closed. ${t.lock ?? ''}`}`} onClick={() => (t.open ? go({ at: 'territory', id: t.def.id }) : toast(t.lock ?? 'The road does not go there yet.', 'lock'))}>
               <img src={sprite(!t.open ? 'lock' : t.bossBeaten ? 'seal-tick' : t.bossReady ? 'seal-skull' : 'mark-epic')} alt="" />
-              <span>{t.def.name}{now && <small>{t.bossReady ? 'He will see you now' : t.toBoss > 0 ? `${t.wins} of ${t.def.toBoss} wins` : t.def.tagline}</small>}</span>
+              <span>{t.def.name}{now && <small>{t.bossReady ? 'The boss is waiting' : t.toBoss > 0 ? `${t.wins} of ${t.def.toBoss} wins` : t.def.tagline}</small>}</span>
             </Bare>
           );
         })}

@@ -21,6 +21,10 @@ const place = (load: () => Promise<Place>): (() => Promise<Painter>) => async ()
 const painters: Record<string, () => Promise<Painter>> = {
   ui: async () => (await import('./ui/surfaces')).surfaces,
   town: place(async () => (await import('./places/town')).town),
+  badlands: place(async () => (await import('./places/country')).badlands),
+  wilderness: place(async () => (await import('./places/country')).wilderness),
+  boothill: place(async () => (await import('./places/country')).boothill),
+  ghosttown: place(async () => (await import('./places/ghosttown')).ghosttown),
 };
 
 async function encode(p: Picture): Promise<string> {

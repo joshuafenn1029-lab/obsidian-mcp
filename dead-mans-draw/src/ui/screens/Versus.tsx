@@ -10,7 +10,7 @@ import type { BossId } from '../../types/common';
 import { Poster } from '../board/Poster';
 import { fight } from '../fight';
 import { Portrait, Stars, Surface } from '../kit';
-import { born, cap, inWords, known, where } from '../words';
+import { born, cap, inWords, known, pro, times, where } from '../words';
 import './versus.css';
 
 /** Ground and rays behind each boss, and what the lights do while he comes in. */
@@ -35,7 +35,7 @@ export function Versus({ encounter: e, isNew, legendary }: Extract<Route, { at: 
   const p = systems.profile.get();
   const place = `${where(e.environment, e.time)}. ${cap(inWords(e.distance))} paces.`;
   const met = p.registry[enemy.id];
-  const before = met && met.wins + met.losses > 0 ? `You have beaten him ${met.wins === 1 ? 'once' : `${inWords(met.wins)} times`}${met.losses ? `, and he you ${met.losses === 1 ? 'once' : `${inWords(met.losses)} times`}` : ''}.` : null;
+  const before = met && met.wins + met.losses > 0 ? `${met.wins ? `You have beaten ${pro(enemy).him} ${times(met.wins)}` : `You have never beaten ${pro(enemy).him}`}${met.losses ? `. ${cap(pro(enemy).he)} has beaten you ${times(met.losses)}` : ''}.` : null;
   const words = <Surface kind="slip" seed={7} class="words on-paper"><span class="note">“{enemy.lines.intro}”</span></Surface>;
   const foot = <div class="foot">{leaving ? 'Walking out' : 'Tap to walk out'}</div>;
   if (boss) {
@@ -55,7 +55,7 @@ export function Versus({ encounter: e, isNew, legendary }: Extract<Route, { at: 
       <div class={`screen versus legend ${leaving ? 'leaving' : ''}`} onClick={walk} role="button" tabIndex={0}>
         <div class="rays" />
         <div class="unroll"><Poster of={view} w={15.6} /><i class="roll" /></div>
-        <div class="bill"><div class="lead">They were not making him up.</div><div class="show giant">{known(enemy)}</div>{enemy.nickname && <div class="epithet">{born(enemy)}</div>}<Stars n={enemy.stars} />{words}</div>
+        <div class="bill"><div class="lead">Nobody made this one up.</div><div class="show giant">{known(enemy)}</div>{enemy.nickname && <div class="epithet">{born(enemy)}</div>}<Stars n={enemy.stars} />{words}</div>
         <div class="place">{place}</div>{foot}
       </div>
     );

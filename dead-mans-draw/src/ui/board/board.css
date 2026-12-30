@@ -1,0 +1,69 @@
+.board { background: #1f1512; }
+.wall { position: absolute; inset: 0; --wind: 0deg; }
+.planks { position: relative; height: 100%; background-color: #3b281b; background-size: auto 100%; background-repeat: repeat-x; }
+.pinned { position: absolute; }
+#ui button.pinned { display: block; }
+.pinned .leaf { position: relative; display: block; transform-origin: 50% 1.5%; transform: rotate(calc(var(--tilt) + var(--wind))); transition: transform 120ms var(--settle); }
+/* The draught: every sheet on its own time. */
+.pinned .painted, .pinned .surface { transform-origin: 50% 1.5%; animation: draught var(--sway) var(--late) ease-in-out infinite; }
+@keyframes draught { 0%, 100% { transform: rotate(-.45deg) skewX(-.3deg); } 38% { transform: rotate(.5deg) skewX(.5deg); } 62% { transform: rotate(.1deg) skewX(-.2deg); } }
+/* A thumb on it lifts the bottom edge off the wall. */
+#ui .pinned.down { transform: none; z-index: 3; }
+.pinned.down .leaf { transform: rotate(calc(var(--tilt) * .3 - 1.6deg)) translate(.15rem, -.35rem) scale(1.05); }
+.pinned .nail { position: absolute; left: 50%; top: -.55rem; width: 1.9rem; height: 1.9rem; translate: -50% 0; }
+.pinned.boss .nail, .pinned.legendary .nail, .pinned.own .nail { width: 2.5rem; height: 2.5rem; top: -.75rem; }
+.pinned.blank { opacity: .92; }
+.pinned .new { position: absolute; right: -.35rem; top: -.3rem; width: 1.8rem; }
+/* Blank paper until the press has got to it. */
+button.pinned:not(.job)::before { content: ''; position: absolute; inset: 4% 5% 6%; background: #cdb58a; rotate: var(--tilt); }
+.town-sign { position: absolute; rotate: var(--tilt); z-index: 1; }
+#ui .town-sign .sign { width: 100%; min-height: 3.1rem; justify-content: center; font-size: 1.4rem; }
+.town-sign .sign > span { display: grid; justify-items: center; gap: .18rem; }
+.town-sign small { font: 400 var(--t-fine)/1 'Arbutus Slab', serif; color: var(--linen); }
+.town-sign > i { position: absolute; top: -3.2rem; height: 3.6rem; width: .8rem; background: url(../assets/chain.webp) center bottom / .8rem 1.45rem repeat-y; }
+.town-sign > i:nth-child(1) { left: 1.3rem; } .town-sign > i:nth-child(2) { right: 1.3rem; }
+.lamp { position: absolute; width: 2.9rem; transform-origin: 50% 0; animation: swing 4.6s ease-in-out infinite; pointer-events: none; }
+.lamp::before { content: ''; position: absolute; left: 50%; top: 62%; width: 14rem; height: 14rem; translate: -50% -50%; background: radial-gradient(#ffc45c70, #ffb04826 45%, transparent 68%); }
+.lamp img { position: relative; width: 100%; }
+@keyframes swing { 0%, 100% { transform: rotate(-3.4deg); } 50% { transform: rotate(3.4deg); } }
+.board .lamp { top: -.4rem; width: 3.1rem; z-index: 2; }
+.board .lamp::before { width: 26rem; height: 20rem; background: radial-gradient(closest-side, #ffc45c4d, #ffb04822 50%, transparent); animation: flicker 3.7s infinite; }
+@keyframes flicker { 0%, 100% { opacity: 1; } 8% { opacity: .86; } 13% { opacity: 1; } 47% { opacity: .93; } 52% { opacity: 1; } 71% { opacity: .8; } 74% { opacity: .98; } }
+.air { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.air i { position: absolute; width: .28rem; height: .28rem; border-radius: 50%; background: #ffe2a6; opacity: 0; scale: var(--s); animation: mote var(--d) var(--l) linear infinite; }
+@keyframes mote { 0% { transform: translate(0, 2rem); opacity: 0; } 20% { opacity: .55; } 50% { transform: translate(3rem, -1.4rem); } 80% { opacity: .4; } 100% { transform: translate(5.5rem, -4rem); opacity: 0; } }
+/* Light does not reach the ends of what you see, and Back needs something dark behind it. */
+.gloom { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #140d0ccc, transparent 13%, transparent 87%, #140d0ccc), linear-gradient(#140d0ce6, transparent 15%); }
+.hung { position: absolute; right: calc(var(--safe-right, 0px) + .7rem); top: calc(var(--safe-top, 0px) + .25rem); display: flex; align-items: center; gap: .3rem; flex-direction: row-reverse; }
+#ui .hung .plate { min-width: 0; min-height: 2.9rem; }
+.clip { padding: .9rem 1.2rem 1rem; width: 45rem; max-width: 96%; animation: in-drop 260ms var(--settle); }
+.clip .group { display: flex; flex-wrap: wrap; gap: 0 .1rem; } .clip .group + .group { border-top: .1rem solid #0006; padding-top: .1rem; }
+.clip .row { display: flex; justify-content: flex-end; gap: .6rem; margin-top: .3rem; }
+.tally-slip { padding: .9rem 1rem .9rem 1.2rem; } #ui .tally-slip .note { font-size: 1.32rem; line-height: 1.25; }
+.nobody { position: absolute; left: 14rem; top: 7rem; width: 24rem; padding: 1.4rem 1.6rem; display: grid; gap: .6rem; justify-items: start; } .nobody .show { font-size: 1.8rem; }
+@media (prefers-reduced-motion: reduce) { .pinned .painted, .pinned .surface, .lamp, .board .lamp::before, .air i { animation: none; } }
+
+/* ---------------------------------------------------------------- one poster */
+.off-wall { position: absolute; inset: 0; background: #2c1d15 center / auto 100% repeat-x; } .off-wall::after { content: ''; position: absolute; inset: 0; background: #140d0c; opacity: .5; }
+.outlaw .in-hand { position: absolute; left: calc(var(--safe-left, 0px) + 1.9rem); top: 50%; translate: 0 -46%; rotate: -1.8deg; animation: off-the-wall 300ms var(--settle) backwards; }
+@keyframes off-the-wall { from { transform: scale(.55) translateY(-3rem) rotate(6deg); opacity: 0; } }
+.dossier { position: absolute; left: calc(var(--safe-left, 0px) + 18.9rem); right: calc(var(--safe-right, 0px) + 1.1rem); top: .9rem; bottom: 1.1rem; padding: 1rem 1.4rem .8rem 1.5rem; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: .5rem; }
+#ui .dossier h1 { font-size: 2.1rem; } .dossier .aka { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; color: var(--pencil); }
+.dossier .halves { display: grid; grid-template-columns: 1.06fr 1fr; gap: 1.3rem; } .dossier .halves > div { display: grid; align-content: start; gap: .5rem; padding-bottom: .4rem; }
+.dossier .halves > dl { border-left: .1rem solid #6f553c66; padding-left: 1.2rem; }
+.dossier .crime { font-size: 1.42rem; color: var(--madder); } .dossier .story { color: var(--pencil); }
+.dossier .halves > dl { display: grid; align-content: start; gap: .35rem; } .dossier dt { color: var(--faded); font-size: var(--t-fine); }
+.record { color: #22314d; font-size: 1.4rem; line-height: 1.16; display: grid; gap: .1rem; }
+.dossier .row { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.riddle { font-size: 2rem; line-height: 1.14; color: #22314d; max-width: 22rem; }
+
+/* ------------------------------------------------------------------ paid work */
+.job-note { padding: .9rem 1rem .8rem 1.1rem; display: grid; gap: .3rem; text-align: left; } .job-note .show { font-size: 1.55rem; } .job-note .text { color: var(--pencil); }
+.job-note.small { min-height: 6rem; padding: .85rem .8rem .55rem .95rem; gap: .16rem; } .job-note.small .show { font-size: 1.12rem; }
+.job-note.small .text { font-size: var(--t-fine); line-height: 1.24; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tallies { display: flex; flex-wrap: wrap; align-items: center; gap: .34rem; height: 1.3rem; } .tallies svg { height: 1.2rem; width: auto; }
+.pay { display: flex; align-items: center; gap: .45rem; }
+.jobs { position: absolute; left: var(--edge-l); right: var(--edge-r); top: 50%; translate: 0 -46%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; align-items: center; }
+.jobs .job-note { min-height: 15.5rem; grid-template-rows: auto 1fr auto auto auto; gap: .5rem; padding: 1.5rem 1.2rem 1rem 1.3rem; }
+.jobs .slot { position: relative; } .jobs .slot > img { position: absolute; left: 50%; top: -.7rem; width: 2.2rem; translate: -50% 0; }
+.jobs .job-note .plate { justify-self: center; } .job-note .settled { position: absolute; right: -.6rem; top: -.9rem; width: 4rem; } .job-note.small .settled { width: 2.8rem; top: -.4rem; right: -.4rem; }

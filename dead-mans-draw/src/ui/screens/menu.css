@@ -12,13 +12,9 @@
 #ui .crossroads .b5 { left: 5rem; top: 14rem; width: 11.6rem; rotate: 1.4deg; --i: 5; }
 #ui .crossroads .b6 { left: 14.8rem; top: 13.2rem; width: 10.4rem; rotate: 1.8deg; --i: 6; }
 #ui .crossroads .b7 { left: 4.6rem; top: 17.6rem; width: 11.8rem; rotate: -1deg; --i: 7; }
-.lamp { position: absolute; left: 27.9rem; top: 4.5rem; width: 2.9rem; transform-origin: 50% 0; animation: swing 4.6s ease-in-out infinite; pointer-events: none; }
-.lamp::before { content: ''; position: absolute; left: 50%; top: 62%; width: 14rem; height: 14rem; translate: -50% -50%; background: radial-gradient(#ffc45c70, #ffb04826 45%, transparent 68%); }
-.lamp img { position: relative; width: 100%; }
-@keyframes swing { 0%, 100% { transform: rotate(-3.4deg); } 50% { transform: rotate(3.4deg); } }
+.crossroads .lamp { left: 27.9rem; top: 4.5rem; }
 .purse { position: absolute; right: calc(var(--safe-right, 0px) + 9.6rem); bottom: calc(var(--safe-bottom, 0px) + .3rem); display: flex; align-items: flex-end; --i: 6; }
 .purse > img { width: 4.2rem; }
 .purse .ticket { margin: 0 0 .5rem -.9rem; }
 #ui .yours { position: absolute; right: calc(var(--safe-right, 0px) + .9rem); bottom: calc(var(--safe-bottom, 0px) + .25rem); rotate: 3deg; --i: 7; }
 .yours .nail { position: absolute; left: 50%; top: -.35rem; width: 1.7rem; translate: -50% 0; }
-@media (prefers-reduced-motion: reduce) { .lamp { animation: none; } }

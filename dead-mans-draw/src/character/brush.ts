@@ -223,8 +223,8 @@ export function grime(pen: Pen, shape: Shape, area: { x: number; y: number; w: n
       const k = rng.next() ** 1.9;
       const y = up ? area.y + area.h * (1 - k) : area.y + area.h * k;
       const x = area.x + rng.next() * area.w;
-      ctx.globalAlpha = 0.34 * (1 - k) * rng.range(0.4, 1);
-      const s = rng.range(0.35, 1.5) * (1 - k * 0.5);
+      ctx.globalAlpha = 0.2 * (1 - k) * rng.range(0.4, 1);
+      const s = rng.range(0.3, 1.05) * (1 - k * 0.5);
       ctx.beginPath();
       ctx.ellipse(x, y, s * rng.range(0.8, 2.2), s * 0.7, 0, 0, TAU);
       ctx.fill();

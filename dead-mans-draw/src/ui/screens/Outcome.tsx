@@ -10,7 +10,7 @@ import type { Zone } from '../../types/duel';
 import { Body } from '../hud/Body';
 import { useSteps } from '../hooks';
 import { Coins, number, Plate, Portrait, sprite, Surface } from '../kit';
-import { cap, inWords, known, seconds, ZONE } from '../words';
+import { cap, inWords, known, pro, seconds, ZONE } from '../words';
 import './outcome.css';
 
 const WHERE: Partial<Record<Zone, string>> = { head: 'in the head', chest: 'in the chest', stomach: 'in the stomach', gunArm: 'in the arm', offArm: 'in the arm', leg: 'in the leg' };
@@ -19,9 +19,9 @@ function story(s: Settlement): { mood: string; head: string; text: string } {
   const him = known(e.enemy);
   const at = `${ENVIRONMENTS[e.environment].name}, ${inWords(e.distance)} paces`;
   const last = r.exchanges[r.exchanges.length - 1];
-  if (r.how === 'dead-mans-draw') return { mood: 'both', head: 'Dead man’s draw', text: 'Both of you went down in the same breath. The bell tolled once. A while later you got up, and so did he. Nobody was paid.' };
+  if (r.how === 'dead-mans-draw') return { mood: 'both', head: 'Dead man’s draw', text: `Both of you went down in the same breath. The bell tolled once. A while later you got up, and so did ${pro(e.enemy).he}. Nobody was paid.` };
   if (r.outcome === 'draw') return { mood: 'draw', head: 'Nobody wins', text: `${at}. ${cap(inWords(r.exchanges.length))} exchanges, and you are both still standing. The crowd wants its money back.` };
-  if (r.outcome === 'loss') return { mood: 'loss', head: r.how === 'quit' ? 'You walked away' : r.how === 'yielded' ? 'You gave up' : `${him} is still walking`, text: r.how === 'quit' ? 'People saw.' : `“${e.enemy.lines.win}” ${last?.enemyZone && WHERE[last.enemyZone] ? `He got you ${WHERE[last.enemyZone]}. ` : ''}You will be sore for a while, and quicker next time.` };
+  if (r.outcome === 'loss') return { mood: 'loss', head: r.how === 'quit' ? 'You walked away' : r.how === 'yielded' ? 'You gave up' : `${him} is still walking`, text: r.how === 'quit' ? 'People saw.' : `“${e.enemy.lines.win}” ${last?.enemyZone && WHERE[last.enemyZone] ? `${cap(pro(e.enemy).he)} got you ${WHERE[last.enemyZone]}. ` : ''}You will be sore for a while, and quicker next time.` };
   const shot = r.zones.filter((z) => WHERE[z]);
   const hit = shot[shot.length - 1];
   if (r.how === 'yielded' || r.how === 'outlasted') return { mood: 'win alive', head: `${him} gives up`, text: `${at}. ${hit ? `Shot ${WHERE[hit]}, hands in the air. ` : ''}“${e.enemy.lines.lose}” Alive pays a quarter more.` };
@@ -30,12 +30,12 @@ function story(s: Settlement): { mood: string; head: string; text: string } {
 export function Outcome({ settlement: s }: Extract<Route, { at: 'outcome' }>) {
   const { result: r, encounter: e } = s;
   const { mood, head, text } = story(s);
-  const boss = s.bossBeaten ? bossById(s.bossBeaten) : null;
+  const boss = s.bossBeaten && s.poster?.firstWin ? bossById(s.bossBeaten) : null;
   const [told, finish] = useSteps(s.coins.length + 1, 230, (i) => { if (s.total > 0) audio.play(i < s.coins.length ? 'coin' : 'coins'); });
   useEffect(() => { audio.play(boss ? 'boss-down' : r.outcome === 'win' ? 'victory' : r.outcome === 'loss' ? 'defeat' : r.how === 'dead-mans-draw' ? 'signal.toll' : 'draw-game'); }, []);
   const more = s.drops.length + s.milestones.length > 0 || s.contracts.some((c) => c.done);
   const run = e.mode !== 'frontier' && e.mode !== 'practice';
-  const next = more ? (s.drops.length ? 'See what he left' : 'See what you earned') : !run ? 'Move on' : s.step.kind === 'next' ? 'Next one' : s.step.kind === 'choose' ? 'Search the place' : 'That is that';
+  const next = more ? (s.drops.length ? `See what ${pro(e.enemy).he} left` : 'See what you earned') : !run ? 'Move on' : s.step.kind === 'next' ? 'Next one' : s.step.kind === 'choose' ? 'Search the place' : 'That is that';
   const facts: [string, string, string?][] = [
     ['First to move', seconds(r.bestReaction), r.bestReaction === null ? undefined : gradeReaction(r.bestReaction)],
     ['Signal to shot', seconds(r.bestShotTime), r.bestShotTime !== null && r.bestShotTime < 1 ? 'Under a second' : undefined],
@@ -45,7 +45,6 @@ export function Outcome({ settlement: s }: Extract<Route, { at: 'outcome' }>) {
     <div class={`screen outcome ${mood}`} onClick={finish}>
       {boss && <div class="fallen-boss"><Portrait who={e.enemy.appearance} w={17} h={19} face="dead" style="print" label={boss.name} /></div>}
       <Surface kind={mood === 'loss' || mood === 'both' ? 'old' : 'paper'} folded seed={31} class={`page-one on-paper in-slide ${boss ? 'wide' : ''}`}>
-        {boss && <p class="lead">{boss.epithet}</p>}
         <h1 class="show">{boss ? `${boss.name} is ${r.how === 'killed' || r.how === 'bled-out' ? 'dead' : 'finished'}` : head}</h1>
         <p class="tale">{text}</p>
         <div class="facts">

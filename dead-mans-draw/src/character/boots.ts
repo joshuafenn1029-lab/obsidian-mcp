@@ -1,6 +1,6 @@
 // Boots: the shaft lies on the leg, the foot turns in the ankle.
 import type { Curve, P, Pen } from '../art/pen';
-import { mix, SHADOW, tone, type Tone } from '../art/color';
+import { INK, mix, SHADOW, tone, type Tone } from '../art/color';
 import { crease, grime, ink, stain, stud } from './brush';
 import type { Costume, Painter } from './costume';
 
@@ -75,9 +75,9 @@ function drawShaft(c: Costume, side: 'N' | 'F', s: Tone, t: Tone, cut: BootCut):
 function drawFoot(c: Costume, side: 'N' | 'F', t: Tone, s: Tone, metal: Tone, cut: BootCut): void {
   const pen = c.pen(`foot${side}`, 'boots');
   const { ctx } = pen;
-  const k = c.body.female ? 0.9 : 1;
+  const k = c.body.female ? 0.97 : 1.09;
   ctx.save();
-  // Smaller feet still stand on the ground.
+  // Whatever their size, they stand on the ground.
   ctx.translate(0, 9 * (1 - k));
   ctx.scale(k, k);
   const upper = pen.curve(FOOT[cut.toe]);
@@ -121,7 +121,19 @@ function drawFoot(c: Costume, side: 'N' | 'F', t: Tone, s: Tone, metal: Tone, cu
 
 export const BOOTS: Record<string, Painter> = {
   plain: (c, item) => paintBoots(c, item.colors, { top: 0, toe: 'round', heel: 1, wear: 1, gloss: 0.1 }),
+  spurred: (c, item) => paintBoots(c, item.colors, { top: 68, toe: 'round', heel: 2, edge: 'scallop', spur: item.colors[2]!, wear: 0.8, gloss: 0.25 }),
+  twotone: (c, item) => paintBoots(c, item.colors, { top: 60, toe: 'point', heel: 2, edge: 'scallop', wear: 0.2, gloss: 0.45, shaft: (pen) => { const d = tone(item.colors[0]!).base; for (const k of [0, 2.4]) pen.line([[-6 + k * 0.4, 78 - k], [-4, 70 - k], [1, 66 - k], [4.6, 71 - k], [1, 76 - k], [-2, 72 - k]], 0.95, { color: d }); }, vamp: (pen) => { pen.line([[12, 0.6], [14.6, 3], [14, 6.6]], 0.8, { color: item.colors[1]! }); pen.line([[16.4, 2.6], [18.6, 4.4], [21.4, 4.4]], 0.8, { color: item.colors[1]! }); } }),
+  snake: (c, item) => paintBoots(c, item.colors, { top: 61, toe: 'point', heel: 2, edge: 'scallop', wear: 0.1, gloss: 0.5, shaft: (pen) => scales(pen, -14, 58, 28, 50, item.colors[1]!), vamp: (pen) => scales(pen, -9, -9, 40, 19, item.colors[1]!) }),
+  moccasin: (c, item) => paintBoots(c, item.colors, { top: 60, toe: 'soft', heel: 0, edge: 'straight', wear: 0.5, gloss: 0, shaft: (pen) => { for (const y of [66, 76, 86, 95]) { pen.line([[-12, y], [0, y + 2.4], [12, y - 0.6]], 1.4, { color: item.colors[2]!, taper: [1, 1] }); pen.line([[-12, y + 0.9], [0, y + 3.3], [12, y + 0.3]], 0.5, { color: INK, taper: [1, 1] }); } }, vamp: (pen) => { pen.stitch([[8, -1.6], [15, 2.4], [21, 4]], item.colors[2]!, 1.4, 1, 0.8); for (const x of [11, 14, 17]) stud(pen, x, 3.6, 0.7, tone('#4f9a94'), 0.3); } }),
+  laced: (c, item) => paintBoots(c, item.colors, { top: 56, toe: 'round', heel: 1.4, edge: 'straight', wear: 0.4, gloss: 0.3, shaft: (pen, _s, cc) => { const b = cc.body.leg; const m = tone(item.colors[2]!, 0.8); for (let y = 60; y < 99; y += 4.4) { const [x0] = b.at(0.66, y); const [x1] = b.at(0.98, y); pen.line([[x0, y], [x1, y + 3.6]], 0.9, { color: '#c8b48c', taper: [1, 1] }); pen.line([[x1, y], [x0, y + 3.6]], 0.9, { color: '#a8946c', taper: [1, 1] }); stud(pen, x0, y, 0.65, m, 0.3); stud(pen, x1, y, 0.65, m, 0.3); } } }),
+  silver: (c, item) => {
+    paintBoots(c, item.colors, { top: 60, toe: 'point', heel: 2, edge: 'scallop', wear: 0, gloss: 0.9, spur: item.colors[2]!, shaft: (pen) => { for (const k of [0, 2]) pen.line([[-5, 80 - k], [-3, 70 - k], [2, 65 - k], [5, 71 - k], [2, 79 - k], [-1, 74 - k]], 0.8, { color: item.colors[2]! }); }, vamp: (pen) => { const m = tone(item.colors[2]!, 0.8); pen.form([[17.6, 1, 1], [16.6, 4.6], [17.8, 9, 1], [31, 9, 1], [31, 6.4], [25.4, 4.2]], m, { depth: 1.8, outline: 1.1, rim: 0.8 }); pen.line([[20, 5.4], [22, 4.4], [24, 6], [26, 5.6]], 0.6, { color: m.deep }); } });
+  },
   riding: (c, item) => paintBoots(c, item.colors, { top: 60, toe: 'point', heel: 2, edge: 'scallop', wear: 0.35, gloss: 0.7 }),
 };
+/** Diamonds of snakeskin. */
+export function scales(pen: Pen, x0: number, y0: number, w: number, h: number, dark: string): void {
+  for (let y = y0, r = 0; y < y0 + h; y += 2.1, r++) for (let x = x0 + (r % 2) * 1.6; x < x0 + w; x += 3.2) pen.fill([[x - 1.3, y], [x, y - 1.4], [x + 1.3, y], [x, y + 1.4]], dark, r % 5 === 2 ? 0.95 : 0.42);
+}
 /** Shapes whose shaft is worn over the trousers. */
 export const TALL_BOOTS: ReadonlySet<string> = new Set(['riding', 'twotone', 'snake', 'moccasin', 'laced', 'silver', 'spurred']);

@@ -15,7 +15,7 @@ export const FACE_SHAPES: readonly FaceShape[] = ['calm', 'narrow', 'grit', 'pai
 
 type Plain =
   | 'trunk' | 'collar' | 'armN' | 'armF' | 'legN' | 'legF' | 'footN' | 'footF' | 'hairBack' | 'hairFront' | 'shade' | 'hat' | 'gun'
-  | 'skirtB' | 'skirtN' | 'skirtF' | 'tailA' | 'tailB' | 'drape' | 'holster';
+  | 'skirtB' | 'skirtN' | 'skirtF' | 'tailA' | 'tailB' | 'drape' | 'holster' | 'holsterB';
 export type RegionId = Plain | `handN.${HandShape}` | `handF.${HandShape}` | `head.${FaceShape}`;
 
 export interface Box { x: number; y: number; w: number; h: number }
@@ -44,7 +44,7 @@ const BOXES: Record<Plain | 'handN' | 'handF' | 'head', Box> = {
   // Gun space, see guns.ts.
   gun: GUN_BOX,
   // Grip of the holstered revolver at the origin.
-  holster: { x: -22, y: -16, w: 40, h: 62 },
+  holster: { x: -22, y: -16, w: 40, h: 62 }, holsterB: { x: -22, y: -16, w: 40, h: 62 },
 };
 export const boxOf = (id: RegionId): Box => BOXES[id.split('.')[0] as keyof typeof BOXES];
 

@@ -99,7 +99,7 @@ export class EnvironmentView {
     if (!data) this.plainFloor();
     const lamps: Vec[] = [];
     (data?.movers ?? []).forEach((m, i) => {
-      const t = m.file ? textures.get(m.file) : m.motion === 'glow' ? bits().glow : m.motion === 'bird' ? bits().crow0 : m.motion === 'fall' ? bits().glass : bits().puff;
+      const t = m.file ? textures.get(m.file) : m.motion === 'glow' || m.motion === 'flash' ? bits().glow : m.motion === 'bird' ? bits().crow0 : m.motion === 'fall' ? bits().glass : bits().puff;
       if (!t) return;
       const s = new Sprite(t);
       s.anchor.set(m.ax, m.ay);
@@ -108,6 +108,7 @@ export class EnvironmentView {
       s.alpha = m.alpha ?? 1;
       if (m.color !== undefined) s.tint = m.color;
       if (m.motion === 'glow') { s.blendMode = 'add'; if (m.lamp) lamps.push({ x: m.x, y: m.y }); }
+      if (m.motion === 'flash') { s.blendMode = 'add'; s.alpha = 0; }
       if (m.motion === 'smoke' || m.motion === 'puff') s.visible = false;
       const root = this.layer(m.depth);
       if (m.behind) root.addChildAt(s, 0); else root.addChild(s);
@@ -173,6 +174,7 @@ export class EnvironmentView {
       }
       case 'spin': a.v = approach(a.v, (m.speed ?? 1) * (0.25 + Math.abs(wind) * 1.6), 0.8, dt); s.rotation += a.v * dt; break;
       case 'glow': { const f = 1 + (m.amount ?? 0.1) * (wander(t * 7.3, a.seed) * 0.6 + wander(t * 2.1, a.seed + 4) * 0.4); s.alpha = (m.alpha ?? 0.5) * f * (m.lamp ? 1 - this.dimmed : 1) * (a.going ? 1 + 1.6 * Math.exp(-a.t * 2.2) : 1); break; }
+      case 'flash': s.alpha = a.going ? (m.alpha ?? 1) * Math.exp(-a.t * 3.4) * (a.t < 0.09 || a.t > 0.16 ? 1 : 0.25) : 0; break;
       case 'smoke': { a.v += dt * (m.speed ?? 1); if (a.v > 0.42) { a.v = 0; this.puff(m, (m.amount ?? 1) * 11, -20 - 9 * (m.amount ?? 1), 3.4); } break; }
       case 'puff': if (a.going && a.t < 1.5) { a.v += dt; if (a.v > 0.045) { a.v = 0; this.puff(m, 40, -150 * (m.amount ?? 1), 1.6); } } break;
       case 'bird': if (a.going) {

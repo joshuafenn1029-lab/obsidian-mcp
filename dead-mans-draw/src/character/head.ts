@@ -321,15 +321,17 @@ function marks(pen: Pen, m: HeadMap, s: Skin): void {
 }
 
 /** The shadow the hat throws over the eyes, as a layer of its own that comes off with the hat. Leaves the glint in the eyes. */
-export function paintHatShade(c: Costume, drop = 0): void {
+export function paintHatShade(c: Costume, face: FaceShape, drop = 0): void {
   const pen = c.pen('shade', 'hat');
   const m = mapHead(c, 'calm');
   const { ctx } = pen;
-  const area: P[] = [[-16, -44, 1], [24, -44, 1], [22, -21 + drop], [17, -17.4 + drop], [13.4, -15 + drop], [9.6, -15.6 + drop], [5.4, -13.8 + drop], [0, -13.4 + drop], [-5, -11 + drop], [-9, -9.4 + drop], [-16, -9 + drop, 1]];
-  pen.inside(m.skull, () => { pen.fill(area, '#2a1226', 0.46); pen.fill([[-16, -44, 1], [24, -44, 1], [20, -25 + drop], [12, -21.6 + drop], [4, -20.6 + drop], [-6, -18 + drop], [-16, -16 + drop, 1]], '#1d0d1c', 0.4); });
-  const { x, y } = m.ear;
-  pen.fill([[x + 1.8, y - 2.2], [x + 1, y - 4.8], [x - 1.4, y - 5.4], [x - 3, y - 3.6], [x - 2.7, y + 0.4], [x - 1.4, y + 2.4], [x + 1.7, y + 1.4]], '#2a1226', 0.4);
+  const area: P[] = [[-16, -44, 1], [24, -44, 1], [22, -21 + drop], [19, -17.4 + drop], [13.4, -15 + drop], [9.6, -15.6 + drop], [5.4, -13.8 + drop], [0, -13.4 + drop], [-5, -11 + drop], [-9, -9.4 + drop], [-16, -9 + drop, 1]];
+  pen.fill(area, '#2a1226', 0.46); pen.fill([[-16, -44, 1], [24, -44, 1], [20, -25 + drop], [12, -21.6 + drop], [4, -20.6 + drop], [-6, -18 + drop], [-16, -16 + drop, 1]], '#1d0d1c', 0.4);
   ctx.save();
+  // Only where there is a head to fall on, hair and nose included.
+  const { canvas, box } = c.sheet(`head.${face}`);
+  ctx.globalCompositeOperation = 'destination-in';
+  ctx.drawImage(canvas, box.x, box.y, box.w, box.h);
   ctx.globalCompositeOperation = 'destination-out';
   for (const e of [m.eyeN, m.eyeF]) { const gx = e.x + (e === m.eyeN ? 1.2 : 0.7); pen.fill([[gx - 0.6, e.y - 0.9], [gx, e.y - 1.5], [gx + 0.6, e.y - 0.9], [gx, e.y - 0.3]], '#000', 0.95); }
   ctx.restore();

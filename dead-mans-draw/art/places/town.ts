@@ -14,7 +14,7 @@ const WALL = 760;
 const CHURCH = 3900;
 const noise = new Noise(55);
 /** A lot on one side of the street, `z` to `z + len`. */
-const lot = (side: -1 | 1, z: number, len: number): Spot => (side < 0 ? new Spot([-WALL, 0, z], [0, 0, 1], [1, 0, 0]) : new Spot([WALL, 0, z + len], [0, 0, -1], [-1, 0, 0]));
+export const lot = (side: -1 | 1, z: number, len: number): Spot => (side < 0 ? new Spot([-WALL, 0, z], [0, 0, 1], [1, 0, 0]) : new Spot([WALL, 0, z + len], [0, 0, -1], [-1, 0, 0]));
 
 /** Trodden dirt with wheel ruts that run to the church. `v` along Z is squeezed by the low eye, so patches are long. */
 export const dirt = (ruts: number[], width = 60): Finish => (_u, _v, fp, out, p) => {
@@ -144,16 +144,16 @@ const layers = (): Layer[] => [
   { name: 'near', layers: ['near'], depth: 0.62, x0: -1050, y0: -620, x1: 1050, y1: 96, res: 1.75, stuff: true, over: grass(-300, 1480) },
 ];
 /** Weeds that grow where nobody walks: along the walls and posts. */
-function grass(z0: number, z1: number): Layer['over'] {
+export function grass(z0: number, z1: number, colors = ['#8a7240', '#6d5f3a', '#9a8048'], wall = WALL): Layer['over'] {
   return (ctx, pen, t) => {
     const rng = new Rng(z1);
     for (let i = 0; i < 26; i++) {
       const side = rng.sign();
-      const p: V3 = [side * (WALL - rng.range(155, 235)), 0, rng.range(z0, z1)];
+      const p: V3 = [side * (wall - rng.range(155, 235)), 0, rng.range(z0, z1)];
       const q = t.put(p);
       const f = t.haze(q.x, q.y, p[2]);
       const s = rng.range(26, 54) * q.k;
-      const c = tone(mix(rng.pick(['#8a7240', '#6d5f3a', '#9a8048']), t.hazeColor(q.x, q.y), f));
+      const c = tone(mix(rng.pick(colors), t.hazeColor(q.x, q.y), f));
       for (let k = 0; k < 11; k++) { const a = rng.normal(0, 0.55); pen.line([[q.x + a * 3, q.y], [q.x + a * s * 0.4, q.y - s * 0.6], [q.x + a * s, q.y - s * rng.range(0.7, 1)]], rng.range(0.8, 1.7) * Math.sqrt(q.k), { color: rng.pick([c.base, c.shade, c.deep]), taper: [1, 0.05] }); }
     }
     void ctx;
@@ -161,7 +161,7 @@ function grass(z0: number, z1: number): Layer['over'] {
 }
 
 /** The bell, hung in its yoke. */
-const bell = (dark: string, lit: string) => (pen: import('../../src/art/pen').Pen): void => {
+export const bell = (dark: string, lit: string) => (pen: import('../../src/art/pen').Pen): void => {
   const t = tone(dark, 0.3);
   pen.form([[14, 2, 1], [58, 2, 1], [56, 12, 1], [16, 12, 1]], t, { depth: 2, outline: 1.6 });
   const body: P[] = [[28, 12, 1], [44, 12, 1], [50, 20], [53, 42], [58, 56], [67, 66, 1], [5, 66, 1], [14, 56], [19, 42], [22, 20]];
@@ -170,7 +170,7 @@ const bell = (dark: string, lit: string) => (pen: import('../../src/art/pen').Pe
   pen.line([[46, 18], [49, 42], [54, 56]], 2.6, { color: lit, alpha: 0.9 });
   pen.form(ellipse(36, 70, 5.6, 5.6), t, { depth: 2, outline: 1.4 });
 };
-const plaque = (text: string, w: number, h: number, ground: string, ink: string) => (pen: import('../../src/art/pen').Pen, ctx: CanvasRenderingContext2D): void => {
+export const plaque = (text: string, w: number, h: number, ground: string, ink: string) => (pen: import('../../src/art/pen').Pen, ctx: CanvasRenderingContext2D): void => {
   for (const x of [0.16, 0.84]) pen.line([[w * x, 0], [w * x, 15]], 2.6, { taper: [1, 1] });
   const art = signArt(text, w, h - 14, { ground, ink, worn: 0.25 });
   const l = art.levels[0];
@@ -180,7 +180,7 @@ const plaque = (text: string, w: number, h: number, ground: string, ink: string)
   ctx.drawImage(page, 0, 14, w, h - 14);
 };
 /** The corner of a porch we are standing under, out of focus. */
-const eaves = (flip: boolean, color: string): HTMLCanvasElement => blurred(sprite(300, 190, 0.8, (pen, ctx) => {
+export const eaves = (flip: boolean, color: string): HTMLCanvasElement => blurred(sprite(300, 190, 0.8, (pen, ctx) => {
   if (flip) { ctx.translate(300, 0); ctx.scale(-1, 1); }
   pen.fill([[0, 0, 1], [262, 0, 1], [214, 14, 1], [66, 46, 1], [58, 150, 1], [44, 176], [30, 150, 1], [30, 60, 1], [0, 66, 1]], color);
   pen.fill([[66, 44, 1], [122, 32, 1], [66, 92, 1]], color);

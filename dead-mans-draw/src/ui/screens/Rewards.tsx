@@ -37,7 +37,7 @@ export function Found({ drop, why, onDone, last = true }: { drop: Drop; why?: st
 }
 export function Rewards({ settlement: s }: Extract<Route, { at: 'rewards' }>) {
   const all: { drop: Drop; why: string }[] = [
-    ...s.drops.map((drop) => ({ drop, why: s.bossBeaten ? 'Nobody else will ever have one.' : 'He left something behind.' })),
+    ...s.drops.map((drop) => ({ drop, why: s.bossBeaten ? 'Nobody else will ever have one.' : `${s.encounter.enemy.appearance.body === 'female' ? 'She' : 'He'} left something behind.` })),
     ...s.milestones.map(({ view, drop }) => ({ drop, why: `${view.name}. ${view.text}` })),
   ];
   const done = s.contracts.filter((c) => c.done && !c.claimed);

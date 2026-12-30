@@ -12,6 +12,8 @@ function tress(pen: Pen, line: P[], w0: number, w1: number, h: Tone, o: { outlin
   const { outline = 0.9, tip = 0, lines = 2 } = o;
   const spine = pen.curve(line, false);
   const s = lock(spine, w0, w1, tip);
+  // Behind the ear there is no sun.
+  if ((line[0]?.[0] ?? 0) < -5) h = { ...h, base: h.shade, shade: h.deep, light: h.base };
   pen.fill(s, h.base);
   pen.inside(s, () => {
     pen.crescent(s, h.shade, w1 * 0.24, -w1 * 0.3);

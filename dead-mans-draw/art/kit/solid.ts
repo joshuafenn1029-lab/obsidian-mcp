@@ -85,6 +85,8 @@ export class World {
   readonly polys: Poly[] = [];
   readonly solids: Solid[] = [];
   layer = 'near';
+  /** Bends everything that is built while it is set: leaning towers, sagging roofs. */
+  warp: ((p: V3) => V3) | null = null;
   private seed = 1;
   constructor(readonly eye: Eye) {}
 
@@ -98,6 +100,7 @@ export class World {
   }
   /** One flat face with straight edges, corners in order. `towards`: a point its front looks away from (the inside of a solid). */
   face(pts: V3[], skin: Skin, grid?: Partial<Grid>, inside?: V3, cut = false): void {
+    if (this.warp) { pts = pts.map(this.warp); if (inside) inside = this.warp(inside); if (grid?.o) grid = { ...grid, o: this.warp(grid.o) }; }
     let n = unit(cross(sub(pts[1], pts[0]), sub(pts[2], pts[0])));
     if (pts.length > 3 && Math.hypot(...cross(sub(pts[1], pts[0]), sub(pts[2], pts[0]))) < 1e-6) n = unit(cross(sub(pts[2], pts[1]), sub(pts[3], pts[1])));
     const both = !inside;

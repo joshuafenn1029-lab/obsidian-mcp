@@ -67,7 +67,7 @@ export class Figure {
       const j = s[where];
       rigid(out, part.grid, j.x, j.y, j.r + Math.PI / 2 + pose.gunSpin);
     });
-    const arm = (side: 'N' | 'F', dim: number): void => add(`arm${side}`, grid(boxOf('armN'), 5, 27), (out, s) => limb(out, this.at(`arm${side}`), s[`arm${side}1`], s[`arm${side}2`], spec.upperArm, spec.foreArm, this.short[side]), { rim: (x, y) => (x > 0 ? fade(6, 16)(x, y) : fade(-2, 6)(x, y)), dim });
+    const arm = (side: 'N' | 'F', dim: number): void => add(`arm${side}`, grid(boxOf('armN'), 5, 27), (out, s) => limb(out, this.at(`arm${side}`), s[`arm${side}1`], s[`arm${side}2`], spec.upperArm, spec.foreArm, this.short[side]), { rim: (x, y) => (x > 0 ? fade(8, 18)(x, y) : fade(4, 14)(x, y)), dim });
     const leg = (side: 'N' | 'F', dim: number): void => {
       const foot = (): void => add(`foot${side}`, quad(`foot${side}`), (out, s) => { const j = s[`foot${side}`]; rigid(out, this.at(`foot${side}`), j.x, j.y, j.r); }, { rim: fade(-6, 0), dim });
       if (!hang.tucked) foot();
@@ -95,6 +95,7 @@ export class Figure {
     add('collar', grid(boxOf('collar'), 5, 13), (out, s) => trunk(out, this.at('collar'), s, spec));
     add('hat', quad('hat'), (out, s) => rigid(out, this.at('hat'), s.head.x, s.head.y, s.head.r));
     tail(false);
+    add('holsterB', quad('holsterB'), (out, s) => { const h = this.holster(s); rigid(out, this.at('holsterB'), h.x, h.y, h.r); }, { rim: () => 0.5 });
     gun('holster');
     add('holster', quad('holster'), (out, s) => { const h = this.holster(s); rigid(out, this.at('holster'), h.x, h.y, h.r); });
     gun('handN');

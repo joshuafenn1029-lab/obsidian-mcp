@@ -1,7 +1,7 @@
 // Trousers. The seat is part of the trunk, the legs hang under it: the thigh turns in the hip without a gap.
 import type { Curve, P, Pen } from '../art/pen';
 import { mix, SHADOW, tone, type Tone } from '../art/color';
-import { crease, fingers, grime, ink, stain, stud } from './brush';
+import { crease, fingers, fringe, fur, grime, ink, stain, stud } from './brush';
 import { hull } from './body';
 import { Costume, type Painter } from './costume';
 
@@ -147,5 +147,50 @@ export function paintTrousers(c: Costume, colors: string[], cut: TrouserCut): vo
 
 export const TROUSERS: Record<string, Painter> = {
   work: (c, item) => { const worn = Costume.variant(item) === 'brown'; paintTrousers(c, item.colors, { thigh: 1.5, knee: 1.4, hem: 3.2, wear: worn ? 1 : 0.6, seam: 'plain', ...(worn ? { patch: '#7f6a4d', torn: true } : {}) }); },
+  denim: (c, item) => paintTrousers(c, item.colors, { thigh: 0.9, knee: 1, hem: 2.4, wear: 0.7, seam: 'rivets' }),
+  canvas: (c, item) => paintTrousers(c, item.colors, { thigh: 2, knee: 1.8, hem: 3.4, wear: 0.6, seam: 'double' }),
+  cavalry: (c, item) => paintTrousers(c, item.colors, { thigh: 1.8, knee: 1, hem: 2.2, wear: 0.35, seam: 'stripe' }),
+  black: (c, item) => paintTrousers(c, item.colors, { thigh: 0.8, knee: 0.7, hem: 2, wear: 0, seam: 'stripe', pressed: true, sheen: 0.35 }),
+  buckskin: (c, item) => {
+    paintTrousers(c, item.colors, { thigh: 1.3, knee: 1.1, hem: 2.4, wear: 0.4, seam: 'plain' });
+    const t = tone(item.colors[1]!);
+    for (const side of ['F', 'N'] as const) { const b = c.body.leg; fringe(c.pen(`leg${side}`, 'fringe'), [b.at(0.1, 6), b.at(0.02, 24), b.at(0.04, 44), b.at(0, 62), b.at(0.02, 80), b.at(0, 95)], 9, t, { gap: 1.6, dx: -2.4 }); }
+  },
+  chaps: (c, item) => {
+    const wool = Costume.variant(item) === 'woolly';
+    paintTrousers(c, [item.colors[0]!, item.colors[0]!, item.colors[2]!], { thigh: 0.8, knee: 0.8, hem: 1.8, wear: 0.4 });
+    const t = tone(item.colors[1]!, wool ? 0 : 0.25);
+    const metal = tone(item.colors[2]!, 0.7);
+    for (const side of ['F', 'N'] as const) {
+      const pen = c.pen(`leg${side}`, 'chaps'); const b = c.body.leg;
+      const far = side === 'F' ? { ...t, base: mix(t.base, SHADOW, 0.1) } : t;
+      const e = (y: number): number => (wool ? 2.4 : 1.8) + Math.max(0, (y - 40) / 60) * (wool ? 6 : 8);
+      const s = pen.curve([[b.back(2) - 2, 3, 1], [b.at(0.5, 2)[0], 6], [b.at(0.86, 9)[0], 12, 1], ...[24, 40, 58, 76].map((y): P => [b.front(y) - 0.6 + e(y) * 0.6, y]), [b.front(97) + e(97) * 0.8, 98, 1], [0, 102], [b.back(97) - e(97), 99, 1], ...[76, 58, 40, 24].map((y): P => [b.back(y) - e(y) * 0.8, y])]);
+      pen.form(s, far, { depth: 4.6, outline: 1.9 });
+      if (wool) { for (let y = 98; y > 6; y -= 5.6) fur(pen, [[b.back(y) - e(y) * 0.8, y], [0, y + 1.4], [b.front(y) + e(y) * 0.4, y]], 6.6, far, { gap: 2.3, w: 3.4, side: -1, lean: 0.2, droop: 5, outline: 0.5 }); continue; }
+      pen.inside(s, () => { crease(pen, [b.at(0.96, 40), b.at(0.7, 46), b.at(0.4, 45)], far, 2.4, -1, { line: 0.8, lit: 0.9 }); crease(pen, [b.at(0.6, 58), b.at(0.62, 78), b.at(0.7, 98)], far, 2.8, 1, { line: 0.8, peak: 0.6, lit: 0.8 }); crease(pen, [b.at(0.86, 12), b.at(0.7, 24), b.at(0.6, 34)], far, 2, 1, { line: 0.7 }); pen.stitch([b.at(0.04, 8), b.at(0, 40), b.at(-0.2, 70), b.at(-0.44, 96)], far.light, 1.2, 1, 0.5); });
+      fringe(pen, [b.at(-0.06, 14), b.at(-0.1, 40), b.at(-0.28, 66), b.at(-0.5, 92)], 6, far, { gap: 1.8, dx: -2 });
+      for (const y of [22, 44, 66, 86]) { const [x] = b.at(0.14 - y * 0.004, y); stud(pen, x, y, 1.8, metal, 0.5); pen.line([[x, y], [x - 1.4, y + 5]], 0.7, { color: far.line }); pen.line([[x, y], [x + 1, y + 5.4]], 0.7, { color: far.line }); }
+    }
+  },
+  riding: (c, item) => {
+    // Each leg is a skirt of its own, wide enough to ride in.
+    const t = tone(item.colors[0]!); const trim = tone(item.colors[1]!);
+    for (const side of ['F', 'N'] as const) {
+      const pen = c.pen(`leg${side}`, 'riding'); const b = c.body.leg;
+      const far = side === 'F' ? { ...t, base: mix(t.base, SHADOW, 0.12) } : t;
+      const e = (y: number): number => 1.6 + Math.max(0, y / 84) * 9;
+      const s = pen.curve([...[-9, 4, 20, 38, 56, 70].map((y, i): P => [b.front(y) + e(y) * 0.75, y, i === 0 ? 1 : 0]), [b.front(82) + 9, 82, 1], [6, 86], [0, 84.6], [-6, 87], [b.back(82) - 11, 84, 1], ...[70, 56, 38, 20, 4, -9].map((y): P => [b.back(y) - e(y), y])]);
+      pen.fill(s, far.base);
+      pen.inside(s, () => {
+        pen.fill([[-40, -14, 1], b.at(0.3, -14), b.at(0.3, 20), [-7, 50], [-10, 90, 1], [-40, 90, 1]], far.shade); pen.fill([[-40, -14, 1], b.at(0.08, -14), b.at(0.02, 20), [-13, 50], [-17, 90, 1], [-40, 90, 1]], far.deep, 0.75);
+        for (const [x0, x1, w] of [[-5, -8, 3.4], [1, 0.6, 3], [6, 9, 3], [-9, -15, 2.6], [9, 15, 2]] as const) crease(pen, [[x0, 6], [(x0 + x1) / 2, 44], [x1, 85]], far, w, 1, { line: 0.8, peak: 0.7, lit: 0.8 });
+        pen.stitch([[b.back(82) - 10, 80.4], [0, 81], [b.front(82) + 8, 78.6]], trim.light, 1.2, 1, 0.5); pen.crescent(s, far.rim, -0.9, 0.4, 0.55);
+      });
+      grime(pen, s, { x: -22, y: 40, w: 46, h: 46 }, '#a98a5c', 90);
+      ink(pen, s, 1.95, { color: far.line, keep: (_, y) => (y < -7 ? 0 : 1) });
+    }
+    seat(c, t, trim, tone(item.colors[2]!, 0.4), { thigh: 1.8, knee: 0, hem: 0, wear: 0 });
+  },
   stripe: (c, item) => paintTrousers(c, item.colors, { thigh: 1, knee: 0.9, hem: 2.2, wear: 0.15, pressed: true, pattern: (pen, part) => { const { ctx } = pen; ctx.save(); ctx.fillStyle = item.colors[1]!; ctx.globalAlpha *= 0.55; for (let x = -40; x < 44; x += 3.1) { if (part === 'seat') ctx.fillRect(x, -14, 0.6, 32); else ctx.fillRect(x * 0.8, -12, 0.6, 128); } ctx.restore(); } }),
 };

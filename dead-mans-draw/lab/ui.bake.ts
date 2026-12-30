@@ -366,6 +366,37 @@ const post: Piece = { w: 48, h: 464, scale: 2, seed: 41, paint(pen) {
   });
 } };
 
+/** The clerk's hand, from above, on a stamp whose plate is 190 x 66 around (115, 73). */
+const stampHand: Piece = { w: 330, h: 250, scale: 2, seed: 8, paint(pen) {
+  const wood = tone('#8a5a34', 0.3);
+  const skin = tone('#c98f66');
+  const linen = tone('#d9cfb8');
+  const block = curve(cut([[20, 40], [210, 40], [210, 106], [20, 106]], 8, 0.8, 40));
+  cast(pen, block, -7, 10, 0.45);
+  pen.form(block, wood, { depth: 7, outline: 3, rim: 2 });
+  grain(pen, block, [20, 40, 190, 66], wood, 7);
+  pen.contour(curve([[29, 48, 1], [201, 48, 1], [201, 98, 1], [29, 98, 1]]), 1.4, { color: wood.line, alpha: 0.6 });
+  pen.fill([[20, 100, 1], [210, 100, 1], [210, 106, 1], [20, 106, 1]], '#8f1512');
+  // Sleeve, cuff guard, wrist.
+  const sleeve = curve([[182, 120], [214, 98], [340, 176, 1], [340, 262, 1], [262, 262, 1], [196, 190], [166, 150]]);
+  pen.form(sleeve, linen, { depth: 12, outline: 3, rim: 2 });
+  pen.inside(sleeve, () => { for (let i = 0; i < 7; i++) pen.line([[176 + i * 9, 158 - i * 9], [330 + i * 6, 300 - i * 22]], 2.2, { color: '#7d8b9a', alpha: 0.75, taper: [1, 1] }); });
+  pen.fold([[238, 124], [226, 150], [204, 176]], linen, 2.2); pen.fold([[290, 156], [274, 188], [250, 214]], linen, 2.4);
+  pen.form([[172, 112, 1], [198, 90, 1], [226, 108, 1], [186, 168, 1], [160, 146, 1]], tone('#2f2a2e'), { depth: 6, outline: 2.8, rim: 1.4 });
+  // The fist around the knob.
+  const palm = curve([[92, 44], [124, 32], [158, 44], [182, 78], [192, 108], [170, 140], [138, 138], [100, 124], [80, 92]]);
+  cast(pen, palm, -5, 8, 0.4);
+  pen.form(palm, skin, { depth: 9, outline: 2.8, rim: 2 });
+  for (const [x, y, r, len] of [[88, 58, 14, 34], [83, 77, 14.6, 40], [84, 97, 14, 38], [93, 115, 12, 30]] as const) {
+    pen.form([[x + len, y - r * 0.72], [x + 8, y - r * 0.86], [x - r * 0.7, y - r * 0.3], [x - r * 0.6, y + r * 0.5], [x + 8, y + r * 0.72], [x + len, y + r * 0.6]], skin, { depth: 4.4, outline: 2.3, rim: 1.4 });
+    pen.line([[x + 15, y - r * 0.6], [x + 17.6, y], [x + 15, y + r * 0.44]], 1.3, { alpha: 0.7 });
+  }
+  pen.form([[150, 122], [128, 134], [106, 141], [96, 134], [104, 124], [128, 114], [146, 104]], skin, { depth: 4, outline: 2.3, rim: 1.4 });
+  pen.fill([[122, 60, 1], [160, 62, 1], [164, 112, 1], [126, 106, 1]], skin.base);
+  pen.line([[126, 50], [142, 56], [154, 70]], 1.6, { alpha: 0.7 }); pen.line([[128, 72], [142, 78], [150, 90]], 1.4, { alpha: 0.6 });
+  pen.inside(palm, () => { pen.hatch({ x: 96, y: 96, w: 80, h: 48 }, { angle: 0.8, gap: 4.4, w: 1, alpha: 0.4 }); });
+} };
+
 export const PIECES: Record<string, Piece> = {
   brass: plate('#c08f3c', false, 0.5), 'brass-down': plate('#c08f3c', true, 0.5),
   iron: plate('#55504e', false, 0.2), 'iron-down': plate('#55504e', true, 0.2),
@@ -375,7 +406,7 @@ export const PIECES: Record<string, Piece> = {
   'mark-common': tack, 'mark-uncommon': stud, 'mark-rare': concho('#a9b0b3', 8, 'dot'), 'mark-epic': concho('#cf9f43', 6, 'star'), 'mark-legendary': crown, 'mark-boss': markBoss,
   'seal-skull': sealSkull, 'seal-star': sealStar, 'seal-tick': sealTick,
   tag: tag('#d8c08d', 3), 'tag-on': tag('#e9cd8a', 3), ticket, strip, cubby: cubby(false), 'cubby-on': cubby(true),
-  lantern, chain, target, hole, dice, mirror, peg, bell, puff, post,
+  lantern, chain, target, hole, dice, mirror, peg, bell, puff, post, 'stamp-hand': stampHand,
 };
 void rgba; void mix; void BLOOD; void BONE;
 

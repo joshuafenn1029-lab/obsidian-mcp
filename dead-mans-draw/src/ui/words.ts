@@ -17,3 +17,6 @@ export const seconds = (t: number | null): string => (t === null ? 'Never' : `${
 export const ZONE: Record<Zone, string> = { head: 'Head', chest: 'Chest', stomach: 'Stomach', gunArm: 'Gun arm', offArm: 'Off arm', leg: 'Leg', hat: 'Hat', gun: 'His gun', miss: 'Miss' };
 export const plural = (n: number, one: string, many = `${one}s`): string => `${n} ${n === 1 ? one : many}`;
 export { SIGNALS };
+/** He or she. Bosses and legends are people too. */
+export const pro = (who: { appearance: { body: 'male' | 'female' } }): { he: string; him: string; his: string } => (who.appearance.body === 'female' ? { he: 'she', him: 'her', his: 'her' } : { he: 'he', him: 'him', his: 'his' });
+export const times = (n: number): string => (n === 1 ? 'once' : n === 2 ? 'twice' : `${inWords(n)} times`);

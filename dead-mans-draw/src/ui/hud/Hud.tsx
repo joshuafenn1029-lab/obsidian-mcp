@@ -72,7 +72,7 @@ export function PauseSheet({ challenge }: { challenge?: boolean }) {
     <div class="over" role="dialog" aria-label="Paused">
       <Surface kind="paper" seed={22} class="sheet paused on-paper">
         <h2 class="show">Paused</h2>
-        <p class="soft">{challenge ? 'The bottles will wait.' : 'He is waiting. The exchange starts over when you come back.'}</p>
+        <p class="soft">{challenge ? 'The bottles will wait.' : `${e?.enemy.appearance.body === 'female' ? 'She' : 'He'} is waiting. The exchange starts over when you come back.`}</p>
         <Plate big onClick={() => pause(false)}>Back to it</Plate>
         <div class="walk"><Plate iron onClick={() => go({ at: 'settings' })}>Settings</Plate><Plate iron onClick={walkAway} cue="ui.back">Walk away</Plate></div>
         <p class="fine soft">If you walk away, {cost}</p>

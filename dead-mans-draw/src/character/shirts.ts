@@ -1,7 +1,7 @@
 // Shirts. Every one is the same cut (body, two sleeves, collar) with its own cloth, front and finish.
 import type { Curve, P, Pen } from '../art/pen';
 import { mix, SHADOW, tone, type Tone } from '../art/color';
-import { crease, fingers, grime, ink, stain, stud } from './brush';
+import { crease, fingers, fringe, grime, ink, stain, stud } from './brush';
 import { hull } from './body';
 import { Costume, type Painter } from './costume';
 
@@ -22,7 +22,7 @@ export interface ShirtCut {
   sheen?: number;
 }
 
-const YS = [-75.5, -71.5, -67, -59, -49, -39, -29, -21, -14, -8] as const;
+const YS = [-77.5, -74.5, -71, -67, -59, -49, -39, -29, -21, -14, -8] as const;
 
 /** Body of the shirt: from the shoulders to under the belt. Also used by vests and coats to know where the cloth is. */
 export function shirtShape(c: Costume, open: number, ease = 0.9): P[] {
@@ -37,7 +37,7 @@ export function sleeveShape(c: Costume, ease: number, hem: number, puff = 0): P[
   const e = (y: number): number => ease + puff * Math.sin(Math.min(1, Math.max(0, (y - 6) / (hem - 6))) * Math.PI) + (y > 30 && y < 42 ? 0.5 : 0);
   const ys = [8, 16, 24, 31, 37, 43, 51, 58, hem].filter((y, i, all) => y < hem - 3 || i === all.length - 1);
   // The cap stays inside the shoulder at the top and in front, and covers it behind: that is what hides the joint at every angle.
-  const top: P[] = [[a.back(2, ease + 0.5), 2], [a.back(-4, ease) + 2.6, -4.6], [-1, -5.4], [4, -4], [a.front(1) - 0.6, 1]];
+  const top: P[] = [[a.back(2, ease + 0.5), 2], [a.back(-4, ease) + 3.4, -2.9], [-2.2, -4.9], [3, -4], [a.front(1) - 0.6, 1]];
   return [...top, ...ys.map((y): P => [a.front(y, e(y)), y, y === hem ? 1 : 0]), ...[...ys].reverse().map((y): P => [a.back(y, e(y)), y, y === hem ? 1 : 0])];
 }
 /** Where the outline of a sleeve may be drawn: not over the shoulder. */
@@ -118,15 +118,15 @@ function collar(c: Costume, t: Tone, trim: Tone, cut: ShirtCut): void {
   const fx = b.front(-81) + 1.2;
   if (cut.collar === 'none') { pen.line([[nx + 1, -80.6], [mx - 5, my - 7], [mx, my], [mx + 3.6, my - 7.4], [fx - 1, -80]], 1.3, { color: t.line }); return; }
   if (cut.collar === 'band' || cut.collar === 'laced') {
-    const band: P[] = [[nx, -84.4, 1], [mx - 6.6, -79.6], [mx - 0.8, -76.4, 1], [mx - 0.4, -73.4, 1], [mx - 6.8, -76.4], [nx - 0.2, -79.8, 1]];
+    const band: P[] = [[nx, -87, 1], [mx - 6.6, -81.4], [mx - 0.8, -76.4, 1], [mx - 0.4, -73.4, 1], [mx - 6.8, -76.4], [nx - 0.2, -79.8, 1]];
     pen.form(band, t, { depth: 1.6, outline: 1.1 });
-    pen.form([[fx, -83.6, 1], [mx + 3.4, -79.4], [mx + 0.8, -76.2, 1], [mx + 0.6, -73.2, 1], [mx + 4.2, -76], [fx + 0.4, -79, 1]], t, { depth: 1, outline: 1 });
+    pen.form([[fx, -86, 1], [mx + 3.4, -81], [mx + 0.8, -76.2, 1], [mx + 0.6, -73.2, 1], [mx + 4.2, -76], [fx + 0.4, -79, 1]], t, { depth: 1, outline: 1 });
     return;
   }
   // Two flaps that fall from the neck to a point.
   const soft = cut.collar === 'soft' ? 1.4 : 0;
-  const near: P[] = [[nx + 0.2, -84.2, 1], [mx - 7.4, -80.4], [mx - 2.2, my - 6.4, 1], [mx - 5.8 - soft, -65.6 + soft, 1], [mx - 10.6, -70.4], [nx - 3.4, -77.4, 1]];
-  const far: P[] = [[fx, -83.4, 1], [mx + 4.6, -79.8], [mx + 1.8, my - 6.6, 1], [mx + 6 + soft * 0.6, -66.4 + soft, 1], [mx + 9, -70.6], [fx + 3.2, -76.6, 1]];
+  const near: P[] = [[nx + 0.2, -87.4, 1], [mx - 7.4, -82.4], [mx - 2.2, my - 6.4, 1], [mx - 5.8 - soft, -65.6 + soft, 1], [mx - 10.6, -70.4], [nx - 3.4, -77.4, 1]];
+  const far: P[] = [[fx, -86, 1], [mx + 4.6, -81.4], [mx + 1.8, my - 6.6, 1], [mx + 6 + soft * 0.6, -66.4 + soft, 1], [mx + 9, -70.6], [fx + 3.2, -76.6, 1]];
   // The shadow the flaps throw on the shirt.
   pen.inside(shirtShape(c, cut.open), () => { pen.fill(near.map(([x, y, k]): P => [x - 1.4, y + 2.2, k ?? 0]), t.shade, 0.9); pen.fill(far.map(([x, y, k]): P => [x - 1.2, y + 2, k ?? 0]), t.shade, 0.9); });
   for (const [f, s] of [[far, 1], [near, 0]] as const) {
@@ -134,7 +134,7 @@ function collar(c: Costume, t: Tone, trim: Tone, cut: ShirtCut): void {
     pen.stitch(pen.curve(f.map(([x, y, k]): P => [x + (s ? -0.2 : 0.7), y - 1.1, k ?? 0]), false), trim.shade, 0.9, 0.8, 0.32);
     ink(pen, f, 1.3, { color: t.line });
   }
-  pen.line([[nx + 0.4, -83.8], [mx - 6.4, -79.6], [mx - 1.6, my - 5.6]], 0.8, { color: t.line });
+  pen.line([[nx + 0.4, -87], [mx - 6.4, -81.6], [mx - 1.6, my - 5.6]], 0.8, { color: t.line });
 }
 
 function front(c: Costume, pen: Pen, t: Tone, trim: Tone, metal: Tone, cut: ShirtCut): void {
@@ -258,5 +258,18 @@ export const PATTERNS = {
 
 export const SHIRTS: Record<string, Painter> = {
   work: (c, item) => paintShirt(c, item.colors, { sleeve: Costume.variant(item) === 'white' ? 'rolled' : 'cuffed', collar: 'point', open: Costume.variant(item) === 'white' ? -64 : -69, front: 'placket', pocket: Costume.variant(item) !== 'white', wear: Costume.variant(item) === 'white' ? 1 : 0.55 }),
+  check: (c, item) => paintShirt(c, item.colors, { sleeve: 'cuffed', collar: 'point', open: -69, front: 'placket', pocket: true, wear: 0.4, pattern: PATTERNS.check(item.colors[1]!, item.colors[2]!) }),
+  bib: (c, item) => paintShirt(c, item.colors, { sleeve: 'cuffed', collar: 'band', open: -73, front: 'bib', wear: 0.2 }),
+  union: (c, item) => paintShirt(c, item.colors, { sleeve: 'tight', collar: 'none', open: -68, front: 'henley', wear: 0.8 }),
+  ruffle: (c, item) => paintShirt(c, item.colors, { sleeve: 'ruffled', collar: 'point', open: -72, front: 'ruffle', wear: 0 }),
+  blouse: (c, item) => paintShirt(c, item.colors, { sleeve: 'full', collar: 'soft', open: -64, front: 'placket', wear: 0.3 }),
+  black: (c, item) => paintShirt(c, item.colors, { sleeve: 'cuffed', collar: 'point', open: -68, front: 'placket', wear: 0, sheen: 0.7 }),
+  buckskin: (c, item) => {
+    paintShirt(c, item.colors, { sleeve: 'cuffed', collar: 'laced', open: -70, front: 'laced', wear: 0.5 });
+    const t = tone(item.colors[1]!);
+    const at = (u: number, y: number): P => c.body.trunk.at(u, y);
+    fringe(c.pen('trunk', 'fringe'), [at(0.3, -56), at(0.5, -52), at(0.8, -53), at(0.98, -57)], 11, t, { gap: 1.7 });
+    for (const side of ['F', 'N'] as const) { const { arm: a } = c.body; fringe(c.pen(`arm${side}`, 'fringe'), [a.at(-0.02, 14), a.at(-0.08, 28), a.at(-0.08, 42), a.at(0, 56)], 9, t, { gap: 1.7, dx: -2.6 }); }
+  },
   stripe: (c, item) => paintShirt(c, item.colors, { sleeve: 'cuffed', collar: 'band', open: -73, front: 'placket', wear: 0.15, pattern: PATTERNS.stripe(item.colors[1]!) }),
 };

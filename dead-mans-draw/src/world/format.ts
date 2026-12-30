@@ -19,6 +19,8 @@ export type Motion =
   | 'smoke'
   /** Stands still until the signal, then goes. */
   | 'bird' | 'fall' | 'slam' | 'puff'
+  /** Dark until the signal, then lightning or a shower of sparks. */
+  | 'flash'
   | 'drift';
 export interface Mover {
   motion: Motion; file?: string; depth: number;

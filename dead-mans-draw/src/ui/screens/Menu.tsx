@@ -6,6 +6,7 @@ import { systems } from '../../systems';
 import { Poster } from '../board/Poster';
 import { useStore } from '../hooks';
 import { Bare, Coins, Sign, sprite, tip } from '../kit';
+import '../board/board.css';
 import './menu.css';
 
 /** The road still open: the last territory whose boss has not been beaten, or the last one there is. */
@@ -28,7 +29,7 @@ export function Menu() {
       <button type="button" class="yourself" aria-label="Your gunslinger" onClick={() => figureGesture((['spin-gun', 'tip-hat', 'crack-neck', 'roll-coin', 'flex-fingers'] as const)[Math.floor(performance.now()) % 5] as 'tip-hat')} />
       <img class="trunk" src={sprite('post')} alt="" />
       <nav class="crossroads" aria-label="Where to">
-        <Sign point="right" class="play in-drop" cue="ui.open" onClick={() => go({ at: 'map' })}><span>Ride out{ahead && <small>{ahead.bossReady && !ahead.bossBeaten ? `${ahead.def.name}: he will see you now` : ahead.def.name}</small>}</span></Sign>
+        <Sign point="right" class="play in-drop" cue="ui.open" onClick={() => go({ at: 'map' })}><span>Ride out{ahead && <small>{ahead.bossReady && !ahead.bossBeaten ? `${ahead.def.name}: the boss is waiting` : ahead.def.name}</small>}</span></Sign>
         <Sign point="left" class="b1 in-drop" fresh={wall} onClick={() => go({ at: 'board' })}>Bounty board</Sign>
         <Sign point="right" class="b2 in-drop" fresh={fresh.has('item')} onClick={() => go({ at: 'outfit' })}>Outfit</Sign>
         <Sign point="left" class="b3 in-drop" fresh={fresh.has('gun')} onClick={() => go({ at: 'weapons' })}>Weapons</Sign>
