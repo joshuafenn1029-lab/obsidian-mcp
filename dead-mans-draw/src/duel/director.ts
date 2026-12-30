@@ -47,6 +47,16 @@ export class Director {
     });
   }
 
+  /** The player has seen enough: everything back to normal at once. Safe to call at any time. */
+  skip(): void {
+    if (!this.busy) return;
+    this.follow = null;
+    this.hold = 0;
+    this.want = this.timeScale = 1;
+    this.busy = false;
+    if (this.panel > 0) this.panel = 1e-6;
+  }
+
   update(dt: number): void {
     const { camera, sim } = this.d;
     if (this.follow) {

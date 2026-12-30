@@ -142,6 +142,8 @@ export class DuelScene implements Scene {
       audio.unlock();
       if (this.paused) return;
       if (this.opening !== null) this.opening = Math.min(this.opening, 0.35);
+      // Seen it. The same touch may already be the grip for the next exchange.
+      if (this.director.busy) this.director.skip();
       // A second finger is the trigger for those who asked for one.
       if (this.pointer !== null) { if (this.o.settings.trigger === 'button') this.sim.fire(); return; }
       this.pointer = e.pointerId;
@@ -205,8 +207,8 @@ export class DuelScene implements Scene {
         if (hit.victim === 'player' && hit.zone !== 'miss') { camera.shake(0.6); fx.flash(0xa3120f, 0.4, 0.5, viewport.get().w, viewport.get().h); this.buzz([60, 30, 60]); }
         break;
       }
-      case 'hat-off': { view(e.who).setHat(false); const d = person(e.who); fx.toss(view(e.who).hatSprite(), d.toWorld(fromBone(d.animator.solved, 'head', { x: 3, y: -38 })), e.vel, 7 * Math.sign(e.vel.x)); if (e.who === 'enemy') call('grade', 'Hat off'); break; }
-      case 'gun-lost': { if (e.why === 'stomach') break; const d = person(e.who); fx.toss(view(e.who).gunSprite(), d.toWorld(fromBone(d.animator.solved, d.hand === 'N' ? 'handN' : 'handF', { x: 0, y: 8 })), { x: -d.face * 60, y: -190 }, -d.face * 9); break; }
+      case 'hat-off': { view(e.who).setHat(false); const d = person(e.who); fx.toss(view(e.who).hatSprite(), d.toWorld(fromBone(d.animator.solved, 'head', { x: 3, y: -38 })), e.vel, 7 * Math.sign(e.vel.x), 'hat'); if (e.who === 'enemy') call('grade', 'Hat off'); break; }
+      case 'gun-lost': { if (e.why === 'stomach') break; const d = person(e.who); fx.toss(view(e.who).gunSprite(), d.toWorld(fromBone(d.animator.solved, d.hand === 'N' ? 'handN' : 'handF', { x: 0, y: 8 })), { x: -d.face * 60, y: -190 }, -d.face * 9, 'gun'); break; }
       case 'contact': if (e.what === 'body' && e.who === 'player') this.buzz(70); break;
       case 'exchange-over': this.report(); break;
       case 'over':

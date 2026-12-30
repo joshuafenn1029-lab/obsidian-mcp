@@ -37,8 +37,8 @@ export class Fx {
   sparks(at: Vec, dir: number): void { for (let i = 0; i < 10; i++) { const a = dir + Math.PI + (i / 10 - 0.5) * 2.4; this.add(new Graphics().rect(0, 0, 6, 1.4).fill(0xffd27a), at, { vx: Math.cos(a) * 240, vy: Math.sin(a) * 240, gravity: 500, life: 0.35, spin: 8 }); } }
   /** Scenery that was hit. */
   debris(at: Vec, what: 'dirt' | 'wood' | 'glass' | 'metal' | 'air'): void { if (what === 'air') return; for (let i = 0; i < 9; i++) this.add(new Graphics().rect(0, 0, 4, 2.4).fill(what === 'dirt' ? 0xa9824f : 0x6b4427), at, { vx: ((i * 37) % 160) - 80, vy: -90 - ((i * 61) % 140), gravity: 640, life: 0.7, spin: 6, floor: true }); }
-  /** Throws something (a hat, a revolver) that lands and stays. */
-  toss(thing: Container, at: Vec, vel: Vec, spin: number): void { this.add(thing, at, { vx: vel.x, vy: vel.y, gravity: 700, life: 999, spin, floor: true }); }
+  /** Throws something that lands and stays. Hats float, revolvers bounce once. */
+  toss(thing: Container, at: Vec, vel: Vec, spin: number, kind: 'hat' | 'gun' = 'gun'): void { this.add(thing, at, { vx: vel.x, vy: vel.y, gravity: kind === 'hat' ? 300 : 800, life: 999, spin, floor: true }); }
   dust(at: Vec, amount = 1): void { for (let i = 0; i < 6 * amount; i++) this.add(new Graphics().circle(0, 0, 5 + i).fill({ color: 0xd9bd8b, alpha: 0.3 }), at, { vx: (i - 3) * 22, vy: -14, life: 0.8, grow: 1.4 }); }
   /** Full-screen flash. Skipped when the player asked for none. */
   flash(color: number, alpha: number, seconds: number, w: number, h: number): void {

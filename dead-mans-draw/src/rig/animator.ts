@@ -6,6 +6,13 @@ import { approach, clamp, ease, lerp, wander, type Vec } from '../core/math';
 import type { DownManner, FakeKind, Zone } from '../types/duel';
 import { BONES, limbAngle, reach, restPose, solve, type BodySpec, type BoneId, type Pose, type Solved } from './skeleton';
 
+/** How somebody carries himself. Left out, he gets one that suits his seed. */
+export type Style = 'upright' | 'slouched' | 'coiled' | 'swaggering' | 'stiff' | 'drunk';
+/** Something hit the ground: `x` in character space, `t` in seconds of this animator's own clock. For dust, thuds and the camera. */
+export interface Contact { t: number; what: 'foot' | 'knee' | 'hand' | 'body' | 'head'; x: number; power: number }
+/** Seconds from `revive()` until he stands again. */
+export const RISE_TIME = 2.8;
+
 export type Stance = 'idle' | 'hover' | 'draw' | 'aim' | 'fired' | 'holster' | 'lost' | 'down';
 export type Gesture = 'tip-hat' | 'spin-gun' | 'crack-neck' | 'spit' | 'beckon' | 'bow' | 'roll-coin' | 'pray' | 'drink' | 'flex-fingers';
 
@@ -25,15 +32,25 @@ export interface Intent {
   /** Sideways rocking in units (drunks). */
   sway: number;
   down: { manner: DownManner; zone: Zone } | null;
+  /** The thumb is already up: the shot will come from the hip. */
+  hip?: boolean;
+  /** 0-1: how steady the nerve is while he hovers. */
+  nerve?: number;
+  /** 0-1: the last moments before the signal. Bodies go quiet. */
+  tension?: number;
 }
 export const idleIntent = (): Intent => ({ stance: 'idle', drawT: 0, aimAt: null, hand: 'N', kneeling: false, doubled: false, hurtN: false, hurtF: false, shake: 0, sway: 0, down: null });
 
 /** Point on the near hip where the grip of a holstered revolver sits, pelvis space. */
-export const HOLSTER: Vec = { x: -13, y: 6 };
+export const HOLSTER: Vec = { x: -13, y: -3 };
 
 export class Animator {
   pose: Pose = restPose();
   solved: Solved;
+  /** What hit the ground since he last stood up, oldest first. Only ever grows during one fall. */
+  readonly contacts: Contact[] = [];
+  private before: Solved;
+  private readonly mid = {} as Solved;
   private t: number;
   private kickT = 9;
   private flinchT = 9;
@@ -46,12 +63,28 @@ export class Animator {
   private bend = 0;
   private readonly soft: Record<string, number> = {};
 
-  constructor(readonly body: BodySpec, private readonly seed = 0) {
+  constructor(readonly body: BodySpec, private readonly seed = 0, public style?: Style) {
     this.t = seed % 97;
-    this.solved = solve(this.pose, body);
+    this.solved = this.before = solve(this.pose, body);
+    for (const b of BONES) this.mid[b] = { ...this.solved[b] };
   }
 
-  recoil(): void { this.kickT = 0; }
+  /** The skeleton between the last two steps, for drawing slow motion smoothly. One object, reused: draw it, do not keep it. */
+  between(alpha: number): Solved {
+    if (alpha >= 1 || this.before === this.solved) return this.solved;
+    for (const b of BONES) {
+      const from = this.before[b];
+      const to = this.solved[b];
+      const out = this.mid[b];
+      out.x = lerp(from.x, to.x, alpha);
+      out.y = lerp(from.y, to.y, alpha);
+      out.r = lerp(from.r, to.r, alpha);
+    }
+    return this.mid;
+  }
+
+  /** `power` is the revolver's: 1 is ordinary. */
+  recoil(_power = 1): void { this.kickT = 0; }
   flinch(zone: Zone, power: number): void { this.flinchT = 0; this.flinchZone = zone; this.flinchPower = power; }
   fake(kind: FakeKind): void { this.fakeT = 0; this.fakeKind = kind; }
   gesture(_name: Gesture): void { /* animation owner */ }
@@ -105,6 +138,7 @@ export class Animator {
       pose.handN = pose.handF = 'dead';
     }
     s = solve(pose, body);
+    this.before = this.solved;
     this.solved = s;
     return pose;
   }
