@@ -105,7 +105,7 @@ export class CharacterView {
   }
 
   /** A bullet hole and blood where it struck, for the rest of the duel. Call after `apply`: it looks for what is drawn there now. */
-  wound(hit: Impact, s: Solved): void {
+  wound(hit: Impact, _s: Solved): void {
     const at = hit.part && this.find(hit.part, hit.local);
     if (!at) return;
     const sheet = this.costume.sheets.get(at.id)!;
@@ -114,7 +114,6 @@ export class CharacterView {
     // On dark cloth blood is a wet, darker patch; on a white shirt it is red.
     const k = 1 - lightness(cloth);
     const color = mix(BLOOD, mix(cloth, '#3a0608', 0.75), Math.min(0.72, k * 0.95));
-    void s;
     this.wounds.push({ region: at.id, x: at.x, y: at.y, down: at.down, age: 0, drawn: 0, size: hit.part === 'head' ? 4 : hit.part === 'chest' || hit.part === 'stomach' ? 9.5 : 6.4, seed: (this.costume.seed ^ (hit.shot * 7919)) >>> 0, color, dark: mix(color, INK, 0.45) });
   }
   /** Which painting is under a point of the body, and where on it. */
@@ -172,6 +171,7 @@ export class CharacterView {
 
   setHat(on: boolean): void {
     this.figure.hatOn = on && this.costume.has('hat');
+    for (const { part, mesh } of this.hung) if (part.id === 'hat' || part.id === 'shade') mesh.visible = this.figure.hatOn;
     const { back, front } = this.costume.hang.hatLine;
     const box = boxOf('head.calm');
     // Hair over this line is under the hat.
@@ -216,7 +216,7 @@ function soak(ctx: CanvasRenderingContext2D, w: Wound, k: number): void {
   const rng = new Rng(w.seed);
   const grow = 1 - (1 - k) ** 2;
   const r = w.size * (0.28 + 0.72 * grow);
-  const bumps = Array.from({ length: 11 }, () => rng.range(0.7, 1.28));
+  const bumps = Array.from({ length: 15 }, (_, i) => rng.range(0.82, 1.1) + (i % 4 === 0 ? rng.range(0, 0.3) : 0));
   const blob = (q: number, color: string, alpha: number): void => {
     ctx.globalAlpha = alpha;
     ctx.fillStyle = color;
@@ -231,6 +231,9 @@ function soak(ctx: CanvasRenderingContext2D, w: Wound, k: number): void {
   blob(r, w.color, 0.62);
   blob(r * 0.72, w.color, 0.9);
   blob(r * 0.4, w.dark, 0.75);
+  // Drops round it, thrown when it struck.
+  ctx.fillStyle = w.color;
+  for (let i = 0; i < 7; i++) { const a = rng.next() * TAU; const d = w.size * rng.range(1, 1.9); const q = rng.range(0.35, 1); ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.ellipse(w.x + Math.cos(a) * d, w.y + Math.sin(a) * d, q, q * 0.75, a, 0, TAU); ctx.fill(); }
   // It runs down.
   ctx.strokeStyle = w.color;
   ctx.lineCap = 'round';

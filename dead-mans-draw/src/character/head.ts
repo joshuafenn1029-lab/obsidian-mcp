@@ -90,6 +90,8 @@ export function paintFace(c: Costume, shape: FaceShape): HeadMap {
     if (f.marks.includes('pox')) for (let i = 0; i < 12; i++) { const x = pen.rng.range(1, 14); const y = pen.rng.range(-13, -3); pen.fill(lens([[x - 0.6, y], [x, y - 0.4], [x + 0.6, y]], 0.5, 1), s.shade, 0.9); }
     lines(pen, m, s);
   });
+  // Weathered men carry the shadow of a beard whether they grow one or not.
+  if (!m.female && f.age > 0.3 && !c.wears('facialHair')) { const [, corner, mid, near, bottom] = m.jawLine as [P, P, P, P, P]; const beard: P[] = [[0.4, -13], [4.4, -8.6], [9.6, -8.8], [14, -8], [14, -2.6], [bottom[0] + 3, bottom[1] - 0.6], [near[0], near[1]], [mid[0], mid[1]], [corner[0], corner[1]], [-3.4, -10]]; pen.inside(skull, () => { pen.fill(beard, mix(s.shade, c.hair.base, 0.5), 0.3); pen.inside(beard, () => { for (let i = 0; i < 90; i++) { const x = pen.rng.range(-3, 15); const y = pen.rng.range(-12, m.chin[1]); pen.line([[x, y], [x + 0.1, y + 0.7]], 0.32, { color: c.hair.line, alpha: 0.6, taper: [0.8, 0.4] }); } }); }); }
   mouth(pen, m, s, shape);
   eyes(pen, m, s, shape, tone('#3a2c22'));
   nose(pen, m, s);
@@ -326,7 +328,7 @@ export function paintHatShade(c: Costume, face: FaceShape, drop = 0): void {
   const m = mapHead(c, 'calm');
   const { ctx } = pen;
   const area: P[] = [[-16, -44, 1], [24, -44, 1], [22, -21 + drop], [19, -17.4 + drop], [13.4, -15 + drop], [9.6, -15.6 + drop], [5.4, -13.8 + drop], [0, -13.4 + drop], [-5, -11 + drop], [-9, -9.4 + drop], [-16, -9 + drop, 1]];
-  pen.fill(area, '#2a1226', 0.46); pen.fill([[-16, -44, 1], [24, -44, 1], [20, -25 + drop], [12, -21.6 + drop], [4, -20.6 + drop], [-6, -18 + drop], [-16, -16 + drop, 1]], '#1d0d1c', 0.4);
+  pen.fill(area, '#2a1226', 0.58); pen.fill([[-16, -44, 1], [24, -44, 1], [20, -25 + drop], [12, -21.6 + drop], [4, -20.6 + drop], [-6, -18 + drop], [-16, -16 + drop, 1]], '#1d0d1c', 0.52);
   ctx.save();
   // Only where there is a head to fall on, hair and nose included.
   const { canvas, box } = c.sheet(`head.${face}`);

@@ -146,6 +146,38 @@ export function paintTrousers(c: Costume, colors: string[], cut: TrouserCut): vo
 }
 
 export const TROUSERS: Record<string, Painter> = {
+  straps: (c, item) => {
+    paintTrousers(c, [item.colors[0]!, item.colors[1]!, item.colors[2]!], { thigh: 1.4, knee: 1.1, hem: 2.4, wear: 0.8, seam: 'double' });
+    const t = tone(item.colors[1]!, 0.35); const m = tone(item.colors[2]!, 0.8);
+    for (const side of ['F', 'N'] as const) { const pen = c.pen(`leg${side}`, 'straps'); const b = c.body.leg; for (const [y, tilt] of side === 'N' ? [[17, 3], [25, 2.4], [38, -1.6]] as const : [[20, 2.6], [36, -1.4]] as const) { const p: P[] = [[b.back(y) - 1.9, y + tilt, 1], [0, y + 1.2], [b.front(y) + 1.9, y - tilt * 0.4, 1], [b.front(y) + 1.9, y + 4 - tilt * 0.4, 1], [0, y + 5.4], [b.back(y) - 1.9, y + 4.2 + tilt, 1]]; pen.fill(p.map(([x, yy, k]): P => [x, yy + 1.6, k ?? 0]), '#1d1018', 0.4); pen.form(p, t, { depth: 1.4, outline: 1.2 }); const [x] = b.at(0.62, y); pen.form([[x - 2.6, y - 0.8, 1], [x + 2.6, y - 1, 1], [x + 2.6, y + 5.6, 1], [x - 2.6, y + 5.8, 1]], m, { depth: 0.9, outline: 0.9 }); pen.fill([[x - 1.2, y + 0.8], [x + 1.2, y + 0.8], [x + 1.2, y + 4], [x - 1.2, y + 4]], t.deep); } }
+  },
+  skirt: (c, item) => {
+    const t = tone(item.colors[0]!); const trim = tone(item.colors[1]!); const dark = tone(item.colors[2]!);
+    const L = 82; c.hang.coat = Math.max(c.hang.coat, L);
+    // Dark stockings on the leg that shows.
+    for (const side of ['F', 'N'] as const) leg(c, side, dark, dark, dark, { thigh: 0.2, knee: 0, hem: 0, wear: 0 });
+    const b = c.body.trunk; const [x0, x1] = [b.back(0) - 1.4, b.front(0) + 1.4];
+    const ruffle = (pen: Pen, line: P[], h: number, col: Tone): void => { const e = pen.curve(line, false); pen.form([...e.pts.filter((_, i) => i % 3 === 0).map((p): P => [p.x, p.y]), ...e.pts.filter((_, i) => i % 3 === 0).reverse().map((p, i): P => [p.x, p.y + h + (i % 2 ? 1.8 : -0.8)])], col, { depth: 1.6, outline: 1.3 }); e.pts.forEach((p, i) => { if (i % 5 === 2) pen.line([[p.x, p.y + 0.6], [p.x + 0.6, p.y + h * 0.8]], 0.7, { color: col.line, taper: [0.8, 0.2] }); }); };
+    const back = c.pen('skirtB', 'skirt');
+    const bs = back.curve([[x0, -8, 1], [x1, -8, 1], [x1 + 8, 26], [x1 + 16, L - 4, 1], [0, L + 2], [x0 - 20, L, 1], [x0 - 9, 28]]);
+    back.fill(bs, t.shade); back.inside(bs, () => { for (const x of [-24, -10, 4, 18, 30]) crease(back, [[x * 0.5, 0], [x * 0.9, 40], [x * 1.2, L]], { ...t, base: t.shade, shade: t.deep }, 4, 1, { line: 0.9, peak: 0.7 }); }); ink(back, bs, 2, { color: t.line }); ruffle(back, [[x0 - 19, L - 8], [0, L - 6], [x1 + 14, L - 11]], 8, { ...trim, base: trim.shade });
+    // The front falls to the shin on the near side and is pinned up over the far thigh.
+    const pen = c.pen('skirtN', 'skirt');
+    const pin: [number, number] = [x1 + 1, 17];
+    const s = pen.curve([[x0, -7, 1], [x1, -7, 1], [x1 + 2.6, 6], [pin[0] + 1, pin[1], 1], [12, 30], [5, 52], [2, L - 12, 1], [-14, L - 2], [x0 - 18, L, 1], [x0 - 9, 34], [x0 - 2, 6]]);
+    pen.fill(s, t.base);
+    pen.inside(s, () => {
+      pen.fill([[-70, -20, 1], [-9, -20, 1], [-14, 20], [-20, 50], [-22, L + 6, 1], [-70, L + 6, 1]], t.shade); pen.fill([[-70, -20, 1], [-16, -20, 1], [-22, 20], [-31, 50], [-34, L + 6, 1], [-70, L + 6, 1]], t.deep, 0.75);
+      // Everything is pulled towards the pin.
+      for (const [x, y, w] of [[-10, 0, 2.6], [-13, 14, 3.2], [-10, 30, 3.6], [-2, 46, 3]] as const) crease(pen, [pin, [(pin[0] + x) / 2 - 1, (pin[1] + y) / 2 + 7], [x, y + 14]], t, w, 1, { line: 0.85, lit: 0.9 });
+      for (const [a, z, w] of [[-14, -26, 4], [-6, -13, 3.6]] as const) crease(pen, [[a, 20], [(a + z) / 2, 52], [z, L]], t, w, 1, { line: 0.9, peak: 0.7, lit: 0.9 });
+    });
+    grime(pen, s, { x: -50, y: 40, w: 60, h: 46 }, '#a98a5c', 110);
+    ink(pen, s, 2, { color: t.line, keep: (_x, y) => (y < -5 ? 0 : 1) });
+    ruffle(pen, [[x0 - 17, L - 7], [-14, L - 9], [2, L - 19], [5, 48], [12, 28], [pin[0], pin[1] + 0.6]], 7.4, trim);
+    stud(pen, pin[0] - 0.6, pin[1] - 1, 2, tone('#c39a4a', 0.8), 0.6);
+    seat(c, t, trim, trim, { thigh: 1.6, knee: 0, hem: 0, wear: 0 });
+  },
   work: (c, item) => { const worn = Costume.variant(item) === 'brown'; paintTrousers(c, item.colors, { thigh: 1.5, knee: 1.4, hem: 3.2, wear: worn ? 1 : 0.6, seam: 'plain', ...(worn ? { patch: '#7f6a4d', torn: true } : {}) }); },
   denim: (c, item) => paintTrousers(c, item.colors, { thigh: 0.9, knee: 1, hem: 2.4, wear: 0.7, seam: 'rivets' }),
   canvas: (c, item) => paintTrousers(c, item.colors, { thigh: 2, knee: 1.8, hem: 3.4, wear: 0.6, seam: 'double' }),

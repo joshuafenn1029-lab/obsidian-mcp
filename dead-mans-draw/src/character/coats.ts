@@ -39,7 +39,7 @@ function fronts(c: Costume, cut: CoatCut): { near: P[]; far: P[]; edgeN: P[]; ed
   const edgeF: P[] = [[mx + 5.4, -78], at(u(0.8, 0.86), -63), at(u(0.72, 0.87), -48), at(u(0.72, 0.88), -34), at(u(0.76, 0.93), -18), at(u(0.8, 0.98), -5), at(u(0.84, 1.02), end)];
   const e = (y: number): number => (y < -56 ? 1.7 : y < -30 ? 2.2 : 2.7);
   const ys = [-77.5, -74.5, -71, -67, -59, -49, -39, -29, -20, -11, -3, end].filter((y, i, all) => i === 0 || y > all[i - 1]!);
-  const near: P[] = [[b.back(-82) - 2.2, -83, 1], [edgeN[0]![0], edgeN[0]![1], 1], ...edgeN.slice(1, -1), [edgeN[6]![0], end, 1], ...[...ys].reverse().map((y): P => [b.back(y, e(y)), y, y === end ? 1 : 0])];
+  const near: P[] = [[b.back(-84) - 2.6, -85, 1], [edgeN[0]![0], edgeN[0]![1], 1], ...edgeN.slice(1, -1), [edgeN[6]![0], end, 1], ...[...ys].reverse().map((y): P => [b.back(y, e(y)), y, y === end ? 1 : 0])];
   const far: P[] = [[b.front(-82) + 1.8, -82, 1], ...ys.map((y): P => [b.front(y, e(y)), y, y === end ? 1 : 0]), [edgeF[6]![0], end, 1], ...[...edgeF.slice(1, -1)].reverse(), [edgeF[0]![0], edgeF[0]![1], 1]];
   return { near, far, edgeN, edgeF };
 }
@@ -64,9 +64,9 @@ export function paintCoat(c: Costume, colors: string[], cut: CoatCut): void {
     cut.pattern && pen.inside(shape, () => cut.pattern!(pen, shape, 'trunk'));
     pen.inside(shape, () => {
       if (isNear) {
-        const edge = ([[0.24, -90], [0.24, -76], [0.33, -64], [0.31, -50], [0.3, -36], [0.29, -22], [0.24, -8], [0.24, 20]] as const).map(([u, y]) => at(u, y));
-        pen.fill(fingers(edge, [{ at: -60, reach: 6.4, drop: 6, w: 2.8 }, { at: -45, reach: 5, drop: 4, w: 2.3 }, { at: -27, reach: 5.6, drop: 2, w: 2.2 }, { at: -15, reach: 4, drop: -3, w: 2 }], -48), t.shade);
-        pen.fill([[-48, -90, 1], [b.at(0.05, -80)[0], -90, 1], at(0.13, -68), at(0.16, -54), at(0.13, -36), at(0.14, -18), at(0.12, 20), [-48, 20, 1]], t.deep, 0.8);
+        const edge = ([[0.02, -90], [0.03, -76], [0.14, -66], [0.31, -56], [0.31, -50], [0.3, -36], [0.29, -22], [0.24, -8], [0.24, 20]] as const).map(([u, y]) => at(u, y));
+        pen.fill(fingers(edge, [{ at: -53, reach: 6.4, drop: 6, w: 2.2 }, { at: -44, reach: 5, drop: 4, w: 2.3 }, { at: -27, reach: 5.6, drop: 2, w: 2.2 }, { at: -15, reach: 4, drop: -3, w: 2 }], -48), t.shade);
+        pen.fill([[-48, -90, 1], [b.at(-0.1, -80)[0], -90, 1], at(-0.02, -68), at(0.16, -54), at(0.13, -36), at(0.14, -18), at(0.12, 20), [-48, 20, 1]], t.deep, 0.8);
         crease(pen, [at(0.44, -30), at(0.36, -26), at(0.3, -26.6)], t, 1.8, 1, { line: 0.7, lit: 0.6 });
         crease(pen, [at(0.41, -20), at(0.34, -15), at(0.25, -13)], t, 1.8, 1, { line: 0.7 });
       } else {
@@ -98,7 +98,6 @@ export function paintCoat(c: Costume, colors: string[], cut: CoatCut): void {
 function lapels(c: Costume, pen: Pen, t: Tone, lining: Tone, cut: CoatCut, edgeN: P[], edgeF: P[]): void {
   if (cut.lapel === 'none') return;
   const b = c.body.trunk;
-  const at = inTrunk(c);
   const [nx, fx] = [b.back(-82) - 2.4, b.front(-82) + 2.2];
   const e0 = edgeN[0]!; const f0 = edgeF[0]!;
   const satin = cut.lapel === 'shawl' ? { ...lining, base: mix(lining.base, t.base, 0.25) } : t;
@@ -119,7 +118,6 @@ function lapels(c: Costume, pen: Pen, t: Tone, lining: Tone, cut: CoatCut, edgeN
   const colN: P[] = [[nx, -88.6, 1], [e0[0] - 2.6, -81.6], [e0[0] - 1.2, -76.4, 1], [e0[0] - 6.6, -70.6 + wide, 1], [nx - 3.4, -74.6], [nx - 3.6, -80, 1]];
   const colF: P[] = [[fx, -87.6, 1], [f0[0] + 1.6, -81.4], [f0[0] + 0.8, -76.4, 1], [f0[0] + 5.8, -71 + wide, 1], [fx + 4, -75], [fx + 2.8, -80, 1]];
   for (const [l, isNear] of [[colF, false], [colN, true]] as const) { pen.form(l, t, { depth: isNear ? 2 : 0.8, core: isNear ? 0.8 : 0, outline: 0, rim: 0.8 }); if (cut.edge) pen.line(pen.curve(l.slice(1, 5), false), 1, { color: cut.edge, taper: [0.9, 0.9] }); ink(pen, l, 1.35, { color: t.line }); }
-  void at;
 }
 
 function coatSleeve(c: Costume, side: 'N' | 'F', cloth: Tone, lining: Tone, trim: Tone, cut: CoatCut): void {
@@ -130,7 +128,6 @@ function coatSleeve(c: Costume, side: 'N' | 'F', cloth: Tone, lining: Tone, trim
   pen.fill(shape, t.base);
   if (cut.pattern) pen.inside(shape, () => cut.pattern!(pen, shape, 'arm'));
   sleeveFolds(pen, c, shape, t, 65);
-  pen.line([a.at(0.02, 0), a.at(0.42, 4.6), a.at(0.86, 3), a.at(1.06, -1)], 0.6, { color: t.line, alpha: 0.5 });
   grime(pen, shape, { x: -14, y: 28, w: 28, h: 36 }, '#b59a6b', 30 * cut.wear);
   if (cut.wear > 0.75 && side === 'N') {
     const p = tone(mix(cloth.base, '#8a7a5c', 0.45));
@@ -175,7 +172,7 @@ function skirts(c: Costume, t: Tone, lining: Tone, trim: Tone, cut: CoatCut): vo
   {
     const pen = c.pen('skirtB', 'coat');
     const low = cut.tails ? L + 6 : L + 1;
-    const s = pen.curve([[bx + 1, -16, 1], [fx - 1, -16, 1], [fx + 3 * k, 16], [fx + 6 * k, L * 0.6], ...hem(pen, [fx + 9 * k, L - 2], [bx - 12 * k, low], torn), [bx - 8 * k, L * 0.55], [bx - 3 * k, 14]]);
+    const s = pen.curve([[bx + 1, -16, 1], [fx - 1, -16, 1], [fx + 5 * k, 16], [fx + 11 * k, L * 0.6], ...hem(pen, [fx + 16 * k, L - 2], [bx - 21 * k, low], torn), [bx - 13 * k, L * 0.55], [bx - 5 * k, 14]]);
     const l = { ...lining, base: mix(lining.base, SHADOW, 0.3) };
     pen.fill(s, l.base);
     pen.inside(s, () => {
@@ -183,14 +180,14 @@ function skirts(c: Costume, t: Tone, lining: Tone, trim: Tone, cut: CoatCut): vo
       pen.fill([[-50, -20, 1], [50, -20, 1], [34, 16], [16, 34], [6, 60], [0, L * 0.92], [-9, 58], [-22, 34], [-50, 20, 1]], l.deep, 0.75);
       for (const [x, l2, w] of [[-20, 1, 3.4], [-10, 0.9, 2.8], [3, 1, 3], [14, 0.86, 2.6], [24, 1, 2.6]] as const) crease(pen, [[x * 0.6, 4], [x * 0.92, L * 0.5], [x * 1.18, L * l2]], l, w, 1, { line: 0.8, peak: 0.7 });
     });
-    if (cut.edge) pen.line(s.pts.length ? [[bx - 11 * k, low - 1.6], [0, L], [fx + 8 * k, L - 3.4]] : [], 1.2, { color: mix(cut.edge, SHADOW, 0.3), taper: [0.9, 0.9] });
+    if (cut.edge) pen.line(s.pts.length ? [[bx - 20 * k, low - 1.6], [0, L], [fx + 15 * k, L - 3.4]] : [], 1.2, { color: mix(cut.edge, SHADOW, 0.3), taper: [0.9, 0.9] });
     ink(pen, s, 2, { color: t.line, keep: (_, y) => (y < -14 ? 0 : 1) });
   }
   // The far front.
   {
     const pen = c.pen('skirtF', 'coat');
     const top = at(0.92, -14);
-    const s = pen.curve([[top[0], -15, 1], [fx - 0.4, -15, 1], [fx + 1.4, 4], [fx + 6 * k, L * 0.52], ...hem(pen, [fx + 10 * k, L - 5], [fx - 0.5 + 3 * k, L - 2], torn), [fx - 4 + 2 * k, L * 0.55], [at(0.99, 2)[0], 4]]);
+    const s = pen.curve([[top[0], -15, 1], [fx - 0.4, -15, 1], [fx + 2.4, 4], [fx + 10 * k, L * 0.52], ...hem(pen, [fx + 17 * k, L - 5], [fx - 0.5 + 3 * k, L - 2], torn), [fx - 4 + 2 * k, L * 0.55], [at(0.99, 2)[0], 4]]);
     pen.fill(s, t.base);
     pen.inside(s, () => { cut.pattern?.(pen, s, 'skirt'); crease(pen, [[fx - 1, 0], [fx + 2 * k, L * 0.45], [fx + 5 * k, L]], t, 3, 1, { line: 0.8, peak: 0.6, lit: 0.8 }); pen.fill([[fx - 12, -20, 1], [fx - 2.6, -20, 1], [fx - 2, L * 0.5], [fx + 1, L + 4, 1], [fx - 12, L + 4, 1]], t.shade, 0.8); });
     if (cut.edge) pen.line([[at(0.99, 2)[0] + 0.9, 2], [fx - 3 + 2 * k, L * 0.55], [fx + 0.6 + 3 * k, L - 3]], 1.4, { color: cut.edge, taper: [0.9, 0.9] });
@@ -203,24 +200,23 @@ function skirts(c: Costume, t: Tone, lining: Tone, trim: Tone, cut: CoatCut): vo
   const u = 0.27 - (1 - (cut.open ?? 0.6)) * -0.12;
   const x0 = at(u, -5)[0];
   const front = (y: number): number => x0 + 0.6 - y * 0.05 + Math.sin((y / L) * Math.PI) * 1.8;
-  const s = pen.curve([[at(0.3, -12)[0], -12, 1], [front(4), 4], [front(L * 0.4), L * 0.4], [front(L * 0.75), L * 0.75], ...hem(pen, [front(L), L], [bx - 13.4 * k, L + 3], torn), [bx - 8.6 * k, L * 0.58], [bx - 3.4 * k, L * 0.22], [bx, -2], [b.back(-12) - 2.6, -12, 1]]);
+  const s = pen.curve([[at(0.3, -12)[0], -12, 1], [front(4), 4], [front(L * 0.4), L * 0.4], [front(L * 0.75), L * 0.75], ...hem(pen, [front(L), L], [bx - 22 * k, L + 3], torn), [bx - 14 * k, L * 0.58], [bx - 5.6 * k, L * 0.22], [bx, -2], [b.back(-12) - 2.6, -12, 1]]);
   pen.fill(s, t.base);
   pen.inside(s, () => {
     cut.pattern?.(pen, s, 'skirt');
-    pen.fill([[-60, -20, 1], [b.at(0.17, 0)[0], -20, 1], [b.at(0.13, 0)[0], L * 0.3], [bx - 2 * k, L * 0.7], [bx - 4 * k, L + 8, 1], [-60, L + 8, 1]], t.shade);
+    pen.fill([[-60, -20, 1], [b.at(0.17, 0)[0], -20, 1], [b.at(0.13, 0)[0], L * 0.3], [bx - 5 * k, L * 0.7], [bx - 9 * k, L + 8, 1], [-60, L + 8, 1]], t.shade);
     crease(pen, [[x0 - 6, -6], [x0 - 8 - 2 * k, L * 0.4], [x0 - 9 - 5 * k, L * 0.98]], t, 4.2, 1, { line: 0.95, peak: 0.6, lit: 1.1 });
     crease(pen, [[x0 - 2.6, 6], [x0 - 3.4, L * 0.5], [x0 - 4.4 - k, L * 0.95]], t, 2.6, 1, { line: 0.75, peak: 0.6, lit: 0.8 });
-    crease(pen, [[bx + 3, -4], [bx - 1 * k, L * 0.4], [bx - 6 * k, L]], t, 3.4, 1, { line: 0.85, peak: 0.6 });
-    pen.fill([[-60, -20, 1], [bx + 1.6, -20, 1], [bx - 1.4 * k, L * 0.34], [bx - 8 * k, L + 8, 1], [-60, L + 8, 1]], t.deep, 0.75);
+    crease(pen, [[bx + 3, -4], [bx - 5 * k, L * 0.4], [bx - 13 * k, L]], t, 3.4, 1, { line: 0.85, peak: 0.6 });
+    pen.fill([[-60, -20, 1], [bx + 1.6, -20, 1], [bx - 4 * k, L * 0.34], [bx - 15 * k, L + 8, 1], [-60, L + 8, 1]], t.deep, 0.75);
     if (cut.pockets) pen.form([[x0 - 9, 5, 1], [x0 - 1.4, 4.4, 1], [x0 - 1.6, 8.6, 1], [x0 - 9.2, 9.4, 1]], t, { depth: 1, outline: 0.9 });
     pen.crescent(s, t.rim, -0.8, 0.2, 0.55);
     if (cut.wear > 0.4) stain(pen, bx, L * 0.7, 8, '#3a2a1c', 0.12);
   });
-  if (cut.edge) pen.line([[front(0) - 1, 0], [front(L * 0.5) - 1, L * 0.5], [front(L) - 1, L - 1.6], [bx - 12 * k, L + 0.8]], 1.6, { color: cut.edge, taper: [0.9, 0.9] });
+  if (cut.edge) pen.line([[front(0) - 1, 0], [front(L * 0.5) - 1, L * 0.5], [front(L) - 1, L - 1.6], [bx - 20 * k, L + 0.8]], 1.6, { color: cut.edge, taper: [0.9, 0.9] });
   else pen.stitch([[front(0) - 1.4, 0], [front(L * 0.5) - 1.4, L * 0.5], [front(L) - 1.4, L - 2]], t.light, 1.1, 1, 0.4);
   grime(pen, s, { x: -46, y: L * 0.4, w: 60, h: L * 0.62 }, '#b59a6b', 60 + 120 * cut.wear);
   ink(pen, s, 2.05, { color: t.line, keep: (_, y) => (y < -8 ? 0 : Math.min(1, (y + 8) / 6)) });
-  void trim;
 }
 
 /** A turned-up or fur collar that stands in front of the jaw. */
@@ -274,7 +270,26 @@ function serape(c: Costume, colors: string[]): void {
 }
 
 export const COATS: Record<string, Painter> = {
-  duster: (c, i) => paintCoat(c, i.colors, { length: 80, lapel: 'wide', cuff: 'plain', wear: 0.75, open: 0.75, pockets: true, gloss: Costume.variant(i) === 'black' ? 0.15 : 0 }),
+  mantle: (c, i) => {
+    const t = tone(i.colors[0]!); const under = tone(i.colors[1]!); const m = tone(i.colors[2]!, 0.7);
+    const b = c.body.trunk; const [mx] = b.middle(-72); const at = inTrunk(c);
+    const pen = c.pen('trunk', 'mantle');
+    const cape = pen.curve([[b.back(-84) - 2.6, -86, 1], [mx - 4, -79], [mx + 5, -72], [at(0.86, -62)[0], -62, 1], [at(0.66, 0)[0], -48], [at(0.52, 0)[0], -30], ...hem(pen, [at(0.4, 0)[0], -14], [b.back(-12, 5), -8], 0.8), ...[-24, -40, -56, -66, -71, -74.5, -77.5].map((y): P => [b.back(y, 2 + Math.max(0, (y + 60) / 16)), y])]);
+    pen.fill({ closed: true, pts: cape.pts.map((p) => ({ x: p.x + 1.6, y: p.y + 2.2 })) }, '#1d1018', 0.45);
+    pen.form(cape, t, { depth: 6, outline: 2 });
+    pen.inside(cape, () => { for (const [x0, y0, x1, y1, w] of [[12, -66, 3, -30, 3.4], [6, -72, -4, -22, 4], [-2, -76, -12, -16, 4.4], [-10, -74, -20, -18, 3.4]] as const) crease(pen, [[x0, y0], [(x0 + x1) / 2 - 2, (y0 + y1) / 2 + 4], [x1, y1]], t, w, 1, { line: 0.9, lit: 1, peak: 0.6 }); });
+    grime(pen, cape, { x: -34, y: -40, w: 50, h: 36 }, '#b59a6b', 70);
+    const arm = c.pen('armN', 'mantle'); const { arm: a } = c.body;
+    const s = arm.curve([[a.back(2) - 1.8, 2], [a.back(-4) + 1.6, -4], [-2, -5.6], [3.4, -4.4], [a.front(1), 1], [a.front(14) + 2.4, 14], [a.front(32) + 5, 32], ...hem(arm, [a.front(50) + 7, 50], [a.back(50) - 8, 54], 0.8), [a.back(32) - 6, 32], [a.back(14) - 3.6, 14]]);
+    arm.fill(s, t.base);
+    arm.inside(s, () => { arm.fill([[-40, -14, 1], [-5, -14, 1], [-4, 10], [-8, 30], [-6, 60, 1], [-40, 60, 1]], t.shade); arm.fill([[-40, -14, 1], [-9, -14, 1], [-9, 10], [-14, 30], [-13, 60, 1], [-40, 60, 1]], t.deep, 0.8); crease(arm, [[2, -1], [4, 20], [3, 52]], t, 4, 1, { lit: 1, peak: 0.6 }); crease(arm, [[7, 6], [10, 26], [10, 50]], t, 2.8, 1, { peak: 0.6 }); crease(arm, [[-6, 8], [-9, 28], [-11, 52]], t, 3, 1, { peak: 0.6 }); });
+    ink(arm, s, 2, { color: t.line, keep: sleeveInk });
+    // Wound once round the neck and pinned with copper.
+    const n = c.pen('collar', 'mantle');
+    for (const [y, col] of [[-85, under], [-79.6, t]] as const) { const k = (y + 88) * 0.5; n.form([[-10 - k, y - 1.4], [-2, y + 3.4], [mx - 1, y + 5], [14 + k * 0.5, y - 0.4], [14.4 + k * 0.5, y + 4], [mx, y + 11.6], [-3, y + 10.4], [-10.8 - k, y + 5.4]], col, { depth: 2.8, core: 1.1, outline: 1.6 }); }
+    const p = c.pen('collar', 'clasp'); const [qx] = at(0.76, 0); stud(p, qx, -67, 2.7, m, 0.7); stud(p, qx, -67, 1.1, { ...m, base: m.deep }, 0.3); p.line([[qx - 1, -64], [qx - 3, -58]], 0.8, { color: m.line });
+  },
+  duster: (c, i) => paintCoat(c, i.colors, { length: 80, lapel: 'wide', cuff: 'plain', wear: 0.95, open: 0.75, pockets: true, gloss: Costume.variant(i) === 'black' ? 0.15 : 0 }),
   frock: (c, i) => { const wine = Costume.variant(i) === 'wine'; paintCoat(c, i.colors, { length: 50, lapel: 'notch', cuff: 'turned', wear: 0.1, open: 0.5, buttons: 'double', gloss: 0.15, ...(wine ? { edge: i.colors[2]!, lapel: 'shawl' as const } : {}) }); },
   jacket: (c, i) => { const denim = Costume.variant(i) === 'denim'; paintCoat(c, i.colors, { length: 5, lapel: 'point', cuff: 'plain', wear: denim ? 0.4 : 0.8, open: 0.55, pockets: false, after: (cc, t, _l, trim) => { const pen = cc.pen('trunk', 'jacket'); const b = cc.body.trunk; const p = (u: number, y: number): P => b.at(u, y); pen.form([p(0.2, -58), p(0.42, -57), p(0.42, -52), p(0.31, -49), p(0.2, -52.6)].map(([x, y]): P => [x, y, 1]), t, { depth: 0.9, outline: 0.9 }); stud(pen, p(0.31, 0)[0], -52, 1, trim, 0.4); pen.stitch([p(0.02, 1), p(0.2, 2), p(0.34, 2)], denim ? '#c08a3a' : t.light, 1.1, 0.9, 0.5); if (denim) for (const y of [-64, -36]) pen.stitch([p(0.08, y), p(0.26, y + 1), p(0.43, y)], '#c08a3a', 1.1, 0.9, 0.5); } }); },
   fur: (c, i) => { const t = tone(i.colors[0]!); paintCoat(c, [i.colors[0]!, i.colors[1]!, i.colors[1]!], { length: 48, lapel: 'none', cuff: 'fur', wear: 0.2, open: 0.6, buttons: 'none', pattern: pelt(t), after: (cc) => highCollar(cc, tone(i.colors[1]!), 1, { fur: tone(mix(i.colors[0]!, i.colors[1]!, 0.4)) }) }); },
@@ -300,7 +315,7 @@ export const COATS: Record<string, Painter> = {
   } }),
   jackal: (c, i) => { const f = tone(i.colors[1]!); paintCoat(c, [i.colors[0]!, '#2a2320', i.colors[2]!], { length: 68, lapel: 'none', cuff: 'fur', wear: 1, open: 0.7, buttons: 'none', after: (cc, t) => {
     highCollar(cc, t, 5, { fur: f });
-    for (const id of ['skirtN'] as const) { const pen = cc.pen(id, 'jackal'); fur(pen, [[-32, 66], [-22, 68], [-12, 67]], 7, f, { gap: 1.8, w: 2.8, side: -1, lean: 0.1, droop: 3 }); }
+    for (const id of ['skirtN'] as const) { const pen = cc.pen(id, 'jackal'); fur(pen, [[-40, 66], [-26, 68], [-12, 67]], 7, f, { gap: 1.8, w: 2.8, side: -1, lean: 0.1, droop: 3 }); }
     const pen = cc.pen('trunk', 'jackal'); const bone = tone(i.colors[2]!, 0.3); const at = (u: number, y: number): P => cc.body.trunk.at(u, y);
     for (const y of [-52, -42, -32]) { const [x] = at(0.44, y); pen.line([[x - 5, y], [x + 1, y + 0.6]], 1.2, { color: tone('#8a5a34').base, taper: [0.9, 0.9] }); pen.form([[x - 1.6, y - 1.4], [x + 2, y - 0.6], [x + 5.4, y + 1.8, 1], [x + 1.6, y + 1.8], [x - 1.6, y + 1.2]], bone, { depth: 0.7, outline: 0.8 }); }
   } }); },

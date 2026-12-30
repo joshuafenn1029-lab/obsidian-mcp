@@ -1,5 +1,5 @@
 .board { background: #1f1512; }
-.wall { position: absolute; inset: 0; --wind: 0deg; }
+.wall { position: absolute; inset: 0; isolation: isolate; --wind: 0deg; }
 .planks { position: relative; height: 100%; background-color: #3b281b; background-size: auto 100%; background-repeat: repeat-x; }
 .pinned { position: absolute; }
 #ui button.pinned { display: block; }
@@ -17,7 +17,7 @@
 /* Blank paper until the press has got to it. */
 button.pinned:not(.job)::before { content: ''; position: absolute; inset: 4% 5% 6%; background: #cdb58a; rotate: var(--tilt); }
 .town-sign { position: absolute; rotate: var(--tilt); z-index: 1; }
-#ui .town-sign .sign { width: 100%; min-height: 3.1rem; justify-content: center; font-size: 1.4rem; }
+#ui .town-sign .sign { width: 100%; min-height: 4rem; padding-bottom: .7rem; justify-content: center; font-size: 1.4rem; }
 .town-sign .sign > span { display: grid; justify-items: center; gap: .18rem; }
 .town-sign small { font: 400 var(--t-fine)/1 'Arbutus Slab', serif; color: var(--linen); }
 .town-sign > i { position: absolute; top: -3.2rem; height: 3.6rem; width: .8rem; background: url(../assets/chain.webp) center bottom / .8rem 1.45rem repeat-y; }
@@ -39,7 +39,7 @@ button.pinned:not(.job)::before { content: ''; position: absolute; inset: 4% 5% 
 .clip { padding: .9rem 1.2rem 1rem; width: 45rem; max-width: 96%; animation: in-drop 260ms var(--settle); }
 .clip .group { display: flex; flex-wrap: wrap; gap: 0 .1rem; } .clip .group + .group { border-top: .1rem solid #0006; padding-top: .1rem; }
 .clip .row { display: flex; justify-content: flex-end; gap: .6rem; margin-top: .3rem; }
-.tally-slip { padding: .9rem 1rem .9rem 1.2rem; } #ui .tally-slip .note { font-size: 1.32rem; line-height: 1.25; }
+.tally-slip { padding: .9rem .6rem .9rem 1rem; } #ui .tally-slip .note { font-size: 1.16rem; line-height: 1.3; white-space: nowrap; }
 .nobody { position: absolute; left: 14rem; top: 7rem; width: 24rem; padding: 1.4rem 1.6rem; display: grid; gap: .6rem; justify-items: start; } .nobody .show { font-size: 1.8rem; }
 @media (prefers-reduced-motion: reduce) { .pinned .painted, .pinned .surface, .lamp, .board .lamp::before, .air i { animation: none; } }
 
@@ -49,21 +49,20 @@ button.pinned:not(.job)::before { content: ''; position: absolute; inset: 4% 5% 
 @keyframes off-the-wall { from { transform: scale(.55) translateY(-3rem) rotate(6deg); opacity: 0; } }
 .dossier { position: absolute; left: calc(var(--safe-left, 0px) + 18.9rem); right: calc(var(--safe-right, 0px) + 1.1rem); top: .9rem; bottom: 1.1rem; padding: 1rem 1.4rem .8rem 1.5rem; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: .5rem; }
 #ui .dossier h1 { font-size: 2.1rem; } .dossier .aka { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; color: var(--pencil); }
-.dossier .halves { display: grid; grid-template-columns: 1.06fr 1fr; gap: 1.3rem; } .dossier .halves > div { display: grid; align-content: start; gap: .5rem; padding-bottom: .4rem; }
-.dossier .halves > dl { border-left: .1rem solid #6f553c66; padding-left: 1.2rem; }
-.dossier .crime { font-size: 1.42rem; color: var(--madder); } .dossier .story { color: var(--pencil); }
-.dossier .halves > dl { display: grid; align-content: start; gap: .35rem; } .dossier dt { color: var(--faded); font-size: var(--t-fine); }
-.record { color: #22314d; font-size: 1.4rem; line-height: 1.16; display: grid; gap: .1rem; }
+.dossier .halves { display: grid; grid-template-columns: 1.12fr 1fr; gap: 1.2rem; align-items: start; } .dossier .halves > div { display: grid; gap: .5rem; padding-bottom: .3rem; }
+.dossier .crime { font-size: 1.36rem; line-height: 1.05; color: var(--madder); } .dossier .story { color: var(--pencil); }
+.dossier dl { display: grid; gap: .3rem; } .dossier dt { color: var(--faded); font-size: var(--t-fine); } .dossier dl.short { grid-template-columns: 1fr 1fr; gap: .3rem .8rem; border-top: .1rem solid #6f553c66; padding-top: .4rem; }
+.record { color: #22314d; font-size: 1.36rem; line-height: 1.12; display: grid; gap: .1rem; }
 .dossier .row { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
 .riddle { font-size: 2rem; line-height: 1.14; color: #22314d; max-width: 22rem; }
 
 /* ------------------------------------------------------------------ paid work */
 .job-note { padding: .9rem 1rem .8rem 1.1rem; display: grid; gap: .3rem; text-align: left; } .job-note .show { font-size: 1.55rem; } .job-note .text { color: var(--pencil); }
-.job-note.small { min-height: 6rem; padding: .85rem .8rem .55rem .95rem; gap: .16rem; } .job-note.small .show { font-size: 1.12rem; }
+.job-note.small { min-height: 6rem; padding: .85rem .8rem .55rem .95rem; gap: .16rem; } .job-note.small .show { font-size: 1.12rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: .15rem; }
 .job-note.small .text { font-size: var(--t-fine); line-height: 1.24; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tallies { display: flex; flex-wrap: wrap; align-items: center; gap: .34rem; height: 1.3rem; } .tallies svg { height: 1.2rem; width: auto; }
 .pay { display: flex; align-items: center; gap: .45rem; }
 .jobs { position: absolute; left: var(--edge-l); right: var(--edge-r); top: 50%; translate: 0 -46%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; align-items: center; }
 .jobs .job-note { min-height: 15.5rem; grid-template-rows: auto 1fr auto auto auto; gap: .5rem; padding: 1.5rem 1.2rem 1rem 1.3rem; }
 .jobs .slot { position: relative; } .jobs .slot > img { position: absolute; left: 50%; top: -.7rem; width: 2.2rem; translate: -50% 0; }
-.jobs .job-note .plate { justify-self: center; } .job-note .settled { position: absolute; right: -.6rem; top: -.9rem; width: 4rem; } .job-note.small .settled { width: 2.8rem; top: -.4rem; right: -.4rem; }
+.jobs .job-note .plate { justify-self: center; } .job-note .settled { position: absolute; right: -.6rem; top: -.9rem; width: 4rem; } .job-note.small .settled { width: 2.6rem; top: auto; bottom: -.3rem; right: -.3rem; }

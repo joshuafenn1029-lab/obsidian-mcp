@@ -101,7 +101,7 @@ const CATTLE_FOLDS: [P[], 1 | -1, number][] = [[[[1.6, -49.4], [-0.4, -45], [0.6
 const ROUND: P[] = [[-13.6, -37], [-10.8, -46.4], [-3, -50.6], [6.4, -50.8], [14, -46.6], [17.2, -37.4]];
 const LOW: P[] = [[-13.8, -37], [-12.8, -43.2], [-6, -45.2], [2, -43.8], [10, -45.6], [16, -43.6], [17.4, -37]];
 const STOVE = (top: number): P[] => [[-12.4, -42], [-13.8, top + 6], [-13.8, top + 1, 1], [-6, top - 0.4], [9, top - 1], [17.8, top - 0.2, 1], [18, top + 5], [16.4, -42]];
-const weave = (t: string) => (pen: Pen, shape: Curve): void => { void shape; for (const a of [0.42, -0.5]) pen.hatch({ x: -34, y: -54, w: 72, h: 36 }, { angle: a, gap: 1.5, w: 0.36, color: t, alpha: 0.4, length: 1, loose: 0.15 }); };
+const weave = (t: string) => (pen: Pen): void => { for (const a of [0.42, -0.5]) pen.hatch({ x: -34, y: -54, w: 72, h: 36 }, { angle: a, gap: 1.5, w: 0.36, color: t, alpha: 0.4, length: 1, loose: 0.15 }); };
 const flower = (pen: Pen, x: number, y: number, r: number, t: Tone): void => { for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU; pen.form([[x, y], [x + Math.cos(a - 0.5) * r * 0.8, y + Math.sin(a - 0.5) * r * 0.8], [x + Math.cos(a) * r, y + Math.sin(a) * r], [x + Math.cos(a + 0.5) * r * 0.8, y + Math.sin(a + 0.5) * r * 0.8]], t, { depth: r * 0.25, outline: 0.65, rim: 0.3 }); } pen.line([[x - r * 0.3, y], [x, y - r * 0.35], [x + r * 0.3, y], [x, y + r * 0.25]], 0.7, { color: t.line }); };
 const holes = (pen: Pen, at: [number, number][], light = '#f0d9a8'): void => { for (const [x, y] of at) { pen.fill([[x - 1.3, y], [x, y - 1.2], [x + 1.3, y + 0.1], [x, y + 1.3]], INK); pen.fill([[x - 0.4, y - 0.2], [x + 0.3, y - 0.5], [x + 0.6, y + 0.4]], light, 0.9); for (let i = 0; i < 5; i++) { const a = i * 1.3; pen.line([[x + Math.cos(a) * 1.2, y + Math.sin(a) * 1.2], [x + Math.cos(a) * 2.4, y + Math.sin(a) * 2.4]], 0.45, { color: INK }); } } };
 const concho = (pen: Pen, x: number, y: number, r: number, m: Tone): void => { const n = 10; pen.form(Array.from({ length: n * 2 }, (_, i): P => { const a = (i / (n * 2)) * TAU; const q = i % 2 ? r * 0.86 : r; return [x + Math.cos(a) * q, y + Math.sin(a) * q * 0.92]; }), m, { depth: r * 0.35, outline: 0.75, rim: 0.5 }); stud(pen, x, y, r * 0.32, m, 0.3); };
@@ -136,7 +136,7 @@ export const HATS: Record<string, Painter> = {
     pen.line([[-11.4, -40.4], [-1, -40.4], [14.6, -38]], 0.8, { color: INK });
     pen.form([[6.4, -27.4], [17, -30, 1], [23.4, -28.4], [27, -24.6], [22, -24.4], [14, -25.4]], tone('#1f1b20', 0.8), { depth: 1.4, outline: 1.5, rim: 0.9 });
     pen.line([[17.4, -30.6], [8, -28.2], [-4, -27.8]], 1.1, { color: metal.base, taper: [0.8, 0.8] }); stud(pen, 6.8, -28.4, 1, metal, 0.4);
-    for (const x of [9.6, 13.4]) pen.line([[x - 1.6, -36.6], [x + 1.6, -33.2]], 0.8, { color: metal.base, taper: [0.8, 0.8] }); void band;
+    for (const x of [9.6, 13.4]) pen.line([[x - 1.6, -36.6], [x + 1.6, -33.2]], 0.8, { color: metal.base, taper: [0.8, 0.8] });
   },
   engineer: (c, i) => {
     const stripes = (pen: Pen): void => { for (let x = -20; x < 24; x += 2.8) pen.line([[x * 0.86 + 1, -46], [x, -36], [x * 0.96, -26]], 0.85, { color: i.colors[1]!, alpha: 0.85, taper: [0.8, 0.8], wobble: 0 }); };
@@ -186,7 +186,7 @@ export const HATS: Record<string, Painter> = {
     for (let k = 0; k < 9; k++) { const u = k / 8; const x = -10 + u * 25; const y = -29.6 - (2 * u - 1) ** 2 * 2.2 + 0.4; const l = k % 3 === 1 ? 6 : 4.6; pen.form([[x - 1.2, y - 2.6, 1], [x + 1.2, y - 2.6, 1], [x + 0.7, y + l * 0.3], [x - 0.2, y + l * 0.62, 1], [x - 0.9, y + l * 0.2]], bone, { depth: 0.8, outline: 0.75, rim: 0.5 }); }
     pen.line([[-12, -33], [3, -31.4], [16.4, -33.6]], 1.7, { color: hide.base, taper: [0.8, 0.8] });
     fur(pen, [[-12.4, -33], [-11, -37]], 5, hide, { gap: 1, w: 2, side: -1 });
-    holes(pen, [[6.4, -43]]); pen.fill([[-24, -28.4, 1], [-21.4, -31.4, 1], [-19.6, -27.8, 1]], INK, 0.85); void felt;
+    holes(pen, [[6.4, -43]]); pen.fill([[-24, -28.4, 1], [-21.4, -31.4, 1], [-19.6, -27.8, 1]], INK, 0.85);
   },
   matron: (c, i) => {
     const { pen } = build(c, i.colors, { crown: [[-13.4, -35], [-12.6, -41], [-6, -43.6], [8, -44], [15.4, -41.6], [17, -35]], brim: 'flat', back: [-32, -31], front: [36, -31.4], dip: 5.8, creases: [], band: 4, wear: 0.1 });
@@ -297,7 +297,7 @@ export function paintTrinket(c: Costume): void {
   ctx.save();
   const wide = item.shape === 'goggles';
   ctx.translate(wide ? 2.6 : -4.6, wide ? -30 : -30.6);
-  ctx.scale(0.82, 0.82);
+  ctx.scale(wide ? 0.82 : 1.05, wide ? 0.82 : 1.05);
   TRINKETS[item.shape]?.(pen, item.colors, Costume.variant(item));
   ctx.restore();
 }

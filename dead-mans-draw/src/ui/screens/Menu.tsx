@@ -2,6 +2,8 @@
 import { useEffect } from 'preact/hooks';
 import { figureGesture, frameFigure } from '../../app/backdrop';
 import { go } from '../../app/router';
+import { pwa } from '../../pwa';
+import { viewport } from '../../stage/viewport';
 import { systems } from '../../systems';
 import { Poster } from '../board/Poster';
 import { useStore } from '../hooks';
@@ -16,8 +18,10 @@ export function Menu() {
   const p = useStore(systems.profile);
   useEffect(() => {
     frameFigure('menu');
-    if (p.stats.duels === 0) return;
-    if (p.stats.duels >= 2) tip('tip.board', 'Everybody you meet ends up on the bounty board. So do you.', 'bottom');
+    // One at a time: tip() refuses while another is up, and never repeats itself.
+    if (viewport.get().rotated) tip('tip.turn', 'Turn the phone on its side. The picture is there already.', 'left');
+    if (p.stats.duels >= 2) tip('tip.board', 'Everybody you meet ends up on the bounty board. So do you.', 'left');
+    if (p.stats.duels >= 5 && !pwa.get().installed) tip('tip.install', 'This plays better from your home screen. Settings, On your phone.', 'left');
   }, []);
   const ahead = roadAhead();
   const rank = systems.rank();

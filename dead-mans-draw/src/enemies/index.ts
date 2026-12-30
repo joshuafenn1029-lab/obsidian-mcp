@@ -1,47 +1,71 @@
-// CONTRACT: who the player meets and how they fight. Placeholder people until the enemy engineer replaces the insides.
-import { lerp } from '../core/math';
+// CONTRACT: who the player meets and how they fight.
+import { clamp } from '../core/math';
 import { Rng } from '../core/rng';
 import { combatStats } from '../combat/stats';
 import { bossById, territoryById } from '../content/world';
 import { weaponById } from '../content/weapons';
 import type { Appearance } from '../types/appearance';
-import type { ArchetypeId, BossId, Rarity, TerritoryId } from '../types/common';
-import type { Brain, CombatStats, DuelistSetup } from '../types/duel';
+import type { BossId, TerritoryId } from '../types/common';
+import type { Brain, CombatStats, DuelistSetup, Traits } from '../types/duel';
 import type { EnemyProfile } from '../types/enemies';
+import { ordinary } from './archetypes';
+import { BOSS_PARTS, shadowPace } from './bosses';
+import { LEGEND_PARTS } from './legends';
+import { brainOf, type Self } from './mind';
+import { bountyOf, GENERATOR_VERSION } from './people';
+import { dayOf, skillOf, type Part } from './script';
+import { SHEETS } from './sheets';
 
-export const GENERATOR_VERSION = 1;
+export { drifter, GENERATOR_VERSION, territoryRoster, type DrifterOptions } from './people';
+export { LEGENDS, type LegendCard } from './legends';
 
-/** The posters of a territory: the same people for the whole life of a save, easiest first. Boss not included. */
-export function territoryRoster(worldSeed: number, territory: TerritoryId): EnemyProfile[] {
-  const def = territoryById(territory);
-  return Array.from({ length: def.posters }, (_, i) => ({ ...drifter({ seed: new Rng(`${worldSeed}/${territory}/${i}`).seed, territory, level: Math.round(lerp(def.levels[0], def.levels[1], i / def.posters)) }), id: `o-${territory}-${i}`, kind: 'outlaw' as const }));
-}
-export interface DrifterOptions { seed: number; territory: TerritoryId; level: number; archetype?: ArchetypeId; atLeast?: Rarity }
-/** Somebody the road brings. Same options, same person. */
-export function drifter(o: DrifterOptions): EnemyProfile {
-  const rng = new Rng(o.seed);
-  const appearance: Appearance = { body: 'male', build: 'average', skin: rng.int(0, 5), face: rng.int(0, 3), hairColor: rng.int(0, 5), items: { hat: 'hat.cattleman-black', hair: 'hair.short-plain', shirt: 'shirt.work-blue', vest: 'vest.plain-black', pants: 'pants.work-grey', boots: 'boots.riding-black', belt: 'belt.cartridge-black', buckle: 'buckle.oval-silver' } };
-  const k = o.level / 50;
-  return { id: `d-${o.seed.toString(36)}`, gen: GENERATOR_VERSION, seed: o.seed, kind: 'drifter', archetype: o.archetype ?? 'gunslinger', first: 'Silas', last: 'Crowe', nickname: 'The Rattler', appearance, weaponId: 'frontier', territory: o.territory, level: o.level, rarity: 'common', stars: Math.min(5, 1 + Math.floor(k * 5)) as 1, bounty: 40 + o.level * 14, crime: 'Cattle rustling, arson, and one count of piano theft', bio: 'He came to town for the quiet.', lines: { intro: 'You are standing in my street.', win: 'Told you.', lose: 'Well. There it is.' }, skill: { reaction: k, draw: k, accuracy: k, steadiness: k, nerve: k, cunning: k }, traits: {}, tricks: [] };
-}
 /** The Last Reckoning needs to know who is asking. */
 export interface PlayerShadow { name: string; appearance: Appearance; weaponId: string; bestShot: number | null }
-export function bossProfile(id: BossId, _shadow?: PlayerShadow): EnemyProfile {
+
+const written = (p: Part): Pick<EnemyProfile, 'gen' | 'appearance' | 'crime' | 'bio' | 'lines' | 'skill' | 'traits' | 'tricks'> =>
+  ({ gen: GENERATOR_VERSION, appearance: structuredClone(p.look), crime: p.crime, bio: p.bio, lines: { ...p.lines }, skill: skillOf(p.skill), traits: structuredClone(p.traits), tricks: [...p.tricks] });
+
+export function bossProfile(id: BossId, shadow?: PlayerShadow): EnemyProfile {
   const card = bossById(id);
   const def = territoryById(card.territory);
-  return { ...drifter({ seed: new Rng(id).seed, territory: card.territory, level: def.levels[1] + 2 }), id: `boss-${id}`, kind: 'boss', bossId: id, first: card.name, last: '', nickname: '', weaponId: card.weapon, rarity: 'boss' };
+  const part = BOSS_PARTS[id];
+  const level = Math.min(50, def.levels[1] + 2);
+  const profile: EnemyProfile = { ...written(part), id: `boss-${id}`, seed: new Rng(`boss/${id}`).seed, kind: 'boss', bossId: id, archetype: id === 'iron-sheriff' ? 'sheriff' : id === 'red-jack' ? 'gambler' : id === 'silver-bullet' ? 'marksman' : id === 'undertaker' ? 'preacher' : id === 'black-jackal' ? 'outlaw' : id === 'widow' || id === 'last-reckoning' ? 'duelist' : 'veteran',
+    first: card.name, last: '', nickname: '', weaponId: card.weapon, territory: card.territory, level, rarity: 'boss', stars: clamp(Math.ceil(level / 11) + 1, 2, 5) as EnemyProfile['stars'], bounty: bountyOf(level, 5) };
+  if (id === 'last-reckoning' && shadow) {
+    // Your face, your clothes, your name. Only the hat is its own.
+    profile.appearance = structuredClone(shadow.appearance);
+    profile.appearance.items.hat = 'hat.reckoning-bone';
+    delete profile.appearance.items.trinket;
+    profile.lines.intro = `${shadow.name}. ${profile.lines.intro}`;
+  }
+  return profile;
 }
-export interface LegendCard { key: string; name: string; /** Shown on the blank poster. */ hint: string; reward: string }
-export const LEGENDS: LegendCard[] = [];
-export function legendProfile(_key: string, level: number, territory: TerritoryId): EnemyProfile { return drifter({ seed: 1, level, territory }); }
+export function legendProfile(key: string, level: number, territory: TerritoryId): EnemyProfile {
+  const l = LEGEND_PARTS.find((x) => x.card.key === key) ?? LEGEND_PARTS[0]!;
+  return { ...written(l), id: `legend-${l.card.key}`, seed: new Rng(`legend/${l.card.key}`).seed, kind: 'legendary', legendKey: l.card.key, archetype: l.archetype, first: l.first, last: l.last, nickname: l.nickname,
+    weaponId: l.weapon, ...(l.skin ? { skinId: l.skin } : {}), territory, level: clamp(Math.round(level), 1, 50), rarity: 'legendary', stars: 5, bounty: bountyOf(level, 4) };
+}
 
 export function enemyStats(e: EnemyProfile): CombatStats { return combatStats(weaponById(e.weaponId)); }
 export interface BrainOptions { seed: number; /** 0-1: how well the player has learned this person's habits from earlier duels. */ familiarity?: number; shadow?: PlayerShadow }
-export function brainFor(e: EnemyProfile, o: BrainOptions): Brain {
-  const rng = new Rng(o.seed).fork('brain');
-  const k = e.level / 50;
-  return { plan: () => ({ reaction: rng.normal(lerp(0.62, 0.24, k), 0.06), drawTime: lerp(0.62, 0.3, k), aimTime: Math.max(0.15, rng.normal(lerp(1.15, 0.34, k), 0.12)), target: rng.weighted(['chest', 'leg', 'stomach', 'gunArm', 'head'] as const, (z) => ({ chest: 3, leg: 2, stomach: 2, gunArm: 2, head: k * 2 })[z]), error: lerp(46, 13, k), fakes: rng.chance(0.3) ? [{ at: rng.range(0.4, 0.8), kind: 'twitch' }] : [], tricks: [] }) };
+
+const partOf = (e: EnemyProfile): Part | undefined => (e.bossId ? BOSS_PARTS[e.bossId] : e.legendKey ? LEGEND_PARTS.find((l) => l.card.key === e.legendKey) : undefined);
+function selfOf(e: EnemyProfile, shadow?: PlayerShadow): Self {
+  const gun = enemyStats(e);
+  const part = partOf(e);
+  if (!part) return ordinary(e, gun);
+  const day = (): ReturnType<typeof dayOf> => { const a = dayOf(part); if (e.bossId === 'last-reckoning') a.pace = shadowPace(shadow?.bestShot, a.pace); return a; };
+  return { e, gun, day, mind: part.mind, scripted: true };
 }
+export function brainFor(e: EnemyProfile, o: BrainOptions): Brain { return brainOf(selfOf(e, o.shadow), structuredClone(e.traits), o.seed, o.familiarity ?? 0); }
+
 export function enemySetup(e: EnemyProfile, o: BrainOptions): DuelistSetup & { brain: Brain } {
-  return { name: e.nickname || e.first, body: e.appearance.body, build: e.appearance.build, hasHat: Boolean(e.appearance.items.hat), stats: enemyStats(e), traits: e.traits, brain: brainFor(e, o) };
+  // The brain and the body share one set of traits, so that a second pistol can come out in the middle of a duel.
+  const traits: Traits = structuredClone(e.traits);
+  const part = partOf(e);
+  return {
+    name: e.nickname || e.first, body: e.appearance.body, build: e.appearance.build, hasHat: Boolean(e.appearance.items.hat), style: part?.style ?? SHEETS[e.archetype].style,
+    stats: enemyStats(e), traits, brain: brainOf(selfOf(e, o.shadow), traits, o.seed, o.familiarity ?? 0), ...(part?.wounds ? { wounds: part.wounds } : {}),
+  };
 }

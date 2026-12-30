@@ -24,7 +24,7 @@ export function crag(world: World, at: V3, skin: Skin, o: Crag): void {
     for (let j = 0; j < rows; j++) for (let i = 0; i < sides; i++) {
       const c = [spot(i, j), spot(i + 1, j), spot(i + 1, j + 1), spot(i, j + 1)];
       const inside: V3 = [at[0], (c[0][1] + c[2][1]) / 2, at[2]];
-      for (const tri of [[c[0], c[1], c[2]], [c[0], c[2], c[3]]]) world.face(tri, skin, { o: at }, inside);
+      for (const tri of [[c[0], c[1], c[2]], [c[0], c[2], c[3]]]) world.face(tri, skin, { o: at }, inside, false, 0.62);
     }
     const top: V3 = [at[0], at[1] + h * 1.01, at[2]];
     for (let i = 0; i < sides; i++) world.face([spot(i, rows), spot(i + 1, rows), top], skin, { o: at }, [at[0], at[1], at[2]]);
@@ -48,8 +48,10 @@ export function tube(world: World, path: V3[], radii: number[], skin: Skin, o: {
       for (let i = 0; i < sides; i++) {
         const k = (i + 1) % sides;
         const c = [rings[j][i], rings[j][k], rings[j + 1][k], rings[j + 1][i]];
-        const grid = rough > 0.12 ? { o: path[0] } : { o: rings[0][i], u: unit(sub(c[1], c[0])), v: along };
-        for (const tri of [[c[0], c[1], c[2]], [c[0], c[2], c[3]]]) world.face(tri, skin, grid, inside);
+        const u = unit(sub(c[1], c[0]));
+        // Furrows carry on from one length to the next.
+        const grid = rough > 0.12 ? { o: path[0] } : { o: sub(sub(rings[j][i], times(u, i * 42)), times(along, j * 300)), u, v: along };
+        for (const tri of [[c[0], c[1], c[2]], [c[0], c[2], c[3]]]) world.face(tri, skin, grid, inside, false, 0.4);
       }
     }
     for (const [ring, p, n] of [[rings[rings.length - 1], path[path.length - 1], path[path.length - 2]]] as [V3[], V3, V3][]) for (let i = 0; i < sides; i++) world.face([ring[i], ring[(i + 1) % sides], p], skin, undefined, n);
@@ -132,8 +134,8 @@ export function ground(o: Ground = {}): Finish {
       const w = noise.at(x * 0.01, z * 0.002) * 0.5;
       const cell = noise.cells(x * 0.0125 + w, z * 0.0028 + w);
       const near = smooth(9, 2, fp) * cracks;
-      out.ink = Math.max(out.ink, smooth(0.075, 0.015, cell[1] - cell[0]) * 0.62 * near);
-      out.v += (((cell[2] % 9) / 9 - 0.5) * 0.09 + smooth(0.16, 0.08, cell[1] - cell[0]) * 0.05) * near;
+      out.ink = Math.max(out.ink, smooth(0.05, 0.012, cell[1] - cell[0]) * 0.5 * near);
+      out.v += (((cell[2] % 9) / 9 - 0.5) * 0.09 + smooth(0.12, 0.05, cell[1] - cell[0]) * 0.05) * near;
     }
     let cov = 0;
     if (patch) { const m = noise.fbm(x * 0.0062 / size, z * 0.0015 / size, 4) + noise.at(x * 0.05, z * 0.011) * 0.1; cov = smooth(0.42 - much, 0.5 - much, m); if (cov > 0) { out.mix = cov; out.r = patch[0]; out.g = patch[1]; out.b = patch[2]; if (cov < 0.8) out.v -= 0.05; } }

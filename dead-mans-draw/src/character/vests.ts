@@ -48,6 +48,22 @@ export function paintVest(c: Costume, colors: string[], cut: VestCut): void {
 /** Curling leaves, woven rather than printed: brocade. */
 const brocade = (color: string, alpha = 0.75) => (pen: Pen): void => { for (let y = -80; y < 4; y += 8.4) for (let x = -26 + ((y / 8.4) % 2 ? 4 : 0); x < 28; x += 8) { pen.line([[x - 2.6, y + 2], [x - 2, y - 1.6], [x + 0.6, y - 2], [x + 1, y + 0.2], [x - 0.6, y + 0.4]], 0.75, { color, alpha }); pen.line([[x + 1, y + 0.2], [x + 2.6, y + 2.4], [x + 3.4, y - 0.4]], 0.65, { color, alpha }); pen.fill([[x + 2.8, y - 2], [x + 3.5, y - 2.8], [x + 4.2, y - 2], [x + 3.5, y - 1.2]], color, alpha); } };
 export const VESTS: Record<string, Painter> = {
+  corset: (c, i) => {
+    const t = tone(i.colors[0]!, 0.4); const lace = tone(i.colors[1]!); const m = tone(i.colors[2]!, 0.8);
+    const pen = c.pen('trunk', 'vest'); const b = c.body.trunk; const at = (u: number, y: number): P => b.at(u, y);
+    const ys = [-52, -44, -36, -28, -20, -12, -6];
+    const s = pen.curve([[b.back(-54, 0.9), -53, 1], at(0.3, -57.6), at(0.5, -59.6), [b.middle(-56)[0], -55, 1], at(0.84, -59.4), [b.front(-54, 0.9), -54, 1], ...ys.map((y): P => [b.front(y, 0.9), y]), [b.front(-4, 1), -4, 1], at(0.84, -2), [b.middle(1)[0], 1.6, 1], at(0.4, -2), [b.back(-4, 1), -4, 1], ...[...ys].reverse().map((y): P => [b.back(y, 0.9), y])]);
+    for (const u of [0.4, 0.86]) { pen.line([at(u, -78), at(u + 0.02, -68), at(u, -57)], 4.2, { color: t.line, taper: [1, 1] }); pen.line([at(u, -78), at(u + 0.02, -68), at(u, -57)], 2.8, { color: t.base, taper: [1, 1] }); }
+    pen.form(s, t, { depth: 5, outline: 1.8 });
+    pen.inside(s, () => {
+      // Panels, each with a bone sewn in.
+      for (const u of [0.16, 0.34, 0.5, 0.84, 0.94]) { const seam = [at(u, -58), at(u + 0.03, -34), at(u + 0.02, -22), at(u, 0)]; pen.line(seam, 0.9, { color: t.line, taper: [1, 1] }); pen.stitch(seam.map(([x, y]): P => [x + 1.3, y]), t.light, 1, 0.8, 0.4); }
+      pen.line([at(0.58, -52), at(0.6, -32), at(0.58, -14)], 1.7, { color: t.rim, alpha: 0.4, taper: [0.1, 0.1] });
+      const mid = [-56, -40, -24, -8, 2].map((y): P => b.middle(y)); pen.line(mid, 2.6, { color: lace.deep, taper: [1, 1] });
+    });
+    for (let k = 0; k < 11; k++) { const y = -52 + k * 4.7; const [x] = b.middle(y); pen.line([[x - 3, y], [x + 3, y + 3.6]], 0.95, { color: '#c8b48c', taper: [1, 1] }); pen.line([[x + 3, y], [x - 3, y + 3.6]], 0.95, { color: '#a8946c', taper: [1, 1] }); stud(pen, x - 3.2, y, 0.75, m, 0.3); stud(pen, x + 3.2, y, 0.75, m, 0.3); }
+    for (const y of [-34, -19]) { const l: P[] = [at(0.02, y + 2), at(0.3, y), at(0.52, y + 0.6)]; pen.line(l, 3.8, { color: t.line, taper: [1, 1] }); pen.line(l, 2.6, { color: lace.base, taper: [1, 1] }); const [x] = at(0.42, y); pen.form([[x - 2.2, y - 2.4, 1], [x + 2.2, y - 2.4, 1], [x + 2.2, y + 2.6, 1], [x - 2.2, y + 2.6, 1]], m, { depth: 0.8, outline: 0.9 }); pen.fill([[x - 1, y - 1.1], [x + 1, y - 1.1], [x + 1, y + 1.2], [x - 1, y + 1.2]], lace.deep); }
+  },
   plain: (c, i) => paintVest(c, i.colors, { wear: Costume.variant(i) === 'brown' ? 0.7 : 0.2, lapel: Costume.variant(i) !== 'brown', pockets: 'welt' }),
   stripe: (c, i) => paintVest(c, i.colors, { wear: 0, lapel: true, pockets: 'welt', buttons: 6, pattern: (pen) => { for (let x = -30; x < 32; x += 3) pen.line([[x * 0.9 + 1, -84], [x, -40], [x * 0.96, 2]], 0.5, { color: i.colors[1]!, alpha: 0.85, taper: [0.9, 0.9], wobble: 0 }); } }),
   brocade: (c, i) => paintVest(c, i.colors, { wear: 0, lapel: true, gloss: 0.25, pockets: 'welt', buttons: 6, pattern: brocade(i.colors[1]!) }),

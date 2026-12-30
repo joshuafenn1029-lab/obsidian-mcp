@@ -6,7 +6,8 @@ import { Costume, type Painter } from './costume';
 import { ropeLine, starShape } from './hats';
 
 const spot = (c: Costume) => { const b = c.body.trunk; return { at: (u: number, y: number): P => b.at(u, y), mid: (y: number, dx = 0): P => b.middle(y, dx), pen: (salt: string): Pen => c.pen('trunk', salt), nx: b.back(-82) - 2, fx: b.front(-81) + 1.6 }; };
-const loopRound = (pen: Pen, s: ReturnType<typeof spot>, w: number, t: Tone, y = -74): void => { const [mx] = s.mid(y); pen.line([[s.nx, y - 9], [mx - 6, y - 3.4], [mx - 1, y]], w + 0.9, { color: t.line, taper: [0.8, 1] }); pen.line([[s.nx, y - 9], [mx - 6, y - 3.4], [mx - 1, y]], w, { color: t.base, taper: [0.8, 1] }); pen.line([[s.fx, y - 7.6], [mx + 4.4, y - 3], [mx + 1, y]], w + 0.9, { color: t.line, taper: [0.8, 1] }); pen.line([[s.fx, y - 7.6], [mx + 4.4, y - 3], [mx + 1, y]], w, { color: t.base, taper: [0.8, 1] }); };
+/** The cord runs under the collar, so only the last bit before the knot is seen. */
+const loopRound = (pen: Pen, s: ReturnType<typeof spot>, w: number, t: Tone, y = -74): void => { const [mx] = s.mid(y); for (const side of [[mx - 3.6, y - 3.6], [mx + 3.2, y - 3.4]] as const) { const line: P[] = [[side[0], side[1]], [(side[0] + mx) / 2, (side[1] + y) / 2 + 0.3], [mx, y]]; pen.line(line, w + 0.9, { color: t.line, taper: [0.7, 1] }); pen.line(line, w, { color: t.base, taper: [0.7, 1] }); } };
 
 /** Hung around (0,0), the throat, so the inventory can show them alone. */
 const PENDANT: Record<string, (pen: Pen, a: string, b: string, variant: string) => void> = {
@@ -47,14 +48,15 @@ export const BANDANAS: Record<string, Painter> = {
     // The knot, at the back.
     for (const [x, y] of [[-15, -80], [-13, -72]] as const) pen.form([[s.nx - 1, -81], [x, y - 3], [x - 2, y + 2, 1], [s.nx - 1.6, -77]], t, { depth: 1.2, outline: 1.2 });
   },
-  mask: () => undefined,
+  // Drawn on the face, see facewear.ts.
+  mask: () => undefined, skull: () => undefined,
   scarf: (c, i) => {
     const s = spot(c); const long = i.colors[0] === '#7c2320'; const t = tone(i.colors[0]!); const d = tone(i.colors[1]!); const pen = c.pen('collar', 'scarf'); const [mx] = s.mid(-73);
     for (const [dy, e, col] of [[7, 3.4, t], [0, 1, t]] as const) { const r = pen.curve([[s.nx - 2 - e, -86 + dy, 1], [mx - 7, -81 + dy], [mx + 0.6, -78.4 + dy], [s.fx + 1 + e * 0.5, -84 + dy, 1], [s.fx + 2 + e * 0.5, -77 + dy], [mx + 1, -70 + dy], [mx - 7.4, -72.6 + dy], [s.nx - 3.6 - e, -78 + dy]]); pen.form(r, col, { depth: 3, outline: 1.6 }); pen.inside(r, () => { for (let k = 0; k < 4; k++) crease(pen, [[s.nx + 1 + k * 5, -84 + dy + k * 1.6], [s.nx + 3.6 + k * 5, -78 + dy + k], [s.nx + 3 + k * 5, -73 + dy]], col, 1.6, 1, { line: 0.6 }); if (!long) for (let k = 0; k < 3; k++) pen.line([[s.nx - 5, -83 + dy + k * 3.6], [mx, -76 + dy + k * 3.2], [s.fx + 3, -82 + dy + k * 3.4]], 0.6, { color: d.base }); }); }
     const len = long ? 70 : 34; const tail = c.pen('tailB', 'scarf');
     const sh = tail.curve([[-4, -4, 1], [4, -4, 1], [6, len * 0.4], [7, len * 0.8], [6.4, len, 1], [-6.6, len + 0.6, 1], [-7, len * 0.7], [-5, len * 0.3]]);
     tail.form(sh, t, { depth: 3, outline: 1.6 }); tail.inside(sh, () => { crease(tail, [[-1, 0], [-2, len * 0.5], [-1, len]], t, 2.6, 1, { peak: 0.6 }); crease(tail, [[3, 2], [3.6, len * 0.4], [4, len * 0.9]], t, 1.8); for (let k = 0; k < 3; k++) tail.line([[-9, len - 5 - k * 3], [9, len - 5.4 - k * 3]], long ? 1.5 : 1, { color: d.base, taper: [1, 1] }); }); fringe(tail, [[-6.4, len], [6.2, len]], 5, d, { gap: 1.5 });
-    if (!c.hang.tails.some((x) => x.region === 'tailB')) c.hang.tails.push({ region: 'tailB', bone: 'neck', at: { x: -9, y: 2 }, length: len + 5, rest: long ? 0.35 : 0.1, stiff: long ? 0.12 : 0.3, behind: true });
+    if (!c.hang.tails.some((x) => x.region === 'tailB')) c.hang.tails.push({ region: 'tailB', bone: 'neck', at: { x: -13, y: 3 }, length: len + 5, rest: long ? 0.8 : 0.5, stiff: long ? 0.12 : 0.3, behind: true });
   },
 };
 
@@ -62,8 +64,8 @@ const belt = (pen: Pen, line: P[], w: number, t: Tone): void => { pen.fill(pen.c
 function bandolier(c: Costume, pen: Pen, down: boolean, t: Tone, brass: Tone): void {
   const s = spot(c);
   const line: P[] = down ? [s.at(0.3, -77), s.at(0.5, -58), s.at(0.74, -36), s.at(1.02, -16)] : [s.at(0.86, -76), s.at(0.7, -58), s.at(0.42, -36), s.at(0.04, -15)];
-  belt(pen, line, 6.6, t); const c2 = pen.curve(line, false); const lead = tone(mix(brass.base, '#6a6468', 0.7), 0.4); let d = 0;
-  for (let k = 1; k < c2.pts.length; k++) { const a = c2.pts[k - 1]!; const b = c2.pts[k]!; const l = Math.hypot(b.x - a.x, b.y - a.y); d += l; if (d < 3.5) continue; d = 0; const r = Math.atan2(b.y - a.y, b.x - a.x); cartridge(pen, b.x, b.y, 6.8, 2, r + (down ? 0 : Math.PI), brass, lead); }
+  belt(pen, line, 8.4, t); const c2 = pen.curve(line, false); const lead = tone(mix(brass.base, '#6a6468', 0.7), 0.4); let d = 0;
+  for (let k = 1; k < c2.pts.length; k++) { const a = c2.pts[k - 1]!; const b = c2.pts[k]!; const l = Math.hypot(b.x - a.x, b.y - a.y); d += l; if (d < 3.4) continue; d = 0; const r = Math.atan2(b.y - a.y, b.x - a.x); cartridge(pen, b.x, b.y, 8.6, 2.2, r + (down ? 0 : Math.PI), brass, lead); }
 }
 export const STRAPS: Record<string, Painter> = {
   bandolier: (c, i) => { const pen = c.pen('trunk', 'strap'); const t = tone(i.colors[0]!, 0.3); const m = tone(i.colors[1]!, 0.8); if (Costume.variant(i) === 'crossed') bandolier(c, pen, false, t, m); bandolier(c, pen, true, t, m); },

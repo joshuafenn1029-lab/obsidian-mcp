@@ -28,7 +28,7 @@ export const field = (h: number, o: { stones: string[]; n?: number; big?: number
 export const hills = (list: (Omit<Range, 'color' | 'lit'> & { color: string; lit: string; air: number })[], at: number, sunX = 0): Layer['over'] => (ctx, pen, t) => {
   ctx.globalCompositeOperation = 'destination-over';
   // The nearest range is painted first, because everything goes underneath.
-  for (const r of [...list].reverse()) { const c = (a: number, x: string): string => mix(x, t.hazeColor(210, at), a); range(pen, { ...r, color: c(r.air, r.color), lit: c(r.air * 0.8, r.lit) }, sunX); }
+  for (const r of [...list].reverse()) { const c = (a: number, x: string): string => mix(x, t.hazeColor(210, at), a); range(pen, { ...r, color: c(r.air, r.color), lit: c(r.air * (r.kind === 'peak' ? 0.35 : 0.8), r.lit) }, sunX); }
   ctx.globalCompositeOperation = 'source-over';
 };
 const wide = (name: string, h: number, depth: number, res: number, over?: Partial<Layer>): Layer => ({ name, layers: [name], depth, x0: -1050, y0: -620, x1: 1050, y1: name === 'near' ? 90 : -h + 40, res, stuff: true, ...over });
@@ -53,9 +53,9 @@ export const badlands: Place = {
     crag(w, [2050, 0, 4800], red('#b96a54', 3, 60), { rx: 520, rz: 380, h: 760, seed: 2, profile: mesa, rows: 7 });
     crag(w, [-700, 0, 5000], red('#b96a54', 3, 60), { rx: 250, rz: 260, h: 520, seed: 12, profile: mesa, rows: 6 });
     w.layer = 'near';
-    crag(w, [-1190, -20, 860], red('#b8593f', 2, 54), { rx: 400, rz: 560, h: 700, seed: 21, rows: 7, sides: 19, profile: (t) => 1.12 - t * 0.34, rough: 0.34 });
+    crag(w, [-1090, -20, 860], red('#a4503c', 2, 54), { rx: 420, rz: 560, h: 1050, seed: 21, rows: 9, sides: 19, profile: (t) => 1.12 - t * 0.34, rough: 0.34 });
     crag(w, [-790, -20, 1240], red('#c0664a', 5, 40), { rx: 190, rz: 210, h: 260, seed: 24, rows: 4 });
-    crag(w, [1240, -20, 640], red('#b2553d', 7, 54), { rx: 380, rz: 520, h: 520, seed: 31, rows: 6, sides: 19, profile: (t) => 1.16 - t * 0.42, rough: 0.34 });
+    crag(w, [1130, -20, 760], red('#d1683c', 7, 54), { rx: 400, rz: 520, h: 900, seed: 31, rows: 9, sides: 19, profile: (t) => 1.2 - Math.floor(t * 4) * 0.13, rough: 0.3 });
     crag(w, [836, -20, 1330], red('#c0664a', 8, 36), { rx: 150, rz: 170, h: 180, seed: 34, rows: 4 });
     crag(w, [668, -14, 1010], red('#a9573f', 8, 36), { rx: 64, rz: 60, h: 70, seed: 36, rows: 3 });
     w.layer = 'middle';
@@ -73,9 +73,9 @@ export const badlands: Place = {
   ],
   looks: {
     day: () => ({ ...day({ eye: BAD, weather: ['dust', 'tumbleweed'], sun: { x: 30, y: -300, r: 30 }, seed: 8,
-      bands: [[-640, '#3f8f9c'], [-460, '#62aab0'], [-330, '#8cc6c0'], [-220, '#b9dbca'], [-140, '#e2e6c8'], [-70, '#f6e3bc'], [0, '#f2d2a2']],
-      clouds: [{ y: -400, tall: 110, sx: 420, sy: 60, cover: 0.44, dark: '#8fb0b4', body: '#d8e2d4', lit: '#fffaf0', seed: 3 }, { y: -190, tall: 44, sx: 340, sy: 14, cover: 0.38, dark: '#b9cfc4', body: '#e9e8d2', lit: '#fffaf0', seed: 6, alpha: 0.8 }],
-      mood: { sun: { at: [-900, 5200, 300], rake: 1.5 }, ambient: '#c3a6b4', shade: '#74405a', deep: '#3a1c38', haze: { color: '#e3b594', glow: '#f8e2bc', density: 0.00013, height: 900 } } }), moving: () => crowOn(BAD, 0xffffff) }),
+      bands: [[-640, '#236f97'], [-460, '#3a8bab'], [-330, '#62abba'], [-220, '#9bccc4'], [-140, '#d8e2c6'], [-70, '#f6e3bc'], [0, '#f2d2a2']],
+      clouds: [{ y: -400, tall: 110, sx: 520, sy: 34, cover: 0.46, dark: '#8fb0b4', body: '#d8e2d4', lit: '#fffaf0', seed: 3 }, { y: -190, tall: 44, sx: 340, sy: 14, cover: 0.38, dark: '#b9cfc4', body: '#e9e8d2', lit: '#fffaf0', seed: 6, alpha: 0.8 }],
+      mood: { sun: { at: [-4600, 4300, 100], rake: 1.7 }, ambient: '#b296ac', shade: '#5c3252', deep: '#2c1430', fill: 0.02, haze: { color: '#e3b594', glow: '#f8e2bc', density: 0.00013, height: 900 } } }), moving: () => crowOn(BAD, 0xffffff) }),
     dusk: () => ({ ...dusk({ eye: BAD, weather: ['dust', 'crows'], sun: { x: -4, y: -150, r: 50 }, seed: 12,
       bands: [[-640, '#3d3a66'], [-500, '#6d4a72'], [-380, '#a95f6c'], [-270, '#d97f60'], [-170, '#f3a964'], [-100, '#ffd48e'], [0, '#f7bf80']],
       clouds: [{ y: -430, tall: 130, sx: 460, sy: 60, cover: 0.52, dark: '#4f3c68', body: '#8a5270', lit: '#f59a72', seed: 5 }, { y: -240, tall: 60, sx: 420, sy: 20, cover: 0.45, dark: '#a5586a', body: '#cf7462', lit: '#ffd090', seed: 7 }],
@@ -138,23 +138,24 @@ export const wilderness: Place = {
   build(w) {
     floor(w, '#d3dae2', ground({ patch: '#7a6a58', much: 0.06, size: 0.8, front: '#5b5f74', grain: 0.7, stage: 0.03 }));
     const rng = new Rng(4);
-    const stand = (n: number, z0: number, z1: number, gap: number, color: string, tall: number, far = 1500): void => { const list = Array.from({ length: n }, (_, i) => ({ z: z1 - ((i + rng.next()) / n) * (z1 - z0), s: i % 2 ? 1 : -1 })); for (const { z, s } of list) { const h = tall * rng.range(0.72, 1.22); w.card([s * (gap + rng.next() ** 1.2 * (far - gap)), -8, z], h * 0.48, h, pineArt(rng.pick([color, mix(color, '#24343a', 0.3)]), rng.int(1, 5), 0.75), { what: 'wood' }, { casts: true }); } };
+    const stand = (n: number, z0: number, z1: number, gap: number, color: string, tall: number, far = 1500): void => { const list = Array.from({ length: n }, (_, i) => ({ z: z1 - ((i + rng.next()) / n) * (z1 - z0), s: i % 2 ? 1 : -1 })); for (const { z, s } of list) { const h = tall * rng.range(0.72, 1.22); w.card([s * (gap + rng.next() ** 1.2 * (far - gap)), -8, z], h * 0.48, h, pineArt(rng.pick([color, mix(color, '#24343a', 0.3)]), rng.int(1, 5), 0.42), { what: 'wood' }, { casts: true }); } };
     w.layer = 'far';
-    stand(62, 2700, 4500, 330, '#54706c', 620, 1900);
+    stand(62, 2700, 4500, 330, '#4b6e68', 620, 1900);
     w.layer = 'middle';
-    stand(26, 1600, 2600, 470, '#45645c', 640, 1350);
+    stand(26, 1600, 2600, 470, '#3f655b', 640, 1350);
     const wood_ = bark('#6a564c', 5);
     tree(w, TREE, wood_, { h: 760, r: 58, seed: 14, lean: -0.05, twigs: 5, arms: [{ y: 470, dx: 1, dy: 0.05, len: 520 }, { y: 430, dx: -0.9, dy: 0.5, len: 300 }, { y: 620, dx: 0.7, dy: 0.8, len: 260 }, { y: 660, dx: -0.6, dy: 0.9, len: 240 }] });
     for (const [x, z, r] of [[-430, 1500, 60], [330, 1700, 90], [430, 1640, 50]]) crag(w, [x, -10, z], { ...stone('#8f98a2', { w: 200, h: 90, gap: 0 }), what: 'dirt' }, { rx: r, h: r * 0.8, seed: x, rows: 3 });
     w.layer = 'near';
-    for (const [x, z, h, s] of [[-650, 1180, 760, 1], [-820, 760, 820, 2], [-1010, 380, 860, 3], [700, 1240, 700, 4], [860, 820, 860, 5], [1080, 420, 900, 1], [-1240, 900, 900, 2], [1250, 1100, 900, 3]]) w.card([x, -10, z], h * 0.48, h, pineArt('#36534c', s, 0.7), { what: 'wood' });
+    for (const [x, z, h, s] of [[-650, 1180, 760, 1], [-820, 760, 820, 2], [-1010, 380, 860, 3], [700, 1240, 700, 4], [860, 820, 860, 5], [1080, 420, 900, 1], [-1240, 900, 900, 2], [1250, 1100, 900, 3]]) w.card([x, -10, z], h * 0.48, h, pineArt('#33554c', s, 0.4), { what: 'wood' });
     for (const [x, z, r] of [[-560, 700, 70], [640, 560, 90], [-900, 260, 120]]) crag(w, [x, -14, z], stone('#8c95a0', { w: 200, h: 90, gap: 0 }), { rx: r, h: r * 0.7, seed: z, rows: 3 });
+    tree(w, [-590, -10, 640], bark('#8f8a88', 4), { h: 470, r: 40, seed: 31, lean: -0.16, twigs: 2, arms: [{ y: 330, dx: 0.8, dy: 0.7, len: 150 }, { y: 400, dx: -0.7, dy: 0.8, len: 170 }] });
     // A felled trunk to sit on.
     tube(w, [[560, 22, 860], [660, 26, 830], [780, 28, 800], [900, 30, 760]], [26, 27, 28, 29], bark('#5f4c42', 8), { sides: 10 });
   },
   layers: () => [
     field(PINE.h, { stones: ['#a9b2bd', '#8f98a4', '#6d6259', '#c3cad2'], n: 90, dry: ['#ffffff', '#8492a8'], under: (_c, pen, t) => tracks(pen, t) }),
-    { name: 'far', layers: ['far'], depth: 0.2, x0: -760, y0: -360, x1: 760, y1: -66, res: 1.7, ink: 0.7, over: hills([{ base: -90, tall: 235, color: '#8397ab', lit: '#f0f4f8', kind: 'peak', seed: 3, size: 270, from: -770, to: 770, air: 0.55, gap: 0.2, hatch: 0.25 }, { base: -89, tall: 120, color: '#6f8794', lit: '#c9d6dd', kind: 'peak', seed: 8, size: 170, from: -770, to: 770, air: 0.42 }], -120) },
+    { name: 'far', layers: ['far'], depth: 0.2, x0: -760, y0: -450, x1: 760, y1: -66, res: 1.7, ink: 0.7, over: hills([{ base: -90, tall: 345, color: '#76899c', lit: '#fbfbf6', kind: 'peak', seed: 3, size: 400, from: -770, to: 770, air: 0.42, gap: 0.16, hatch: 0.3 }, { base: -89, tall: 150, color: '#5f7887', lit: '#e4ebee', kind: 'peak', seed: 8, size: 170, from: -770, to: 770, air: 0.42 }], -120) },
     { name: 'middle', layers: ['middle'], depth: 0.42, x0: -700, y0: -430, x1: 700, y1: -20, res: 1.8, stuff: true },
     wide('near', PINE.h, 0.64, 1.6),
   ],
@@ -162,7 +163,7 @@ export const wilderness: Place = {
     day: () => ({ ...day({ eye: PINE, weather: ['leaves', 'rays'], sun: { x: 40, y: -230, r: 26 }, seed: 14,
       bands: [[-640, '#5d86a4'], [-440, '#83a8bd'], [-300, '#a9c6d0'], [-190, '#d2e0e0'], [-90, '#eef0e6'], [0, '#e2e8e4']],
       clouds: [{ y: -330, tall: 120, sx: 330, sy: 70, cover: 0.5, dark: '#8fa6b8', body: '#cfdbe0', lit: '#ffffff', seed: 6 }],
-      mood: { sun: { at: [300, 5200, 200], tint: '#fff4e2', rake: 1.35 }, ambient: '#a9b8cc', shade: '#48587c', deep: '#1f2a48', haze: { color: '#b9cbd2', glow: '#f1f2e6', density: 0.0002, height: 900 } } }), moving: noose('#dfe4ea', '#b9cbd2') }),
+      mood: { sun: { at: [300, 5200, 200], tint: '#fff4e2', rake: 1.35 }, ambient: '#a9b8cc', shade: '#48587c', deep: '#1f2a48', haze: { color: '#b9cbd2', glow: '#f1f2e6', density: 0.00027, height: 210 } } }), moving: noose('#dfe4ea', '#b9cbd2') }),
     dusk: () => ({ ...dusk({ eye: PINE, weather: ['snow'], sun: { x: 36, y: -138, r: 34 }, seed: 17, disc: '#fff0e0', glow: '#ffc9b8',
       bands: [[-640, '#46557e'], [-470, '#6f6f98'], [-340, '#a1849f'], [-230, '#d09a9e'], [-140, '#f0b9a4'], [-80, '#ffd9bd'], [0, '#eab6a8']],
       clouds: [{ y: -360, tall: 140, sx: 400, sy: 70, cover: 0.55, dark: '#59608a', body: '#8d7a9c', lit: '#f7b7a8', seed: 8 }, { y: -190, tall: 40, sx: 360, sy: 15, cover: 0.44, dark: '#a98296', body: '#d79c9c', lit: '#ffe0c8', seed: 3 }],
@@ -209,15 +210,15 @@ export const boothill: Place = {
     w.layer = 'near';
     for (const [x, z, k, h, l] of [[-640, 720, 1, 150, 0.1], [-860, 420, 0, 170, -0.14], [-560, 1120, 0, 132, -0.08], [690, 860, 0, 160, 0.12], [930, 520, 1, 158, -0.06], [1010, 1000, 2, 140, 0.1], [-1080, 900, 2, 150, 0.16], [560, 1160, 2, 124, -0.1]]) marker(w, [x, 0, z], k, h, l, Math.abs(x) % 13);
     // The open one, right between them.
-    crag(w, [116, -6, 520], { color: '#66545c', finish: ground({ grain: 1.6 }), what: 'dirt' }, { rx: 62, rz: 120, h: 40, seed: 4, rows: 3, sides: 14, profile: (t) => 1.1 - t * 0.75 });
-    w.beam([128, 20, 470], [150, 170, 500], 5, 5, beamSkin('#9a8068', 2)); w.beam([139, 170, 500], [161, 172, 500], 6, 6, beamSkin('#9a8068', 2));
+    crag(w, [-168, -6, 640], { color: '#75616a', finish: ground({ grain: 1.6 }), what: 'dirt' }, { rx: 74, rz: 120, h: 46, seed: 4, rows: 3, sides: 14, profile: (t) => 1.1 - t * 0.75 });
+    w.beam([-158, 20, 640], [-134, 196, 660], 6, 6, beamSkin('#c0a684', 2)); w.beam([-150, 196, 660], [-118, 199, 660], 7, 7, beamSkin('#c0a684', 2));
     tufts(w, new Rng(3), 30, '#7a7064', { x0: 380, x1: 1200, z0: 250, z1: 1250 }, 1.1);
   },
   layers: () => [
     field(HILL.h, { stones: ['#8a7e8a', '#75697a', '#9a8f98', '#5f5464'], n: 110, dry: ['#cfc3cc', '#40304a'], under: (_c, pen, t) => {
       // The hole itself, dug towards the church that is not there.
-      const c = ([[-56, 640], [56, 640], [56, 330], [-56, 330]] as const).map(([x, z]) => t.put([x, 0, z]));
-      const low = ([[-56, 640], [56, 640]] as const).map(([x, z]) => t.put([x, -70, z]));
+      const c = ([[-66, 640], [66, 640], [66, 170], [-66, 170]] as const).map(([x, z]) => t.put([x, 0, z]));
+      const low = ([[-66, 640], [66, 640]] as const).map(([x, z]) => t.put([x, -46, z]));
       const o: P[] = c.map((q): P => [q.x, q.y, 1]);
       pen.fill(o.map(([x, y]): P => [x * 1.05, y + (y < c[0].y + 3 ? -1.4 : 1.6), 1]), '#2c2030', 0.8);
       pen.inside(curve(o), () => { pen.fill(o, '#120c16'); pen.fill([[c[0].x, c[0].y, 1], [c[1].x, c[1].y, 1], [low[1].x, low[1].y, 1], [low[0].x, low[0].y, 1]], '#4a3a48'); for (let i = 0; i < 9; i++) { const x = c[0].x + ((c[1].x - c[0].x) * i) / 8; pen.line([[x, c[0].y], [x + 1, low[0].y]], 1, { color: '#241828', alpha: 0.7 }); } });

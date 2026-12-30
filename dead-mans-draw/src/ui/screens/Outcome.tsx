@@ -33,6 +33,7 @@ export function Outcome({ settlement: s }: Extract<Route, { at: 'outcome' }>) {
   const boss = s.bossBeaten && s.poster?.firstWin ? bossById(s.bossBeaten) : null;
   const [told, finish] = useSteps(s.coins.length + 1, 230, (i) => { if (s.total > 0) audio.play(i < s.coins.length ? 'coin' : 'coins'); });
   useEffect(() => { audio.play(boss ? 'boss-down' : r.outcome === 'win' ? 'victory' : r.outcome === 'loss' ? 'defeat' : r.how === 'dead-mans-draw' ? 'signal.toll' : 'draw-game'); }, []);
+  const title = boss ? `${boss.name} is ${r.how === 'killed' || r.how === 'bled-out' ? 'dead' : 'finished'}` : head;
   const more = s.drops.length + s.milestones.length > 0 || s.contracts.some((c) => c.done);
   const run = e.mode !== 'frontier' && e.mode !== 'practice';
   const next = more ? (s.drops.length ? `See what ${pro(e.enemy).he} left` : 'See what you earned') : !run ? 'Move on' : s.step.kind === 'next' ? 'Next one' : s.step.kind === 'choose' ? 'Search the place' : 'That is that';
@@ -45,7 +46,7 @@ export function Outcome({ settlement: s }: Extract<Route, { at: 'outcome' }>) {
     <div class={`screen outcome ${mood}`} onClick={finish}>
       {boss && <div class="fallen-boss"><Portrait who={e.enemy.appearance} w={17} h={19} face="dead" style="print" label={boss.name} /></div>}
       <Surface kind={mood === 'loss' || mood === 'both' ? 'old' : 'paper'} folded seed={31} class={`page-one on-paper in-slide ${boss ? 'wide' : ''}`}>
-        <h1 class="show">{boss ? `${boss.name} is ${r.how === 'killed' || r.how === 'bled-out' ? 'dead' : 'finished'}` : head}</h1>
+        <h1 class="show" style={`font-size:${Math.max(1.6, Math.min(2.35, 46 / title.length)).toFixed(2)}rem`}>{title}</h1>
         <p class="tale">{text}</p>
         <div class="facts">
           <Body wounds={r.enemyWounds} flip hat={!r.hatShot} />

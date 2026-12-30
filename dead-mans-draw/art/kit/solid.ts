@@ -62,6 +62,8 @@ export interface Poly {
   cut: boolean;
   /** Seen from both sides. */
   both: boolean;
+  /** Which way it leans for the light, where that is rounder than the face itself. */
+  round?: V3;
 }
 export interface Solid { from: number; to: number; layer: string; /** Weight of its ink, 1 is normal, 0 none. */ ink: number; /** Throws a shadow. */ casts: boolean; /** Corners inside it are drawn too, not only the outline. */ creases: boolean; seed: number }
 
@@ -99,7 +101,7 @@ export class World {
     this.solids[id].to = this.polys.length;
   }
   /** One flat face with straight edges, corners in order. `towards`: a point its front looks away from (the inside of a solid). */
-  face(pts: V3[], skin: Skin, grid?: Partial<Grid>, inside?: V3, cut = false): void {
+  face(pts: V3[], skin: Skin, grid?: Partial<Grid>, inside?: V3, cut = false, round = 0): void {
     if (this.warp) { pts = pts.map(this.warp); if (inside) inside = this.warp(inside); if (grid?.o) grid = { ...grid, o: this.warp(grid.o) }; }
     let n = unit(cross(sub(pts[1], pts[0]), sub(pts[2], pts[0])));
     if (pts.length > 3 && Math.hypot(...cross(sub(pts[1], pts[0]), sub(pts[2], pts[0]))) < 1e-6) n = unit(cross(sub(pts[2], pts[1]), sub(pts[3], pts[1])));
@@ -108,7 +110,7 @@ export class World {
     const o = grid?.o ?? pts[0];
     const u = grid?.u ?? (Math.abs(n[1]) > 0.99 ? [1, 0, 0] as V3 : unit(cross(UP, n)));
     const v = grid?.v ?? unit(cross(n, u));
-    this.polys.push({ pts, n, q: dot(n, pts[0]), skin, grid: { o, u, v }, solid: this.solids.length - 1, cut, both });
+    this.polys.push({ pts, n, q: dot(n, pts[0]), skin, grid: { o, u, v }, solid: this.solids.length - 1, cut, both, ...(round && inside ? { round: unit(add(times(n, 1 - round), times(unit(sub(times(pts.reduce((m, p) => add(m, p), [0, 0, 0] as V3), 1 / pts.length), inside)), round))) } : {}) });
   }
 
   /** A block between two corners of a spot: along the wall, up, and out of it. */

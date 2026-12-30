@@ -32,7 +32,7 @@ export function range(pen: Pen, r: Range, sunX = 0): void {
       const slope = top(x + 7) - top(x);
       const towards = x < sunX ? slope > 0.4 : slope < -0.4;
       const h = r.base - top(x);
-      if (towards && h > r.tall * 0.12) pen.line([[x, top(x)], [x + (x < sunX ? 4 : -4), top(x) + h * pen.rng.range(0.35, 0.85)]], pen.rng.range(4, 9), { color: r.lit, alpha: 0.55, taper: [1, 0.1] });
+      if ((r.kind === 'peak' ? slope > 0.4 === x < sunX && Math.abs(slope) > 0.4 : towards) && h > r.tall * 0.12) pen.line([[x, top(x) + 0.5], [x + (x < sunX ? 4 : -4), top(x) + h * pen.rng.range(0.3, r.kind === 'peak' ? 0.62 : 0.85)]], pen.rng.range(5, 10), { color: r.lit, alpha: r.kind === 'peak' ? 0.85 : 0.55, taper: [1, 0.1] });
       else if (r.hatch && h > r.tall * 0.25 && pen.rng.chance(0.55)) pen.line([[x, top(x) + pen.rng.range(1, 6)], [x + pen.rng.range(-3, 3), top(x) + h * pen.rng.range(0.25, 0.7)]], 0.9, { color: mix(r.color, INK, 0.5), alpha: r.hatch, taper: [0.8, 0.05] });
     }
     if (r.kind === 'mesa') for (const k of [0.3, 0.52, 0.72]) { const c: P[] = []; for (let x = from; x <= to; x += 26) c.push([x, r.base - r.tall * k + noise.at(x * 0.01, k * 9) * 5]); pen.line(c, 1.2, { color: mix(r.color, INK, 0.35), alpha: 0.28 }); }

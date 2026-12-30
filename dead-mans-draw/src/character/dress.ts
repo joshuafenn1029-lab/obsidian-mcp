@@ -30,12 +30,16 @@ export function jobs(c: Costume, look: WeaponLook | null, faces: readonly (typeo
   for (const i of [...items.values()]) for (const h of i.hides ?? []) items.delete(h);
   const wear = (slot: Slot): (() => void)[] => { const i = items.get(slot); const paint = i && PAINTERS[slot]?.[i.shape]; return i && paint ? [() => paint(c, i)] : []; };
   const hat = items.get('hat');
-  c.hang.tucked = TALL_BOOTS.has(items.get('boots')?.shape ?? '') && !['chaps', 'riding', 'buckskin'].includes(items.get('pants')?.shape ?? '');
+  const legs = items.get('pants')?.shape ?? '';
+  // Skirts end above the ankle, so the boots go on first and show their shafts, whatever boots they are.
+  const skirt = legs === 'riding' || legs === 'skirt';
+  c.hang.tucked = skirt || (TALL_BOOTS.has(items.get('boots')?.shape ?? '') && !['chaps', 'buckskin'].includes(legs));
+  const masked = ['mask', 'skull'].includes(items.get('bandana')?.shape ?? '');
   const under = items.get('strap')?.shape === 'suspenders';
   return [
     () => { paintNeck(c); paintArm(c, 'F'); paintArm(c, 'N'); },
     () => paintHands(c),
-    ...wear('shirt'), ...wear('pants'), ...wear('boots'), ...wear('gloves'),
+    ...wear('shirt'), ...(legs === 'riding' ? [...wear('boots'), ...wear('pants')] : [...wear('pants'), ...wear('boots')]), ...wear('gloves'),
     ...(under ? wear('strap') : []), ...wear('vest'), ...(under ? [] : wear('strap')),
     ...wear('belt'), ...(items.has('buckle') ? [() => paintBuckle(c, items.get('buckle')!.shape, items.get('buckle')!.colors)] : []),
     ...wear('coat'), ...wear('neck'), ...wear('bandana'), ...wear('chest'),
@@ -46,8 +50,8 @@ export function jobs(c: Costume, look: WeaponLook | null, faces: readonly (typeo
       const { ctx, box } = c.sheet(`head.${f}`);
       ctx.drawImage(c.sheet('hairFront').canvas, box.x, box.y, box.w, box.h);
       const eye = items.get('eyewear'); if (eye) EYEWEAR[eye.shape]?.(c, f, eye);
-      const mouth = items.get('mouth'); if (mouth && items.get('bandana')?.shape !== 'mask') MOUTHS[mouth.shape]?.(c, f, mouth);
-      if (items.get('bandana')?.shape === 'mask') paintMask(c, f, items.get('bandana')!);
+      const mouth = items.get('mouth'); if (mouth && !masked) MOUTHS[mouth.shape]?.(c, f, mouth);
+      if (masked) paintMask(c, f, items.get('bandana')!);
     }),
     ...(hat ? [...wear('hat'), () => { paintTrinket(c); paintHatShade(c, faces[0]!); }] : []),
     ...(look ? [() => { paintGun(c.pen('gun', 'gun'), look); paintHolster(c, look); }] : []),

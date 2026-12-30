@@ -21,7 +21,7 @@ export const GLOVES: Record<string, Painter> = {
   work: (c, i) => gloves(c, i.colors, { gloss: 0.1, fat: 0.7, cuff: 9, flare: 2.6 }),
   riding: (c, i) => gloves(c, i.colors, { gloss: 0.8, fat: 0.25, cuff: 7, flare: 1.6 }),
   fingerless: (c, i) => gloves(c, i.colors, { gloss: 0, fat: 0.35, tips: true, cuff: 5, flare: 1.2, seams: false }),
-  gauntlet: (c, i) => gloves(c, i.colors, { gloss: 0.2, fat: 0.6, cuff: 22, flare: 5, after: (side, t) => { const pen = c.pen(`arm${side}`, 'gauntlet'); const a = c.body.arm; fringe(pen, [[a.back(48) - 5, 48], [a.back(58) - 3.4, 58], [a.back(66) - 2, 66]], 10, t, { gap: 1.4, dx: -3 }); pen.line([[-3, 55], [0, 52], [3, 55], [0, 59], [-3, 55]], 0.9, { color: tone(i.colors[1]!).base }); } }),
+  gauntlet: (c, i) => gloves(c, i.colors, { gloss: 0.2, fat: 0.6, cuff: 27, flare: 5.6, after: (side, t) => { const pen = c.pen(`arm${side}`, 'gauntlet'); const a = c.body.arm; fringe(pen, [[a.back(43) - 5.6, 43], [a.back(56) - 4, 56], [a.back(66) - 2, 66]], 10, t, { gap: 1.4, dx: -3 }); pen.line([[-3, 55], [0, 52], [3, 55], [0, 59], [-3, 55]], 0.9, { color: tone(i.colors[1]!).base }); } }),
   lace: (c, i) => {
     gloves(c, i.colors, { gloss: 0.2, fat: 0, cuff: 16, flare: 1, seams: false });
     // Skin shows through the mesh.

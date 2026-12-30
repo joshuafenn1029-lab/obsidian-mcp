@@ -7,6 +7,7 @@ import type { Appearance } from '../types/appearance';
 import { BUCKLE_DRAWINGS } from './belts';
 import { Costume, type RegionId } from './costume';
 import { PAINTERS } from './dress';
+import { mapHead } from './head';
 import { BITES, GLASSES } from './facewear';
 import { paintBeard, paintHair } from './hair';
 import { TRINKETS } from './hats';
@@ -49,20 +50,29 @@ export async function drawItem(id: string, size: number): Promise<HTMLCanvasElem
   }
   const body = item.fits?.length === 1 && item.fits[0] === 'female' ? 'female' : 'male';
   const who: Appearance = { body, build: 'average', skin: 2, face: 1, hairColor: 2, items: { [item.slot]: id } };
-  const scale = Math.min(8, Math.max(2.5, (size * 2) / 70));
+  // Small things are painted larger, so that they stay crisp when they fill the square.
+  const scale = item.slot === 'facialHair' || item.slot === 'hair' ? Math.max(4, (size * 2) / 34) : Math.min(8, Math.max(2.5, (size * 2) / 70));
   const c = new Costume(who, scale);
   c.hang.tucked = item.slot === 'boots' && TALL_BOOTS.has(item.shape);
-  if (item.slot === 'hair') paintHair(c);
-  else if (item.slot === 'facialHair') paintBeard(c, 'calm');
-  else if (item.slot === 'bandana' && item.shape === 'mask') { const { paintMask } = await import('./facewear'); paintMask(c, 'calm', item); }
+  if (item.slot === 'hair' || item.slot === 'facialHair') {
+    // On a barber's wooden head: a beard alone is a smudge, and baldness needs something to be bald.
+    const pen = c.pen(item.slot === 'hair' ? 'hairFront' : 'head.calm', 'block');
+    const wood = tone('#c2a075');
+    const m = mapHead(c, 'calm');
+    pen.form([...m.skull], wood, { depth: 5, outline: 1.3 });
+    pen.form([[12.4, -19], [m.noseTip[0], m.noseTip[1]], [13, -9], [10.6, -11]], wood, { depth: 1.2, outline: 0.9 });
+    if (item.slot === 'hair') paintHair(c); else paintBeard(c, 'calm');
+  }
+  else if (item.slot === 'bandana' && (item.shape === 'mask' || item.shape === 'skull')) { const { paintMask } = await import('./facewear'); paintMask(c, 'calm', item); }
   else PAINTERS[item.slot]?.[item.shape]?.(c, item);
-  const out = makeSheet(230, 250, scale, 115, 145);
+  const head = item.slot === 'hair' || item.slot === 'facialHair';
+  const out = head ? makeSheet(80, 130, scale, 44, 58) : makeSheet(230, 250, scale, 115, 145);
   const put = (r: RegionId, x: number, y: number, turn = 0): void => { const s = c.sheets.get(r); if (!s) return; out.ctx.save(); out.ctx.translate(x, y); out.ctx.rotate(turn); out.ctx.drawImage(s.canvas, s.box.x, s.box.y, s.box.w, s.box.h); out.ctx.restore(); };
   const { shoulderN: N, shoulderF: F, spec } = c.body;
   const legs = (): void => { put('legF', spec.hipF.x + 3, 0, -0.05); put('legN', spec.hipN.x - 3, 1, 0.05); };
-  switch (item.slot) {
+  if (item.shape === 'sash') { const [x, y] = c.body.trunk.at(0.5, -8); put('trunk', 0, 0); put('sash', x + 1, y + 2); } else switch (item.slot) {
     case 'shirt': case 'coat': put('skirtB', 0, 0); put('armF', F.x, F.y, -0.42); put('skirtF', 0, 0); put('trunk', 0, 0); put('skirtN', 0, 0); put('armN', N.x, N.y, 0.42); put('collar', 0, 0); break;
-    case 'pants': legs(); put('trunk', 0, 0); break;
+    case 'pants': put('skirtB', 0, 0); legs(); put('trunk', 0, 0); put('skirtN', 0, 0); break;
     case 'boots': for (const [side, x] of [['F', 17], ['N', -13]] as const) { if (!c.hang.tucked) { put(`foot${side}`, x, 101); put(`leg${side}`, x, 0); } else { put(`leg${side}`, x, 0); put(`foot${side}`, x, 101); } } break;
     case 'gloves': put('handF.ready', 16, 69, -0.25); put('armF', 16, 0, 0); put('handN.loose', -14, 69, 0); put('armN', -14, 0, 0); break;
     case 'hair': put('tailA', -9, -11); put('tailB', 9, -6); put('hairBack', 0, 0); put('hairFront', 0, 0); break;

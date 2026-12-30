@@ -3,7 +3,7 @@ import type { P, Pen } from '../art/pen';
 import { INK, tone } from '../art/color';
 import type { FaceShape } from '../rig/skeleton';
 import type { CosmeticItem } from '../types/appearance';
-import { crease, ink } from './brush';
+import { crease, ink, stud } from './brush';
 import { Costume } from './costume';
 import { goggles } from './hats';
 import { mapHead } from './head';
@@ -35,10 +35,25 @@ export const MOUTHS: Record<string, FacePainter> = Object.fromEntries(Object.key
 
 /** A kerchief pulled up over the nose. */
 export function paintMask(c: Costume, f: FaceShape, item: CosmeticItem): void {
-  const pen = c.pen(`head.${f}`, 'mask'); const m = mapHead(c, f); const t = tone(item.colors[0]!); const [cx, cy] = m.chin; const [tx, ty] = m.noseTip;
+  const pen = c.pen(`head.${f}`, 'mask'); const m = mapHead(c, f); const [cx, cy] = m.chin; const [tx, ty] = m.noseTip;
+  const bone = item.shape === 'skull' ? tone(item.colors[0]!, 0.25) : null;
+  const t = tone(bone ? item.colors[1]! : item.colors[0]!);
   const s = pen.curve([[-6, -15.6, 1], [2, -13.6], [8.6, -14.4], [tx - 3, ty - 3.4], [tx + 0.8, ty - 0.4], [tx + 0.4, ty + 3], [cx + 5.4, cy - 2], [cx + 4, cy + 7], [cx - 1, cy + 16, 1], [cx - 9, cy + 9], [-4.6, 0], [-7.6, -8]]);
   pen.form(s, t, { depth: 4.4, outline: 0 });
-  pen.inside(s, () => { printed(pen, { x: -10, y: -16, w: 34, h: 40 }, item.colors[1]!, Costume.variant(item) === 'paisley'); crease(pen, [[-4, -13], [3, -10.4], [tx - 3, ty + 0.4]], t, 2.2); crease(pen, [[-5, -9], [2, -4], [cx - 1, cy - 1]], t, 2.4); crease(pen, [[-4, -4], [2, 2], [cx - 2, cy + 6]], t, 2.2); crease(pen, [[tx - 1, ty + 3], [cx + 2, cy - 1], [cx, cy + 7]], t, 1.8, -1); });
+  pen.inside(s, () => { if (!bone) printed(pen, { x: -10, y: -16, w: 34, h: 40 }, item.colors[1]!, Costume.variant(item) === 'paisley'); crease(pen, [[-4, -13], [3, -10.4], [tx - 3, ty + 0.4]], t, 2.2); crease(pen, [[-5, -9], [2, -4], [cx - 1, cy - 1]], t, 2.4); crease(pen, [[-4, -4], [2, 2], [cx - 2, cy + 6]], t, 2.2); crease(pen, [[tx - 1, ty + 3], [cx + 2, cy - 1], [cx, cy + 7]], t, 1.8, -1); });
   ink(pen, s, 1.7, { color: t.line });
   for (const [x, y] of [[-15, -14], [-14, -6]] as const) pen.form([[-6.6, -13.6], [x, y - 2.6], [x - 1.6, y + 2, 1], [-7, -10]], t, { depth: 1.2, outline: 1.1 });
+  if (!bone) return;
+  // The upper and the lower half of somebody else's face, tied on over the cloth.
+  const mask = pen.curve([[1.4, -14.6, 1], [7, -14.8], [11, -15.4], [tx - 2, ty - 3.6], [tx + 1, ty - 0.6], [tx + 0.2, ty + 3.4], [cx + 5, cy - 3], [cx + 3.4, cy + 2.4], [cx - 2.4, cy + 3.6], [cx - 8, cy + 0.6], [-2.4, -4.8], [-1.4, -10]]);
+  pen.form(mask, bone, { depth: 3.6, outline: 1.7, rim: 0.9 });
+  const [jx, jy] = m.mouthM;
+  pen.inside(mask, () => {
+    pen.fill([[tx - 4, ty - 0.6], [tx - 1.6, ty - 1.4], [tx - 0.6, ty + 1.2], [tx - 2.6, ty + 2]], INK);
+    pen.fill([[2.6, -11.6], [6.6, -11], [8.4, -8.4], [5, -7.4], [2, -8.6]], bone.shade);
+    pen.fill([[jx - 7.4, jy - 0.4], [jx - 2, jy - 0.9], [jx + 4, jy - 0.8], [jx + 4, jy + 0.6], [jx - 2, jy + 0.9], [jx - 7, jy + 0.7]], INK);
+    for (let k = 0; k < 7; k++) { const x = jx - 6.4 + k * 1.55; pen.form([[x - 0.72, jy - 2.7], [x + 0.72, jy - 2.8], [x + 0.66, jy + 0.1], [x - 0.6, jy + 0.1]], bone, { depth: 0.5, outline: 0.55, rim: 0.4 }); pen.form([[x - 0.62, jy + 0.4], [x + 0.62, jy + 0.4], [x + 0.6, jy + 3], [x - 0.6, jy + 3]], bone, { depth: 0.5, outline: 0.55, rim: 0.3 }); }
+    pen.line([[3, -14], [4, -11.4], [3.2, -9], [4.6, -6]], 0.6, { color: bone.line }); pen.line([[cx - 4, cy + 3], [cx - 3, cy], [cx - 4.4, cy - 1.4]], 0.6, { color: bone.line });
+  });
+  stud(pen, 0.4, -11.4, 0.9, tone('#6b4427'), 0.4);
 }

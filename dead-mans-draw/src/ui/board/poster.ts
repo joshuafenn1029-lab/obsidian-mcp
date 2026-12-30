@@ -95,12 +95,12 @@ export async function paintPoster(v: PosterView | OwnPoster, o: PosterOptions): 
     frame(ink, 11, 10, 102, h - 23, 1.7, INK, 5); frame(ink, 14.4, 13.4, 95.2, h - 29.8, 0.6, second, 4);
     for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]] as const) flourish(ink, sx > 0 ? 17 : w - 17, sy > 0 ? 16 : h - 19, 11, sx, sy, second);
     line(ink, 'WANTED', c, 36, { size: 24, face: 'Sancreek', fit: 78, tall: 1.08 });
-    oval(ink, 29, 42, 66, 66, second);
-    ink.ctx.save(); ink.trace(ellipse(62, 75, 32.4, 32.4, 0, 50)); ink.ctx.clip(); await face(ink, who, 27, 41, 70, 68, k); ink.ctx.restore();
-    line(ink, name, c, 122.4, { size: 14, face: 'Sancreek', max: 86, color: second });
-    if (p) line(ink, born(p), c, 130.4, { size: 6.8, max: 84 });
-    line(ink, unknown ? 'REWARD ?' : money(reward), c, 146, { size: 16, max: 80 });
-    if (!own) stars(ink, c, 153.4, v.stars, 3.1, second);
+    oval(ink, 30, 41, 64, 64, second);
+    ink.ctx.save(); ink.trace(ellipse(62, 73, 31.4, 31.4, 0, 50)); ink.ctx.clip(); await face(ink, who, 27, 39, 70, 68, k); ink.ctx.restore();
+    line(ink, name, c, 118.6, { size: 14, face: 'Sancreek', max: 86, color: second });
+    if (p) line(ink, born(p), c, 126.2, { size: 6.8, max: 84 });
+    line(ink, unknown ? 'REWARD ?' : money(reward), c, 140.6, { size: 15, max: 80 });
+    if (!own) stars(ink, c, 146.8, v.stars, 2.9, second);
   } else {
     const second = own ? '#5c4215' : (SECOND[v.rarity] ?? INK);
     const boss = cut === 'boss';
@@ -111,7 +111,7 @@ export async function paintPoster(v: PosterView | OwnPoster, o: PosterOptions): 
       line(ink, own ? 'dead or alive, but be careful' : 'believed to exist', c, 67, { size: 8, color: second });
     }
     const top = boss ? 69 : 72;
-    const ph = boss ? 116 : 110;
+    const ph = boss ? 107 : 103;
     const box = curve([[25, top, 1], [w - 25, top, 1], [w - 25, top + ph, 1], [25, top + ph, 1]]);
     ink.inside(box, () => { rays(ink, c, top + ph * 0.7, w, boss ? 26 : 34, second, boss ? 0.28 : 0.34); });
     ink.ctx.save(); ink.trace(box); ink.ctx.clip(); await face(ink, who, c - 68, top - 6, 136, ph + 12, k); ink.ctx.restore();
@@ -125,7 +125,7 @@ export async function paintPoster(v: PosterView | OwnPoster, o: PosterOptions): 
       rule(ink, 34, y + 45, w - 68, 1.4, second);
       line(ink, 'REWARD', c, y + 60, { size: 9.6 });
       line(ink, money(reward), c, y + 83, { size: 25, max: 150, color: boss ? INK : second });
-      if (!own) stars(ink, c, y + 92.4, v.stars, 4.4);
+      if (!own) stars(ink, c, y + 91, v.stars, 4.2);
     }
   }
   wear(ink, w, h, cut === 'plain' ? 1 : 0.55);

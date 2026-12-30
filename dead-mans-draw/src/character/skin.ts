@@ -12,7 +12,7 @@ export function paintNeck(c: Costume): void {
   const { trunk: b } = c.body;
   const s = c.skin;
   const [mx] = b.middle(-73);
-  const neck: P[] = [[b.back(-94), -94, 1], [b.back(-86), -86], [b.back(-80), -80], [-12, -74], [-13, -56, 1], [18, -54, 1], [18, -73], [b.front(-80), -80], [b.front(-86), -86], [b.front(-94), -94, 1]];
+  const neck: P[] = [[b.back(-94), -94, 1], [b.back(-86), -86], [b.back(-81) + 0.6, -80], [mx - 11, -74], [mx - 9, -56, 1], [mx + 7, -54, 1], [mx + 7.6, -73], [b.front(-81) - 0.6, -80], [b.front(-86), -86], [b.front(-94), -94, 1]];
   pen.fill(neck, s.base);
   pen.inside(neck, () => {
     // The jaw throws its shadow down the throat; the far side of it stays lit.
@@ -34,7 +34,8 @@ export function paintArm(c: Costume, side: 'N' | 'F'): void {
   const pen = c.pen(`arm${side}`, 'skin');
   const { arm: a } = c.body;
   const s = c.skin;
-  const shape = hull(a, [-2, 10, 20, 30, 36, 42, 50, 60, 68], 0, [[0, -4]]);
+  // Only from below the shoulder: every shirt has sleeves, and skin must not peep out where the sleeve turns.
+  const shape = hull(a, [22, 30, 36, 42, 50, 60, 68], 0);
   pen.fill(shape, s.base);
   pen.inside(shape, () => {
     const edge = ([[0.36, -4], [0.34, 14], [0.3, 30], [0.4, 40], [0.36, 52], [0.4, 70]] as const).map(([u, y]) => a.at(u, y));
@@ -45,7 +46,7 @@ export function paintArm(c: Costume, side: 'N' | 'F'): void {
     pen.line([a.at(0.78, 40), a.at(0.8, 50), a.at(0.72, 60)], 0.5, { color: s.line, alpha: 0.38 });
     if (!c.body.female) pen.hatch({ x: -7, y: 42, w: 12, h: 20 }, { angle: 1.25, gap: 1.6, w: 0.34, color: s.line, alpha: 0.3, length: 0.24, loose: 0.9 });
   });
-  ink(pen, shape, 1.6, { color: s.line, keep: (_, y) => (y > 64 ? 0 : 1) });
+  ink(pen, shape, 1.6, { color: s.line, keep: (_, y) => (y > 64 || y < 26 ? 0 : 1) });
 }
 
 /** A digit as a bent sausage: a root, a knuckle and a tip. */
@@ -123,7 +124,7 @@ export interface HandStyle { t: Tone; line: string; /** Leather is thicker than 
 export function drawHand(c: Costume, side: 'N' | 'F', shape: HandShape, style: HandStyle): void {
   const pen = c.pen(`hand${side}.${shape}`, 'hand');
   const d = handDrawing(shape, side === 'F');
-  const k = (c.body.female ? 0.88 : c.body.build === 'heavy' ? 1.1 : 1) * 1.06;
+  const k = (c.body.female ? 0.88 : c.body.build === 'heavy' ? 1.1 : 1) * 1.17;
   const { t, line, fat } = style;
   const { ctx } = pen;
   ctx.save();

@@ -53,7 +53,7 @@
 #ui .ticket[aria-disabled='true'] { opacity: .72; }
 .strip {
   display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2rem; padding: .1rem 1.1rem .3rem;
-  border: .06rem solid transparent; border-image: url(../assets/strip.webp) 45 60 51 60 fill / .94rem 1.25rem 1.06rem 1.25rem stretch;
+  border: .06rem solid transparent; border-image: url(../assets/strip.webp) 45 60 48 60 fill / .94rem 1.25rem 1rem 1.25rem stretch;
   color: var(--ink); font-size: var(--t-fine); line-height: 1.2; text-align: center;
 }
 .strip img { width: 1.1rem; }

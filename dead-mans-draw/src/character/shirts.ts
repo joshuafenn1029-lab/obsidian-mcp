@@ -29,15 +29,17 @@ export function shirtShape(c: Costume, open: number, ease = 0.9): P[] {
   const b = c.body.trunk;
   const [mx, my] = b.middle(open);
   const room = (y: number): number => ease + (y > -30 && y < -9 ? Math.sin(((y + 30) / 21) * Math.PI) * 1.5 : 0) - (y > -10 ? 0.6 : 0);
-  return hull(b, YS, room, [[b.back(-80) - 1, -80.5, 1], [b.back(-80) + 3.4, -78], [mx - 4.4, my - 8], [mx, my, 1], [mx + 3.2, my - 8], [b.front(-80) - 0.4, -80, 1]]);
+  return hull(b, YS, room, [[b.back(-84) - 1.6, -84, 1], [b.back(-82) + 2, -81.4], [mx - 4.6, my - 7], [mx, my, 1], [mx + 3.4, my - 7], [b.front(-82) - 0.6, -81], [b.front(-84) + 1.4, -84, 1]]);
 }
 
 export function sleeveShape(c: Costume, ease: number, hem: number, puff = 0): P[] {
   const { arm: a } = c.body;
-  const e = (y: number): number => ease + puff * Math.sin(Math.min(1, Math.max(0, (y - 6) / (hem - 6))) * Math.PI) + (y > 30 && y < 42 ? 0.5 : 0);
+  const e = (y: number): number => ease * Math.min(1, 0.72 + y / 60) + puff * Math.sin(Math.min(1, Math.max(0, (y - 6) / (hem - 6))) * Math.PI) + (y > 30 && y < 42 ? 0.5 : 0);
   const ys = [8, 16, 24, 31, 37, 43, 51, 58, hem].filter((y, i, all) => y < hem - 3 || i === all.length - 1);
   // The cap stays inside the shoulder at the top and in front, and covers it behind: that is what hides the joint at every angle.
-  const top: P[] = [[a.back(2, ease + 0.5), 2], [a.back(-4, ease) + 3.4, -2.9], [-2.2, -4.9], [3, -4], [a.front(1) - 0.6, 1]];
+  // Up there it is no wider than the body, or the outline would jump from one to the other.
+  const snug = Math.min(ease, 1.9) * 0.75;
+  const top: P[] = [[a.back(2, snug), 2], [a.back(-4, snug) + 2.7, -3.1], [-2.2, -4.9], [3, -4], [a.front(1) - 0.6, 1]];
   return [...top, ...ys.map((y): P => [a.front(y, e(y)), y, y === hem ? 1 : 0]), ...[...ys].reverse().map((y): P => [a.back(y, e(y)), y, y === hem ? 1 : 0])];
 }
 /** Where the outline of a sleeve may be drawn: not over the shoulder. */
@@ -58,7 +60,8 @@ export function sleeveFolds(pen: Pen, c: Costume, shape: Curve, t: Tone, hem: nu
     crease(pen, [a.at(1, 34), a.at(0.76, 35.6), a.at(0.56, 34.6)], t, 1.7 * k, -1, { line: 0.65 });
     if (hem > 50) crease(pen, [a.at(0.98, 41), a.at(0.8, 45), a.at(0.7, 51)], t, 1.7 * k, 1, { line: 0.65, lit: 0.7 });
     crease(pen, [a.at(0.92, 6), a.at(0.8, 12), a.at(0.78, 20)], t, 1.4 * k, 1, { line: 0.55 });
-    pen.crescent(shape, t.rim, -0.8, 0.7, 0.7);
+    // No light on the edge of the cap: it would draw the joint.
+    pen.inside(pen.curve([[-30, 11, 1], [30, 11, 1], [30, 90, 1], [-30, 90, 1]]), () => pen.crescent(shape, t.rim, -0.8, 0.7, 0.7));
   });
 }
 
@@ -75,8 +78,6 @@ function sleeve(c: Costume, side: 'N' | 'F', t: Tone, trim: Tone, cut: ShirtCut)
   if (cut.pattern) pen.inside(shape, () => cut.pattern!(pen, { x: -22, y: -14, w: 44, h: 96 }, 'arm'));
   sleeveFolds(pen, c, shape, dark, hem, { soft: cut.sleeve === 'tight' ? 0.6 : 1 });
   if (cut.wear > 0.4) { pen.inside(shape, () => { stain(pen, a.at(0.24, 36)[0], 37, 4, trim.shade, 0.14); }); grime(pen, shape, { x: -14, y: 20, w: 28, h: hem - 20 }, '#6b5236', 34 * cut.wear); }
-  // The seam where the sleeve was set in.
-  pen.line([a.at(0.1, 0), a.at(0.42, 4.4), a.at(0.8, 3.4), a.at(1, -1)], 0.55, { color: t.line, alpha: 0.42 });
   ink(pen, shape, 1.75, { color: t.line, keep: sleeveInk });
 
   if (rolled) {
@@ -199,9 +200,9 @@ export function paintShirt(c: Costume, colors: string[], cut: ShirtCut): void {
   pen.fill(shape, t.base);
   if (cut.pattern) pen.inside(shape, () => cut.pattern!(pen, { x: -34, y: -84, w: 70, h: 80 }, 'trunk'));
   pen.inside(shape, () => {
-    const edge = ([[0.2, -90], [0.26, -74], [0.37, -66], [0.34, -56], [0.33, -45], [0.36, -34], [0.4, -22], [0.4, -4]] as const).map(([u, y]): [number, number] => b.at(u, y));
-    pen.fill(fingers(edge, [{ at: -60, reach: 7.4, drop: 6.4, w: 2.8 }, { at: -48, reach: 5.8, drop: 3.6, w: 2.2 }, { at: -37, reach: 8.6, drop: 3, w: 2.4 }, { at: -26, reach: 6.6, drop: -2.4, w: 2.2 }, { at: -16, reach: 8.4, drop: -4.6, w: 2.4 }], -44), t.shade);
-    pen.fill([[-44, -90, 1], [b.at(0.06, -80)[0], -90, 1], b.at(0.14, -68), b.at(0.17, -56), b.at(0.15, -42), b.at(0.2, -28), b.at(0.18, -14), b.at(0.2, -4), [-44, -4, 1]], t.deep, 0.8);
+    const edge = ([[0.02, -90], [0.04, -74], [0.16, -66], [0.35, -58], [0.33, -45], [0.36, -34], [0.4, -22], [0.4, -4]] as const).map(([u, y]): [number, number] => b.at(u, y));
+    pen.fill(fingers(edge, [{ at: -55, reach: 7.4, drop: 6.4, w: 2.4 }, { at: -47, reach: 5.8, drop: 3.6, w: 2.2 }, { at: -37, reach: 8.6, drop: 3, w: 2.4 }, { at: -26, reach: 6.6, drop: -2.4, w: 2.2 }, { at: -16, reach: 8.4, drop: -4.6, w: 2.4 }], -44), t.shade);
+    pen.fill([[-44, -90, 1], [b.at(-0.1, -80)[0], -90, 1], b.at(-0.02, -68), b.at(0.17, -56), b.at(0.15, -42), b.at(0.2, -28), b.at(0.18, -14), b.at(0.2, -4), [-44, -4, 1]], t.deep, 0.8);
     // Under the far side of the chest, and the cloth blousing over the belt.
     pen.fill([b.at(1.05, -50), b.at(0.9, -46.4), b.at(0.76, -47.6), b.at(0.9, -43.6), b.at(1.05, -44)], t.shade, 0.7);
     crease(pen, [b.at(1, -64), b.at(0.9, -58.6), b.at(0.78, -56.4)], t, 2, 1, { line: 0.75, lit: 0.8 });
@@ -226,7 +227,7 @@ export function paintShirt(c: Costume, colors: string[], cut: ShirtCut): void {
     });
     grime(pen, shape, { x: -26, y: -46, w: 54, h: 40 }, '#6b5236', 60 * cut.wear);
   }
-  ink(pen, shape, 1.95, { color: t.line, keep: (x, y) => (y < -77 || (Math.abs(x - b.middle(cut.open)[0]) < 6 && y < cut.open + 1) ? 0 : 1) });
+  ink(pen, shape, 1.95, { color: t.line, keep: (x, y) => (y < -79 || (Math.abs(x - b.middle(cut.open)[0]) < 6 && y < cut.open + 1) ? 0 : 1) });
   collar(c, t, trim, cut);
   for (const side of ['F', 'N'] as const) sleeve(c, side, t, trim, cut);
 }

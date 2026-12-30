@@ -13,6 +13,8 @@ export interface Cloud {
   cover: number;
   dark: string; body: string; lit: string;
   alpha?: number; seed?: number; soft?: number;
+  /** Lies in a ring of this radius around the sun or moon instead. */
+  ring?: number;
 }
 export interface Sky {
   x0: number; y0: number; w: number; h: number; res: number;
@@ -57,7 +59,7 @@ export function sky(s: Sky): { canvas: HTMLCanvasElement; ctx: CanvasRenderingCo
       }
     }
     for (const c of clouds) {
-      const v = (y - c.y) / c.tall;
+      const v = c.ring && light ? (Math.hypot(x - light.at.x, (y - light.at.y) * 1.2) - c.ring) / c.tall : (y - c.y) / c.tall;
       if (v < -1.4 || v > 1.4) continue;
       // Tilted a little, or the noise shows its straight lines.
       const wx = (x + y * 0.6) / c.sx + n.at(x * 0.002 + c.k, y * 0.006) * 0.8;

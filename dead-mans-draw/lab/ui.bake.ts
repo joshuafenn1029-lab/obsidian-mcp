@@ -367,7 +367,7 @@ const post: Piece = { w: 48, h: 464, scale: 2, seed: 41, paint(pen) {
 } };
 
 /** The clerk's hand, from above, on a stamp whose plate is 190 x 66 around (115, 73). */
-const stampHand: Piece = { w: 330, h: 250, scale: 2, seed: 8, paint(pen) {
+const stampHand: Piece = { w: 560, h: 440, scale: 2, seed: 8, paint(pen) {
   const wood = tone('#8a5a34', 0.3);
   const skin = tone('#c98f66');
   const linen = tone('#d9cfb8');
@@ -378,9 +378,9 @@ const stampHand: Piece = { w: 330, h: 250, scale: 2, seed: 8, paint(pen) {
   pen.contour(curve([[29, 48, 1], [201, 48, 1], [201, 98, 1], [29, 98, 1]]), 1.4, { color: wood.line, alpha: 0.6 });
   pen.fill([[20, 100, 1], [210, 100, 1], [210, 106, 1], [20, 106, 1]], '#8f1512');
   // Sleeve, cuff guard, wrist.
-  const sleeve = curve([[182, 120], [214, 98], [340, 176, 1], [340, 262, 1], [262, 262, 1], [196, 190], [166, 150]]);
+  const sleeve = curve([[182, 120], [214, 98], [380, 190], [570, 310, 1], [570, 450, 1], [440, 450, 1], [290, 290], [196, 190], [166, 150]]);
   pen.form(sleeve, linen, { depth: 12, outline: 3, rim: 2 });
-  pen.inside(sleeve, () => { for (let i = 0; i < 7; i++) pen.line([[176 + i * 9, 158 - i * 9], [330 + i * 6, 300 - i * 22]], 2.2, { color: '#7d8b9a', alpha: 0.75, taper: [1, 1] }); });
+  pen.inside(sleeve, () => { for (let i = 0; i < 8; i++) pen.line([[174 + i * 7, 160 - i * 9], [330 + i * 12, 306 - i * 17], [500 + i * 14, 470 - i * 24]], 2.2, { color: '#7d8b9a', alpha: 0.75, taper: [1, 1] }); });
   pen.fold([[238, 124], [226, 150], [204, 176]], linen, 2.2); pen.fold([[290, 156], [274, 188], [250, 214]], linen, 2.4);
   pen.form([[172, 112, 1], [198, 90, 1], [226, 108, 1], [186, 168, 1], [160, 146, 1]], tone('#2f2a2e'), { depth: 6, outline: 2.8, rim: 1.4 });
   // The fist around the knob.
@@ -397,6 +397,82 @@ const stampHand: Piece = { w: 330, h: 250, scale: 2, seed: 8, paint(pen) {
   pen.inside(palm, () => { pen.hatch({ x: 96, y: 96, w: 80, h: 48 }, { angle: 0.8, gap: 4.4, w: 1, alpha: 0.4 }); });
 } };
 
+
+/* ------------------------------------------------- what lies around in a siege */
+
+const thing = (paint: (pen: Pen) => void): Piece => ({ w: 72, h: 72, scale: 3, seed: 6, paint });
+const glassTone = tone('#6d4a22', 0.5);
+const bottle = thing((pen) => {
+  const b = curve([[30, 6, 1], [42, 6, 1], [42, 22], [50, 32], [51, 64, 1], [21, 64, 1], [22, 32], [30, 22]]);
+  cast(pen, b, -3, 4); pen.form(b, glassTone, { depth: 5, outline: 2 });
+  pen.inside(b, () => { pen.fill([[20, 44, 1], [52, 41, 1], [52, 66, 1], [20, 66, 1]], '#b9772c', 0.9); pen.fill([[45, 28], [48, 36], [48, 58], [45, 50]], '#fff3d6', 0.6); });
+  pen.form([[24, 36, 1], [49, 35, 1], [49, 53, 1], [24, 54, 1]], CREAM, { depth: 1.6, outline: 1.1 }); pen.line([[28, 41], [45, 40]], 1.4); pen.line([[30, 46], [43, 45.4]], 0.9); pen.line([[30, 50], [40, 49.6]], 0.9);
+  pen.form([[31, 2, 1], [41, 2, 1], [41, 9, 1], [31, 9, 1]], tone('#a5763f'), { depth: 1.4, outline: 1.3 });
+});
+const bandage = thing((pen) => {
+  const roll = curve([[14, 22], [36, 14], [56, 24], [58, 46], [38, 57], [15, 47]]);
+  cast(pen, roll, -3, 4); pen.form(roll, tone('#e6dcc4'), { depth: 6, outline: 2 });
+  pen.line([[38, 57], [36, 36], [14, 26]], 1.4); pen.line([[57, 28], [36, 36]], 1.4);
+  pen.form([[42, 54, 1], [60, 46, 1], [67, 58], [64, 66, 1], [47, 62, 1]], tone('#e6dcc4'), { depth: 2.6, outline: 1.6 });
+  for (const y of [24, 30, 36]) pen.line([[40, y + 12], [56, y + 5]], 0.7, { alpha: 0.6 });
+  pen.fill([[24, 36], [30, 32], [32, 40], [27, 45], [22, 42]], BLOOD, 0.85);
+});
+const lid = thing((pen) => {
+  const t = tone('#4a4744', 0.4);
+  const d = ellipse(36, 37, 27, 25, 0, 50);
+  cast(pen, d, -3.4, 4.4); pen.form(d, t, { depth: 6, outline: 2.2 }); pen.contour(ellipse(36, 37, 20, 18.4, 0, 44), 1.6, { color: t.line }); pen.contour(ellipse(36, 37, 11, 10, 0, 36), 1.3, { color: t.line });
+  pen.form([[30, 32, 1], [42, 32, 1], [42, 38, 1], [30, 38, 1]], t, { depth: 1.6, outline: 1.6 });
+  pen.fill(ellipse(48, 48, 3, 2.8), INK); for (const a of [0.2, 1.6, 3, 4.5]) pen.line([[48, 48], [48 + Math.cos(a) * 7, 48 + Math.sin(a) * 7]], 1.2, { taper: [1, 0.05] });
+});
+const foot = thing((pen) => {
+  const fur = tone('#a08662');
+  const f = curve([[30, 14], [42, 14], [44, 34], [54, 46], [52, 60], [38, 64], [27, 58], [26, 36]]);
+  cast(pen, f, -3, 4); pen.form(f, fur, { depth: 6, outline: 2 });
+  pen.inside(f, () => { pen.hatch({ x: 24, y: 24, w: 32, h: 42 }, { angle: 1.3, gap: 3.2, w: 0.9, alpha: 0.5, length: 0.3 }); });
+  for (const x of [35, 42]) pen.line([[x, 62], [x + 1.4, 55]], 1.3);
+  pen.form([[27, 8, 1], [45, 8, 1], [45, 18, 1], [27, 18, 1]], GOLD, { depth: 2.4, outline: 1.7 }); pen.contour(ellipse(36, 5, 4.4, 4, 0, 24), 2, { color: GOLD.line, light: { x: 0, y: 0 } });
+});
+const cup = thing((pen) => {
+  const t = tone('#3f5670', 0.3);
+  const c = curve([[14, 26, 1], [50, 26, 1], [48, 58], [40, 63], [24, 63], [16, 58]]);
+  pen.contour(ellipse(53, 42, 8.6, 9.6, 0, 30), 6.5, { color: INK, light: { x: 0, y: 0 } }); pen.contour(ellipse(53, 42, 8.6, 9.6, 0, 30), 3.4, { color: t.base, light: { x: 0, y: 0 } });
+  cast(pen, c, -3, 4); pen.form(c, t, { depth: 6, outline: 2 }); pen.form(ellipse(32, 26, 18, 5, 0, 34), tone('#2a1a14'), { depth: 1.6, outline: 1.7, rim: 0 });
+  pen.grain({ x: 16, y: 32, w: 32, h: 28 }, 40, '#e6dcc4', 0.8, 1.2);
+  for (const x of [26, 36]) pen.line([[x, 18], [x + 4, 12], [x - 2, 7], [x + 2, 1]], 1.8, { color: '#f4ead2', alpha: 0.8 });
+});
+const oil = thing((pen) => {
+  const t = tone('#8a6a34', 0.5);
+  const c = curve([[18, 34, 1], [50, 34, 1], [54, 62, 1], [14, 62, 1]]);
+  cast(pen, c, -3, 4); pen.form(c, t, { depth: 5, outline: 2 }); pen.form([[22, 34], [28, 24], [40, 24], [46, 34, 1], [22, 34, 1]], t, { depth: 3, outline: 1.8 });
+  pen.line([[36, 24], [44, 12], [62, 7]], 5, { taper: [1, 0.6], wobble: 0 }); pen.line([[36.6, 23], [44.6, 12.6], [61, 8]], 2, { color: t.light, taper: [1, 0.6], wobble: 0 });
+  pen.fill([[65, 14], [67.6, 20], [65, 23], [62.4, 20]], '#4a2f14'); pen.line([[22, 44], [46, 44]], 1.1); pen.line([[21, 54], [48, 54]], 1.1);
+});
+const chalk = thing((pen) => {
+  const stick = (x: number, y: number, turn: number) => { const at = (a: number, b: number): P => [x + a * Math.cos(turn) - b * Math.sin(turn), y + a * Math.sin(turn) + b * Math.cos(turn), 1]; const s = curve([at(-20, -5), at(20, -5), at(20, 5), at(-20, 5)]); cast(pen, s, -3, 4); pen.form(s, tone('#efe8d8'), { depth: 3, outline: 1.8 }); };
+  stick(38, 26, 0.35); stick(32, 46, -0.3); pen.grain({ x: 8, y: 54, w: 56, h: 12 }, 70, '#efe8d8', 0.9, 1.5);
+});
+const splint = thing((pen) => {
+  for (const [x, t] of [[24, -0.05], [44, 0.05]] as const) { const s = curve(cut([[x - 5, 6], [x + 5, 5], [x + 5 + t * 40, 66], [x - 5 + t * 40, 67]], x, 0.8, 18)); cast(pen, s, -3, 3); pen.form(s, tone('#a5763f'), { depth: 3, outline: 1.8 }); }
+  for (const y of [18, 34, 52]) { pen.line([[14, y], [34, y + 3], [55, y - 1]], 5.4, { taper: [0.9, 0.9] }); pen.line([[14.6, y - 0.4], [34, y + 2.4], [54, y - 1.6]], 3, { color: '#d9c9a5', taper: [0.9, 0.9] }); }
+});
+const crutch = thing((pen) => {
+  const t = tone('#8a5a34');
+  for (const d of [-1, 1]) { pen.line([[36 + d * 13, 13], [36 + d * 10, 34], [36 + d * 1.6, 58]], 6, { taper: [1, 0.9], wobble: 0 }); pen.line([[36 + d * 13, 13], [36 + d * 10, 34], [36 + d * 1.6, 58]], 3, { color: t.base, taper: [1, 0.9], wobble: 0 }); }
+  pen.form([[33, 56, 1], [39, 56, 1], [38, 70, 1], [34, 70, 1]], t, { depth: 1.6, outline: 1.5 }); pen.form([[26, 34, 1], [46, 34, 1], [46, 39, 1], [26, 39, 1]], t, { depth: 1.6, outline: 1.5 });
+  pen.form([[18, 6], [36, 9], [54, 6], [56, 13], [36, 17], [16, 13]], tone('#7b2f28'), { depth: 2.6, outline: 1.9 });
+});
+const key = thing((pen) => {
+  const t = tone('#a9782f', 0.5);
+  pen.contour(ellipse(20, 36, 11, 11, 0, 40), 9, { color: INK, light: { x: 0, y: 0 } }); pen.contour(ellipse(20, 36, 11, 11, 0, 40), 5, { color: t.base, light: { x: 0, y: 0 } });
+  pen.form([[31, 33, 1], [64, 33, 1], [64, 39, 1], [60, 39, 1], [60, 50, 1], [55, 50, 1], [55, 44, 1], [51, 44, 1], [51, 50, 1], [46, 50, 1], [46, 39, 1], [31, 39, 1]], t, { depth: 2, outline: 1.8 });
+});
+const milestone = thing((pen) => {
+  const s = curve([[18, 66, 1], [17, 26], [24, 11], [36, 7], [48, 11], [55, 26], [55, 66, 1]]);
+  cast(pen, s, -3.4, 3); pen.form(s, tone('#a39d92'), { depth: 6, outline: 2.1 }); pen.inside(s, () => { pen.grain({ x: 16, y: 8, w: 40, h: 58 }, 90, INK, 0.4, 1.1); });
+  for (const [x, y] of [[28, 30], [36, 30], [44, 30], [32, 46], [40, 46]] as const) { pen.line([[x - 4, y - 7], [x + 4, y + 7]], 2, { taper: [1, 1] }); pen.line([[x + 4, y - 7], [x - 4, y + 7]], 1.4, { taper: [1, 1] }); }
+  pen.line([[8, 66], [36, 67.4], [66, 65.6]], 2.2);
+});
+
 export const PIECES: Record<string, Piece> = {
   brass: plate('#c08f3c', false, 0.5), 'brass-down': plate('#c08f3c', true, 0.5),
   iron: plate('#55504e', false, 0.2), 'iron-down': plate('#55504e', true, 0.2),
@@ -407,6 +483,7 @@ export const PIECES: Record<string, Piece> = {
   'seal-skull': sealSkull, 'seal-star': sealStar, 'seal-tick': sealTick,
   tag: tag('#d8c08d', 3), 'tag-on': tag('#e9cd8a', 3), ticket, strip, cubby: cubby(false), 'cubby-on': cubby(true),
   lantern, chain, target, hole, dice, mirror, peg, bell, puff, post, 'stamp-hand': stampHand,
+  bottle, bandage, lid, foot, cup, oil, chalk, splint, crutch, key, milestone, 'medal-1': { ...stud, scale: 10 }, 'medal-2': { ...concho('#a9b0b3', 8, 'dot'), scale: 10 }, 'medal-3': { ...concho('#cf9f43', 6, 'star'), scale: 10 },
 };
 void rgba; void mix; void BLOOD; void BONE;
 

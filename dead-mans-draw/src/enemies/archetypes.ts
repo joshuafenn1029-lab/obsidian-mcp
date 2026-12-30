@@ -17,11 +17,11 @@ const maybeFeint = (m: Moment, a: Act, eager = 1): void => { if (m.rng.chance((0
 const drunk: Mind = (m, a) => {
   const { rng } = m;
   // The one empty chamber of the evening, if there is one, was decided at the bar.
-  const empty = m.luck.chance(lerp(0.34, 0.14, m.level / 50)) ? m.luck.int(1, 2) : 0;
+  const empty = m.luck.chance(lerp(0.34, 0.1, m.level / 50)) ? m.luck.int(1, 2) : 0;
   if (empty === m.v.exchange) a.misfire = true;
   const mood = rng.next();
   if (mood < 0.16) press(a, 0.58, 1.3);
-  else if (mood < 0.3) press(a, 1.55, 1);
+  else if (mood < lerp(0.34, 0.24, m.level / 50)) press(a, 1.55, 1);
   a.error *= rng.range(0.62, 1.45);
   if (rng.chance(0.5)) feint(m, a, 'step', rng.range(0.2, 0.85));
 };
@@ -78,7 +78,7 @@ const bountyhunter: Mind = (m, a) => {
 
 /** He rarely kills, so you can take your time once. Hats first, then hands. Only blood makes him serious. */
 const trickshooter: Mind = (m, a) => {
-  if (m.first) a.aims = { hat: 3, gun: 2, gunArm: 2 };
+  if (m.first) a.aims = { hat: lerp(3.5, 0.8, m.level / 50), gun: 1, gunArm: 4, stomach: m.level / 50 };
   else if (m.v.own.trauma > 20 || (m.last && m.lead <= 0)) a.aims = { ...a.aims, hat: 0, chest: 4 };
   else a.aims = { ...a.aims, hat: 0 };
   maybeFeint(m, a, 0.6);
@@ -86,7 +86,7 @@ const trickshooter: Mind = (m, a) => {
 
 /** Honest speed. The same time in every exchange, no feints, never early. He may miss once. He has never missed twice. */
 const sheriff: Mind = (m, a) => {
-  a.pace *= 1 + m.luck.normal(0, 0.05);
+  a.pace *= 1 + m.luck.normal(0, 0.1);
   if (m.landed === false) press(a, 1, 0.42);
 };
 

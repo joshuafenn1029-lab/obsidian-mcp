@@ -49,7 +49,7 @@ describe('the figure', () => {
     }
   });
   it('shows one face, one near hand and one revolver at a time, and the far hand over the stomach when he holds it', () => {
-    const body = all[1]!; const f = new Figure(body, { hatLine: { back: -26, front: -29 }, tucked: true, coat: 80, tails: [] }, () => true); const a = new Animator(body.spec, 3);
+    const body = all[1]!; const f = new Figure(body, { hatLine: { back: -26, front: -29 }, tucked: true, coat: 80, tails: [{ region: 'sash', bone: 'pelvis', at: { x: 4, y: -6 }, length: 58, rest: 0, stiff: 0.3, behind: false }] }, () => true); const a = new Animator(body.spec, 3);
     for (const over of [{}, { stance: 'hover' as const }, { stance: 'aim' as const, aimAt: { x: 400, y: -160 } }, { doubled: true }]) {
       for (let i = 0; i < 90; i++) { a.update(1 / 60, { ...idleIntent(), ...over }); f.apply(a.solved, a.pose, 1 / 60, 0.3); }
       const on = (k: string) => f.parts.filter((p) => p.on && p.id.split('.')[0] === k);

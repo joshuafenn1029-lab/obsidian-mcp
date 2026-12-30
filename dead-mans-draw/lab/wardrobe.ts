@@ -3,6 +3,7 @@ import { itemPicture, portrait } from '../src/character/pictures';
 import { ITEMS, itemById } from '../src/content/items';
 import { SLOTS, type Appearance, type Slot } from '../src/types/appearance';
 import { Rng } from '../src/core/rng';
+import { TERRITORY_IDS } from '../src/types/common';
 
 const q = new URLSearchParams(location.search);
 const mode = q.get('mode') ?? 'alone';
@@ -14,7 +15,8 @@ const base = (female: boolean, k: number): Appearance => ({ body: female ? 'fema
 const t0 = performance.now();
 if (mode === 'alone') for (const i of ITEMS.filter((x) => slots.includes(x.slot))) show(await itemPicture(i.id, size), size, size, i.id.split('.')[1]!);
 if (mode === 'worn' || mode === 'print') {
-  const list = ITEMS.filter((x) => slots.includes(x.slot)).slice(Number(q.get('from') ?? 0), Number(q.get('from') ?? 0) + Number(q.get('count') ?? 60));
+  const only = q.get('ids')?.split(',');
+  const list = ITEMS.filter((x) => (only ? only.includes(x.id) : slots.includes(x.slot))).slice(Number(q.get('from') ?? 0), Number(q.get('from') ?? 0) + Number(q.get('count') ?? 60));
   const bust = q.get('crop') === 'bust';
   for (const [k, i] of list.entries()) { const who = base(i.fits?.[0] === 'female' || (!i.fits && k % 3 === 1), q.has('plain') ? 0 : k); who.items = { ...who.items, [i.slot]: i.id }; if (i.slot === 'trinket') who.items.hat = 'hat.plainsman-tan'; const w = size; const h = Math.round(size * (bust ? 1.15 : 2.05)); show(await portrait(who, { w, h, crop: bust ? 'bust' : 'full', face: 'calm', style: mode === 'print' ? 'print' : 'color' }), w, h, i.id.split('.')[1]!); }
 }
@@ -31,6 +33,27 @@ if (mode === 'sweep') {
     const w = size; const h = Math.round(size * 2.05);
     show(await portrait(who, { w, h, crop: 'full', face: (['calm', 'narrow', 'smirk'] as const)[k % 3]! }), w, h, `${who.body[0]} ${who.build} ${who.items.coat?.split('.')[1] ?? ''}`);
   }
+}
+if (mode === 'people') {
+  // Sixty strangers from all nine territories, the way the game makes them.
+  const { drifter } = await import('../src/enemies/people');
+  for (let k = 0; k < Number(q.get('count') ?? 60); k++) { const t = TERRITORY_IDS[k % TERRITORY_IDS.length]!; const e = drifter({ seed: 1000 + k * 37, territory: t, level: 2 + Math.round((k / 60) * 46) }); show(await portrait(e.appearance, { w: size, h: Math.round(size * 2.05), crop: 'full', face: 'narrow' }), size, Math.round(size * 2.05), e.nickname || e.first); }
+}
+if (mode === 'boss') {
+  const set = (body: 'male' | 'female', build: Appearance['build'], skin: number, face: number, hairColor: number, ...ids: string[]): Appearance => ({ body, build, skin, face, hairColor, items: Object.fromEntries(['shirt.stripe-town', 'pants.black-fine', 'boots.riding-black', 'belt.cartridge-black', 'buckle.oval-silver', ...ids].map((id) => [id.split('.')[0], id])) });
+  const bosses: Record<string, Appearance> = {
+    jackal: set('male', 'lean', 3, 5, 0, 'hat.jackal-black', 'coat.jackal-hide', 'buckle.jackal-head', 'hair.wild-grey', 'facialHair.stubble-day', 'pants.chaps-leather', 'neck.bones-string'),
+    matron: set('female', 'heavy', 1, 7, 6, 'hat.matron-black', 'shirt.bib-navy', 'pants.riding-split', 'hair.bun-pinned', 'neck.pearls-choker', 'vest.brocade-wine', 'coat.frock-grey'),
+    concho: set('male', 'average', 4, 2, 0, 'hat.concho-silver', 'vest.silver-thread', 'eyewear.round-dark', 'gloves.stud-silver', 'boots.silver-toe', 'neck.bolo-silver', 'hair.long-straight'),
+    joker: set('male', 'lean', 0, 2, 4, 'hat.joker-red', 'coat.frock-wine', 'vest.brocade-teal', 'neck.cravat-silk', 'facialHair.vandyke-fine', 'mouth.cigarillo-thin', 'shirt.ruffle-white', 'hair.slick-back'),
+    marshal: set('male', 'heavy', 2, 9, 6, 'hat.marshal-iron', 'buckle.shield-iron', 'coat.caped-navy', 'vest.plain-black', 'chest.star-sheriff', 'facialHair.walrus-full', 'neck.string-black', 'hair.short-plain'),
+    widow: set('female', 'lean', 0, 2, 0, 'hat.veil-black', 'gloves.lace-black', 'coat.duster-black', 'shirt.black-silk', 'chest.rose-lapel', 'hair.bun-pinned'),
+    hangman: set('male', 'heavy', 6, 4, 0, 'hat.hangman-hood', 'coat.bounty-long', 'strap.rope-coil', 'neck.noose-cut', 'hair.bald-clean', 'bandana.mask-black', 'gloves.work-tan'),
+    undertaker: set('male', 'lean', 0, 8, 7, 'hat.undertaker-tall', 'coat.undertaker-tails', 'buckle.coffin-lead', 'vest.plain-black', 'neck.tie-town', 'facialHair.chops-mutton', 'hair.long-straight', 'chest.watch-chain'),
+    reckoning: set('male', 'average', 7, 8, 7, 'hat.reckoning-bone', 'coat.reckoning-ash', 'bandana.scarf-crimson', 'hair.long-straight', 'mouth.cigar-legend', 'shirt.black-silk', 'strap.bandolier-crossed'),
+  };
+  for (const [name, who] of Object.entries(bosses)) { show(await portrait(who, { w: size, h: Math.round(size * 2.05), crop: 'full', face: 'narrow' }), size, Math.round(size * 2.05), name); }
+  for (const [name, who] of Object.entries(bosses)) show(await portrait(who, { w: size, h: Math.round(size * 1.1), crop: 'bust', face: 'narrow' }), size, Math.round(size * 1.1), name);
 }
 console.info('took', Math.round(performance.now() - t0), 'ms for', g.children.length);
 (window as unknown as Record<string, unknown>).__ready = true;

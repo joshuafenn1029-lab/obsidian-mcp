@@ -36,7 +36,7 @@ export function Territory({ id }: Extract<Route, { at: 'territory' }>) {
           <div class="words-of"><span class="show">{boss.name}</span><span class="soft">{boss.epithet}</span><span>{t.bossBeaten ? 'Beaten, and still sore about it.' : boss.hook}</span>{t.bossReady || t.bossBeaten ? <Plate iron={t.bossBeaten} onClick={() => challengeTerritory(id, { boss: true })}>{t.bossBeaten ? 'Fight again' : `Call ${lord?.profile ? pro(lord.profile).him : 'the boss'} out`}</Plate> : <span class="strip"><img src={sprite('lock')} alt="" />{`Will not see you before ${inWords(t.def.toBoss)} wins`}</span>}</div>
         </div>
         <p class="found-here">Wanted here: {t.postersFound} of {t.posters} met, {t.postersBeaten} beaten</p>
-        <div class="locals">{locals.map((v) => <Bare key={v.id} cue="ui.paper" label={posterLabel(v)} onClick={() => go({ at: 'outlaw', id: v.id })}><Poster of={v} w={2.95} bare={v.stampDue} /></Bare>)}</div>
+        <div class="locals">{locals.map((v) => <Bare key={v.id} cue="ui.paper" label={posterLabel(v)} onClick={() => go({ at: 'outlaw', id: v.id })}><Poster of={v} w={2.62} bare={v.stampDue} /></Bare>)}</div>
       </Surface>
       <Back class="on-paper">Map</Back>
     </div>

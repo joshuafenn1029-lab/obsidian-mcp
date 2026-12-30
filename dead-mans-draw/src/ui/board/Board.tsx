@@ -45,7 +45,7 @@ function Filters({ value, set, close }: { value: BoardFilter; set(f: BoardFilter
 }
 function Tally() {
   const t = systems.registryTotals();
-  return <Surface kind="slip" seed={19} class="tally-slip on-paper"><p class="note">Met {t.met}. Beaten {t.beaten}.</p><p class="note">Bosses: {t.bosses} of {t.bossesOf}.</p>{t.legendsOf > 0 && <p class="note">Legends: {t.legends} of {t.legendsOf}.</p>}<p class="note">Posters paid ${number(t.bountyValue)}.</p></Surface>;
+  return <Surface kind="slip" seed={19} class="tally-slip on-paper"><p class="note">Met {t.met}.</p><p class="note">Beaten {t.beaten}.</p><p class="note">Bosses: {t.bosses} of {t.bossesOf}.</p>{t.legendsOf > 0 && <p class="note">Legends: {t.legends} of {t.legendsOf}.</p>}<p class="note">Paid ${number(t.bountyValue)}.</p></Surface>;
 }
 
 export function Board({ filter }: Extract<Route, { at: 'board' }>) {
@@ -53,6 +53,7 @@ export function Board({ filter }: Extract<Route, { at: 'board' }>) {
   const v = useStore(viewport);
   const [want, setWant] = useState<BoardFilter>(() => filter ?? memory.filter);
   const [open, setOpen] = useState(false);
+  const [stamped, setStamped] = useState(false);
   const wall = useRef<HTMLDivElement>(null);
   const rem = 16 * v.scale;
   const h = Math.round((v.h / rem) * 100) / 100;
@@ -121,7 +122,7 @@ export function Board({ filter }: Extract<Route, { at: 'board' }>) {
       <Back />
       <div class="hung"><Tag on={title !== null} cue="ui.open" onClick={() => setOpen(true)}>{title ?? 'Everybody'}</Tag>{title !== null && <Plate iron onClick={() => change({})}>Show all</Plate>}</div>
       {open && <Filters value={want} set={change} close={() => setOpen(false)} />}
-      {!open && due.length > 0 && <Ceremony due={due} onDone={(last) => { const q = plan.pins.find((x) => x.is === 'poster' && x.view.id === last.id); if (q) show(q.x + q.w / 2, true); }} />}
+      {!open && !stamped && due.length > 0 && <Ceremony due={due} onDone={(last) => { setStamped(true); const q = plan.pins.find((x) => x.is === 'poster' && x.view.id === last.id); if (q) show(q.x + q.w / 2, true); }} />}
     </div>
   );
 }

@@ -36,7 +36,7 @@ export function Versus({ encounter: e, isNew, legendary }: Extract<Route, { at: 
   const place = `${where(e.environment, e.time)}. ${cap(inWords(e.distance))} paces.`;
   const met = p.registry[enemy.id];
   const before = met && met.wins + met.losses > 0 ? `${met.wins ? `You have beaten ${pro(enemy).him} ${times(met.wins)}` : `You have never beaten ${pro(enemy).him}`}${met.losses ? `. ${cap(pro(enemy).he)} has beaten you ${times(met.losses)}` : ''}.` : null;
-  const words = <Surface kind="slip" seed={7} class="words on-paper"><span class="note">“{enemy.lines.intro}”</span></Surface>;
+  const words = <Surface kind="slip" seed={7} class={`words on-paper ${enemy.lines.intro.length > 90 ? 'long' : ''}`}><span class="note">“{enemy.lines.intro}”</span></Surface>;
   const foot = <div class="foot">{leaving ? 'Walking out' : 'Tap to walk out'}</div>;
   if (boss) {
     const [ground, ray, how] = ENTRANCE[boss.id];

@@ -15,7 +15,7 @@ export const FACE_SHAPES: readonly FaceShape[] = ['calm', 'narrow', 'grit', 'pai
 
 type Plain =
   | 'trunk' | 'collar' | 'armN' | 'armF' | 'legN' | 'legF' | 'footN' | 'footF' | 'hairBack' | 'hairFront' | 'shade' | 'hat' | 'gun'
-  | 'skirtB' | 'skirtN' | 'skirtF' | 'tailA' | 'tailB' | 'drape' | 'holster' | 'holsterB';
+  | 'skirtB' | 'skirtN' | 'skirtF' | 'tailA' | 'tailB' | 'sash' | 'holster' | 'holsterB';
 export type RegionId = Plain | `handN.${HandShape}` | `handF.${HandShape}` | `head.${FaceShape}`;
 
 export interface Box { x: number; y: number; w: number; h: number }
@@ -26,7 +26,7 @@ const BOXES: Record<Plain | 'handN' | 'handF' | 'head', Box> = {
   // Same space as the trunk, drawn over the jaw: turned-up collars, scarves, fur.
   collar: { x: -40, y: -112, w: 84, h: 74 },
   // Shoulder at the origin, hanging straight down; the wrist is at y = 69.
-  armN: { x: -22, y: -14, w: 44, h: 96 }, armF: { x: -22, y: -14, w: 44, h: 96 },
+  armN: { x: -30, y: -14, w: 58, h: 96 }, armF: { x: -30, y: -14, w: 58, h: 96 },
   // Hip at the origin; the ankle is at y = 101.
   legN: { x: -26, y: -12, w: 52, h: 128 }, legF: { x: -26, y: -12, w: 52, h: 128 },
   // Ankle at the origin, toe to +x, sole at y = 9.
@@ -37,10 +37,10 @@ const BOXES: Record<Plain | 'handN' | 'handF' | 'head', Box> = {
   head: { x: -26, y: -52, w: 56, h: 76 }, hairBack: { x: -30, y: -48, w: 60, h: 70 }, shade: { x: -26, y: -52, w: 56, h: 76 }, hairFront: { x: -26, y: -52, w: 56, h: 76 },
   hat: { x: -54, y: -88, w: 116, h: 104 },
   // Pelvis joint at the origin, hanging straight down.
-  skirtB: { x: -46, y: -22, w: 92, h: 124 }, skirtN: { x: -44, y: -22, w: 60, h: 124 }, skirtF: { x: -8, y: -22, w: 56, h: 124 },
+  skirtB: { x: -62, y: -22, w: 122, h: 124 }, skirtN: { x: -62, y: -22, w: 98, h: 124 }, skirtF: { x: -8, y: -22, w: 66, h: 124 },
   // Loose ends: the root at the origin, hanging straight down.
   tailA: { x: -16, y: -6, w: 32, h: 84 }, tailB: { x: -16, y: -6, w: 32, h: 84 },
-  drape: { x: -44, y: -26, w: 88, h: 92 },
+  sash: { x: -16, y: -6, w: 32, h: 76 },
   // Gun space, see guns.ts.
   gun: GUN_BOX,
   // Grip of the holstered revolver at the origin.
@@ -55,9 +55,9 @@ export function skinTone(index: number): Skin {
   const k = index / 7;
   return {
     index, base,
-    shade: mix(mix(base, '#8a3528', 0.3 - k * 0.1), SHADOW, 0.17 + k * 0.12),
-    deep: mix(mix(base, '#6b2424', 0.38 - k * 0.1), SHADOW, 0.42 + k * 0.08),
-    light: mix(base, '#ffe2b4', 0.34 - k * 0.04),
+    shade: mix(mix(base, mix('#8a3528', '#30100f', k), 0.3), SHADOW, 0.17 + k * 0.2),
+    deep: mix(mix(base, mix('#6b2424', '#22090c', k), 0.36), SHADOW, 0.42 + k * 0.14),
+    light: mix(base, mix('#ffe2b4', '#e09a62', k), 0.34),
     rim: mix(base, '#fff0d2', 0.62 - k * 0.12),
     line: mix(base, INK, 0.9),
     blush: mix(base, '#b8412c', 0.34 - k * 0.1),
@@ -68,7 +68,7 @@ export function skinTone(index: number): Skin {
 export interface Sheet { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D; box: Box; scale: number }
 
 /** A chain of cloth, hair or leather that swings. Which region is drawn along it, where it is tied on, and how it behaves. */
-export interface Tail { region: 'tailA' | 'tailB'; bone: 'head' | 'neck' | 'chest'; at: { x: number; y: number }; length: number; /** Rest direction: 0 hangs down, positive swings towards his back. */ rest: number; stiff: number; behind: boolean }
+export interface Tail { region: 'tailA' | 'tailB' | 'sash'; bone: 'head' | 'neck' | 'chest' | 'pelvis'; at: { x: number; y: number }; length: number; /** Rest direction: 0 hangs down, positive swings towards his back. */ rest: number; stiff: number; behind: boolean }
 
 /** What the painters tell the people who hang the pictures. */
 export interface Hanging {

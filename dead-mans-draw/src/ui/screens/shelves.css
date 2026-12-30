@@ -1,0 +1,56 @@
+/* ----------------------------------------------------------------- wardrobe */
+.cabinet { position: absolute; right: calc(var(--safe-right, 0px) + .8rem); top: .7rem; bottom: .9rem; width: 30.4rem; padding: .7rem .9rem .9rem; display: grid; grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: .35rem; }
+.rail { display: flex; gap: .1rem; padding-bottom: .2rem; border-bottom: .16rem solid var(--ink); }
+#ui .hook { position: relative; flex: none; width: 3.35rem; height: 3.35rem; display: grid; place-items: center; background: url(../assets/cubby.webp) center / 100% 100%; background-color: #1a121640; }
+#ui .hook.on { background-image: url(../assets/cubby-on.webp); background-color: #c39a4a40; }
+.hook .empty { opacity: .28; filter: brightness(0); }
+.new { position: absolute; right: -.1rem; top: -.1rem; width: 1.35rem; height: 1.35rem; }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; } #ui .drawer-head h1 { font-size: 1.6rem; flex: 1; }
+.drawer { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.3rem, 1fr)); align-content: start; gap: .25rem; }
+#ui .cubby { position: relative; height: 5.3rem; display: grid; place-items: center; border: .06rem solid transparent; border-image: url(../assets/cubby.webp) 42 fill / .8rem stretch; background: #1a121655; }
+#ui .cubby.on { border-image-source: url(../assets/cubby-on.webp); background: #c39a4a33; } #ui .cubby.eyed:not(.on) { background: #f4ead222; }
+.cubby .mark { position: absolute; left: .3rem; bottom: .3rem; width: 1.35rem; height: 1.35rem; } .cubby .none { font-size: var(--t-fine); color: var(--linen); }
+.cubby.for-sale .painted.done { opacity: .72; } .cubby .price { position: absolute; right: .4rem; bottom: .35rem; padding: 0 .4rem .08rem; background: var(--paper); color: var(--ink); font-size: var(--t-fine); }
+.about { min-height: 3.5rem; padding: .45rem .5rem .5rem 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin: 0 .2rem; } #ui .about b { font-weight: 400; font-size: 1.05rem; } .about .plate { flex: none; }
+.pegs { padding: 0 1.1rem .1rem; border: .06rem solid transparent; border-image: url(../assets/board.webp) 45 102 54 102 fill / .94rem 2.125rem 1.125rem 2.125rem stretch; position: absolute; left: calc(var(--safe-left, 0px) + .7rem); bottom: calc(var(--safe-bottom, 0px) + .3rem); display: flex; align-items: flex-end; gap: .15rem; }
+#ui .pegs button { position: relative; min-width: 3.2rem; height: 3.8rem; padding-bottom: .5rem; display: grid; justify-items: center; align-content: end; font-size: var(--t-fine); text-shadow: 0 .06rem 0 var(--ink), 0 0 .2rem var(--ink), 0 0 .2rem var(--ink); }
+.pegs img { height: 2.3rem; width: auto; } .pegs .peg:not(.full) img { opacity: .6; } .peg .painted { position: absolute; left: 50%; bottom: .1rem; translate: -50% 0; } .peg.full img { margin-bottom: 1.1rem; }
+.mirror-note { grid-row: 1 / -1; margin: .1rem; padding: .7rem .6rem .7rem 1rem; display: grid; }
+
+/* -------------------------------------------------------------- pattern book */
+.index, .plates { position: absolute; top: .8rem; bottom: 1rem; }
+.index { left: calc(var(--safe-left, 0px) + 1rem); width: 15.4rem; padding: 3.1rem 1.5rem .7rem 1.2rem; display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); } #ui .index h1 { font-size: 1.55rem; }
+.contents { margin-top: .3rem; } #ui .contents button { display: flex; align-items: center; gap: .35rem; width: 100%; min-height: 2.75rem; font-size: var(--t-text); } .contents i { flex: 1; border-bottom: .12rem dotted #6f553c88; translate: 0 .25rem; } #ui .contents .on { color: var(--madder); font-size: 1rem; }
+.plates { left: calc(var(--safe-left, 0px) + 16.4rem); right: calc(var(--safe-right, 0px) + 1.1rem); padding: .8rem .9rem .5rem 1.7rem; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+.plates .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr)); align-content: start; gap: .2rem; }
+#ui .entry { display: grid; justify-items: center; align-content: center; min-height: 6.1rem; text-align: center; } .entry .fine { line-height: 1.1; min-height: 1.1rem; } .entry.eyed { background: #c39a4a40; }
+.missing .painted.done { filter: brightness(0); opacity: .3; }
+.caption { display: flex; align-items: center; gap: .6rem; min-height: 3.1rem; border-top: .1rem solid var(--pencil); padding-top: .3rem; } #ui .caption b, #ui .trait b { font-weight: 400; } .trait b { color: var(--brass-lit); }
+
+/* ---------------------------------------------------------------- gunsmith */
+.counter { position: absolute; right: calc(var(--safe-right, 0px) + .7rem); top: .6rem; bottom: .8rem; width: 30.9rem; padding: 1.05rem 1.2rem 1rem; display: grid; grid-template: auto minmax(0, 1fr) auto auto / 15.6rem minmax(0, 1fr); column-gap: 1rem; row-gap: .25rem; }
+.gun-head { grid-column: 1 / -1; display: flex; align-items: center; gap: .8rem; } #ui .gun-head h1 { font-size: 1.85rem; white-space: nowrap; } .gun-head .ticket { margin-left: auto; }
+.lying { display: grid; place-items: center; animation: lay-down 260ms var(--settle); } @keyframes lay-down { from { transform: translateY(-1.4rem) rotate(-4deg); opacity: 0; } }
+.notches { grid-row: 2 / 4; grid-column: 2; display: grid; align-content: space-evenly; } .notches > div { display: grid; grid-template-columns: 4.7rem 1fr; align-items: center; } .notches .fine { line-height: 1.1; color: var(--linen); }
+.trait { display: grid; gap: .2rem; align-content: start; min-height: 3.6rem; }
+.deal { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-end; gap: .6rem; min-height: 3.2rem; } .deal .strip { min-height: 2.6rem; }
+.finishes { display: flex; margin-right: auto; overflow: auto hidden; scrollbar-width: none; touch-action: pan-x pan-y; } #ui .chip { flex: none; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; } .chip i { width: 1.8rem; height: 1.8rem; border-radius: 50%; border: .12rem solid var(--ink); background: linear-gradient(115deg, var(--metal) 0 48%, var(--accent) 48% 60%, var(--grip) 60%); box-shadow: -.1rem .16rem 0 #0006; } .chip.on i { box-shadow: 0 0 0 .16rem #1d3f32, 0 0 0 .3rem var(--bone); }
+.case { grid-column: 1 / -1; display: flex; gap: .2rem; border-top: .14rem solid #0007; padding-top: .35rem; } #ui .slot-gun { position: relative; flex: none; width: 6.7rem; height: 3.3rem; display: grid; place-items: center; background: #0003; } #ui .slot-gun.on { background: #f4ead226; box-shadow: inset 0 -.16rem 0 var(--brass); }
+.slot-gun .hip { position: absolute; left: .4rem; top: .3rem; width: .6rem; height: .6rem; border-radius: 50%; background: var(--brass-lit); border: .1rem solid var(--ink); } .counter .missing .painted.done { opacity: .5; }
+
+/* --------------------------------------------------------------- the range */
+.beam { isolation: isolate; position: absolute; left: -1rem; right: -1rem; top: 2.9rem; height: 1.3rem; }
+.range { position: absolute; left: calc(var(--safe-left, 0px) + .6rem); right: calc(var(--safe-right, 0px) + .6rem); top: 3.6rem; display: grid; grid-template-columns: repeat(9, 1fr); }
+#ui .lane { display: grid; justify-items: center; gap: .2rem; padding-top: 2.1rem; text-align: center; } .lane .swinging { position: relative; transform-origin: 50% -2.4rem; animation: swing 5.2s var(--late) ease-in-out infinite; } .lane .ch { position: absolute; top: -2.2rem; height: 2.7rem; width: .7rem; background: url(../assets/chain.webp) center bottom / .7rem 1.3rem repeat-y; } .lane .ch:nth-child(1) { left: 24%; } .lane .ch:nth-child(2) { right: 24%; }
+.target { position: relative; display: block; width: 4.7rem; height: 4.7rem; } .target img:first-child { width: 100%; height: 100%; } .target .hole { position: absolute; width: 1.35rem; height: 1.35rem; translate: -50% -50%; } .target .padlock { position: absolute; left: 50%; top: 50%; width: 1.7rem; translate: -50% -50%; }
+.target.struck { animation: struck 700ms; } @keyframes struck { 8% { transform: rotate(-9deg) scale(.95); } 30% { transform: rotate(6deg); } 55% { transform: rotate(-3deg); } 78% { transform: rotate(1.4deg); } }
+.lane.shut .target img:first-child { filter: brightness(.55); } .lesson-name { font-size: var(--t-fine); line-height: 1.15; padding: .1rem .2rem; } .lane.on .lesson-name { color: var(--brass-lit); font-size: .92rem; } .lane.on .target { scale: 1.12; }
+.lesson { position: absolute; left: calc(var(--safe-left, 0px) + 3rem); right: calc(var(--safe-right, 0px) + 3rem); bottom: 1.1rem; min-height: 8.6rem; padding: .9rem 1.4rem .9rem 1.6rem; display: grid; grid-template-columns: 1fr 1.15fr auto; gap: 1.6rem; align-items: center; } #ui .lesson h1 { font-size: 1.75rem; margin-bottom: .3rem; }
+.lesson dl { display: grid; gap: .5rem; } .lesson dt { font-size: var(--t-fine); color: var(--faded); } .fee { display: grid; justify-items: end; gap: .4rem; } .fee .strip { max-width: 12rem; }
+
+/* --------------------------------------------------------------- handbills */
+.modes .off-wall { background-image: none; background: #2b1d16; } .fence { position: absolute; inset: 0; display: flex; align-items: center; gap: 1rem; padding: 2.4rem 1.5rem 0 calc(var(--safe-left, 0px) + 1.4rem); }
+#ui .handbill { position: relative; isolation: isolate; flex: none; width: 12.6rem; height: 19.4rem; padding: 1.3rem 1rem 1rem; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; justify-items: center; text-align: center; color: var(--bill); gap: .4rem; }
+.handbill .show { font-size: 1.95rem; text-wrap: balance; } .handbill .cut { display: flex; align-items: center; justify-content: center; width: 100%; border-block: .14rem solid var(--bill); } .cut img { width: 4rem; height: 4rem; object-fit: contain; } .cut .tall { width: 6rem; height: 6rem; } .cut .facing { transform: scaleX(-1); } .cut .painted + .painted { margin-left: -.5rem; }
+.handbill .pitch { font-size: var(--t-text); color: var(--ink); } .handbill .best { color: #22314d; } .small-print { color: var(--faded); } .handbill.shut .show, .handbill.shut .cut, .handbill.shut .pitch { opacity: .5; }
+@media (prefers-reduced-motion: reduce) { .lane .swinging { animation: none; } }

@@ -16,5 +16,5 @@
 .tally { display: flex; align-items: center; gap: .5rem; font-size: var(--t-text); } .tally div { display: flex; gap: .1rem; } .tally i { width: 1.35rem; height: 1.35rem; border: .12rem solid var(--faded); border-radius: 50%; margin: .1rem; } .tally i.hit { border: 0; width: 1.75rem; height: 1.75rem; margin: -.1rem; background: url(../assets/hole.webp) center / 100% 100%; }
 .territory .go { display: flex; gap: .5rem; margin-left: -.5rem; }
 .lord { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center; } .lord .words-of { display: grid; gap: .4rem; } .lord .show { font-size: 1.7rem; }
-.locals { display: grid; grid-template-columns: repeat(8, 1fr); gap: .1rem; margin-top: .5rem; } #ui .locals button { display: grid; justify-items: center; }
+.locals { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .1rem; margin-top: .5rem; } #ui .locals button { display: grid; justify-items: center; }
 .territory .found-here { font-size: var(--t-text); color: var(--pencil); margin-top: .4rem; }

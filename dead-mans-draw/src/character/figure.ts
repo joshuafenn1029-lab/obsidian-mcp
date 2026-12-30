@@ -52,7 +52,7 @@ export class Figure {
       add(id, grid(boxOf(id), 5, 15), (out, s) => drape(out, this.at(id), s.pelvis, left, right), { rim: fade(0, 16), dim: id === 'skirtB' ? 0.9 : 1 });
     };
     const tail = (behind: boolean): void => {
-      for (const t of hang.tails) if (t.behind === behind) {
+      for (const t of hang.tails) if (t.behind === behind && has(t.region)) {
         const chain = new Chain(t.at.x, t.at.y, t.length, 6, { stiff: t.stiff, limit: 0.9, phase: t.at.x, lean: t.rest });
         this.chains.push({ chain, bone: t.bone });
         add(t.region, grid(boxOf(t.region), 3, 13), (out) => along(out, this.at(t.region), shift(chain, t.at.y)));
@@ -85,7 +85,7 @@ export class Figure {
     skirt('skirtF', 10, 26, 0.5);
     leg('N', 1);
     add('trunk', grid(boxOf('trunk'), 5, 23), (out, s) => trunk(out, this.at('trunk'), s, spec), { rim: (x, y) => (y > 4 ? 0 : y < -78 ? 0 : x > 6 ? 1 : 0.3) });
-    skirt('skirtN', -28, -6, 0.5);
+    skirt('skirtN', -28, -2, 0.5);
     // Holding his stomach: this part of the far arm comes round in front.
     const half = grid(boxOf('armF'), 5, 13, 36, boxOf('armF').y + boxOf('armF').h);
     hands('F', (h) => h === 'clutch', 0.97);

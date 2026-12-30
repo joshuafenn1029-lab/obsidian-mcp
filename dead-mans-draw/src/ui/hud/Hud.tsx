@@ -11,7 +11,7 @@ import { Plate, Round, sprite, Stars, Surface } from '../kit';
 import { ZONE } from '../words';
 import { Body } from './Body';
 import { ChallengeHud } from './Challenge';
-import { Lesson } from './Lesson';
+import { learning, Lesson } from './Lesson';
 import { shoutPrints } from './shout';
 import './hud.css';
 
@@ -86,7 +86,8 @@ export function Hud() {
   const h = useStore(hud);
   const other = useStore(challengeHud, (s) => s.on);
   const at = useStore(nav, (s) => s.route.at);
-  if (at === 'settings') return null;
+  // The scene is built while the introduction is still talking. 'loading' is the workshop entrance, ?duel.
+  if (!['duel', 'gallery', 'quickdraw', 'loading'].includes(at)) return null;
   if (other) return <ChallengeHud />;
   if (!h.on) return null;
   const drawing = h.gun === 'drawing' || h.gun === 'aiming';
@@ -99,7 +100,7 @@ export function Hud() {
         {h.exchanges > 1 && h.exchanges < 7 && <div class="pips" role="img" aria-label={`Exchange ${Math.max(1, h.exchange)} of ${h.exchanges}`}>{Array.from({ length: h.exchanges }, (_, i) => <i key={i} class={i + 1 < h.exchange || (i + 1 === h.exchange && (h.phase === 'aftermath' || h.phase === 'over')) ? 'done' : i + 1 === h.exchange ? 'now' : ''} />)}</div>}
       </div>
       <Calls call={h.call} />
-      {h.zone && <div class="zone" key={h.zone}>{ZONE[h.zone]}</div>}
+      {h.zone && !learning() && <div class="zone" key={h.zone}>{ZONE[h.zone]}</div>}
       <Lesson />
       {h.trigger === 'button' && <button type="button" class={`fire ${h.gun === 'aiming' ? 'ready' : ''}`} onPointerDown={(e) => { e.preventDefault(); e.currentTarget.classList.add('down'); pullTrigger(); }} onPointerUp={(e) => e.currentTarget.classList.remove('down')} onPointerCancel={(e) => e.currentTarget.classList.remove('down')}><span class="show">Fire</span></button>}
       {h.paused && <PauseSheet />}

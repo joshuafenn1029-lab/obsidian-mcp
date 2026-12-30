@@ -44,22 +44,37 @@ function lay(ctx: CanvasRenderingContext2D, c: Costume, part: Part, clip?: { bac
   if (!sheet) return;
   const { grid: g, pos } = part;
   const { box, scale, canvas } = sheet;
+  const edge = (row: number, k: number): number[] => { const i = row * g.cols * 2; const e = i + (g.cols - 1) * 2; const n = Math.min(g.rows - 1, row + 1) * g.cols * 2; const m = n + (g.cols - 1) * 2; return [0, 1].flatMap((o) => [pos[i + o]! + (pos[n + o]! - pos[i + o]!) * k, pos[e + o]! + (pos[m + o]! - pos[e + o]!) * k]); };
   for (let j = 0; j < g.rows - 1; j++) {
-    const a = j * g.cols * 2; const b = a + (g.cols - 1) * 2; const d = a + g.cols * 2;
-    const y0 = g.rest[a + 1]!; const y1 = g.rest[d + 1]!;
-    const e = d + (g.cols - 1) * 2;
-    // Averaged over the strip's two edges, so a bend opens no gaps on its outside.
-    const mx = (pos[b]! - pos[a]! + pos[e]! - pos[d]!) / 2 / box.w; const my = (pos[b + 1]! - pos[a + 1]! + pos[e + 1]! - pos[d + 1]!) / 2 / box.w;
-    const nx = ((pos[d]! + pos[e]!) / 2 - (pos[a]! + pos[b]!) / 2) / (y1 - y0); const ny = ((pos[d + 1]! + pos[e + 1]!) / 2 - (pos[a + 1]! + pos[b + 1]!) / 2) / (y1 - y0);
-    const cx = (pos[a]! + pos[b]!) / 2; const cy = (pos[a + 1]! + pos[b + 1]!) / 2;
-    ctx.save();
-    ctx.transform(mx, my, nx, ny, cx - mx * (box.w / 2) , cy - my * (box.w / 2));
-    if (clip) { ctx.beginPath(); const at = (x: number): number => clip.back + ((clip.front - clip.back) * (x + 20)) / 44 - y0; ctx.moveTo(0, at(box.x)); ctx.lineTo(box.w, at(box.x + box.w)); ctx.lineTo(box.w, box.h); ctx.lineTo(0, box.h); ctx.clip(); }
-    const lap = g.rows > 2 ? 0.55 : 0;
-    const sy = (y0 - box.y) * scale; const sh = Math.min(canvas.height - sy, (y1 - y0 + lap) * scale);
-    if (sh > 0) ctx.drawImage(canvas, 0, sy, canvas.width, sh, 0, 0, box.w, sh / scale);
-    ctx.restore();
+    const top = edge(j, 0); const low = edge(j + 1, 0);
+    const y0 = g.rest[j * g.cols * 2 + 1]!; const y1 = g.rest[(j + 1) * g.cols * 2 + 1]!;
+    // Where the cloth bends the strips fan out, so they have to be much thinner there.
+    const turn = Math.abs(Math.atan2(top[3]! - top[2]!, top[1]! - top[0]!) - Math.atan2(low[3]! - low[2]!, low[1]! - low[0]!));
+    const cuts = Math.min(12, 1 + Math.floor(turn * 45 + 0.9));
+    for (let q = 0; q < cuts; q++) {
+      const [ax, bx, ay, by] = edge(j, q / cuts) as [number, number, number, number];
+      const [dx, ex, dy, ey] = edge(j, (q + 1) / cuts) as [number, number, number, number];
+      const from = y0 + ((y1 - y0) * q) / cuts; const tall = (y1 - y0) / cuts;
+      const mx = (bx - ax) / box.w; const my = (by - ay) / box.w;
+      const nx = ((dx + ex) / 2 - (ax + bx) / 2) / tall; const ny = ((dy + ey) / 2 - (ay + by) / 2) / tall;
+      ctx.save();
+      ctx.transform(mx, my, nx, ny, ax, ay);
+      if (clip) { ctx.beginPath(); const at = (x: number): number => clip.back + ((clip.front - clip.back) * (x + 20)) / 44 - from; ctx.moveTo(0, at(box.x)); ctx.lineTo(box.w, at(box.x + box.w)); ctx.lineTo(box.w, box.h); ctx.lineTo(0, box.h); ctx.clip(); }
+      const sy = (from - box.y) * scale; const sh = Math.min(canvas.height - sy, (tall + (g.rows > 2 ? 0.55 : 0)) * scale);
+      if (sh > 0) ctx.drawImage(canvas, 0, sy, canvas.width, sh, 0, 0, box.w, sh / scale);
+      ctx.restore();
+    }
   }
+}
+
+/** How far the hat reaches, head space. */
+function extent(c: Costume): { x0: number; x1: number; y0: number } {
+  const { canvas, ctx, box, scale } = c.sheets.get('hat')!;
+  const { width, height } = canvas;
+  const { data } = ctx.getImageData(0, 0, width, height);
+  let [x0, x1, y0] = [width, 0, height];
+  for (let y = 0; y < height; y += 3) for (let x = 0; x < width; x += 3) if (data[(y * width + x) * 4 + 3]! > 40) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); }
+  return { x0: box.x + x0 / scale, x1: box.x + x1 / scale, y0: box.y + y0 / scale };
 }
 
 /** A person standing at ease with his feet at (0,0) of `ctx`. */
@@ -76,12 +91,16 @@ export function drawFigure(ctx: CanvasRenderingContext2D, c: Costume, face: Face
 export async function portrait(who: Appearance, o: PortraitOptions): Promise<HTMLCanvasElement> {
   const { w, h, crop = 'bust', style = 'color', face = 'calm', flip = false } = o;
   return cached(JSON.stringify([who, w, h, crop, style, face, flip]), 80, async () => {
-    // Units shown, and the point of the figure in the middle of the picture.
-    const tall = Boolean(who.items.hat && /stovepipe|undertaker|tengallon|reckoning/.test(who.items.hat));
-    const wide = Boolean(who.items.hat && /sombrero|hangman|preacher/.test(who.items.hat));
-    const frame = crop === 'full' ? { x: 1, y: -128 - (tall ? 8 : 0), w: 120, h: tall ? 292 : 270 } : { x: wide ? 5 : 4, y: -211 - (tall ? 9 : 0), w: wide ? 96 : 76, h: tall ? 104 : 86 };
+    // Units shown, and the point of the figure in the middle of the picture. A tall or wide hat needs more room.
+    const frame = crop === 'full' ? { x: 1, y: -127, w: 118, h: 268 } : { x: 4, y: -211, w: 76, h: 86 };
+    const c = await dress(who, null, Math.min(10, Math.max(2.5, Math.min((w * 2) / frame.w, (h * 2) / frame.h))), [face]);
+    const brim = c.has('hat') ? extent(c) : null;
+    if (brim) {
+      const [left, right, top] = [Math.min(frame.x - frame.w / 2, brim.x0 + 1), Math.max(frame.x + frame.w / 2, brim.x1 + 8), Math.min(frame.y - frame.h / 2, -198 + brim.y0)];
+      const bottom = frame.y + frame.h / 2;
+      Object.assign(frame, { x: (left + right) / 2, w: right - left, y: (top + bottom) / 2, h: bottom - top });
+    }
     const k = Math.min((w * 2) / frame.w, (h * 2) / frame.h);
-    const c = await dress(who, null, Math.min(10, Math.max(2.5, k)), [face]);
     const out = document.createElement('canvas');
     out.width = Math.round(w * 2); out.height = Math.round(h * 2);
     const ctx = out.getContext('2d', { willReadFrequently: style === 'print' })!;
@@ -90,7 +109,7 @@ export async function portrait(who: Appearance, o: PortraitOptions): Promise<HTM
     drawFigure(ctx, c, face);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     c.destroy();
-    if (style === 'silhouette') { ctx.globalCompositeOperation = 'source-in'; ctx.fillStyle = '#1a1216'; ctx.fillRect(0, 0, out.width, out.height); }
+    if (style === 'silhouette') { ctx.globalCompositeOperation = 'source-in'; ctx.fillStyle = '#1a1216'; ctx.fillRect(0, 0, out.width, out.height); ctx.globalCompositeOperation = 'source-over'; for (let i = 0; i < 3; i++) ctx.drawImage(out, 0, 0); }
     if (style === 'print') engrave(ctx, out.width, out.height, crop === 'bust');
     return out;
   });

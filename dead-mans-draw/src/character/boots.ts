@@ -33,7 +33,8 @@ export function paintBoots(c: Costume, colors: string[], cut: BootCut): void {
     const far = side === 'F';
     const t = far ? { ...leather, base: mix(leather.base, SHADOW, 0.1) } : leather;
     const s = far ? { ...shaft, base: mix(shaft.base, SHADOW, 0.1) } : shaft;
-    if (cut.top > 0) drawShaft(c, side, s, t, cut);
+    // Under chaps and riding skirts there is a shaft too, but nobody sees it.
+    if (c.hang.tucked) drawShaft(c, side, s, t, cut.top ? cut : { ...cut, top: 70 });
     drawFoot(c, side, t, s, metal, cut);
   }
 }
@@ -75,7 +76,7 @@ function drawShaft(c: Costume, side: 'N' | 'F', s: Tone, t: Tone, cut: BootCut):
 function drawFoot(c: Costume, side: 'N' | 'F', t: Tone, s: Tone, metal: Tone, cut: BootCut): void {
   const pen = c.pen(`foot${side}`, 'boots');
   const { ctx } = pen;
-  const k = c.body.female ? 0.97 : 1.09;
+  const k = c.body.female ? 1.04 : 1.18;
   ctx.save();
   // Whatever their size, they stand on the ground.
   ctx.translate(0, 9 * (1 - k));
@@ -120,6 +121,18 @@ function drawFoot(c: Costume, side: 'N' | 'F', t: Tone, s: Tone, metal: Tone, cu
 }
 
 export const BOOTS: Record<string, Painter> = {
+  cuffed: (c, item) => {
+    paintBoots(c, item.colors, { top: 58, toe: 'round', heel: 2, edge: 'fold', spur: item.colors[2]!, wear: 0.7, gloss: 0.2 });
+    // The top is folded down over itself at the knee, and three straps hold the shaft.
+    for (const side of ['F', 'N'] as const) {
+      const pen = c.pen(`leg${side}`, 'cuff'); const b = c.body.leg; const t = tone(item.colors[1]!, 0.2); const m = tone(item.colors[2]!, 0.7);
+      const cuff = pen.curve([[b.back(52) - 4.4, 53, 1], [b.at(0.5, 52)[0], 55.4], [b.front(52) + 4.2, 51.4, 1], [b.front(66) + 6, 62], [b.front(68) + 5.4, 67.4, 1], [b.at(0.5, 0)[0], 71.4], [b.back(68) - 6, 69.4, 1], [b.back(62) - 6.4, 62]]);
+      pen.fill({ closed: true, pts: cuff.pts.map((p) => ({ x: p.x - 0.6, y: p.y + 2.6 })) }, '#1d1018', 0.5);
+      pen.form(cuff, side === 'F' ? { ...t, base: mix(t.base, SHADOW, 0.1) } : t, { depth: 4.4, outline: 1.9 });
+      pen.inside(cuff, () => { crease(pen, [b.at(0.6, 55), b.at(0.66, 62), b.at(0.62, 70)], t, 2.2, 1, { lit: 0.8 }); crease(pen, [b.at(0.2, 55), b.at(0.14, 62), b.at(0.16, 69)], t, 1.8); pen.stitch([[b.back(68) - 5, 67.4], [0, 69.2], [b.front(68) + 4.4, 65.6]], t.light, 1.2, 1, 0.5); });
+      for (const y of [78, 88]) { pen.form([[b.back(y) - 3, y + 0.8, 1], [b.front(y) + 2.6, y - 0.4, 1], [b.front(y) + 2.6, y + 2.6, 1], [b.back(y) - 3, y + 3.8, 1]], t, { depth: 0.9, outline: 1 }); stud(pen, b.at(0.62, y)[0], y + 1.5, 1.3, m, 0.45); }
+    }
+  },
   plain: (c, item) => paintBoots(c, item.colors, { top: 0, toe: 'round', heel: 1, wear: 1, gloss: 0.1 }),
   spurred: (c, item) => paintBoots(c, item.colors, { top: 68, toe: 'round', heel: 2, edge: 'scallop', spur: item.colors[2]!, wear: 0.8, gloss: 0.25 }),
   twotone: (c, item) => paintBoots(c, item.colors, { top: 60, toe: 'point', heel: 2, edge: 'scallop', wear: 0.2, gloss: 0.45, shaft: (pen) => { const d = tone(item.colors[0]!).base; for (const k of [0, 2.4]) pen.line([[-6 + k * 0.4, 78 - k], [-4, 70 - k], [1, 66 - k], [4.6, 71 - k], [1, 76 - k], [-2, 72 - k]], 0.95, { color: d }); }, vamp: (pen) => { pen.line([[12, 0.6], [14.6, 3], [14, 6.6]], 0.8, { color: item.colors[1]! }); pen.line([[16.4, 2.6], [18.6, 4.4], [21.4, 4.4]], 0.8, { color: item.colors[1]! }); } }),
@@ -136,4 +149,4 @@ export function scales(pen: Pen, x0: number, y0: number, w: number, h: number, d
   for (let y = y0, r = 0; y < y0 + h; y += 2.1, r++) for (let x = x0 + (r % 2) * 1.6; x < x0 + w; x += 3.2) pen.fill([[x - 1.3, y], [x, y - 1.4], [x + 1.3, y], [x, y + 1.4]], dark, r % 5 === 2 ? 0.95 : 0.42);
 }
 /** Shapes whose shaft is worn over the trousers. */
-export const TALL_BOOTS: ReadonlySet<string> = new Set(['riding', 'twotone', 'snake', 'moccasin', 'laced', 'silver', 'spurred']);
+export const TALL_BOOTS: ReadonlySet<string> = new Set(['cuffed', 'riding', 'twotone', 'snake', 'moccasin', 'laced', 'silver', 'spurred']);

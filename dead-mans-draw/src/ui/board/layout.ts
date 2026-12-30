@@ -26,7 +26,7 @@ export function hang(views: PosterView[], h: number, title: string | null, jobs:
     const signW = Math.max(9.5, text.length * 0.72 + 4.4) * u;
     clear(signW);
     const from = x;
-    pins.push({ is: 'sign', id, text, sub, x, y: 3 * u, w: signW, tilt: crooked(id, 1.4) });
+    pins.push({ is: 'sign', id, text, sub, x, y: 2.5 * u, w: signW, tilt: crooked(id, 1.4) });
     lords.forEach((view, i) => {
       if (i) clear(12.4 * u);
       const w = (view.kind === 'boss' ? 12.2 : 11.2) * u;

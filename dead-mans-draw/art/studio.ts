@@ -24,6 +24,10 @@ const painters: Record<string, () => Promise<Painter>> = {
   badlands: place(async () => (await import('./places/country')).badlands),
   wilderness: place(async () => (await import('./places/country')).wilderness),
   boothill: place(async () => (await import('./places/country')).boothill),
+  saloon: place(async () => (await import('./places/saloon')).saloon),
+  railroad: place(async () => (await import('./places/works')).railroad),
+  ranch: place(async () => (await import('./places/works')).ranch),
+  mine: place(async () => (await import('./places/works')).mine),
   ghosttown: place(async () => (await import('./places/ghosttown')).ghosttown),
 };
 

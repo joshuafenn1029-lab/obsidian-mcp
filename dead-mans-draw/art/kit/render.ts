@@ -27,6 +27,8 @@ export interface Mood {
   /** How strongly windows shine. */
   windows?: number;
   windowTint?: string;
+  /** Whose windows: how much of that light there is at a point of the world. */
+  home?: (p: V3) => number;
   rim?: string;
 }
 export interface Lamp { at: V3; reach: number; power: number }
@@ -199,7 +201,7 @@ export class Easel {
         const s = sample(skin.art, u, v, fp);
         const a = poly.cut ? 1 : s[3];
         r += (s[0] - r) * a; g += (s[1] - g) * a; b += (s[2] - b) * a;
-        glow = s[4];
+        glow = s[4] * (mood.home ? mood.home(p) : 1);
         if (a > 0.5) { touch.v *= 0.3; touch.ink *= 0.2; }
       }
       const f = this.haze(mood, z, py);
@@ -221,7 +223,8 @@ export class Easel {
           const ly = sun.at[1] - py;
           const lz = sun.at[2] - pz;
           const ll = Math.hypot(lx, ly, lz);
-          const c = (n[0] * lx + n[1] * ly + n[2] * lz) / ll;
+          const m = poly.round ?? n;
+          const c = (m[0] * lx + m[1] * ly + m[2] * lz) / ll;
           if (c > 0) {
             // Light that only grazes a wall breaks up along its boards.
             const drag = Math.abs(n[1]) > 0.5 ? brush * 0.1 : noise.at(u * 0.0065 + n[0] * 3, v * 0.055) * 0.11 + noise.at(u * 0.03, v * 0.3) * 0.05;

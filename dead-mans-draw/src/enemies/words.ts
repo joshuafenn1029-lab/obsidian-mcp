@@ -33,7 +33,7 @@ export const NICK_WORN: Record<string, string[]> = {
   'eyewear.patch': cut('One-Eye | The Good Eye'), 'eyewear.spectacles': cut('The Librarian | Specs'), 'eyewear.round': cut('Midnight | Dark Glass'), 'eyewear.monocle': cut('The Baron | Looking-Glass'), 'eyewear.goggles': cut('Dust Devil'),
   'mouth.cigar': cut('Smoke | Chimney Fire'), 'mouth.pipe': cut('Corncob'), 'mouth.toothpick': cut('Toothpick'), 'mouth.match': cut('Matches'), 'mouth.wheat': cut('Hayseed'),
   'facialHair.walrus': cut('Soup | The Walrus'), 'facialHair.handlebar': cut('Handlebars'), 'facialHair.beard-long': cut('Moss | The Prophet'), 'facialHair.chops': cut('Chops'),
-  'bandana.scarf-crimson': cut('The Red Flag'), 'bandana.mask': cut('Nobody You Know | Sniffles'), 'neck.bones': cut('Wishbone'), 'neck.cross': cut('The Pilgrim'), 'neck.pearls': cut('Pearls'), 'neck.bolo': cut('Dollar'),
+  'bandana.scarf-crimson': cut('The Red Flag'), 'bandana.mask': cut('Nobody You Know | Sniffles'), 'bandana.skull': cut('Grin | The Jaw'), 'coat.mantle': cut('One Shoulder'), 'vest.corset': cut('Eleven Eyelets'), 'pants.straps': cut('Five Buckles'), 'boots.cuffed': cut('The Flask'), 'neck.bones': cut('Wishbone'), 'neck.cross': cut('The Pilgrim'), 'neck.pearls': cut('Pearls'), 'neck.bolo': cut('Dollar'),
   'vest.brocade': cut('Curtains | Wallpaper'), 'vest.hide': cut('The Cow'), 'vest.leather': cut('Creak'), 'shirt.union': cut('Longjohns'), 'shirt.ruffle': cut('Ruffles'), 'shirt.black': cut('Silk'), 'coat.fur': cut('The Bear | Rug'), 'coat.serape': cut('Blanket'), 'coat.duster-black': cut('The Undertaker’s Friend'), 'coat.bolero': cut('Sparks'),
   'strap.bandolier': cut('Jingles | Spare Rounds'), 'strap.rope': cut('Forty Foot'), 'strap.satchel': cut('The Postmaster'), 'strap.shoulder': cut('Empty Holster'), 'chest.watch': cut('Ten Past Four'), 'chest.rose': cut('Buttonhole Rose'), 'gloves.gauntlet': cut('Waves'), 'gloves.stud': cut('Handshake'),
   'belt.snake': cut('Diamondback'), 'buckle.steer': cut('Cow Skull'), 'buckle.scorpion': cut('The Scorpion'), 'buckle.eagle': cut('Gold Eagle'), 'buckle.flush': cut('Royal'), 'boots.snake': cut('Slither'), 'boots.silver': cut('Silver Toes'), 'boots.moccasin': cut('Quiet'), 'boots.laced': cut('Nineteen Eyelets'), 'pants.chaps-woolly': cut('The Sheep'),
@@ -52,34 +52,34 @@ const crimes = (s: string): Crime[] => s.trim().split('\n').map((l) => { const [
 
 /** The ones a judge has a stamp for. */
 export const GRAVE = cut(`cattle rustling | horse theft | bank robbery | stagecoach robbery | train robbery | arson | murder | highway robbery | manslaughter in a saloon | jailbreak | claim jumping | counterfeiting | smuggling | kidnapping a judge |
-  extortion | bribery | mail robbery | burning a courthouse | selling stolen horses back to their owners | assaulting a marshal | assault with a chair | safe-breaking | gun-running | perjury, twice | desertion | blackmail | grave robbing | forgery | ambush | theft of a payroll`);
+  extortion | bribery | mail robbery | burning a courthouse | selling stolen horses back to their owners | assaulting a marshal | assault with a chair | safe-breaking | gun-running | repeated perjury | desertion | blackmail | grave robbing | forgery | ambush | theft of a payroll`);
 /** And the ones he has to write out by hand. */
 export const ODD = crimes(`
   one count of piano theft | Upright | The piano was never found. It has been heard, once, in a canyon.
   impersonating a bishop | The Bishop | Married eleven couples as a bishop. Nine of them are still together.
-  stealing the same mule nine times | Nine Mule | The mule has stopped looking surprised.
+  stealing the same mule nine times | Nine Mule | That mule has stopped looking surprised.
   selling a river | Dry River | Sold one river to four ranchers. It was dry then and it is dry now.
   cheating at a church raffle | The Ham | Won the ham. Kept the ham.
   theft of a church bell | Ding-Dong | Stole a church bell and was caught by ear.
   shooting the town clock | Quarter Past | It has been a quarter past nine in that town ever since.
   armed robbery of a picnic | Potato Salad | The picnic turned out to be a wedding.
-  bigamy in two counties | Twice-Wed | Forgot to mention it, both times.
+  bigamy in two counties | Twice-Wed | Forgot to mention the first wedding at the second.
   stealing a jury | The Foreman | The jury was returned unharmed and has asked not to be returned again.
   selling snake oil without a snake | Doc | Nobody was cured, but several people became determined.
   burning down the wrong barn | Wrong Barn | Apologised, and then burned down the right one.
   biting a deputy | The Biter | The deputy kept one of the teeth.
   robbing a funeral | The Mourner | Cried through the whole service first, and meant it.
-  theft of four hundred eggs | Eggs | Nobody has worked out how. Not one was broken.
+  theft of four hundred eggs | Eggs | Nobody has worked out how the eggs left. Not one egg was broken.
   possession of a judge’s trousers | Trousers | The judge has declined to say how.
   threatening a photographer | Blurred | That is why every photograph of {him} is blurred.
   robbing the same stage twice in one day | Return Ticket | The driver had started keeping a box ready.
   stealing a saloon door, both halves | Swinging Door | The saloon said it had never been so easy to leave.
   poisoning a well with molasses | Molasses | The town complained until it ran out.
   voting thirty-one times | The Majority | Voted thirty-one times in one afternoon, and still lost.
-  attending a wake as the deceased | The Late | The widow called it an improvement.
-  theft of a locomotive, briefly | The Express | Had it for eleven minutes. It only went the one way.
+  attending a wake as the deceased | The Late | The widow said {he} was an improvement.
+  theft of a locomotive, briefly | The Express | Had the locomotive for eleven minutes. It only went the one way.
   holding up a bank with a candlestick | Candlestick | The teller asked if he could keep it.
-  stealing a hearse, occupied | The Passenger | Brought it back on noticing.
+  stealing a hearse, occupied | The Passenger | Brought the hearse back on noticing.
   card-sharping in a convent | Vespers | The sisters won sixty dollars.
   finishing a horse race on a different horse | The Swap | The second horse has filed a complaint, in its way.
   setting fire to {his} own poster | Poor Likeness | Said the likeness was the real crime.
@@ -89,34 +89,34 @@ export const ODD = crimes(`
   stealing a preacher’s horse during the sermon | Commandment | The sermon was about stealing.
   a disagreement about a pie | Pie | Nobody who was there will discuss the pie.
   impersonating {his} own twin | The Other One | There was never a twin.
-  theft of two left boots | Left Boot | Went back for the right ones, which is how it ended.
+  theft of two left boots | Left Boot | Went back for the two right boots, which is how it ended.
   unlicensed dentistry | The Dentist | Never took a tooth {he} was not paid for.
   kicking a senator | The Constituent | Four strangers offered to pay the fine.
-  robbing a bank and opening an account in it | The Depositor | Put half of it straight back in. It was a good rate.
+  robbing a bank and opening an account in it | The Depositor | Put half the money straight back in. It was a good rate.
   abducting a prize pig | Blue Ribbon | The pig was found fatter, and would not go home.
-  digging up the wrong grave | Shovel | Filled it in again, with an apology.
+  digging up the wrong grave | Shovel | Filled the grave in again, with an apology.
   stealing fence, four miles of it | Four Mile | The cattle stayed where they were, out of habit.
   shooting a mirror in self-defence | Looking Glass | Still says the other one drew first.
   leaving by a second-floor window | Second Floor | The bail bondsman was standing under it.
   loitering with a cannon | The Gunner | Has never said where the cannon is now.
-  sending an alarming telegram | Full Stop | It went to every town on the line and said “run”.
+  sending an alarming telegram | Full Stop | The telegram went to every town on the line and said “run”.
   stealing a glass eye | Wink | The owner watched {him} do it.
 `);
 /** What only this sort of person gets up to. */
 export const TRADE_CRIMES: Record<ArchetypeId, Crime[]> = {
-  drunk: crimes('drunk in charge of a funeral | Hiccups | The deceased was the only one who arrived on time.\nmistaking the jail for a hotel, twice | Room Two | Complained about the breakfast both times.\nsinging | The Tenor | There were witnesses. There were too many witnesses.'),
-  kid: crimes('stealing {his} first horse, and then {his} second | The Colt | The first one threw {him}.\ntruancy | Inkwell | The schoolteacher is offering two dollars of her own.\nshooting a scarecrow | Scarecrow | It was not armed.'),
+  drunk: crimes('drunk in charge of a funeral | Hiccups | The deceased was the only one who arrived on time.\nmistaking the jail for a hotel, twice | Room Two | Complained about the jail’s breakfast, both times.\nsinging | The Tenor | There were witnesses. There were too many witnesses.'),
+  kid: crimes('stealing {his} first horse, and then {his} second | The Colt | The first horse threw {him}.\ntruancy | Inkwell | The schoolteacher is offering two dollars of her own.\nshooting a scarecrow | Scarecrow | The scarecrow was not armed.'),
   outlaw: crimes('everything on the last poster, again | Again | Has been arrested in four towns and has the soup ranked.\nmaking off with the evidence | Exhibit | The trial was very short.'),
-  gunslinger: crimes('eleven fair fights | Eleven | Every one of them was fair. That is what worries people.\ndisturbing a Sunday | Sunday | It was over before the hymn was.'),
+  gunslinger: crimes('eleven fair fights | Eleven | Every one of them was fair. That is what worries people.\ndisturbing a Sunday | Sunday | The Sunday fight was over before the hymn was.'),
   showman: crimes('sawing a mayor in half, nearly | The Saw | The mayor was a volunteer, up to a point.\nselling tickets to a hanging that was not {his} to sell | Front Row | Refunds were not offered.'),
-  heavy: crimes('carrying off a safe without opening it | The Safe | It is still not open. {He} uses it as a chair.\nbreaking a jail, not out of it | Loose Bricks | Leaned on it.'),
+  heavy: crimes('carrying off a safe without opening it | The Safe | The safe is still not open. {He} uses it as a chair.\nbreaking a jail, not out of it | Loose Bricks | Says {he} only leaned on the jail.'),
   bountyhunter: crimes('collecting on one corpse in three counties | Three Times Dead | The corpse was his cousin, and got a share.\nhanding in the wrong brother | Near Enough | Kept the reward, on principle.'),
-  trickshooter: crimes('shooting the buttons off an alderman | Alderman | The alderman was wearing them.\nendangering an apple | Cider | And the boy under it.'),
-  sheriff: crimes('taking fees from both sides | Both Sides | Gave receipts to both sides.\nrenting out the cells by the night | The Innkeeper | The food was better than at the hotel.\narresting a bank | The Bank | It was let off with a caution.'),
-  gambler: crimes('dealing from a deck of fifty-six | Fifty-Six | Said it was more generous that way.\nrunning a lottery without a prize | Next Time | People kept playing.'),
+  trickshooter: crimes('shooting the buttons off an alderman | Alderman | The alderman was wearing them.\nendangering an apple | Cider | The boy under it has forgiven {him}.'),
+  sheriff: crimes('taking fees from both sides | Both Sides | Gave receipts to both sides.\nrenting out the cells by the night | The Innkeeper | The food was better than at the hotel.\narresting a bank | The Bank | The bank was let off with a caution.'),
+  gambler: crimes('dealing from a deck of fifty-six | Fifty-Six | Says four extra cards are only generous.\nrunning a lottery without a prize | Next Time | People kept buying tickets.'),
   preacher: crimes('passing the plate and leaving with it | The Plate | Left the hymn books.\nbaptising a man who could not swim | Deep Water | He is said to have been very sorry for his sins, towards the end.'),
-  veteran: crimes('refusing to surrender, eleven years late | Holdout | Nobody had told {him}. Then somebody did, and {he} did not care for it.\nstealing back {his} own medal | Tin Hero | It was in a pawnshop, next to several others.'),
-  duelist: crimes('duelling before breakfast | Before Breakfast | {He} finds it helps the appetite.\nchallenging an entire orchestra | The Baton | Got as far as the violas.'),
+  veteran: crimes('refusing to surrender, eleven years late | Holdout | Nobody had told {him}. Then somebody did, and {he} did not care for it.\nstealing back {his} own medal | Tin Hero | The medal was in a pawnshop, next to several others.'),
+  duelist: crimes('duelling before breakfast | Before Breakfast | {He} finds it helps the appetite.\nchallenging an entire orchestra | The Baton | Got as far as the violas before supper.'),
   marksman: crimes('trespassing with a bullet | The Trespasser | {He} was not in the county at the time. Only the bullet was.\nshooting across a state line | State Line | Two judges are still arguing over whose it is.'),
 };
 
@@ -148,11 +148,11 @@ export const KEEPSAKES: Record<string, string> = {
   'facialHair.beard-long': 'Has not shaved since a promise {he} no longer remembers.', 'mouth.pipe': 'The pipe is not lit. It has not been lit for years.', 'belt.snake': 'The snake was longer, and so is the story.', 'boots.snake': 'The snake was longer, and so is the story.', 'hat.stovepipe': 'Keeps {his} lunch in the hat.',
   'eyewear.monocle': 'The monocle is window glass.', 'gloves.stud': 'Shakes hands harder than {he} needs to.', 'coat.serape': 'Nobody has ever seen what {he} does with the other hand.', 'hat.kepi': 'The cap is from the losing side. {He} does not say which one that was.', 'hat.slouch': 'The hat has been to more battles than {he} has.',
   'neck.pearls': 'The pearls are real. The husbands were not.', 'shirt.black': 'Spends more on silk than on bullets, and says that is the point of aiming.', 'bandana.scarf-crimson': 'You see the scarf first. People have found that unhelpful.', 'coat.bounty': 'Every patch on that coat was somebody’s last idea.', 'buckle.eagle': 'The buckle is worth more than the horse, and the horse knows it.',
-  'buckle.flush': 'Won the buckle with a pair of sixes.', 'boots.silver': 'You hear the silver first.', 'chest.star': 'The star is genuine. Nobody has asked where the sheriff went.', 'hat.sombrero-silver': 'Won the hat from a man who said it could not be won.', 'bandana.mask': 'Wears the mask to church.', 'strap.rope': 'Has never been heard to explain the rope.',
+  'buckle.flush': 'Won the buckle with a pair of sixes.', 'boots.silver': 'You hear the silver first.', 'chest.star': 'The star is genuine. Nobody has asked where the sheriff went.', 'hat.sombrero-silver': 'Won the hat from a man who said it could not be won.', 'bandana.mask': 'Wears the mask to church.', 'bandana.skull': 'Eats alone, on account of the jaw.', 'coat.mantle': 'Nobody has seen the hand under the cape and nobody has asked twice.', 'boots.cuffed': 'There is a flask in the left boot. There is something else in the right.', 'strap.rope': 'Has never been heard to explain the rope.',
 };
 /** What anybody who has watched him fight will tell you, for the price of a drink. All of it is true. */
 export const WITNESS = {
-  fake: { twitch: 'Watch the shoulder: it jumps once for nothing.', reach: '{He} always reaches once before {he} means it.', step: 'Shuffles {his} feet when there is nothing to shuffle for.', shout: 'Will say something at the worst moment. Let {him}.' } satisfies Record<Quirk['fake'], string>,
+  fake: { twitch: 'Watch the shoulder: it jumps once for nothing.', reach: '{He} always reaches once before {he} means it.', step: 'Shuffles {his} feet when there is nothing to shuffle for.', shout: 'Will say something at the worst moment. Let {him}.' } as Partial<Record<Quirk['fake'], string>>,
   cheat: '{He} moves {his} feet just before {he} cheats.',
   hurt: { hurries: 'A wound makes {him} faster and worse.', steadies: 'Hit {him} once and {he} only settles down to it.', cheats: 'Do not wound {him} and then wait politely.', folds: 'Goes to pieces at the first scratch.' } satisfies Record<Quirk['hurt'], string>,
   temper: { hasty: 'Never lets a clock finish striking.', even: '', patient: 'In no hurry. That is the unpleasant part.' } satisfies Record<Quirk['temper'], string>,

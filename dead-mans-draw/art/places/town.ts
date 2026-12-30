@@ -7,6 +7,7 @@ import { horseArt, signArt, tuftArt } from '../kit/drawings';
 import { blurred, pebble, range, scatter, sprite } from '../kit/nature';
 import { Noise, smooth } from '../kit/noise';
 import { seen, Spot, type Finish, type V3, type World } from '../kit/solid';
+import { night } from './light';
 import type { Layer, Place } from './place';
 
 const EYE = { h: 104, d: 900, x: 0 };
@@ -190,9 +191,33 @@ export const eaves = (flip: boolean, color: string): HTMLCanvasElement => blurre
 
 const EYES = EYE;
 const at = (p: V3): { x: number; y: number; k: number } => seen(EYES, p);
+/** Two porches burn: the saloon's on the left, the sheriff's on the right. */
+const PORCH: { at: V3; reach: number; power: number }[] = [{ at: [-672, 236, 800], reach: 1150, power: 1.15 }, { at: [-672, 236, 1330], reach: 900, power: 1 }, { at: [676, 196, 2150], reach: 1000, power: 1.2 }];
+const lantern = (pen: import('../../src/art/pen').Pen): void => { const t = tone('#3c3438', 0.2); pen.line([[20, 0], [20, 14]], 2, { taper: [1, 1] }); pen.form([[12, 14, 1], [28, 14, 1], [32, 24, 1], [8, 24, 1]], t, { depth: 2, outline: 1.6 }); pen.form([[10, 24, 1], [30, 24, 1], [28, 56, 1], [12, 56, 1]], tone('#ffcf74'), { depth: 2, outline: 1.6 }); pen.fill([[20, 32], [24, 44], [20, 52], [16, 44]], '#fff6d2'); pen.form([[8, 56, 1], [32, 56, 1], [30, 64, 1], [10, 64, 1]], t, { depth: 2, outline: 1.6 }); };
 export const town: Place = {
   id: 'town', eye: EYE, bounds: { x: 1500, y1: 1000, z0: -700, z1: 4700 }, build, layers,
   looks: {
+    night: () => {
+      const b = at([12, 690, CHURCH + 42]);
+      const s = at([-640, 262, 690]);
+      return {
+        ...night({ eye: EYE, weather: ['dust', 'moths'], sun: { x: -8, y: -196, r: 104 }, seed: 71, disc: '#f5efda', glow: '#9db4d6',
+          bands: [[-640, '#070b1c'], [-480, '#0d1530'], [-360, '#152348'], [-250, '#233760'], [-160, '#3d5480'], [-90, '#6078a0'], [0, '#435a84']],
+          clouds: [{ y: -196, ring: 168, tall: 60, sx: 190, sy: 40, cover: 0.62, dark: '#141d3c', body: '#33456e', lit: '#d5dcea', seed: 6 }, { y: -400, tall: 130, sx: 420, sy: 52, cover: 0.46, dark: '#0b1228', body: '#1f2e54', lit: '#8ea6cc', seed: 3 }, { y: -140, tall: 34, sx: 360, sy: 12, cover: 0.44, dark: '#25355c', body: '#4a5f8a', lit: '#c4d0e4', seed: 9, alpha: 0.8 }],
+          mood: { ambient: '#5a689c', shade: '#1d2450', deep: '#0a0c22', fill: 0.02, sun: { power: 0.6, rake: 2.6 }, haze: { color: '#33446e', glow: '#8ba1c6', density: 0.00019 }, lamps: PORCH, home: (p) => (p[0] < 0 && p[2] > 500 && p[2] < 1500 ? 1 : p[0] > 0 && p[2] > 1900 && p[2] < 2400 ? 1 : Math.abs(p[0]) < 320 && p[2] > 3000 ? 0.5 : 0.04) } }),
+        moving: () => ({
+          files: { 'bell.webp': sprite(72, 78, 1.1, bell('#3a3440', '#e6ecf6'), { haze: '#33446e', amount: 0.12 }), 'sign.webp': sprite(150, 66, 1.4, plaque('ROOMS', 150, 66, '#6b4a34', '#ecd7a8'), { filter: '#c9946c' }), 'lantern.webp': sprite(40, 70, 1.6, lantern), 'eaves.webp': eaves(false, '#070814') },
+          movers: [
+            { motion: 'hang' as const, file: 'bell.webp', depth: 0.2, x: b.x, y: b.y + 1, w: 20, h: 21.7, ax: 0.5, ay: 0.05, amount: 0.02, speed: 1, on: 'bell' as const },
+            { motion: 'hang' as const, file: 'sign.webp', depth: 0.62, x: s.x, y: s.y, w: 150 * s.k, h: 66 * s.k, ax: 0.5, ay: 0, amount: 0.07, speed: 1.3 },
+            ...PORCH.flatMap((l) => { const p = at(l.at); const depth = l.at[2] < 1500 ? 0.62 : 0.34; return [
+              { motion: 'hang' as const, file: 'lantern.webp', depth, x: p.x, y: p.y - 34 * p.k, w: 44 * p.k, h: 77 * p.k, ax: 0.5, ay: 0, amount: 0.06, speed: 1.1 },
+              { motion: 'glow' as const, depth, x: p.x, y: p.y, w: 560 * p.k + 60, h: 560 * p.k + 60, ax: 0.5, ay: 0.5, color: 0xff9a3c, alpha: 0.62, amount: 0.12, lamp: true }]; }),
+          ],
+          frame: [{ file: 'eaves.webp', side: -1 as const, x: -96, y: -14, w: 300, h: 190 }],
+        }),
+      };
+    },
     dusk: () => {
       const b = at([12, 690, CHURCH + 42]);
       const s = at([-640, 262, 690]);
