@@ -1,0 +1,26 @@
+{
+  "name": "dead-mans-draw",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A gritty, illustrated Western quick-draw game for phones.",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "node tools/build-site.mjs",
+    "preview": "vite preview --outDir docs --host",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "node tests/e2e/run.mjs"
+  },
+  "dependencies": {
+    "pixi.js": "^8.24.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

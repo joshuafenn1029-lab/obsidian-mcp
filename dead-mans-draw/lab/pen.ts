@@ -1,0 +1,22 @@
+/** What the pen can do. */
+import { BLOOD, tone } from '../src/art/color';
+import { curve, Pen, type P } from '../src/art/pen';
+const canvas = document.getElementById('c') as HTMLCanvasElement;
+canvas.width = innerWidth * devicePixelRatio; canvas.height = innerHeight * devicePixelRatio; canvas.style.width = '100%';
+const ctx = canvas.getContext('2d')!; const k = devicePixelRatio * 3.2; ctx.scale(k, k);
+const pen = new Pen(ctx, 5);
+const hat: P[] = [[10, 40], [22, 34], [30, 33], [33, 16], [40, 11, 1], [48, 14], [56, 11, 1], [62, 17], [64, 33], [76, 33], [88, 38], [76, 44], [50, 45], [24, 45]];
+const felt = tone('#7a5230');
+pen.form(hat, felt, { depth: 5, outline: 2 });
+pen.inside(curve(hat), () => { pen.hatch({ x: 10, y: 28, w: 40, h: 18 }, { alpha: 0.35, gap: 2 }); pen.grain({ x: 10, y: 8, w: 80, h: 40 }, 120); });
+pen.form([[31, 28, 1], [64, 28, 1], [65, 33, 1], [30, 33, 1]], tone('#2b1c18'), { depth: 1.2, outline: 0.8, rim: 0.4 });
+pen.fold([[41, 13], [44, 20], [43, 27]], felt, 0.9); pen.fold([[55, 13], [53, 19], [54, 25]], felt, 0.8, -1);
+const sleeve: P[] = [[110, 12], [122, 10], [130, 14], [134, 40], [131, 66], [127, 82], [113, 82], [108, 60], [106, 34]];
+const cloth = tone('#e6dcc4');
+pen.form(sleeve, cloth, { depth: 5, outline: 1.8 });
+pen.fold([[108, 40], [116, 44], [126, 41]], cloth, 1); pen.fold([[109, 47], [115, 50], [121, 49]], cloth, 0.8); pen.fold([[131, 28], [124, 34], [118, 34]], cloth, 0.8, -1);
+pen.stitch([[112, 78], [120, 79], [128, 78]], '#7a6a50');
+pen.dry([[150, 20], [180, 24], [210, 18]], 14, '#8c2f1c', 0.8);
+pen.spatter(170, 60, 6, 0.2, BLOOD);
+pen.line([[150, 90], [180, 84], [215, 92]], 3); pen.line([[150, 98], [180, 94], [215, 100]], 1.2);
+pen.form([[225, 20, 1], [255, 20, 1], [255, 50, 1], [225, 50, 1]], tone('#4f6d6a'), { depth: 6 });
