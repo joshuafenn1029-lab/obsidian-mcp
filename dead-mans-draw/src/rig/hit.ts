@@ -6,8 +6,8 @@ import { fromBone, type BodySpec, type BoneId, type Pose, type Solved } from './
 /** A capsule: every point within `r` of the line a-b. */
 export interface HitShape { part: HitPart; a: Vec; b: Vec; r: number }
 
-/** Muzzle of a held revolver in the hand's own space: +y runs out of the fist, +x is towards the palm side. */
-export const muzzleOffset = (barrel: number): Vec => ({ x: -5.5, y: 9 + barrel });
+/** Muzzle of a held revolver in the hand's own space: +y runs out of the fist, +x is the thumb side, which is up when he aims. */
+export const muzzleOffset = (barrel: number): Vec => ({ x: 5.5, y: 9 + barrel });
 
 /** Front to back: the first shape that contains the point is the one that was hit. */
 export function hitShapes(s: Solved, body: BodySpec, opts: { hat: boolean; gun: Pose['gun']; barrel?: number }): HitShape[] {
@@ -19,7 +19,7 @@ export function hitShapes(s: Solved, body: BodySpec, opts: { hat: boolean; gun: 
   ];
   const shapes: HitShape[] = [cap('head', 'head', { x: 3, y: -13 }, { x: 4, y: -21 }, 14.5)];
   if (opts.hat) shapes.push(cap('hat', 'head', { x: -10, y: -40 }, { x: 14, y: -40 }, 10));
-  if (opts.gun === 'handN' || opts.gun === 'handF') shapes.push(cap('gun', opts.gun, { x: -3, y: 9 }, muzzleOffset(opts.barrel ?? 24), 4.5));
+  if (opts.gun === 'handN' || opts.gun === 'handF') shapes.push(cap('gun', opts.gun, { x: 3, y: 9 }, muzzleOffset(opts.barrel ?? 24), 4.5));
   shapes.push(cap('armN', 'handN', { x: 0, y: 0 }, { x: 0, y: 8 }, 6), ...limb('armN', 'armN1', 'armN2', 'handN', 7.5, 6));
   shapes.push(cap('chest', 'chest', { x: 1, y: -2 }, { x: 2, y: -26 }, 20 * wide));
   shapes.push(cap('stomach', 'pelvis', { x: 1, y: 3 }, { x: 1, y: -24 }, 17.5 * wide));
