@@ -24,6 +24,22 @@ const player = () => {
   return { name: p.name, appearance: p.appearance, stats: systems.playerStats(), weaponId: p.weapons.equipped, ...(skinId ? { skinId } : {}) };
 };
 
+/** The tap on the title: sound may start now, and somebody walks into the street. */
+export function enterGame(): void {
+  audio.unlock();
+  audio.music('menu');
+  audio.ambience('town');
+  showBackdrop();
+  if (systems.hasSeen('arrived')) home();
+  else swap({ at: 'arrival' });
+}
+/** The newcomer has a name and a face. The first lesson is a man who has forgotten to load. */
+export function finishArrival(): void {
+  systems.see('arrived');
+  home();
+  startRun('practice');
+}
+
 /** A frontier duel: whoever the road brings, somebody from the board, or the boss. Shows the introduction. */
 export function challengeTerritory(territory: TerritoryId, target?: { boss: true } | { enemyId: string }): void { introduce(systems.frontier(territory, target)); }
 /** Starts endless, survival, distance, close range, boss rush or practice. */
@@ -86,8 +102,11 @@ function take(step: RunStep): void {
 export function leaveDuel(): void {
   duel = null;
   challenge = null;
+  // Built for an introduction that nobody followed: put it away when it is done.
+  void preparing?.then((scene) => { if (stage.scene !== scene) scene.destroy(); }).catch(() => {});
   preparing = null;
-  audio.ambience(null);
+  audio.ambience('town');
+  audio.music('menu');
   showBackdrop();
 }
 

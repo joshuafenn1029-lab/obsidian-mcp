@@ -29,11 +29,25 @@ function insets(): { l: number; r: number; t: number; b: number } {
   return { l: n(c.paddingLeft), r: n(c.paddingRight), t: n(c.paddingTop), b: n(c.paddingBottom) };
 }
 
+/**
+ * The room we really have. From the home screen iOS now and then reports a height that leaves out the status bar until the
+ * phone is turned once; there the game owns the whole screen, so the screen's own size is the truth.
+ */
+function room(): { iw: number; ih: number } {
+  const iw = window.innerWidth;
+  const ih = Math.max(window.innerHeight, document.documentElement.clientHeight);
+  if ((navigator as { standalone?: boolean }).standalone === true) {
+    const [short, long] = [Math.min(screen.width, screen.height), Math.max(screen.width, screen.height)];
+    if (iw === short && ih < long && long - ih < 80) return { iw, ih: long };
+    if (iw === long && ih < short && short - ih < 80) return { iw, ih: short };
+  }
+  return { iw, ih };
+}
+
 export function layout(): void {
   const game = document.getElementById('game');
   if (!game) return;
-  const iw = window.innerWidth;
-  const ih = window.innerHeight;
+  const { iw, ih } = room();
   const touch = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
   const rotated = touch && ih > iw;
   const i = insets();
