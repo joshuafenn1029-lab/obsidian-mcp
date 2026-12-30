@@ -1,0 +1,91 @@
+/* The interface is made of things: wood for places you go, paper for what you read, leather and brass for what you own and press.
+   Sizes are rem only: 1rem is 16px on a 844x390 phone and grows with the screen. No vw, vh or fixed: the game may be turned. */
+#ui {
+  --ink: #1a1216;
+  --soot: #2a1d1a;
+  --bone: #f4ead2;
+  --linen: #dccaa4;
+  --dust: #c2a67a;
+  --paper: #efdcb0;
+  --pencil: #503a2a;
+  --faded: #6f553c;
+  --brass: #c39a4a;
+  --brass-lit: #efd08a;
+  --madder: #7b2f28;
+  --blood: #a3120f;
+  --blood-bright: #c81e17;
+
+  --t-fine: .76rem;
+  --t-text: .88rem;
+  --t-label: .98rem;
+  --t-note: 1.25rem;
+  --t-head: 1.45rem;
+  --t-title: 2.1rem;
+  --t-big: 3.2rem;
+
+  --edge-l: calc(var(--safe-left, 0px) + 1rem);
+  --edge-r: calc(var(--safe-right, 0px) + 1rem);
+  --edge-t: calc(var(--safe-top, 0px) + .6rem);
+  --edge-b: calc(var(--safe-bottom, 0px) + .6rem);
+  --snap: cubic-bezier(.2, 1.5, .4, 1);
+  --settle: cubic-bezier(.2, .8, .2, 1);
+
+  font: 400 var(--t-text)/1.36 'Arbutus Slab', Georgia, serif;
+  color: var(--bone);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+#ui *, #ui *::before, #ui *::after { box-sizing: border-box; }
+#ui p, #ui h1, #ui h2, #ui h3, #ui ul, #ui ol, #ui dl, #ui dd, #ui figure { margin: 0; padding: 0; font-weight: 400; }
+#ui h1, #ui h2, #ui h3 { font-size: inherit; line-height: inherit; }
+#ui ul, #ui ol { list-style: none; }
+#ui button { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; touch-action: manipulation; }
+#ui input { font: inherit; color: inherit; }
+#ui img, #ui canvas { display: block; }
+
+.show { font-family: Sancreek, 'Arbutus Slab', Georgia, serif; line-height: 1; letter-spacing: .01em; }
+.note { font-family: 'La Belle Aurore', 'Bradley Hand', cursive; font-size: var(--t-note); line-height: 1.12; }
+.fine { font-size: var(--t-fine); line-height: 1.32; }
+.num { font-variant-numeric: lining-nums tabular-nums; }
+.on-paper { color: var(--ink); }
+.on-paper .soft { color: var(--faded); }
+.soft { color: var(--linen); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* A screen covers the picture and takes the touches. The HUD never does. */
+.screen { position: absolute; inset: 0; pointer-events: auto; overflow: hidden; }
+.veil { position: absolute; inset: 0; background: var(--ink); opacity: .8; }
+
+/* Chalk around whatever the keyboard is on. Thumbs never see it. */
+#ui :focus { outline: none; }
+#ui :focus-visible { outline: .14rem dashed var(--bone); outline-offset: .18rem; }
+
+.surface { position: relative; }
+.surface-paint { position: absolute; z-index: -1; pointer-events: none; }
+.surface, .stack { isolation: isolate; }
+
+.scroll-x, .scroll-y { scrollbar-width: none; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
+.scroll-x { overflow: auto hidden; }
+.scroll-y { overflow: hidden auto; }
+.scroll-x::-webkit-scrollbar, .scroll-y::-webkit-scrollbar { display: none; }
+
+[data-press] { transition: transform 90ms var(--settle), opacity 90ms; }
+[data-press].down { transform: translate(-.06rem, .14rem); transition-duration: 0ms; }
+[aria-disabled='true'] { cursor: default; }
+.refused { animation: refuse 260ms; }
+@keyframes refuse { 20% { translate: -.32rem 0; } 45% { translate: .26rem 0; } 70% { translate: -.14rem 0; } }
+
+/* How things arrive. One orchestrated entrance per screen; --i staggers it. */
+.in-slide { animation: in-slide 260ms var(--settle) backwards; animation-delay: calc(var(--i, 0) * 45ms); }
+.in-drop { animation: in-drop 420ms cubic-bezier(.3, 1.4, .5, 1) backwards; animation-delay: calc(var(--i, 0) * 50ms); }
+.in-fade { animation: in-fade 220ms backwards; animation-delay: calc(var(--i, 0) * 45ms); }
+[data-dir='-1'] .in-slide { animation-name: in-slide-back; }
+@keyframes in-slide { from { transform: translate(2.2rem, .5rem) rotate(1.1deg); opacity: 0; } }
+@keyframes in-slide-back { from { transform: translate(-1.6rem, .3rem) rotate(-.7deg); opacity: 0; } }
+@keyframes in-drop { from { transform: translateY(-3.5rem) rotate(-2.4deg); opacity: 0; } }
+@keyframes in-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .in-slide, .in-drop, [data-dir='-1'] .in-slide { animation-name: in-fade; animation-duration: 160ms; }
+  .refused { animation: none; }
+}

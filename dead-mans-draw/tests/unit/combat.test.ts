@@ -56,6 +56,24 @@ describe('a man who gets back up', () => {
   });
 });
 
+describe('a man who means to be polite', () => {
+  const aimsAt = (target: 'gun' | 'hat', player = {}) => {
+    const d = duel({ brain: brain({ reaction: 0.1, drawTime: 0.2, aimTime: 0.2, target, error: 0 }), player });
+    d.sim.begin();
+    until(d.sim, () => of(d.log, 'impact').length > 0, 12);
+    return { ...d, hit: of(d.log, 'impact')[0]!.hit };
+  };
+  it('shoots at the arm when your gun is still in its holster, not at your chest', () => {
+    const { sim, hit } = aimsAt('gun');
+    expect(sim.player.animator.pose.gun).not.toBe('handN');
+    expect(hit).toMatchObject({ by: 'enemy', zone: 'gunArm', lethal: false });
+  });
+  it('shoots over your head when you have no hat to lose', () => {
+    expect(aimsAt('hat', { hasHat: false }).hit).toMatchObject({ by: 'enemy', zone: 'miss' });
+    expect(aimsAt('hat').hit).toMatchObject({ zone: 'hat' });
+  });
+});
+
 describe('meeting the ground', () => {
   it('reports each contact once, where it happened, and again after getting up', () => {
     const { sim, log } = duel();

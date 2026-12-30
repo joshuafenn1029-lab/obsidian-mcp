@@ -4,8 +4,9 @@
  */
 import { CanvasSource, Rectangle, Texture } from 'pixi.js';
 import { BLOOD, INK, tone } from '../art/color';
-import { curve, ellipse, Pen, type Ctx, type P } from '../art/pen';
+import { bounds, curve, ellipse, Pen, type Ctx, type P } from '../art/pen';
 import { TAU } from '../core/math';
+import { Rng } from '../core/rng';
 import type { WeaponDef } from '../types/weapons';
 
 export type FlashStyle = WeaponDef['flash'];
@@ -30,93 +31,104 @@ const FIRES: Record<FlashStyle, Fire> = {
 /** The light it throws on smoke, ground and faces. */
 export const FLASH_LIGHT: Record<FlashStyle, number> = { standard: 0xffb45a, heavy: 0xff8f3a, light: 0xffcf7a, long: 0xffc070, firework: 0xffc85a, grave: 0x9fd8b0, silver: 0xc4e2ff };
 
-interface Tongue { len: number; wide: number; side: number; back: number; teeth: number; rough: number }
+interface Tongue { len: number; wide: number; side: number; back: number; teeth: number; rough: number; lean: number }
 const TONGUES: Partial<Record<FlashStyle, Tongue>> = {
-  standard: { len: 47, wide: 0.42, side: 17, back: 6, teeth: 15, rough: 0.34 },
-  heavy: { len: 62, wide: 0.95, side: 30, back: 11, teeth: 21, rough: 0.3 },
-  light: { len: 34, wide: 0.24, side: 11, back: 4, teeth: 11, rough: 0.3 },
-  long: { len: 88, wide: 0.12, side: 13, back: 4, teeth: 13, rough: 0.24 },
-  firework: { len: 46, wide: 0.7, side: 26, back: 12, teeth: 17, rough: 0.4 },
-  grave: { len: 54, wide: 0.5, side: 20, back: 9, teeth: 13, rough: 0.36 },
+  standard: { len: 47, wide: 0.42, side: 17, back: 6, teeth: 16, rough: 0.34, lean: 1.25 },
+  heavy: { len: 62, wide: 0.95, side: 30, back: 11, teeth: 21, rough: 0.3, lean: 1 },
+  light: { len: 34, wide: 0.24, side: 11, back: 4, teeth: 16, rough: 0.34, lean: 1.8 },
+  long: { len: 88, wide: 0.12, side: 13, back: 4, teeth: 19, rough: 0.26, lean: 2.4 },
+  firework: { len: 46, wide: 0.7, side: 26, back: 12, teeth: 17, rough: 0.4, lean: 1.05 },
 };
 /** A ragged tongue of flame around the muzzle, pointing right. */
-function flame(pen: Pen, t: Tongue, size: number, lick: number): P[] {
+function flame(rng: Rng, t: Tongue, size: number): P[] {
   const pts: P[] = [];
   const n = t.teeth * 2;
   for (let i = 0; i < n; i++) {
-    const a = -Math.PI + (i / n) * TAU;
+    // More points where the tongue is, or a narrow one turns into a wedge.
+    const u = -1 + (i / n) * 2;
+    const a = Math.sign(u) * Math.abs(u) ** t.lean * Math.PI;
     const ahead = Math.exp(-((a / t.wide) ** 2) * 0.5);
     const flank = Math.exp(-(((Math.abs(a) - 1.32) / 0.24) ** 2));
     const r = t.back + (t.len - t.back) * ahead + (t.side - t.back) * flank * (1 - ahead);
     const tip = i % 2 === 0;
-    const k = tip ? 1 + pen.rng.range(-0.1, t.rough) * (0.4 + ahead) : 1 - pen.rng.range(0.3, 0.52) * (0.45 + 0.55 * Math.min(1, r / 24));
-    pts.push([Math.cos(a) * r * k * size, Math.sin(a) * r * k * size + lick * Math.sin(a * 3 + 1) * 2, tip ? 1 : 0]);
+    const k = tip ? 1 + rng.range(-0.1, t.rough) * (0.4 + ahead) : 1 - rng.range(0.3, 0.52) * (0.45 + 0.55 * Math.min(1, r / 24));
+    pts.push([Math.cos(a) * r * k * size, Math.sin(a) * r * k * size, tip ? 1 : 0]);
   }
   return pts;
+}
+/** What comes out of the grave guns: five cold fingers, dark where a fire is bright. */
+function fingers(pen: Pen, c: Fire, torn: boolean): void {
+  const paths = ([[-0.52, 45, 1.1], [-0.2, 64, 0.9], [0.06, 74, 0.8], [0.32, 60, 1], [0.66, 41, 1.2]] as const).map(([a, len, curl]): P[] => Array.from({ length: 7 }, (_, i): P => {
+    const t = i / 6;
+    const bend = a + curl * Math.max(0, t - 0.45) ** 1.6 * 1.7;
+    return [Math.cos(bend) * len * t, Math.sin(bend) * len * t + t * t * 5];
+  }));
+  const layer = (w: number, color: string, from = 0): void => { for (const p of paths) pen.line(p.slice(from), w, { color, taper: [0.8, 0.04], wobble: 0.35 }); };
+  layer(torn ? 9 : 14, c.outer, torn ? 2 : 0);
+  if (!torn) pen.fill(ellipse(6, 0, 17, 14), c.outer);
+  layer(torn ? 6 : 9.5, c.mid, torn ? 2 : 0);
+  if (!torn) pen.fill(ellipse(5, 0, 13, 10.4), c.mid);
+  layer(torn ? 2.6 : 5, c.inner, torn ? 2 : 0);
+  if (!torn) pen.fill(ellipse(5, 0, 9.6, 7.4), c.inner).fill(ellipse(4, 0, 6.4, 3.4), c.core);
 }
 /** Four points, for anything that glitters. */
 const sparkle = (x: number, y: number, r: number, waist = 0.2): P[] => Array.from({ length: 8 }, (_, i): P => { const a = (i / 8) * TAU; const k = i % 2 ? r * waist : r; return [x + Math.cos(a) * k, y + Math.sin(a) * k, 1]; });
 /** Quicksilver burns like a cut stone: every ray has a bright side and a dark one. */
-function star(pen: Pen, c: Fire, size: number, frame: number): void {
+function star(pen: Pen, c: Fire, torn: boolean): void {
   const rays: [number, number, number][] = [[0, 72, 7.5], [Math.PI, 20, 6], [-Math.PI / 2, 42, 5.5], [Math.PI / 2, 42, 5.5], [-0.62, 34, 3.4], [0.62, 34, 3.4], [-2.4, 18, 3], [2.4, 18, 3]];
   for (const [a, len, wide] of rays) {
-    const l = len * size * pen.rng.range(0.92, 1.06);
-    const w = wide * (frame === 2 ? 0.55 : 1);
+    const l = len * pen.rng.range(0.92, 1.06);
+    const w = wide * (torn ? 0.55 : 1);
     const at = (r: number, off: number): P => [Math.cos(a) * r - Math.sin(a) * off, Math.sin(a) * r + Math.cos(a) * off, 1];
     pen.fill([at(0, 0), at(l * 0.16, -w), at(l, 0)], c.outer).fill([at(0, 0), at(l * 0.16, w), at(l, 0)], c.mid);
-    pen.fill([at(0, 0), at(l * 0.14, -w * 0.5), at(l * 0.82, 0), at(l * 0.14, w * 0.5)], frame === 2 ? c.mid : c.inner);
+    pen.fill([at(0, 0), at(l * 0.14, -w * 0.5), at(l * 0.82, 0), at(l * 0.14, w * 0.5)], torn ? c.mid : c.inner);
   }
-  if (frame < 2) pen.fill(ellipse(3, 0, 11 * size, 8 * size), c.inner).fill(ellipse(4, 0, 7 * size, 5 * size), c.core);
+  if (!torn) pen.fill(ellipse(3, 0, 11, 8), c.inner).fill(ellipse(4, 0, 7, 5), c.core);
 }
-function paintFlash(style: FlashStyle, frame: 0 | 1 | 2): Cell {
+/** `0` is the full bloom, `1` what is left of it a moment later. */
+function paintFlash(style: FlashStyle, frame: 0 | 1): Cell {
+  const c = FIRES[style];
   const t = TONGUES[style];
-  const reach = (t?.len ?? 66) * 1.36 + 6;
-  const tall = style === 'silver' ? 52 : Math.max((t?.side ?? 0) * 1.5, (t?.len ?? 0) * Math.min(0.62, (t?.wide ?? 0) + 0.12)) + 7;
+  const name = `flash.${style}.${frame}`;
+  const torn = frame === 1;
+  if (style === 'silver') return { name, box: [-23, -46, 79, 46], k: 2.2, paint: (pen) => star(pen, c, torn) };
+  if (!t) return { name, box: [-14, -32, 80, 50], k: 2.4, paint: (pen) => fingers(pen, c, torn) };
+  const size = torn ? 1.05 : 1;
+  const seed = 11 + FLASHES.indexOf(style) * 5 + frame;
+  const outline = flame(new Rng(seed), t, size);
+  const edge = bounds(curve(outline));
+  const spray = style === 'firework' ? 56 : 0;
+  const box: Cell['box'] = [Math.min(edge.x, -spray * 0.76) - 2, Math.min(edge.y, -spray) - 2, Math.max(edge.x + edge.w, spray * 1.16) + 9, Math.max(edge.y + edge.h, spray) + 2];
   return {
-    name: `flash.${style}.${frame}`, box: [-(t?.back ?? 18) * 1.8 - 6, -tall, reach, tall], k: 2.5,
+    name, box, k: 2.2,
     paint(pen, ctx) {
-      const c = FIRES[style];
-      const size = [0.62, 1, 1.06][frame] as number;
-      if (!t) { star(pen, c, size, frame); return; }
-      if (style === 'grave') {
-        // A flame with the dark on the inside.
-        pen.fill(flame(pen, t, size, 1), c.outer, frame === 2 ? 0.8 : 1);
-        pen.fill(flame(pen, { ...t, rough: 0.2 }, size * 0.86, 1), c.mid);
-        pen.fill(flame(pen, { ...t, rough: 0.16 }, size * 0.66, 1), c.inner);
-        if (frame < 2) pen.line([[-2, 0], [t.len * 0.3 * size, -1.5], [t.len * 0.74 * size, 1]], 4.4 * size, { color: c.core, taper: [0.6, 0.05] });
-        for (let i = 0; i < 5; i++) { const y = pen.rng.range(-16, 16); const x = pen.rng.range(10, 40); pen.line([[x, y], [x + 9, y + 7], [x + 5, y + 15], [x + 10, y + 21]], 1.5, { color: c.outer, alpha: 0.8, taper: [0.9, 0.05] }); }
-        return;
-      }
-      pen.fill(flame(pen, t, size, 0), c.outer, frame === 2 ? 0.86 : 1);
-      pen.fill(flame(pen, { ...t, rough: t.rough * 0.7 }, size * 0.8, 0), c.mid);
-      if (frame < 2) {
-        pen.fill(flame(pen, { ...t, rough: t.rough * 0.5 }, size * 0.58, 0), c.inner);
-        pen.fill(ellipse(t.len * 0.17 * size, 0, t.len * 0.25 * size, Math.max(3.4, t.side * 0.27) * size), c.core);
-      } else {
-        // The last of it is torn: the root burns out first.
+      pen.fill(outline, c.outer, torn ? 0.86 : 1).fill(flame(pen.rng, { ...t, rough: t.rough * 0.7 }, size * 0.8), c.mid);
+      if (torn) {
+        // The root burns out first, and holes open in the rest.
         ctx.save();
         ctx.globalCompositeOperation = 'destination-out';
-        pen.fill(flame(pen, { ...t, len: t.len * 0.62, side: t.side * 0.7 }, 0.95, 0), '#000');
-        for (let i = 0; i < 6; i++) { const a = pen.rng.range(-1, 1) * (t.wide + 0.25); const r = pen.rng.range(0.55, 1) * t.len; pen.fill(ellipse(Math.cos(a) * r, Math.sin(a) * r, pen.rng.range(2, 5), pen.rng.range(1.4, 3), a), '#000'); }
+        pen.fill(flame(pen.rng, { ...t, len: t.len * 0.62, side: t.side * 0.7 }, 0.95), '#000');
+        for (let i = 0; i < 7; i++) { const a = pen.rng.range(-1, 1) * (t.wide + 0.25); const r = pen.rng.range(0.55, 1) * t.len; pen.fill(ellipse(Math.cos(a) * r, Math.sin(a) * r, pen.rng.range(2, 5), pen.rng.range(1.4, 3), a), '#000'); }
         ctx.restore();
+      } else {
+        pen.fill(flame(pen.rng, { ...t, rough: t.rough * 0.5 }, 0.58), c.inner);
+        pen.fill(ellipse(t.len * 0.15, 0, t.len * 0.22, Math.max(2.8, t.side * 0.27)), c.core);
+        if (style === 'long') for (let i = 1; i < 5; i++) pen.fill(ellipse(i * 15.5, 0, 4.6 - i * 0.6, 3.4 - i * 0.5), c.core);
       }
-      if (style === 'long' && frame < 2) for (let i = 1; i < 5; i++) pen.fill(ellipse(i * 15.5 * size, 0, 4.6 - i * 0.6, 3.4 - i * 0.5), c.core);
       // The pen follows the fire: a few strokes flying off the tips.
       for (let i = 0; i < 9; i++) {
         const a = pen.rng.range(-1, 1) * (t.wide * 1.5 + 0.16);
         const r = t.len * size * pen.rng.range(0.94, 1.12) * Math.exp(-((a / (t.wide + 0.3)) ** 2) * 0.6);
         pen.line([[Math.cos(a) * r, Math.sin(a) * r], [Math.cos(a) * (r + pen.rng.range(5, 13)), Math.sin(a) * (r + pen.rng.range(4, 10))]], 1.5, { color: c.mid, taper: [1, 0.05] });
       }
-      if (style === 'firework') {
-        const paints = ['#ffe583', '#e8604a', '#7cc7b5', '#fff6dc'];
-        for (let i = 0; i < 22; i++) {
-          const a = (i / 22) * TAU + pen.rng.range(-0.1, 0.1);
-          const near = pen.rng.range(15, 22) * size;
-          const far = pen.rng.range(30, 56) * size * (Math.cos(a) > 0.2 ? 1.12 : 0.72);
-          const color = paints[i % 4] as string;
-          pen.line([[Math.cos(a) * near, Math.sin(a) * near], [Math.cos(a) * far, Math.sin(a) * far]], 1.9, { color, taper: [0.1, 0.8] });
-          pen.fill(sparkle(Math.cos(a) * far, Math.sin(a) * far, frame === 2 ? 4.4 : 3.2), color);
-        }
+      if (!spray) return;
+      const paints = ['#ffe583', '#e8604a', '#7cc7b5', '#fff6dc'];
+      for (let i = 0; i < 22; i++) {
+        const a = (i / 22) * TAU + pen.rng.range(-0.1, 0.1);
+        const far = pen.rng.range(30, 52) * (Math.cos(a) > 0.2 ? 1.12 : 0.72);
+        const color = paints[i % 4] as string;
+        pen.line([[Math.cos(a) * far * 0.5, Math.sin(a) * far * 0.5], [Math.cos(a) * far, Math.sin(a) * far]], 1.7, { color, taper: [0.05, 0.8] });
+        pen.fill(sparkle(Math.cos(a) * far, Math.sin(a) * far, torn ? 4.4 : 3.2), color);
       }
     },
   };
@@ -126,31 +138,31 @@ function paintFlash(style: FlashStyle, frame: 0 | 1 | 2): Cell {
 
 /** A cloud with a lit side and a shaded one, in greys, coloured by whoever uses it. */
 function puff(pen: Pen, ctx: Ctx, r: number, lobes: number, flat: number, grit: number): void {
+  const { rng } = pen;
   const blobs = Array.from({ length: lobes }, (_, i) => {
-    const a = (i / lobes) * TAU + pen.rng.range(-0.3, 0.3);
-    const d = i === 0 ? 0 : r * pen.rng.range(0.24, 0.5);
-    return { x: Math.cos(a) * d, y: Math.sin(a) * d * flat, r: r * (i === 0 ? 0.62 : pen.rng.range(0.32, 0.5)) };
-  });
-  for (const b of blobs) {
-    const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
-    g.addColorStop(0, 'rgba(255,255,255,0.92)'); g.addColorStop(0.55, 'rgba(255,255,255,0.8)'); g.addColorStop(0.82, 'rgba(255,255,255,0.32)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, TAU); ctx.fill();
-  }
+    const a = (i / lobes) * TAU + rng.range(-0.35, 0.35);
+    const d = i === 0 ? 0 : r * rng.range(0.3, 0.56);
+    return { x: Math.cos(a) * d, y: Math.sin(a) * d * flat, r: r * (i === 0 ? 0.6 : rng.range(0.28, 0.46)) };
+  }).sort((p, q) => q.x - q.y - (p.x - p.y));
+  const disc = (x: number, y: number, rad: number, color: string, stops: readonly (readonly [number, number])[]) => {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+    for (const [at, a] of stops) g.addColorStop(at, `rgba(${color},${a})`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rad, 0, TAU); ctx.fill();
+  };
+  for (const b of blobs) disc(b.x, b.y, b.r, '255,255,255', [[0, 1], [0.6, 0.92], [0.84, 0.4], [1, 0]]);
   ctx.save();
   ctx.globalCompositeOperation = 'source-atop';
+  // One shadow for the whole cloud, then every billow gets its own light, back to front.
+  disc(-r * 0.5, r * 0.55 * flat, r * 1.05, '104,86,114', [[0, 0.62], [0.5, 0.34], [1, 0]]);
   for (const b of blobs) {
-    // Light comes from the upper right, so each lobe is dark towards the lower left.
-    const g = ctx.createRadialGradient(b.x + b.r * 0.42, b.y - b.r * 0.5, b.r * 0.25, b.x, b.y, b.r * 1.08);
-    g.addColorStop(0, 'rgba(255,255,255,0.55)'); g.addColorStop(0.5, 'rgba(196,184,196,0.12)'); g.addColorStop(1, 'rgba(116,98,122,0.5)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, TAU); ctx.fill();
+    disc(b.x - b.r * 0.26, b.y + b.r * 0.34, b.r, '112,94,120', [[0, 0], [0.42, 0.05], [0.74, 0.34], [1, 0]]);
+    disc(b.x + b.r * 0.24, b.y - b.r * 0.3, b.r * 0.84, '255,255,255', [[0, 0.95], [0.46, 0.62], [1, 0]]);
   }
-  for (const b of blobs.slice(1, 5)) {
-    const from = pen.rng.range(1.9, 2.6);
-    pen.line(Array.from({ length: 5 }, (_, i): P => { const a = from + i * 0.32; return [b.x + Math.cos(a) * b.r * 0.74, b.y + Math.sin(a) * b.r * 0.74]; }), 1.1, { color: '#6d5c70', alpha: 0.26, taper: [0.1, 0.1] });
+  for (const b of blobs.slice(1, 6)) {
+    const from = rng.range(1.7, 2.3);
+    pen.line(Array.from({ length: 6 }, (_, i): P => { const a = from + i * 0.3; const k = b.r * (0.8 - i * 0.05); return [b.x + Math.cos(a) * k, b.y + Math.sin(a) * k]; }), 1.5, { color: '#5f4f66', alpha: 0.3, taper: [0.05, 0.05] });
   }
-  if (grit) pen.grain({ x: -r, y: -r * flat, w: r * 2, h: r * 2 * flat }, grit, '#4a3b40', 0.3, 0.9);
+  if (grit) pen.grain({ x: -r, y: -r * flat, w: r * 2, h: r * 2 * flat }, grit, '#4a3b40', 0.34, 0.9);
   ctx.restore();
 }
 /** A thread of smoke that has begun to curl. */
@@ -166,6 +178,28 @@ function drop(pen: Pen, r: number, tail: number): void {
   const shape = curve([[r, 0], [r * 0.5, -r * 0.92], [-r * 0.5, -r * 0.72], [-r - tail, 0, 1], [-r * 0.5, r * 0.72], [r * 0.5, r * 0.92]]);
   pen.fill(shape, CLOT).inside(shape, () => { pen.fill(ellipse(r * 0.16, -r * 0.1, r * 0.8, r * 0.66), GORE); pen.fill(ellipse(r * 0.2, -r * 0.2, r * 0.5, r * 0.36), BLOOD); });
   pen.fill(ellipse(r * 0.34, -r * 0.4, r * 0.2, r * 0.12, -0.5), '#f0c9b0', 0.75);
+}
+/** Thrown out behind the wound, the way the bullet went: a torn blot, threads, and drops running ahead of them. Pass one colour or three, dark to light. */
+function spray(pen: Pen, len: number, colors: readonly string[]): void {
+  const { rng } = pen;
+  const u = len / 56;
+  const blot = (k: number, x: number): P[] => Array.from({ length: 14 }, (_, i): P => { const a = (i / 14) * TAU; const r = (5.4 + 6.5 * Math.max(0, Math.cos(a)) ** 2) * rng.range(0.74, 1.2) * k * u; return [x * u + Math.cos(a) * r, Math.sin(a) * r * 0.86]; });
+  const dark = colors[0] as string;
+  const mid = colors[1] ?? dark;
+  for (let i = 0; i < 24; i++) {
+    const a = rng.normal(0, 0.24);
+    const far = len * rng.range(0.36, 1) * Math.cos(a * 1.5);
+    const w = rng.range(0.9, 3) * u;
+    const color = i % 3 ? mid : dark;
+    // Threads sag a little and thin out before they break.
+    const sag = rng.range(-1.5, 3) * u;
+    pen.line([[2 * u, Math.sin(a) * 3 * u], [Math.cos(a) * far * 0.5, Math.sin(a) * far * 0.5], [Math.cos(a) * far * 0.84, Math.sin(a) * far * 0.84 + sag]], w, { color, taper: [1, 0.12], wobble: 0.5 });
+    if (i % 2) pen.fill(ellipse(Math.cos(a) * far, Math.sin(a) * far + sag, w * rng.range(0.9, 1.5), w * rng.range(0.45, 0.8), a), color);
+  }
+  for (let i = 0; i < 16; i++) { const a = rng.normal(0, 0.36); const d = len * rng.range(0.45, 1.02); pen.fill(ellipse(Math.cos(a) * d, Math.sin(a) * d * 0.9, rng.range(0.5, 1.6) * u, rng.range(0.4, 0.9) * u, a), i % 2 ? dark : mid); }
+  pen.fill(blot(1.12, 1), dark);
+  if (colors[1]) pen.fill(blot(0.84, 2), mid);
+  if (colors[2]) pen.fill(blot(0.42, 4), colors[2]);
 }
 /** Lies on the ground, so it is squashed by the way we look at it. */
 function stain(pen: Pen, ctx: Ctx, r: number, thrown: number): void {
@@ -276,7 +310,7 @@ const soft = (ctx: Ctx, r: number, stops: [number, number][]): void => {
 };
 /** Drawn in white where the colour is chosen by whoever uses it. */
 const cells = (): Cell[] => [
-  ...FLASHES.flatMap((s) => ([0, 1, 2] as const).map((f) => paintFlash(s, f))),
+  ...FLASHES.flatMap((s) => ([0, 1] as const).map((f) => paintFlash(s, f))),
   ...range(4).map((i): Cell => ({ name: `smoke.${i}`, box: [-34, -34, 34, 34], k: 1.9, paint: (pen, ctx) => puff(pen, ctx, 32, 8, 0.86, 0) })),
   ...range(2).map((i): Cell => ({ name: `wisp.${i}`, box: [-26, -58, 26, 8], k: 2, paint: (pen, ctx) => wisp(pen, ctx, i ? -3.6 : 4.2) })),
   ...range(3).map((i): Cell => ({ name: `dust.${i}`, box: [-34, -24, 34, 24], k: 1.7, paint: (pen, ctx) => puff(pen, ctx, 32, 9, 0.52, 90) })),
@@ -284,7 +318,7 @@ const cells = (): Cell[] => [
   { name: 'ember', box: [-3, -3, 3, 3], k: 5, paint: (_p, ctx) => soft(ctx, 3, [[0, 1], [0.35, 0.95], [0.6, 0.35], [1, 0]]) },
   { name: 'spark', box: [-17, -2.4, 6, 2.4], k: 4, paint: (pen) => { pen.line([[4.6, 0], [-4, 0], [-16, 0]], 3.4, { color: '#ffffff', alpha: 0.4, taper: [0.5, 0.02], wobble: 0 }); pen.line([[4.6, 0], [-2, 0], [-13, 0]], 1.7, { color: '#ffffff', taper: [0.8, 0.02], wobble: 0 }); } },
   {
-    name: 'glint', box: [-52, -52, 52, 52], k: 2.4,
+    name: 'glint', box: [-52, -52, 52, 52], k: 1.8,
     paint(pen, ctx) {
       soft(ctx, 34, [[0, 0.7], [0.3, 0.24], [1, 0]]);
       for (const [a, l, w] of [[0.1, 50, 4.4], [Math.PI + 0.1, 46, 4.4], [Math.PI / 2 + 0.1, 40, 3.8], [-Math.PI / 2 + 0.1, 50, 3.8], [0.86, 24, 2.4], [2.43, 20, 2.4], [-0.7, 25, 2.4], [-2.3, 22, 2.4]] as const) pen.fill([[Math.cos(a + 1.57) * w, Math.sin(a + 1.57) * w, 1], [Math.cos(a) * l, Math.sin(a) * l, 1], [Math.cos(a - 1.57) * w, Math.sin(a - 1.57) * w, 1]], '#ffffff', 0.92);
@@ -301,7 +335,7 @@ const cells = (): Cell[] => [
       ctx.globalAlpha = 1;
     },
   },
-  { name: 'bullet', box: [-8, -4, 8, 4], k: 10, paint: bullet },
+  { name: 'bullet', box: [-7, -4, 8, 4], k: 9, paint: bullet },
   { name: 'wake', box: [-104, -26, 12, 26], k: 2.2, paint: wake },
   {
     name: 'trail', box: [-60, -3, 60, 3], k: 1.6,
@@ -314,19 +348,7 @@ const cells = (): Cell[] => [
   { name: 'drop.0', box: [-7, -4, 5, 4], k: 6, paint: (pen) => drop(pen, 3, 1.6) },
   { name: 'drop.1', box: [-15, -4, 5, 4], k: 5, paint: (pen) => drop(pen, 2.7, 9) },
   { name: 'drop.2', box: [-5, -4, 5, 4], k: 6, paint: (pen) => drop(pen, 3.2, 0) },
-  ...range(2).map((i): Cell => ({
-    // Thrown out behind the wound, the way the bullet went.
-    name: `burst.${i}`, box: [-12, -26, 58, 26], k: 3,
-    paint(pen) {
-      const n = 13;
-      const crown: P[] = [];
-      for (let j = 0; j < n * 2; j++) { const a = -1.5 + (j / (n * 2 - 1)) * 3; const tip = j % 2 === 0; const r = (tip ? pen.rng.range(20, 42) : pen.rng.range(7, 13)) * (0.45 + 0.55 * Math.cos(a)); crown.push([Math.cos(a) * r, Math.sin(a) * r * 0.86, tip ? 1 : 0]); }
-      crown.push([-7, 6], [-9, 0], [-7, -6]);
-      const inner = (k: number, dx: number, dy: number): P[] => crown.map(([x, y, c]): P => [x * k + dx, y * k + dy, c ?? 0]);
-      pen.fill(crown, CLOT).fill(inner(0.85, 0.6, -0.8), GORE).fill(inner(0.53, 1, -1.2), BLOOD);
-      for (let j = 0; j < 15; j++) { const a = pen.rng.normal(0, 0.42); const r = pen.rng.range(24, 54); pen.fill(ellipse(Math.cos(a) * r, Math.sin(a) * r, pen.rng.range(0.8, 2.6), pen.rng.range(0.5, 1.4), a), j % 3 ? GORE : CLOT); }
-    },
-  })),
+  ...range(2).map((i): Cell => ({ name: `burst.${i}`, box: [-11, -24, 60, 24], k: 2.8, paint: (pen) => spray(pen, 56, [CLOT, GORE, BLOOD]) })),
   ...range(4).map((i): Cell => ({ name: `stain.${i}`, box: [-14, -7, 26, 8], k: 4, paint: (pen, ctx) => stain(pen, ctx, 3 + i * 1.3, i > 1 ? 5 : 0) })),
   { name: 'pool', box: [-52, -11, 52, 11], k: 3, paint: pool },
   ...range(3).map((i): Cell => ({ name: `wood.${i}`, box: [-11, -4, 11, 4], k: 5, paint: (pen) => splinter(pen, 11 + i * 4, 3.4 - i * 0.5) })),
@@ -338,13 +360,13 @@ const cells = (): Cell[] => [
     name: `grit.${i}`, box: [-56, -36, 56, 36], k: 1.7,
     paint(pen) {
       for (let j = 0; j < 5; j++) { const y = pen.rng.range(-26, 26); const x = pen.rng.range(-34, 10); pen.dry([[x - 18, y + pen.rng.range(-4, 4)], [x + 10, y], [x + 40, y + pen.rng.range(-6, 6)]], pen.rng.range(6, 15), '#ffffff', 0.55); }
-      for (let j = 0; j < 95; j++) { const a = pen.rng.next() * TAU; const d = Math.sqrt(pen.rng.next()); const s = pen.rng.range(0.6, 2.3); const x = Math.cos(a) * d * 52; const y = Math.sin(a) * d * 32; pen.fill([[x - s, y - s * 0.7, 1], [x + s * 0.8, y - s, 1], [x + s, y + s * 0.6, 1], [x - s * 0.4, y + s, 1]], j % 3 ? '#ffffff' : '#a08f88', pen.rng.range(0.6, 1)); }
+      for (let j = 0; j < 95; j++) { const a = pen.rng.next() * TAU; const d = Math.sqrt(pen.rng.next()); const s = pen.rng.range(0.6, 2.3); const x = Math.cos(a) * d * 52; const y = Math.sin(a) * d * 32; const t = pen.rng.range(0, TAU); pen.fill([0, 2, 3.4, 4.7].map((d): P => { const k = s * pen.rng.range(0.45, 1.15); return [x + Math.cos(t + d) * k * 1.3, y + Math.sin(t + d) * k, 1]; }), j % 3 ? '#ffffff' : '#a08f88', pen.rng.range(0.6, 1)); }
     },
   })),
   { name: 'rope', box: [-8, -3.2, 8, 3.2], k: 5, paint: rope },
-  { name: 'loop', box: [-26, -20, 26, 20], k: 4, paint: noose },
-  { name: 'card.back', box: [-8.5, -11.5, 8.5, 11.5], k: 6, paint: (pen) => card(pen, null) },
-  ...CARD_FACES.map((f): Cell => ({ name: `card.${f}`, box: [-8.5, -11.5, 8.5, 11.5], k: 6, paint: (pen) => card(pen, f) })),
+  { name: 'loop', box: [-24, -16, 27, 16], k: 3, paint: noose },
+  { name: 'card.back', box: [-8.5, -11.5, 8.5, 11.5], k: 4.4, paint: (pen) => card(pen, null) },
+  ...CARD_FACES.map((f): Cell => ({ name: `card.${f}`, box: [-8.5, -11.5, 8.5, 11.5], k: 4.4, paint: (pen) => card(pen, f) })),
   ...([0, 1, 2] as const).map((b): Cell => ({ name: `crow.${b}`, box: [-24, -26, 18, 24], k: 3.4, paint: (pen) => crow(pen, b) })),
   { name: 'feather', box: [-7, -2.5, 7, 2.5], k: 5, paint: (pen) => { pen.form([[-6, 0, 1], [-2, -1.7], [3, -1.4], [6, 0, 1], [2, 1.5], [-3, 1.4]], tone('#221c2b'), { depth: 0.6, outline: 0.5, rim: 0.4 }); pen.line([[-5, 0], [5, 0]], 0.4, { color: '#6d6478' }); } },
   {
@@ -354,7 +376,7 @@ const cells = (): Cell[] => [
   },
   {
     // For the finishing panel: strokes that all point at the wound.
-    name: 'rays', box: [-160, -160, 160, 160], k: 1.6,
+    name: 'rays', box: [-160, -160, 160, 160], k: 1.15,
     paint(pen) {
       for (let i = 0; i < 74; i++) {
         const a = (i / 74) * TAU + pen.rng.range(-0.03, 0.03);
@@ -363,29 +385,13 @@ const cells = (): Cell[] => [
       }
     },
   },
-  ...range(2).map((i): Cell => ({
-    // The same spray as `burst`, as a printer would cut it: one ink, big, with threads.
-    name: `ink.${i}`, box: [-20, -62, 150, 62], k: 2.2,
-    paint(pen) {
-      const crown: P[] = [];
-      const n = 17;
-      for (let j = 0; j < n * 2; j++) { const a = -1.25 + (j / (n * 2 - 1)) * 2.5; const tip = j % 2 === 0; const r = (tip ? pen.rng.range(34, 88) : pen.rng.range(12, 22)) * (0.35 + 0.65 * Math.cos(a) ** 2); crown.push([Math.cos(a) * r, Math.sin(a) * r * 0.8, tip ? 1 : 0]); }
-      crown.push([-9, 9], [-13, 0], [-9, -9]);
-      pen.fill(crown, '#ffffff');
-      for (let j = 0; j < 46; j++) {
-        const a = pen.rng.normal(0, 0.3);
-        const r = pen.rng.range(40, 142);
-        const s = pen.rng.range(0.8, 5.4) * (1.25 - r / 160);
-        pen.fill(ellipse(Math.cos(a) * r, Math.sin(a) * r, s * pen.rng.range(1, 2.4), s, a), '#ffffff');
-        if (j % 4 === 0) pen.line([[Math.cos(a) * 24, Math.sin(a) * 20], [Math.cos(a) * r, Math.sin(a) * r]], s * 0.9, { color: '#ffffff', taper: [1, 0.2] });
-      }
-    },
-  })),
+  // The same spray as a printer would cut it: one ink, and big.
+  ...range(2).map((i): Cell => ({ name: `ink.${i}`, box: [-24, -54, 142, 54], k: 1.7, paint: (pen) => spray(pen, 134, ['#ffffff']) })),
   {
     // Ground for the panel, and the rough edge of the letterbox.
-    name: 'brush', box: [-300, -10, 300, 34], k: 1.6,
+    name: 'brush', box: [-300, -10, 300, 24], k: 1.4,
     paint(pen) {
-      pen.fill([[-300, 6, 1], ...range(41).map((i): P => [-300 + i * 15, pen.rng.range(1, 6)]), [300, 6, 1], [300, 34, 1], [-300, 34, 1]], '#ffffff');
+      pen.fill([[-300, 6, 1], ...range(41).map((i): P => [-300 + i * 15, pen.rng.range(1, 6)]), [300, 6, 1], [300, 24, 1], [-300, 24, 1]], '#ffffff');
       for (let i = 0; i < 26; i++) { const x = pen.rng.range(-300, 180); const y = pen.rng.range(-7, 5); pen.dry([[x, y + 2], [x + 30, y], [x + pen.rng.range(50, 120), y + 1.5]], pen.rng.range(2, 6), '#ffffff', 0.95); }
     },
   },
@@ -404,18 +410,21 @@ export function atlas(fine = true): Atlas {
   const items = cells().map((c) => { const [l, t, r, b] = c.box; const k = c.k * quality; return { c, k, w: r - l, h: b - t, pw: Math.ceil((r - l) * k), ph: Math.ceil((b - t) * k), x: 0, y: 0 }; }).sort((a, b) => b.ph - a.ph);
   const keep = (p: (typeof items)[number], tex: Texture, unit: number) => out.set(p.c.name, { tex, unit, ax: -p.c.box[0] / p.w, ay: -p.c.box[1] / p.h, w: p.w, h: p.h });
   if (typeof document === 'undefined') { for (const p of items) keep(p, Texture.EMPTY, 1); return out; }
+  // Each picture goes where the skyline of those already placed is lowest.
   const wide = fine ? 2048 : 1024;
-  const pad = 2;
-  let x = pad;
-  let y = pad;
-  let row = 0;
+  const cellW = 4;
+  const sky = new Array<number>(wide / cellW).fill(0);
   for (const p of items) {
-    if (x + p.pw + pad > wide) { x = pad; y += row + pad; row = 0; }
-    p.x = x; p.y = y; x += p.pw + pad; row = Math.max(row, p.ph);
+    const span = Math.ceil((p.pw + 3) / cellW);
+    let best = Infinity;
+    let at = 0;
+    for (let i = 0; i + span <= sky.length; i++) { let top = 0; for (let j = i; j < i + span; j++) top = Math.max(top, sky[j] as number); if (top < best) { best = top; at = i; } }
+    p.x = at * cellW + 1; p.y = best + 1;
+    sky.fill(best + p.ph + 3, at, at + span);
   }
   const canvas = document.createElement('canvas');
   canvas.width = wide;
-  canvas.height = y + row + pad;
+  canvas.height = Math.max(...sky);
   const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
   ctx.lineJoin = ctx.lineCap = 'round';
   items.forEach((p, i) => {
