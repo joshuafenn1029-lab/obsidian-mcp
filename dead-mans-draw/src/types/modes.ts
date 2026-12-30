@@ -53,7 +53,8 @@ export interface Boon { id: string; name: string; text: string; icon: string }
 
 export type RunStep =
   | { kind: 'next'; encounter: Encounter }
-  | { kind: 'choose'; boons: Boon[] }
+  /** `run` is how things stand while the player chooses. */
+  | { kind: 'choose'; boons: Boon[]; run: ModeRun }
   | { kind: 'end'; won: boolean; run: ModeRun; best: boolean };
 
 export interface GalleryScore { points: number; hits: number; shots: number; bestCombo: number; seconds: number; medal: 0 | 1 | 2 | 3 }

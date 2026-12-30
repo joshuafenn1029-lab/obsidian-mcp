@@ -2,7 +2,7 @@
 import { createStore } from '../core/store';
 import type { Slot } from '../types/appearance';
 import type { TerritoryId } from '../types/common';
-import type { Encounter, GalleryScore, ModeId, ModeRun, QuickdrawScore } from '../types/modes';
+import type { Boon, Encounter, GalleryScore, ModeId, ModeRun, QuickdrawScore } from '../types/modes';
 import type { BoardFilter, Settlement } from '../types/systems';
 
 export type Route =
@@ -30,7 +30,7 @@ export type Route =
   | { at: 'outcome'; settlement: Settlement }
   | { at: 'rewards'; settlement: Settlement }
   /** Survival: pick one of three. */
-  | { at: 'boons' }
+  | { at: 'boons'; boons: Boon[]; run: ModeRun }
   | { at: 'run-over'; run: ModeRun; won: boolean; best: boolean }
   | { at: 'gallery' }
   | { at: 'gallery-over'; score: GalleryScore; coins: number; best: boolean }

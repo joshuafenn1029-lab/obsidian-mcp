@@ -106,7 +106,7 @@ export class DuelScene implements Scene {
     this.director = new Director({ sim: this.sim, camera: this.camera, fx: this.fx, env, views: { player: me, enemy: him }, settings, weapon, backdrop: (c) => this.backdrop(c) });
     this.offs.push(this.sim.events.onAny((ev) => this.hear(ev)), wireSound(this.sim, { player: weapon, enemy: weaponById(e.enemy.weaponId) }));
     hud.set({
-      on: true, phase: 'waiting', exchange: 0, exchanges: e.rules.exchanges, bullets: e.rules.bullets, weapon: weapon.name, call: null, hint: null, zone: null, paused: false, handed: settings.handed, trigger: settings.trigger,
+      on: true, phase: 'waiting', exchange: 0, exchanges: e.rules.exchanges, bullets: e.rules.bullets, weapon: weapon.name, call: null, hint: null, gun: 'waiting', gripping: false, zone: null, paused: false, handed: settings.handed, trigger: settings.trigger,
       player: { name: p.name, sub: weapon.name, bullets: e.rules.bullets, wounds: this.sim.player.wounds, hand: 'N', hat: true },
       enemy: { name: fullName(e.enemy), sub: weaponById(e.enemy.weaponId).name, bullets: e.rules.bullets, wounds: this.sim.enemy.wounds, hand: 'N', hat: true, stars: e.enemy.stars },
     });
@@ -321,7 +321,8 @@ export class DuelScene implements Scene {
     const { player } = sim;
     this.sights.update(dt, camera.toScreen(sim.aim), sim.aim.spread * camera.scale, player.state === 'aiming' ? 1 : sim.aim.ready, sim.aim.zone !== 'miss');
     const zone = this.o.settings.zoneLabel && player.state === 'aiming' && sim.aim.zone !== 'miss' ? sim.aim.zone : null;
-    if (zone !== hud.get().zone) hud.set({ zone });
+    const h = hud.get();
+    if (zone !== h.zone || player.state !== h.gun || sim.gripping !== h.gripping) hud.set({ zone, gun: player.state, gripping: sim.gripping });
     const size = 40 * v.scale;
     const x = this.o.settings.handed === 'right' ? v.w - v.safe.right - size - 26 * v.scale : v.safe.left + size + 26 * v.scale;
     const home = { x, y: v.h - v.safe.bottom - size - 22 * v.scale };

@@ -95,7 +95,7 @@ export function afterRewards(s: Settlement): void {
 export function rematch(): void { if (last) { leaveDuel(); introduce({ ...last, id: `${last.id}+` }); } }
 function take(step: RunStep): void {
   if (step.kind === 'next') { introduce(step.encounter); return; }
-  if (step.kind === 'choose') { swap({ at: 'boons' }); return; }
+  if (step.kind === 'choose') { swap({ at: 'boons', boons: step.boons, run: step.run }); return; }
   leaveDuel();
   swap({ at: 'run-over', run: step.run, won: step.won, best: step.best });
 }
