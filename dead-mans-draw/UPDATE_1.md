@@ -13,6 +13,9 @@ Nothing yet. For each: what happened, where, which phone.
 - [ ] Second and third times of day for the nine places (14 of 23 paintings). First version: one each. `ENVIRONMENTS` and the territories list them all; the loader falls back to the first.
 - [ ] An independent QA engineer (agent 10). First version: tested by the lead with the touch and WebKit tests.
 - [ ] A full pass on a real iPhone and a real Android phone: sound, silent switch, notch, home-screen icon, saving, heat and battery over half an hour.
+- [ ] Something to spend money on after training is bought out (around duel 250): finishes sold by the gunsmith.
+- [ ] Survival tuned for a real thumb with carried wounds and bullets. The rules are tested, the difficulty is not.
+- [ ] A survival or endless run continues after the app was closed. Now the run is lost, its records are kept.
 
 ## 3. Planned for the first version, first to slip if the allowance runs short
 

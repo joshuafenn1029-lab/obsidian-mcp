@@ -66,7 +66,7 @@ export function nextUp(p: Profile, back: Backstage, run: Run): Encounter | null 
       return base(man(LADDERS.survival.level(run.round) + (gear.level ?? 0), def.id), {
         ...(gear.distance ? { distance: gear.distance } : {}), rules: { ...STANDARD_RULES, bullets, grace: STANDARD_RULES.grace + (gear.grace ?? 0) }, playerWounds: { ...pack.wounds },
         stake: LADDERS.survival.stake * (gear.stake ?? 1), label: `Round ${run.round}`, ...(gear.armor ? { playerTraits: { armor: { chest: gear.armor } } } : {}),
-      } as Partial<Encounter>);
+      });
     }
     case 'distance': {
       const { from, step, end, level, stake } = LADDERS.distance;

@@ -68,7 +68,7 @@ export function hint(p: Profile, id: string): string {
   if (!t) return '';
   const { def } = t;
   switch (def.source) {
-    case 'start': return 'You arrived with it';
+    case 'start': return t.kind !== 'item' || p.owned.includes(id) ? 'You arrived with it' : 'Cut for somebody else';
     case 'shop': return `General store, ${money('price' in def ? (def.price ?? 0) : 0)}`;
     case 'boss': { const b = BOSSES.find((c) => c.rewards.includes(id)); return b ? `Taken from ${b.name}` : 'Taken from a boss'; }
     case 'legendary': { const l = LEGENDS.find((c) => c.reward === id); return l && p.registry[`legend-${l.key}`] ? `Carried by ${l.name}` : 'Carried by somebody out of a song'; }

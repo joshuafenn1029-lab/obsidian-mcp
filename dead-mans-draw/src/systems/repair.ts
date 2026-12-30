@@ -17,7 +17,8 @@ import { newBackstage, type Backstage } from './state';
 
 type Raw = Record<string, unknown>;
 export const isObject = (v: unknown): v is Raw => typeof v === 'object' && v !== null && !Array.isArray(v);
-const MOST = 1e12;
+/** Dates are milliseconds since 1970, so this has to be well above 1.8e12. */
+const MOST = 1e15;
 /** How many places, faces and beaten drifters are remembered. */
 export const MEMORY = 8;
 const itemIds = new Set(ITEMS.map((i) => i.id));

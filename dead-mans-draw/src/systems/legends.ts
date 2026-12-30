@@ -27,6 +27,7 @@ const CALLS: Record<string, (p: Profile, now: Now) => boolean> = {
   'mei-yuen': (p) => p.stats.fastestShot !== null && p.stats.fastestShot < 0.75,
   'auguste-pettibone': (p) => p.stats.untouched >= 20,
 };
+export const hasCall = (key: string): boolean => key in CALLS;
 /** A legend added later turns up for anybody with a career, until somebody writes down what calls him. */
 const someday = (p: Profile): boolean => p.stats.wins >= 60;
 

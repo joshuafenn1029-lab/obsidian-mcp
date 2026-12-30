@@ -23,9 +23,9 @@ const pct = (v: number): string => `${Math.round(v * 100)} %`;
 /** How much of `Training.tough` reaches a wound, see src/combat/duel.ts. */
 const TOUGH_REACHES = 0.6;
 
-const FIRST = [150, 400, 1000, 2400, 5000];
-const SECOND = [250, 650, 1500, 3200, 5600];
-const THIRD = [400, 900, 2000, 4000, 6000];
+const FIRST = [150, 500, 1400, 3200, 5500];
+const SECOND = [300, 900, 2200, 4200, 6000];
+const THIRD = [600, 1500, 3000, 4800, 6000];
 
 export const UPGRADES: readonly UpgradeDef[] = [
   { id: 'quick-draw', name: 'Quick Draw', blurb: 'Two hundred times a day in front of a mirror. The mirror always loses.', tier: 1, needs: 0, costs: FIRST, worth: [0.04, 0.07, 0.1, 0.125, 0.15], feeds: 'draw',

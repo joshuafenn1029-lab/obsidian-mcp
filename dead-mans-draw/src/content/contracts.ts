@@ -23,11 +23,14 @@ export function wage(level: number): number {
   return Math.round(lerp(a[1], b[1], Math.min(1, Math.max(0, (level - a[0]) / (b[0] - a[0])))));
 }
 
+/** Good wins per point of effort. A finished job is a pleasant surprise, not a second salary: about a quarter of what duels bring in. */
+const PAY = 0.55;
+
 interface Job {
   title: string;
   text: string;
   goal: number;
-  /** Worth this many good wins in coins. */
+  /** How much trouble it is; see PAY. */
   effort: number;
   targetId?: string;
   /** Nobody is sent after something he cannot find. */
@@ -64,25 +67,25 @@ export const CONTRACTS: Record<string, { weight: number; draft: Draft }> = {
   kind: { weight: 4, draft: (rng, here) => {
     const kinds = (Object.entries(here.archetypes) as [ArchetypeId, number][]).filter(([, w]) => w >= 2);
     const [kind] = rng.weighted(kinds, ([, w]) => w);
-    const goal = rng.int(2, 3);
+    const goal = rng.int(3, 4);
     return { title: `${Word(goal)} ${PEOPLE[kind]}`, text: `Beat ${NUMBER[goal]} ${PEOPLE[kind]}. ${here.name} has more than it needs.`, goal, effort: 1.5 + goal * 0.8,
       possible: (p) => isOpen(p, here.id), after: each((f) => f.win && f.enemy.archetype === kind) };
   } },
   alive: { weight: 4, draft: (rng) => {
-    const goal = rng.int(1, 3);
-    return { title: 'Still breathing', text: `Bring in ${goal === 1 ? 'one outlaw' : `${NUMBER[goal]} outlaws`} alive. The judge is tired of trying the dead.`, goal, effort: 1 + goal * 1.1, possible: anywhere, after: each((f) => f.alive) };
+    const goal = rng.int(2, 4);
+    return { title: 'Still breathing', text: `Bring in ${NUMBER[goal]} outlaws alive. The judge is tired of trying the dead.`, goal, effort: 1 + goal * 1.1, possible: anywhere, after: each((f) => f.alive) };
   } },
   clean: { weight: 3, draft: (rng) => {
-    const goal = rng.int(2, 3);
+    const goal = rng.int(4, 6);
     return { title: 'Mind the windows', text: `Win ${NUMBER[goal]} duels without a single miss. The glazier has stopped finding it funny.`, goal, effort: 1 + goal * 0.8, possible: anywhere, after: each((f) => f.clean) };
   } },
   untouched: { weight: 3, draft: (rng) => {
-    const goal = rng.int(2, 3);
+    const goal = rng.int(3, 5);
     return { title: 'Keep the shirt', text: `Win ${NUMBER[goal]} duels without being hit. You only have so many shirts.`, goal, effort: 1 + goal * 0.8, possible: anywhere, after: each((f) => f.win && f.result.untouched) };
   } },
   iron: { weight: 3, draft: (rng) => {
     const cls = rng.pick(['standard', 'heavy', 'fast', 'accurate', 'engraved'] as const);
-    const goal = rng.int(2, 3);
+    const goal = rng.int(4, 6);
     return { title: 'A matter of taste', text: `Win ${NUMBER[goal]} duels with ${KIND[cls]}. A gunsmith would like to be proved right.`, goal, effort: 1 + goal * 0.7,
       possible: (p) => p.weapons.owned.some((id) => weaponById(id).class === cls), after: each((f) => f.win && f.weaponClass === cls) };
   } },
@@ -92,48 +95,48 @@ export const CONTRACTS: Record<string, { weight: number; draft: Draft }> = {
       possible: (p) => modeById('distance').opens(p) || openDefs(p).some((t) => t.distance[1] >= paces + 5), after: each((f) => f.win && f.result.distance >= paces) };
   } },
   near: { weight: 2, draft: (rng) => {
-    const goal = rng.int(1, 2);
-    return { title: 'Close enough to smell', text: `Win ${goal === 1 ? 'a duel' : 'two duels'} at twelve paces or less. Bring manners.`, goal, effort: 0.8 + goal * 0.8,
+    const goal = rng.int(2, 3);
+    return { title: 'Close enough to smell', text: `Win ${NUMBER[goal]} duels at twelve paces or less. Bring manners.`, goal, effort: 0.8 + goal * 0.8,
       possible: (p) => modeById('closerange').opens(p) || openDefs(p).some((t) => t.distance[0] <= 10), after: each((f) => f.win && f.result.distance <= 12) };
   } },
   streak: { weight: 3, draft: (rng) => {
-    const goal = rng.int(3, 5);
+    const goal = rng.int(4, 6);
     return { title: 'Do not stop now', text: `Win ${NUMBER[goal]} duels in a row. Somebody has money on it. Quite a lot, by the look of him.`, goal, effort: goal * 0.75,
       possible: anywhere, after: (f, n) => (!fights(f) ? n : f.win ? n + 1 : f.loss ? 0 : n) };
   } },
   quick: { weight: 3, draft: (rng) => {
     const limit = rng.pick([0.95, 1.05, 1.15]);
-    const goal = rng.int(1, 3);
-    return { title: 'Before he blinks', text: `Win ${goal === 1 ? 'a duel' : `${NUMBER[goal]} duels`} with a first shot inside ${limit.toFixed(2)} seconds.`, goal, effort: 0.8 + goal * 0.7, possible: anywhere, after: each((f) => f.win && f.opener !== null && f.opener <= limit) };
+    const goal = rng.int(3, 5);
+    return { title: 'Before he blinks', text: `Win ${NUMBER[goal]} duels with a first shot inside ${limit.toFixed(2)} seconds.`, goal, effort: 0.8 + goal * 0.7, possible: anywhere, after: each((f) => f.win && f.opener !== null && f.opener <= limit) };
   } },
   hats: { weight: 3, draft: (rng) => {
-    const goal = rng.int(1, 2);
-    return { title: 'For the hatter', text: `Shoot ${goal === 1 ? 'a hat' : 'two hats'} off. The hatter pays for this. He sells the next one.`, goal, effort: 1 + goal * 0.9, possible: anywhere, after: each((f) => f.result.hatShot) };
+    const goal = rng.int(2, 3);
+    return { title: 'For the hatter', text: `Shoot ${NUMBER[goal]} hats off. The hatter pays for this. He sells the next one.`, goal, effort: 1 + goal * 0.9, possible: anywhere, after: each((f) => f.result.hatShot) };
   } },
   disarm: { weight: 3, draft: (rng) => {
-    const goal = rng.int(1, 3);
-    return { title: 'Unburdened', text: `Shoot the gun out of ${goal === 1 ? 'somebody’s hand' : `${NUMBER[goal]} hands`}, or the hand out of the fight.`, goal, effort: 0.8 + goal * 0.8, possible: anywhere, after: each((f) => f.result.disarmed) };
+    const goal = rng.int(2, 4);
+    return { title: 'Unburdened', text: `Shoot the gun out of ${NUMBER[goal]} hands, or the hands out of the fight.`, goal, effort: 0.8 + goal * 0.8, possible: anywhere, after: each((f) => f.result.disarmed) };
   } },
   heads: { weight: 2, draft: (rng) => {
-    const goal = rng.int(2, 3);
+    const goal = rng.int(3, 5);
     return { title: 'Above the collar', text: `Land ${NUMBER[goal]} head shots. The tailor asked, on account of the coats.`, goal, effort: 1 + goal * 0.8, possible: anywhere, after: (f, n) => n + (fights(f) ? f.result.headshots : 0) };
   } },
   street: { weight: 4, draft: (rng, here) => {
-    const goal = rng.int(3, 4);
+    const goal = rng.int(5, 7);
     return { title: `A quiet week in ${here.name.replace(/^The /, 'the ')}`, text: `Win ${NUMBER[goal]} duels there. It will not stay quiet, but it will know why.`, goal, effort: goal * 0.7,
       possible: (p) => isOpen(p, here.id), after: each((f) => f.win && f.encounter.mode === 'frontier' && f.encounter.territory === here.id) };
   } },
   brief: { weight: 3, draft: (rng) => {
-    const goal = rng.int(2, 4);
+    const goal = rng.int(4, 6);
     return { title: 'No small talk', text: `Finish ${NUMBER[goal]} duels in the first exchange. The client has a train to catch.`, goal, effort: 0.6 + goal * 0.7, possible: anywhere, after: each((f) => f.win && f.result.exchanges.length === 1) };
   } },
   night: { weight: 2, draft: (rng) => {
-    const goal = rng.int(1, 2);
-    return { title: 'Night work', text: `Win ${goal === 1 ? 'a duel' : 'two duels'} after dark. Nobody saw anything, and they would like to keep it so.`, goal, effort: 0.8 + goal * 0.8,
+    const goal = rng.int(3, 4);
+    return { title: 'Night work', text: `Win ${NUMBER[goal]} duels after dark. Nobody saw anything, and they would like to keep it so.`, goal, effort: 0.8 + goal * 0.8,
       possible: (p) => openDefs(p).some((t) => t.places.some((s) => s.time === 'night' && ENVIRONMENTS[s.env].times.includes('night') && s.weight >= 2)), after: each((f) => f.win && f.encounter.time === 'night') };
   } },
   kneel: { weight: 2, draft: (rng) => {
-    const goal = rng.int(2, 3);
+    const goal = rng.int(4, 6);
     return { title: 'Teach them to kneel', text: `Put ${NUMBER[goal]} bullets in legs. A preacher’s request. He says it is a figure of speech.`, goal, effort: 0.8 + goal * 0.6, possible: anywhere, after: (f, n) => n + (fights(f) ? f.result.zones.filter((z) => z === 'leg').length : 0) };
   } },
   finery: { weight: 2, draft: () => ({ title: 'Somebody worth robbing', text: 'Beat somebody rare or better. You will know them by the coat.', goal: 1, effort: 2.2, possible: (p) => p.stats.wins >= 6, after: each((f) => f.win && ['rare', 'epic', 'legendary', 'boss'].includes(f.enemy.rarity)) }) },
@@ -154,8 +157,8 @@ export function openContract(template: string, seed: number, worldSeed: number):
   const here = TERRITORIES[rng.int(0, TERRITORIES.length - 1)]!;
   const job = kind.draft(rng, here, worldSeed);
   const pay = rng.fork('pay');
-  const coins = Math.round((wage((here.levels[0] + here.levels[1]) / 2) * job.effort) / 5) * 5;
+  const coins = Math.round((wage((here.levels[0] + here.levels[1]) / 2) * job.effort * PAY) / 5) * 5;
   const reward: Reward = PRIZES.length && pay.chance(0.3) ? pay.pick(PRIZES) : { kind: 'coins', amount: coins };
-  const rarity = reward.kind === 'coins' ? (job.effort >= 3.4 ? 'rare' : job.effort >= 2.2 ? 'uncommon' : 'common') : rarityOf(reward);
+  const rarity = reward.kind === 'coins' ? (job.effort >= 4.4 ? 'rare' : job.effort >= 3.2 ? 'uncommon' : 'common') : rarityOf(reward);
   return { ...job, template, seed, tier: here.order, reward, rarity };
 }
