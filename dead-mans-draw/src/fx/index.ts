@@ -2,6 +2,7 @@
 // `behind` and `front` are in world space (the scene puts them under and over the duelists); `screen` is in game coordinates.
 import { Container, Graphics } from 'pixi.js';
 import type { Vec } from '../core/math';
+import type { TrickId } from '../types/duel';
 import type { Settings } from '../types/profile';
 import type { WeaponDef } from '../types/weapons';
 
@@ -47,6 +48,8 @@ export class Fx {
     this.screen.addChild(g);
     this.bits.push({ g, vx: 0, vy: 0, gravity: 0, life: seconds, max: seconds, spin: 0, grow: 0, floor: false });
   }
+  /** What a boss does to the player's eyes. The positions move, so they are functions; world space. Optional until drawn. */
+  trick?(trick: TrickId, at: { enemy: () => Vec; player: () => Vec }): void;
   /** Between exchanges: everything that floats goes, everything that lies on the ground stays. */
   settle(): void {}
   /** `dt` is duel time (slow motion slows it). */

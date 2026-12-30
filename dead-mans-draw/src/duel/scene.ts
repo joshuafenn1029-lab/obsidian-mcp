@@ -5,7 +5,7 @@ import { CharacterView } from '../character/view';
 import { DuelSim, separation } from '../combat';
 import { lookOf, skinById, weaponById } from '../content/weapons';
 import { ENVIRONMENTS, SIGNALS } from '../content/world';
-import { clamp, type Vec } from '../core/math';
+import { approach, clamp, lerp, type Vec } from '../core/math';
 import { freshSeed } from '../core/rng';
 import { enemySetup, type PlayerShadow } from '../enemies';
 import { Fx } from '../fx';
@@ -17,7 +17,7 @@ import type { Scene } from '../stage/stage';
 import { toGame, viewport } from '../stage/viewport';
 import type { Appearance } from '../types/appearance';
 import type { ArchetypeId } from '../types/common';
-import type { CombatStats, DuelEvent, DuelResult, TrickId } from '../types/duel';
+import type { CombatStats, DuelEvent, DuelResult, ExchangeRecord, TrickId, Zone } from '../types/duel';
 import { fullName } from '../types/enemies';
 import type { Encounter } from '../types/modes';
 import type { Settings } from '../types/profile';
@@ -44,6 +44,8 @@ export interface DuelOptions {
   onEvent?(e: DuelEvent): void;
 }
 
+const blend = (a: number, b: number, t: number): number => [16, 8, 0].reduce((sum, shift) => sum | (Math.round(lerp((a >> shift) & 255, (b >> shift) & 255, t)) << shift), 0);
+
 export class DuelScene implements Scene {
   readonly root = new Container();
   readonly camera = new Camera();
@@ -65,6 +67,9 @@ export class DuelScene implements Scene {
   private told = false;
   private outcome: DuelResult | null = null;
   private dead = false;
+  /** The lamps are out (the Widow). A shot lights everything for a moment. */
+  private readonly dark = { now: 0, target: 0, flash: 0 };
+  private lastRecord: ExchangeRecord = { n: 0, reaction: null, shotTime: null, zone: null, enemyShotTime: null, enemyZone: null, foul: false, nerve: 0 };
   /** Seconds left of the walk-up before the first exchange; null when it is over. */
   private opening: number | null = null;
 
@@ -172,12 +177,12 @@ export class DuelScene implements Scene {
     const person = (who: 'player' | 'enemy') => (who === 'player' ? sim.player : sim.enemy);
     this.o.onEvent?.(e);
     switch (e.type) {
-      case 'exchange': fx.settle(); hud.set({ hint: e.n === 1 ? 'Hold the iron' : null, call: null }); if (e.plan.banner) call('card', e.plan.banner); break;
+      case 'exchange': fx.settle(); this.dark.target = 0; this.lastRecord = { ...this.lastRecord, n: e.n, reaction: null, zone: null }; hud.set({ hint: e.n === 1 ? 'Hold the iron' : null, call: null }); if (e.plan.banner) call('card', e.plan.banner); break;
       case 'grip': if (e.on) hud.set({ hint: null }); break;
-      case 'signal': this.env.signal(); this.env.dim(0); call(e.dirty ? 'dirty' : 'draw', e.dirty ? 'He’s drawing!' : 'Draw!', e.dirty ? undefined : SIGNALS[sim.cfg.signal]); camera.shake(0.25); this.buzz(30); break;
+      case 'signal': this.env.signal(); call(e.dirty ? 'dirty' : 'draw', e.dirty ? 'He’s drawing!' : 'Draw!', e.dirty ? undefined : SIGNALS[sim.cfg.signal]); camera.shake(0.25); this.buzz(30); break;
       case 'foul': call('foul', 'Too soon', e.bulletLost ? 'You fumble, and lose a round' : 'You fumble the grip'); this.buzz([20, 40, 20]); break;
       case 'trick': this.trick(e.trick); break;
-      case 'draw': if (e.by === 'player') hud.set({ call: null }); break;
+      case 'draw': if (e.by === 'player') { hud.set({ call: null }); this.lastRecord = { ...this.lastRecord, n: sim.exchange, reaction: e.reaction, zone: null }; } break;
       case 'shot': {
         const d = person(e.by);
         const angle = Math.atan2(e.to.y - e.from.y, e.to.x - e.from.x);
@@ -186,11 +191,13 @@ export class DuelScene implements Scene {
         fx.muzzle(barrel, angle, setup.flash);
         fx.tracer(barrel, e.to, e.flight);
         camera.shake(0.32 + setup.stats.power / 400);
+        this.dark.flash = 0.11;
         if (e.by === 'player') { this.buzz(45); const r = sim.sinceSignal; if (r !== null && !e.outcome.lethal) hud.set({ zone: null }); }
         break;
       }
       case 'impact': {
         const { hit } = e;
+        if (hit.by === 'player') this.lastRecord = { ...this.lastRecord, zone: hit.zone };
         const dir = Math.atan2(hit.at.y - hit.from.y, hit.at.x - hit.from.x);
         if (hit.zone === 'miss') { const what = this.env.strike(hit.at); fx.debris(hit.at, what); }
         else if (hit.armored || hit.zone === 'gun') fx.sparks(hit.at, dir);
@@ -202,6 +209,7 @@ export class DuelScene implements Scene {
       case 'gun-lost': { if (e.why === 'stomach') break; const d = person(e.who); fx.toss(view(e.who).gunSprite(), d.toWorld(fromBone(d.animator.solved, d.hand === 'N' ? 'handN' : 'handF', { x: 0, y: 8 })), { x: -d.face * 60, y: -190 }, -d.face * 9); break; }
       case 'kneel': fx.dust({ x: person(e.who).x, y: -2 }); break;
       case 'down': fx.dust({ x: person(e.who).x - person(e.who).face * 40, y: -2 }, 2); break;
+      case 'exchange-over': this.report(); break;
       case 'over':
         this.outcome = e.result;
         this.overAt = 0;
@@ -221,9 +229,20 @@ export class DuelScene implements Scene {
       enemy: { ...h.enemy, bullets: sim.enemy.bullets, wounds: sim.enemy.wounds, hand: sim.enemy.hand, hat: sim.enemy.hat },
     });
   }
+  /** What the last shot did, in a few words, when the smoke clears and there is another exchange to come. */
+  private report(): void {
+    const { sim } = this;
+    if (sim.player.state === 'down' || sim.enemy.state === 'down') return;
+    const r = this.lastRecord;
+    const words: Partial<Record<Zone, string>> = { miss: 'Wide', gun: 'Out of his hand', hat: 'Hat off', gunArm: 'Gun arm', offArm: 'Winged', leg: 'Leg', stomach: 'Gut shot', chest: 'It rang like a bell', head: 'It rang like a bell' };
+    const text = r.zone ? words[r.zone] : null;
+    if (text) call('grade', text, r.reaction === null ? undefined : `${gradeReaction(r.reaction)}. ${r.reaction.toFixed(2)} s`);
+  }
   private trick(trick: TrickId): void {
     audio.play(trick === 'sand' ? 'trick.sand' : trick === 'glint' ? 'trick.glint' : trick === 'dark' ? 'trick.dark' : trick === 'rope' ? 'trick.rope' : trick === 'card' ? 'trick.card' : 'heartbeat');
-    if (trick === 'dark') this.env.dim(1);
+    if (trick === 'dark') this.dark.target = 1;
+    const hand = (who: 'player' | 'enemy') => () => { const d = who === 'player' ? this.sim.player : this.sim.enemy; return d.toWorld(fromBone(d.animator.solved, d.hand === 'N' ? 'handN' : 'handF', muzzleOffset(18))); };
+    this.fx.trick?.(trick, { enemy: hand('enemy'), player: hand('player') });
     if (trick === 'rope') this.camera.shake(0.4);
   }
   private buzz(pattern: number | number[]): void { if (this.o.settings.haptics) try { navigator.vibrate?.(pattern); } catch { /* not here */ } }
@@ -248,6 +267,7 @@ export class DuelScene implements Scene {
     this.me.apply(sim.player.animator.solved, sim.player.animator.pose, slow, this.env.wind);
     this.him.apply(sim.enemy.animator.solved, sim.enemy.animator.pose, slow, -this.env.wind);
     this.ground();
+    this.lamps(slow);
     this.open(real);
     if (!director.busy && this.opening === null) this.frame(false);
     camera.update(real);
@@ -258,6 +278,14 @@ export class DuelScene implements Scene {
     if (this.overAt !== null && !this.told) { this.overAt += real; if (this.overAt > 1.5 && !director.busy) { this.told = true; hud.set({ on: false }); this.o.onOver(this.outcome as DuelResult); } }
   }
 
+  private lamps(dt: number): void {
+    const { dark } = this;
+    dark.flash = Math.max(0, dark.flash - dt);
+    dark.now = dark.flash > 0 ? Math.min(dark.now, 0.12) : approach(dark.now, dark.target, 5, dt);
+    if (dark.now < 0.01 && dark.target === 0) dark.now = 0;
+    this.env.dim(dark.now);
+    this.people.tint = blend(0xffffff, 0x3a3350, dark.now);
+  }
   private ground(): void {
     const { light } = this.env;
     this.shadows.clear();
