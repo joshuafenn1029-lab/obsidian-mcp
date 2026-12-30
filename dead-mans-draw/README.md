@@ -36,6 +36,7 @@ Useful addresses while developing:
 | `ARCHITECTURE.md` | how it is built and why |
 | `design/GAME_DESIGN.md` | the rules and the numbers |
 | `design/ART_BIBLE.md` | how it looks |
+| `UPDATE_1.md` | what the first version leaves out, and what comes next |
 | `ROADMAP.md`, `KNOWN_ISSUES.md`, `DEVELOPMENT_LOG.md` | where it stands |
 | `ASSET_MANIFEST.md` | what is made from what |
 | `CLAUDE.md` | who may change what |
