@@ -94,7 +94,7 @@ function person(o: Wish): EnemyProfile {
     if (!used?.outfits.has(outfitKey(appearance))) break;
   }
   used?.outfits.add(outfitKey(appearance));
-  for (const s of ['hat', 'coat'] as const) { const id = appearance.items[s]; if (id) used?.taken.add(id); }
+  for (const s of ['hat', 'coat', 'vest', 'pants', 'boots'] as const) { const id = appearance.items[s]; if (id) used?.taken.add(id); }
 
   const iron = root.fork('iron');
   const guns = GUNS[archetype];
@@ -116,7 +116,7 @@ function person(o: Wish): EnemyProfile {
     nickname: nickname(talk, archetype, appearance, age, odd, used?.nick),
     appearance, weaponId, ...(skinId ? { skinId } : {}), territory: o.territory, level, rarity, stars: starsOf(level, archetype, rarity), bounty: bountyOf(level, WORTH[rarity] * talk.range(0.94, 1.03)),
     crime, bio: bio(talk, archetype, appearance, odd, seen),
-    lines: { intro: fresh(talk, LINES[archetype].intro, used?.lines), win: talk.pick(LINES[archetype].win), lose: talk.pick(LINES[archetype].lose) },
+    lines: { intro: fresh(talk, LINES[archetype].intro, used?.lines), win: talk.pick(LINES[archetype].win), lose: talk.pick(LINES[archetype].lose.filter((l) => appearance.items.hat || !l.includes('hat'))) },
     skill: talents(root.fork('talent'), archetype, level),
     traits: SHEETS[archetype].traits(level), tricks: tricks(root.fork('tricks'), archetype, rarity, level),
   };

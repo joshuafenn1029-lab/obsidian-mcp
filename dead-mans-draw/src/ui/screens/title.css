@@ -9,5 +9,5 @@
 @keyframes mark-in { from { transform: scale(1.3) rotate(-2deg); opacity: 0; } }
 .begin { position: absolute; left: 0; right: 0; bottom: calc(var(--safe-bottom, 0px) + 2.5rem); font-size: 1.75rem; text-shadow: -.06rem .1rem 0 var(--ink), 0 0 .2rem var(--ink); animation: in-fade 500ms 700ms backwards, wait 2.6s 1.4s ease-in-out infinite; }
 .blurb { position: absolute; left: 0; right: 0; bottom: calc(var(--safe-bottom, 0px) + .8rem); font-size: var(--t-text); text-shadow: 0 .06rem 0 var(--ink), 0 0 .2rem var(--ink), 0 0 .2rem var(--ink); animation: in-fade 500ms 900ms backwards; }
-@keyframes wait { 50% { opacity: .55; } }
+@keyframes wait { 50% { opacity: .72; } }
 @media (prefers-reduced-motion: reduce) { .wordmark, .begin { animation: none; } }

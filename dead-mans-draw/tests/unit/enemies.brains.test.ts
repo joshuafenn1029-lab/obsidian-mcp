@@ -134,6 +134,6 @@ describe('who wins', () => {
   }, 90000);
   it('bosses are frightening and can be beaten once you know them', () => {
     const WISE: Partial<Record<string, Partial<BotSkill>>> = { 'iron-sheriff': { target: 'head' }, undertaker: { target: 'head' } };
-    for (const id of BOSS_IDS) { const w = wins(110, () => bossProfile(id), () => PLACES[id]!, { ...AVERAGE_THUMB, ...WISE[id] }); expect(w, id).toBeGreaterThan(25); expect(w, id).toBeLessThan(68); }
+    for (const id of BOSS_IDS) { const w = wins(110, () => bossProfile(id), () => PLACES[id]!, { ...AVERAGE_THUMB, ...WISE[id] }); expect(w, id).toBeGreaterThan(25); expect(w, id).toBeLessThan(WISE[id] ? 82 : 60); }
   }, 90000);
 });

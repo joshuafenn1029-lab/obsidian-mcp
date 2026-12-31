@@ -67,6 +67,7 @@
 .scroll-x, .scroll-y { scrollbar-width: none; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
 .scroll-x { overflow: auto hidden; }
 .scroll-y { overflow: hidden auto; }
+[data-rotated='true'] .scroll-x, [data-rotated='true'] .scroll-y { touch-action: none; }
 .scroll-x::-webkit-scrollbar, .scroll-y::-webkit-scrollbar { display: none; }
 
 [data-press] { transition: transform 90ms var(--settle), opacity 90ms; }

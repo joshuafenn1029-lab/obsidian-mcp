@@ -6,11 +6,12 @@ import { beamSkin, stone, wood } from '../kit/build';
 import { cactusArt, tuftArt } from '../kit/drawings';
 import { strata } from '../kit/finish';
 import { bark, crag, floor, ground, pineArt, tree, tube } from '../kit/land';
-import { blurred, pebble, range, scatter, sprite, type Range } from '../kit/nature';
+import { blurred, pebble, scatter, sprite } from '../kit/nature';
 import type { SliceTools } from '../kit/render';
 import { Spot, type Skin, type V3, type World } from '../kit/solid';
 import { day, dusk, night, spot } from './light';
 import type { Layer, Place } from './place';
+import { hills } from './hills';
 import { bell } from './town';
 
 /** The floor with stones on it; every open place has one. */
@@ -24,13 +25,6 @@ export const field = (h: number, o: { stones: string[]; n?: number; big?: number
     scatter(rng, o.n ?? 140, { x: o.x ?? 1500, z0: -560, z1: 2600 }, (p) => pebble(pen, t, p, rng.range(1.3, 4.6) * (rng.chance(0.08) ? o.big ?? 2.4 : 1), rng.pick(o.stones)));
   },
 });
-/** Hills behind whatever stands in a layer. */
-export const hills = (list: (Omit<Range, 'color' | 'lit'> & { color: string; lit: string; air: number })[], at: number, sunX = 0): Layer['over'] => (ctx, pen, t) => {
-  ctx.globalCompositeOperation = 'destination-over';
-  // The nearest range is painted first, because everything goes underneath.
-  for (const r of [...list].reverse()) { const c = (a: number, x: string): string => mix(x, t.hazeColor(210, at), a); range(pen, { ...r, color: c(r.air, r.color), lit: c(r.air * (r.kind === 'peak' ? 0.35 : 0.8), r.lit) }, sunX); }
-  ctx.globalCompositeOperation = 'source-over';
-};
 const wide = (name: string, h: number, depth: number, res: number, over?: Partial<Layer>): Layer => ({ name, layers: [name], depth, x0: -1050, y0: -620, x1: 1050, y1: name === 'near' ? 90 : -h + 40, res, stuff: true, ...over });
 const tufts = (world: World, rng: Rng, n: number, color: string, area: { x0: number; x1: number; z0: number; z1: number }, size = 1): void => { for (let i = 0; i < n; i++) { const z = rng.range(area.z0, area.z1); const s = rng.range(0.7, 1.5) * size; world.card([rng.sign() * rng.range(area.x0, area.x1), -3, z], 70 * s, 46 * s, tuftArt(color, 22, 70, 46, 1 + (i % 4)), {}, { casts: z > 0 }); } };
 

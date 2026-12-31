@@ -22,7 +22,10 @@ const BILL: Record<Exclude<ModeId, 'frontier'>, { ink: string; picture: () => pr
 const RUNS: ModeId[] = ['endless', 'survival', 'distance', 'closerange', 'bossrush'];
 export function Modes() {
   useEffect(() => { frameFigure('away'); return () => frameFigure('menu'); }, []);
-  const start = (id: ModeId) => { if (id === 'accuracy') void startGallery(); else if (id === 'quickdraw') void startQuickdraw(); else startRun(id as DuelModeId); };
+  const start = (id: ModeId) => {
+    const shut = (e: unknown) => { console.error(e); toast('The range is shut today.', 'lock'); };
+    if (id === 'accuracy') startGallery().catch(shut); else if (id === 'quickdraw') startQuickdraw().catch(shut); else startRun(id as DuelModeId);
+  };
   return (
     <div class="screen modes">
       <div class="off-wall" />

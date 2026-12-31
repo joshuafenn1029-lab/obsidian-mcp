@@ -46,11 +46,11 @@ const k = (level: number): number => (clamp(level, 1, 50) - 1) / 49;
 const calm = (from: number, to: number) => (level: number): Traits => ({ composure: lerp(from, to, k(level)) });
 
 export const SHEETS: Record<ArchetypeId, Sheet> = {
-  drunk: { pace: 0.93, spread: 0.32, split: [0.38, 0.3], error: [35, 19.5, 13.5, 9, 7.5, 7], style: 'drunk',
+  drunk: { pace: 0.93, spread: 0.32, split: [0.38, 0.3], error: [36, 18, 12.5, 8, 6, 5], style: 'drunk',
     aims: { chest: [2, 4], stomach: [2, 3], leg: [3, 1], offArm: [1, 0.5], gunArm: [1, 1], hat: [1, 0.3], head: [0, 1] },
     lean: { reaction: -0.12, accuracy: -0.08, steadiness: -0.2, nerve: 0.15, cunning: -0.08 },
     traits: (l) => ({ sway: lerp(15, 22, k(l)), composure: 0.45 }) },
-  kid: { pace: 0.85, spread: 0.2, split: [0.28, 0.36], error: [55, 38, 31, 25.5, 19.5, 17], style: 'coiled',
+  kid: { pace: 0.85, spread: 0.2, split: [0.28, 0.36], error: [58, 40, 32, 25.5, 19.5, 17], style: 'coiled',
     aims: { chest: [3, 5], stomach: [1, 1], head: [1, 2], leg: [2, 0.5], gunArm: [1, 1] },
     lean: { reaction: 0.2, draw: 0.18, accuracy: -0.2, nerve: -0.22, steadiness: -0.12 },
     traits: () => ({}) },
@@ -62,11 +62,11 @@ export const SHEETS: Record<ArchetypeId, Sheet> = {
     aims: { chest: [3, 6], stomach: [3, 3], leg: [1, 0] },
     lean: { reaction: 0.08, draw: 0.08, cunning: -0.08 },
     traits: calm(0.25, 0.6) },
-  showman: { pace: 1.04, spread: 0.17, split: [0.2, 0.22], error: [66, 31, 25.5, 21, 14.5, 13], style: 'swaggering',
+  showman: { pace: 1.04, spread: 0.17, split: [0.2, 0.22], error: [62, 31, 25, 18.5, 12, 10.5], style: 'swaggering',
     aims: { chest: [3, 5], head: [0.5, 1.5], hat: [2, 1], stomach: [1, 1], gunArm: [1, 1] },
     lean: { cunning: 0.2, draw: 0.08, steadiness: -0.08, nerve: -0.06 },
     traits: calm(0.2, 0.5) },
-  heavy: { pace: 1.16, spread: 0.18, split: [0.3, 0.36], error: [58, 43, 40, 34, 25.5, 22.5], style: 'slouched',
+  heavy: { pace: 1.16, spread: 0.18, split: [0.3, 0.36], error: [58, 38, 34, 30, 24, 21], style: 'slouched',
     aims: { chest: [2, 5], stomach: [4, 4], leg: [2, 0.5] },
     lean: { reaction: -0.14, draw: -0.14, steadiness: 0.16, nerve: 0.14, cunning: -0.08 },
     traits: (l) => ({ armor: { chest: 1 }, composure: lerp(0.55, 0.8, k(l)), lastBreath: lerp(0, 0.2, k(l)) }) },

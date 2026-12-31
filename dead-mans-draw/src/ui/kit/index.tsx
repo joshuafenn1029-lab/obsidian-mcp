@@ -31,7 +31,6 @@ export const Sign = (p: Pressable & { point?: 'left' | 'right'; fresh?: boolean 
 export const Round = (p: Pressable & { brass?: boolean }) => <button {...press(p, `round ${p.brass ? 'brass' : ''}`)}>{p.children}</button>;
 export const Tag = (p: Pressable & { on?: boolean }) => <button {...press({ cue: 'ui.tab', ...p }, `tag ${p.on ? 'on' : ''}`)} aria-pressed={p.on ?? false}>{p.children}</button>;
 export const Bare = (p: Pressable & { pressed?: boolean }) => <button {...press(p, 'bare')} {...(p.pressed === undefined ? {} : { 'aria-pressed': p.pressed })}>{p.children}</button>;
-export const Ticket = (p: Pressable) => <button {...press(p, 'ticket')}>{p.children}</button>;
 export const Back = ({ onClick = back, children = 'Back', class: cls }: Pressable) => <button {...press({ onClick, cue: 'ui.back', ...(cls ? { class: cls } : {}) }, 'back')}><img src={sprite('hand')} alt="" />{children}</button>;
 
 const count = new Intl.NumberFormat('en-US');

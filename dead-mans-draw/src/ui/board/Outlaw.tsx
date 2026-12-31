@@ -50,12 +50,10 @@ export function Outlaw({ id }: Extract<Route, { at: 'outlaw' }>) {
       <div class="in-hand"><Poster of={v} w={15.4} bare={v.stampDue} /></div>
       {e ? (
         <Surface kind="paper" folded seed={26} class="dossier on-paper in-slide">
-          <div><h1 class="show">{known(e)}</h1><p class="aka">{boss ? boss.epithet : e.nickname ? `Christened ${born(e)}` : 'No other name'}<Stars n={v.stars} color="#a8772a" /></p></div>
+          <div class="top"><h1 class="show">{known(e)}</h1><p class="aka">{boss ? boss.epithet : e.nickname ? `Christened ${born(e)}` : 'No other name'}<Stars n={v.stars} color="#a8772a" /></p><p class="note crime">{e.crime}.</p></div>
           <div class="halves scroll-y">
-            <div><p class="note crime">{e.crime}.</p><p class="story">{e.bio}</p>
-              <dl><div><dt>{boss ? 'Known for' : HABITS[e.archetype].name}</dt><dd>{boss ? boss.hook : `${HABITS[e.archetype].habit} ${HABITS[e.archetype].advice}`}</dd></div></dl></div>
-            <div><div class="note record">{v.record && notes(v.record, pro(e).he).map((t) => <p key={t}>{t}</p>)}</div>
-              <dl class="short"><div><dt>Carries</dt><dd>{weaponById(e.weaponId).name}</dd></div><div><dt>Found in</dt><dd>{place}</dd></div><div><dt>Has paid you</dt><dd><Coins n={v.record?.paid ?? 0} /></dd></div></dl></div>
+            <div><dl><div><dt>{boss ? 'Known for' : HABITS[e.archetype].name}</dt><dd>{boss ? boss.hook : `${HABITS[e.archetype].habit} ${HABITS[e.archetype].advice}`}</dd></div></dl><p class="story">{e.bio}</p></div>
+            <div><dl class="short"><div><dt>Carries</dt><dd>{weaponById(e.weaponId).name}</dd></div><div><dt>Found in</dt><dd>{place}</dd></div><div><dt>Has paid</dt><dd><Coins n={v.record?.paid ?? 0} /></dd></div></dl><div class="note record">{v.record && notes(v.record, pro(e).he).map((t) => <p key={t}>{t}</p>)}</div></div>
           </div>
           <div class="row"><span class="fine soft">{v.record?.wins ? 'Beaten before, so the poster pays a third.' : 'The first win pays the poster in full.'}</span><Plate disabled={!ready} onClick={() => challengeTerritory(v.territory, v.kind === 'boss' ? { boss: true } : { enemyId: v.id })}>{ready ? `Hunt ${pro(e).him}` : land?.open ? 'Will not see you yet' : 'The road is closed'}</Plate></div>
         </Surface>

@@ -9,7 +9,8 @@ import { crag, floor, ground, tube } from '../kit/land';
 import { sprite } from '../kit/nature';
 import { Noise, smooth } from '../kit/noise';
 import { Spot, type Finish, type Flat, type Skin, type V3, type World } from '../kit/solid';
-import { field, hills, scrub } from './country';
+import { field, scrub } from './country';
+import { hills } from './hills';
 import { day, dusk, night, spot } from './light';
 import type { Place } from './place';
 

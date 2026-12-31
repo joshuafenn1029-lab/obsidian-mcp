@@ -86,7 +86,7 @@ const trickshooter: Mind = (m, a) => {
 
 /** Honest speed. The same time in every exchange, no feints, never early. He may miss once. He has never missed twice. */
 const sheriff: Mind = (m, a) => {
-  a.pace *= 1 + m.luck.normal(0, 0.1);
+  a.pace *= 1 + m.luck.normal(0, 0.15);
   if (m.landed === false) press(a, 1, 0.42);
 };
 
@@ -155,6 +155,8 @@ export function ordinary(e: EnemyProfile, gun: CombatStats): Self {
   const off = (key: keyof typeof usual): number => clamp(e.skill[key] - usual[key], -0.15, 0.15);
   const pace = paceOf(e.archetype, e.level) * (1 - 0.35 * off('reaction') - 0.3 * off('draw') + 0.1 * off('nerve')) + (gun.drawTime - PLAIN.drawTime) * 0.55;
   const error = errorOf(e.archetype, e.level) * (1 - 1.1 * off('accuracy') - 0.5 * off('steadiness')) * (gun.spread / PLAIN.spread) ** 0.4;
+  // The better they are, the harder their timing is to read.
+  const spread = sheet.spread * lerp(1, 1.35, (e.level - 1) / 49);
   const aims = blend(sheet.aims, (e.level - 1) / 49);
-  return { e, gun, mind: MINDS[e.archetype], day: () => ({ pace, spread: sheet.spread, split: sheet.split, error, aims: { ...aims }, fakes: [], tricks: [...e.tricks] }) };
+  return { e, gun, mind: MINDS[e.archetype], day: () => ({ pace, spread, split: sheet.split, error, aims: { ...aims }, fakes: [], tricks: [...e.tricks] }) };
 }

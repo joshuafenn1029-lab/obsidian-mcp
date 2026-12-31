@@ -2,12 +2,11 @@
  * Paints the interface's own materials and small things with the game's pen. Open the page to look at them;
  * `node lab/ui.bake.mjs` writes them to src/ui/assets as WebP. Units are CSS pixels at 1 rem = 16.
  */
-import { BLOOD, INK, mix, rgba, tone, type Tone } from '../src/art/color';
+import { BLOOD, INK, tone, type Tone } from '../src/art/color';
 import { curve, ellipse, moved, Pen, sheet, type Curve, type P } from '../src/art/pen';
 import { cast, cut, grain, nail, screw, star, thread, tinStar } from '../src/ui/art/craft';
 
 export interface Piece { w: number; h: number; scale?: number; seed?: number; paint(pen: Pen): void }
-const BONE = '#f4ead2';
 
 /* ------------------------------------------------------------- plates to press */
 
@@ -147,11 +146,6 @@ const cartridge: Piece = { w: 14, h: 38, scale: 4, seed: 4, paint(pen) {
   pen.fill([[8.4, 14.4, 1], [9.5, 14.4, 1], [9.7, 32, 1], [8.5, 32, 1]], GOLD.rim, 0.95);
   pen.form([[1.6, 32.4, 1], [12.6, 32.4, 1], [12.6, 35.4, 1], [1.6, 35.4, 1]], GOLD, { depth: 1, outline: 1, rim: 0.5 });
   pen.line([[2.8, 16.2], [11.4, 16.2]], 0.6, { color: GOLD.line, alpha: 0.7 });
-} };
-/** What is left in the loop once it has been fired. */
-const spent: Piece = { w: 14, h: 38, scale: 4, seed: 4, paint(pen) {
-  pen.fill(ellipse(7.1, 13.4, 4, 1.6), INK, 0.75);
-  pen.line([[3.2, 13.4], [7.1, 11.9], [11, 13.4]], 0.9, { color: HIDE.light, alpha: 0.6 });
 } };
 /** Strip of cartridge belt; the loops go on top. 3-slice: 12 at either end. */
 const belt: Piece = { w: 96, h: 26, scale: 4, seed: 9, paint(pen) {
@@ -336,14 +330,6 @@ const peg: Piece = { w: 46, h: 40, scale: 4, seed: 3, paint(pen) {
   pen.line([[23, 12], [27, 9.4], [25.4, 4.6], [21, 5.4], [20.6, 8]], 2, { taper: [0.9, 0.7] });
   pen.form([[23, 11], [27, 13.4], [42, 25], [42, 29.6], [37, 30], [23, 21], [9, 30], [4, 29.6], [4, 25], [19, 13.4]], tone('#8a5a34'), { depth: 2.4, outline: 1.5 });
 } };
-const bell: Piece = { w: 64, h: 64, scale: 4, seed: 3, paint(pen) {
-  const t = tone('#a9782f', 0.5);
-  pen.form([[27, 4, 1], [37, 4, 1], [37, 12, 1], [27, 12, 1]], tone('#4a3324'), { depth: 1.6, outline: 1.3 });
-  pen.form(ellipse(32, 54, 5, 5), t, { depth: 1.8, outline: 1.3 });
-  const b = curve([[32, 9], [43, 13], [47, 26], [49, 40], [57, 50, 1], [7, 50, 1], [15, 40], [17, 26], [21, 13]]);
-  pen.form(b, t, { depth: 5, outline: 2 });
-  pen.inside(b, () => { pen.line([[14, 41], [32, 44], [50, 41]], 1); pen.line([[17, 24], [32, 26.6], [47, 24]], 0.8); pen.fill([[36, 13], [41, 18], [43, 34], [39, 26]], t.rim, 0.75); pen.hatch({ x: 8, y: 26, w: 24, h: 24 }, { angle: 1.1, gap: 2.4, w: 0.6, alpha: 0.5 }); });
-} };
 /** Trail dust, for whatever lands on the paper. */
 const puff: Piece = { w: 160, h: 60, scale: 2, seed: 19, paint(pen) {
   const t = tone('#d6bd8c');
@@ -478,14 +464,13 @@ export const PIECES: Record<string, Piece> = {
   iron: plate('#55504e', false, 0.2), 'iron-down': plate('#55504e', true, 0.2),
   rivet: boss('#c08f3c', false), 'rivet-down': boss('#c08f3c', true), 'rivet-iron': boss('#4b4645', false, 0.2), 'rivet-iron-down': boss('#4b4645', true, 0.2),
   'sign-right': sign('right', 3), 'sign-left': sign('left', 8), board: sign('none', 21),
-  hand, coin, purse, cartridge, spent, belt, loop, lock,
+  hand, coin, purse, cartridge, belt, loop, lock,
   'mark-common': tack, 'mark-uncommon': stud, 'mark-rare': concho('#a9b0b3', 8, 'dot'), 'mark-epic': concho('#cf9f43', 6, 'star'), 'mark-legendary': crown, 'mark-boss': markBoss,
   'seal-skull': sealSkull, 'seal-star': sealStar, 'seal-tick': sealTick,
   tag: tag('#d8c08d', 3), 'tag-on': tag('#e9cd8a', 3), ticket, strip, cubby: cubby(false), 'cubby-on': cubby(true),
-  lantern, chain, target, hole, dice, mirror, peg, bell, puff, post, 'stamp-hand': stampHand,
+  lantern, chain, target, hole, dice, mirror, peg, puff, post, 'stamp-hand': stampHand,
   bottle, bandage, lid, foot, cup, oil, chalk, splint, crutch, key, milestone, 'medal-1': { ...stud, scale: 10 }, 'medal-2': { ...concho('#a9b0b3', 8, 'dot'), scale: 10 }, 'medal-3': { ...concho('#cf9f43', 6, 'star'), scale: 10 },
 };
-void rgba; void mix; void BLOOD; void BONE;
 
 function render(p: Piece): HTMLCanvasElement {
   const s = sheet(p.w, p.h, p.scale ?? 3);

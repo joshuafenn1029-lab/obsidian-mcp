@@ -13,6 +13,7 @@ import { type } from './art/print';
 import { loadMaterials, loadSprites } from './art/textures';
 import { useStore } from './hooks';
 import { Hud } from './hud/Hud';
+import { installGlide } from './kit/glide';
 import { installPress } from './kit/press';
 import { hushTip, said } from './kit/say';
 import { Say } from './kit/Say';
@@ -43,6 +44,7 @@ export function mountUi(): void {
   const el = document.getElementById('ui');
   if (!el) return;
   void loadSprites(); void loadMaterials(); void type();
+  installGlide(el);
   installPress(el);
   document.addEventListener('keydown', onKey);
   render(<App />, el);

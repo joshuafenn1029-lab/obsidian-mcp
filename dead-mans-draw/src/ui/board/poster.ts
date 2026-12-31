@@ -6,7 +6,6 @@ import { INK } from '../../art/color';
 import { curve, ellipse, Pen, sheet } from '../../art/pen';
 import { hashSeed } from '../../core/rng';
 import { portrait } from '../../character/pictures';
-import { territoryById } from '../../content/world';
 import type { Appearance } from '../../types/appearance';
 import type { PosterView } from '../../types/systems';
 import { cast, torn } from '../art/craft';
@@ -172,4 +171,3 @@ function queue<T>(job: () => Promise<T>): Promise<T> {
   last = next.catch(() => {});
   return next;
 }
-export const territoryName = (v: PosterView): string => territoryById(v.territory).name;

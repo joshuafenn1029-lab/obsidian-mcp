@@ -4,10 +4,11 @@ import { ellipse, type P } from '../../src/art/pen';
 import { Rng } from '../../src/core/rng';
 import { barrel, beamSkin, crate, house, plain, rail, shakes, stone, trough, wagon, wood, opening } from '../kit/build';
 import { horseArt, signArt, tuftArt } from '../kit/drawings';
-import { blurred, pebble, range, scatter, sprite } from '../kit/nature';
+import { blurred, pebble, scatter, sprite } from '../kit/nature';
 import { Noise, smooth } from '../kit/noise';
 import { seen, Spot, type Finish, type V3, type World } from '../kit/solid';
-import { night } from './light';
+import { hills } from './hills';
+import { day, night } from './light';
 import type { Layer, Place } from './place';
 
 const EYE = { h: 104, d: 900, x: 0 };
@@ -135,11 +136,7 @@ const layers = (): Layer[] => [
     } },
   { name: 'far', layers: ['far'], depth: 0.2, x0: -420, y0: -292, x1: 420, y1: -40, res: 1.9, ink: 0.9, quality: 0.8,
     over: (ctx, pen, t) => {
-      ctx.globalCompositeOperation = 'destination-over';
-      const c = (a: number, x: string): string => mix(t.hazeColor(170, -110), x, a);
-      range(pen, { base: -100, tall: 44, color: c(0.42, '#8a5a50'), lit: c(0.2, '#c98a60'), kind: 'mesa', seed: 5, size: 170, from: -430, to: 430 }, -6);
-      range(pen, { base: -100, tall: 72, color: c(0.26, '#9a6a66'), lit: c(0.1, '#d9a070'), kind: 'mesa', seed: 2, size: 230, from: -430, to: 430 }, -6);
-      ctx.globalCompositeOperation = 'source-over';
+      hills([{ base: -100, tall: 72, color: '#9a6a66', lit: '#d9a070', kind: 'mesa', seed: 2, size: 230, from: -430, to: 430, air: 0.74 }, { base: -100, tall: 44, color: '#8a5a50', lit: '#c98a60', kind: 'mesa', seed: 5, size: 170, from: -430, to: 430, air: 0.58 }], -110, -6)?.(ctx, pen, t);
     } },
   { name: 'middle', layers: ['middle'], depth: 0.34, x0: -560, y0: -300, x1: 560, y1: -30, res: 2, stuff: true, over: grass(1500, 2900) },
   { name: 'near', layers: ['near'], depth: 0.62, x0: -1050, y0: -620, x1: 1050, y1: 96, res: 1.75, stuff: true, over: grass(-300, 1480) },
@@ -197,6 +194,24 @@ const lantern = (pen: import('../../src/art/pen').Pen): void => { const t = tone
 export const town: Place = {
   id: 'town', eye: EYE, bounds: { x: 1500, y1: 1000, z0: -700, z1: 4700 }, build, layers,
   looks: {
+    day: () => {
+      const b = at([12, 690, CHURCH + 42]);
+      const s = at([-640, 262, 690]);
+      return {
+        ...day({ eye: EYE, weather: ['dust', 'tumbleweed'], sun: { x: -8, y: -206, r: 34 }, seed: 73,
+          bands: [[-640, '#3f86a4'], [-470, '#67a3b4'], [-340, '#97c1bf'], [-230, '#c9dac2'], [-140, '#f0e6be'], [-70, '#f8e2b0'], [0, '#e6c78e']],
+          clouds: [{ y: -390, tall: 140, sx: 380, sy: 70, cover: 0.52, dark: '#8fadb4', body: '#d3dfd4', lit: '#fffaea', seed: 5 }, { y: -196, tall: 44, sx: 340, sy: 15, cover: 0.4, dark: '#c2cdb8', body: '#ebe6cc', lit: '#fffaea', seed: 9, alpha: 0.8 }],
+          mood: { sun: { at: [0, 4300, 1250], rake: 2.3 }, ambient: '#b8a6b2', shade: '#5c3f58', deep: '#2a1a32', fill: 0.05, haze: { color: '#dcc9a2', glow: '#fbeec4', density: 0.00016 } } }),
+        moving: () => ({
+          files: { 'bell.webp': sprite(72, 78, 1.1, bell('#6a5140', '#ffe9b8'), { haze: '#dcc9a2', amount: 0.14 }), 'sign.webp': sprite(150, 66, 1.4, plaque('ROOMS', 150, 66, '#7a553a', '#ecd7a8')), 'eaves.webp': eaves(false, '#22161a') },
+          movers: [
+            { motion: 'hang' as const, file: 'bell.webp', depth: 0.2, x: b.x, y: b.y + 1, w: 20, h: 21.7, ax: 0.5, ay: 0.05, amount: 0.02, speed: 1, on: 'bell' as const },
+            { motion: 'hang' as const, file: 'sign.webp', depth: 0.62, x: s.x, y: s.y, w: 150 * s.k, h: 66 * s.k, ax: 0.5, ay: 0, amount: 0.07, speed: 1.3 },
+          ],
+          frame: [{ file: 'eaves.webp', side: -1 as const, x: -96, y: -14, w: 300, h: 190 }],
+        }),
+      };
+    },
     night: () => {
       const b = at([12, 690, CHURCH + 42]);
       const s = at([-640, 262, 690]);

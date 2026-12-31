@@ -20,6 +20,8 @@ const place = (load: () => Promise<Place>): (() => Promise<Painter>) => async ()
 /** Places take their hours as arguments, all of them if there are none; `preview` adds one picture of everything together. */
 const painters: Record<string, () => Promise<Painter>> = {
   ui: async () => (await import('./ui/surfaces')).surfaces,
+  cover: async () => (await import('./ui/cover')).cover,
+  map: async () => { await import('@fontsource/sancreek'); await document.fonts.load('34px Sancreek', 'N'); return (await import('./ui/map')).map; },
   town: place(async () => (await import('./places/town')).town),
   badlands: place(async () => (await import('./places/country')).badlands),
   wilderness: place(async () => (await import('./places/country')).wilderness),

@@ -142,14 +142,14 @@ export const wearable = (item: CosmeticItem | undefined, body: BodyType): item i
   return item.source === 'loot' || item.source === 'shop';
 };
 
-export interface Dress { archetype: ArchetypeId; territory: TerritoryId; rarity: Class; body: BodyType; age: 0 | 1 | 2; /** Hats and coats already seen in this town. */ taken?: ReadonlySet<string> }
+export interface Dress { archetype: ArchetypeId; territory: TerritoryId; rarity: Class; body: BodyType; age: 0 | 1 | 2; /** What has already been seen in this town. */ taken?: ReadonlySet<string> }
 
 function once(rng: Rng, d: Dress): Appearance['items'] {
   const means = MEANS[d.rarity];
   const choose = (slot: Slot, options: string[], none: boolean): string | null => {
     const open = options.map((o) => itemById(`${slot}.${o}`)).filter((i): i is CosmeticItem => wearable(i, d.body) && (means[i.rarity] ?? 0) > 0);
     if (!open.length || (none && rng.chance(1 / (open.length + 1)))) return null;
-    return rng.weighted(open, (i) => (means[i.rarity] ?? 0) * (d.taken?.has(i.id) ? 0.06 : 1)).id;
+    return rng.weighted(open, (i) => (means[i.rarity] ?? 0) * (d.taken?.has(i.id) ? (slot === 'hat' || slot === 'coat' ? 0.06 : 0.3) : 1)).id;
   };
   const items: Appearance['items'] = {};
   const better = { common: 0, uncommon: 0.4, rare: 1, epic: 1.15 }[d.rarity];
@@ -168,6 +168,8 @@ function once(rng: Rng, d: Dress): Appearance['items'] {
   const grown = ([, ...w]: [string, number, number, number], rare: string | undefined): number => w[d.age]! * (rare === 'rare' && (d.rarity === 'common' || d.rarity === 'uncommon') ? 0 : 1);
   items.hair = `hair.${rng.weighted(HAIR[d.body], (h) => grown(h, itemById(`hair.${h[0]}`)?.rarity) * (h[0] === 'crest-cut' && items.hat ? 0 : 1))[0]}`;
   if (d.body === 'male') { const f = rng.weighted(BEARD, (b) => grown(b, itemById(`facialHair.${b[0]}`)?.rarity))[0]; if (f !== '-') items.facialHair = `facialHair.${f}`; }
+  // Three pieces of buckskin are a costume.
+  if (Object.values(items).filter((id) => /buckskin|\.fringe/.test(id)).length > 2 && items.pants === 'pants.buckskin-fringe') items.pants = rng.pick(['pants.work-grey', 'pants.denim-blue', 'pants.canvas-tan']);
   // A bare head is rare out here, and usually on purpose.
   if (items.hat && rng.chance(0.06)) { delete items.hat; if (d.age < 2 && (d.rarity === 'rare' || d.rarity === 'epic') && rng.chance(0.6)) items.hair = 'hair.crest-cut'; }
   for (let slot = clash(items); slot; slot = clash(items)) delete items[slot];

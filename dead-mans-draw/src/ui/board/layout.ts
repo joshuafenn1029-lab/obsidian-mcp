@@ -25,7 +25,6 @@ export function hang(views: PosterView[], h: number, title: string | null, jobs:
     const rest = list.filter((v) => !big(v));
     const signW = Math.max(9.5, text.length * 0.72 + 4.4) * u;
     clear(signW);
-    const from = x;
     pins.push({ is: 'sign', id, text, sub, x, y: 2.5 * u, w: signW, tilt: crooked(id, 1.4) });
     lords.forEach((view, i) => {
       if (i) clear(12.4 * u);
@@ -33,13 +32,14 @@ export function hang(views: PosterView[], h: number, title: string | null, jobs:
       pins.push({ is: 'poster', view, x: i ? x : x + Math.max(0, (signW - w) / 2), y: h - w * SHAPE - (i === 0 ? 0.8 : i % 2 ? 3.6 : 1) * u, w, tilt: crooked(view.id, 1.8) });
       x += (i ? w : Math.max(signW, w)) + 0.7 * u;
     });
+    // Nobody important among them: the sign gets a place of its own instead of hanging over a boss.
+    if (!lords.length) x += signW + 0.6 * u;
     const w = 7.15 * u;
     // Two rows, the lower one half a step to the side, like shingles.
     for (let i = 0; i < rest.length; i += 2) {
       clear(w + 1.2 * u);
-      const under = !lords.length && x < from + signW;
       [rest[i], rest[i + 1]].forEach((view, row) => {
-        if (view) pins.push({ is: 'poster', view, x: x + (row ? 1.1 * u : 0) + crooked(`${view.id}x`, 0.22), y: (row ? h - w * SHAPE - 0.5 * u : (under ? 5 : 3.5) * u) + crooked(`${view.id}y`, 0.2), w, tilt: crooked(view.id) });
+        if (view) pins.push({ is: 'poster', view, x: x + (row ? 1.1 * u : 0) + crooked(`${view.id}x`, 0.22), y: (row ? h - w * SHAPE - 0.5 * u : 3.5 * u) + crooked(`${view.id}y`, 0.2), w, tilt: crooked(view.id) });
       });
       x += w + 0.5 * u;
     }
