@@ -55,8 +55,7 @@ export const badlands: Place = {
     w.layer = 'middle';
     for (const [x, z, r, h, s] of [[-620, 1900, 120, 100, 1], [-500, 1960, 60, 52, 2], [540, 2250, 150, 130, 3], [690, 2200, 80, 66, 4], [330, 2600, 70, 44, 5]]) crag(w, [x, -10, z], red('#bb664b', s, 34), { rx: r, h, seed: s + 40, rows: 3 });
     w.card([-392, 0, 1880], 164, 318, cactusArt('#6d7f4a', 1)); w.card([640, 0, 1900], 130, 252, cactusArt('#62743f', 2)); w.card([-905, 0, 2300], 150, 290, cactusArt('#6d7f4a', 2));
-    const perch = tree(w, [168, 0, 1500], bark('#8b6a55', 3), { h: 190, r: 13, seed: 7, lean: 0.16, twigs: 2, arms: [{ y: 120, dx: -0.9, dy: 0.5, len: 120 }, { y: 150, dx: 0.8, dy: 0.7, len: 80 }] });
-    void perch;
+    tree(w, [168, 0, 1500], bark('#8b6a55', 3), { h: 190, r: 13, seed: 7, lean: 0.16, twigs: 2, arms: [{ y: 120, dx: -0.9, dy: 0.5, len: 120 }, { y: 150, dx: 0.8, dy: 0.7, len: 80 }] });
     tufts(w, new Rng(5), 26, '#a98a50', { x0: 260, x1: 900, z0: 1300, z1: 2700 }, 1.1);
   },
   layers: () => [
@@ -149,7 +148,7 @@ export const wilderness: Place = {
   },
   layers: () => [
     field(PINE.h, { stones: ['#a9b2bd', '#8f98a4', '#6d6259', '#c3cad2'], n: 90, dry: ['#ffffff', '#8492a8'], under: (_c, pen, t) => tracks(pen, t) }),
-    { name: 'far', layers: ['far'], depth: 0.2, x0: -760, y0: -450, x1: 760, y1: -66, res: 1.7, ink: 0.7, over: hills([{ base: -90, tall: 345, color: '#76899c', lit: '#fbfbf6', kind: 'peak', seed: 3, size: 400, from: -770, to: 770, air: 0.42, gap: 0.16, hatch: 0.3 }, { base: -89, tall: 150, color: '#5f7887', lit: '#e4ebee', kind: 'peak', seed: 8, size: 170, from: -770, to: 770, air: 0.42 }], -120) },
+    { name: 'far', layers: ['far'], depth: 0.2, x0: -760, y0: -450, x1: 760, y1: -66, res: 1.7, ink: 0.7, over: hills([{ base: -90, tall: 226, color: '#7b8fa3', lit: '#fbfbf6', kind: 'peak', seed: 3, size: 250, from: -770, to: 770, air: 0.42, gap: 0.16, hatch: 0.3 }, { base: -89, tall: 104, color: '#647f8f', lit: '#d5e0e6', kind: 'peak', seed: 8, size: 150, from: -770, to: 770, air: 0.42 }], -120) },
     { name: 'middle', layers: ['middle'], depth: 0.42, x0: -700, y0: -430, x1: 700, y1: -20, res: 1.8, stuff: true },
     wide('near', PINE.h, 0.64, 1.6),
   ],

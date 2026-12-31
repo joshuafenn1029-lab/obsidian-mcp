@@ -172,9 +172,7 @@ export class World {
           const pts = [spot(r0, y0, i), spot(r0, y0, i + 1), spot(r1, y1, i + 1), spot(r1, y1, i)].filter((p, j, all) => j === 0 || Math.hypot(...sub(p, all[j - 1])) > 1e-4);
           if (pts.length < 3) continue;
           const mid: V3 = [at[0], at[1] + (y0 + y1) / 2, at[2]];
-          const c = (i + 0.5) / n;
           this.face(pts, paint, { o: spot(r0, 0, i), u: unit(sub(spot(Math.max(r0, r1), y0, i + 1), spot(Math.max(r0, r1), y0, i))), v: UP }, mid);
-          void c;
         }
       }
       if (make.caps !== false) {

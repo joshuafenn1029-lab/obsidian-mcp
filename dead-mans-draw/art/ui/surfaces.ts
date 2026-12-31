@@ -3,7 +3,7 @@ import { BLOOD, INK, mix, tone } from '../../src/art/color';
 import { curve, ellipse, Pen, type P } from '../../src/art/pen';
 import { Rng } from '../../src/core/rng';
 import { Noise, smooth } from '../kit/noise';
-import { blank, over, pick, pixels, ramp, rgb, type Paint } from '../kit/pixels';
+import { blank, over, pick, pixels, ramp } from '../kit/pixels';
 import type { Output, Picture } from '../studio';
 
 /** Everything is painted at twice its size and brought down, which is what gives the edges their softness. */
@@ -466,4 +466,3 @@ export function surfaces(names: string[]): Output[] {
     return { path: `art/ui/${n}.webp`, ...make() };
   });
 }
-export type { Paint };

@@ -1,5 +1,5 @@
 /** What nobody built: hills, stones, grass, and how sprites are made to belong to the air they hang in. */
-import { INK, mix, tone } from '../../src/art/color';
+import { INK, mix, rgba, tone } from '../../src/art/color';
 import { curve, Pen, type P } from '../../src/art/pen';
 import { Rng } from '../../src/core/rng';
 import { Noise, smooth } from './noise';
@@ -26,27 +26,36 @@ export function range(pen: Pen, r: Range, sunX = 0): void {
   pts.push([to, r.base + 3, 1]);
   const shape = { closed: true, pts: pts.map(([x, y]) => ({ x, y })) };
   pen.fill(shape, r.color);
+  const fade = (color: string, y0: number, y1: number, strong: number): CanvasGradient => { const g = pen.ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, rgba(color, strong)); g.addColorStop(0.55, rgba(color, strong * 0.7)); g.addColorStop(1, rgba(color, 0)); return g; };
   if (r.kind === 'peak') pen.inside(shape, () => {
-    // Every summit has a lit face towards the sun, with a broken edge where it turns, and a rag of snow on the other side.
-    const step = 6;
+    // Every summit has a lit face towards the sun that sinks into the mist, and ribs of rock on its other side.
+    const step = 5;
     for (let x = from + step; x < to - step; x += step) {
       if (!(top(x) < top(x - step) && top(x) <= top(x + step))) continue;
       const side = x < sunX ? 1 : -1;
       const h = r.base - top(x);
-      if (h < r.tall * 0.22) continue;
+      if (h < r.tall * 0.2) continue;
       let far = x;
-      while (Math.abs(far - x) < size * 0.9 && top(far + side * step) >= top(far) - 0.6) far += side * step;
+      while (Math.abs(far - x) < size && top(far + side * step) >= top(far) - 0.8) far += side * step;
+      const reach = Math.abs(far - x);
+      if (reach < 14) continue;
       const face: P[] = [];
       for (let q = x; side > 0 ? q <= far : q >= far; q += side * step) face.push([q, top(q) - 1, 1]);
-      const low = Math.min(r.base, top(far) + h * 0.34);
-      face.push([far, low, 1]);
-      const turn = Array.from({ length: 8 }, (_, i): P => { const t = 1 - i / 8; return [x + side * Math.abs(far - x) * (0.1 + 0.2 * t) * (i % 2 ? 0.2 : 1.5) + pen.rng.range(-2, 2), top(x) + (low - top(x)) * t, 1]; });
-      pen.fill([...face, ...turn], r.lit, 0.92);
-      pen.line([[x, top(x)], ...[...turn].reverse()], 1.3, { color: mix(r.color, INK, 0.4), alpha: 0.45, taper: [0.9, 0.1] });
-      const cap = h * 0.2;
-      pen.fill([[x, top(x) - 1, 1], [x - side * cap * 0.9, top(x - side * cap * 0.9) - 1, 1], [x - side * cap * 0.62, top(x) + cap * 1.25, 1], [x - side * cap * 0.42, top(x) + cap * 0.85, 1], [x - side * cap * 0.16, top(x) + cap * 1.6, 1]], r.lit, 0.55);
-      for (let i = 0; i < 7; i++) { const q = x - side * h * (0.1 + i * 0.085); pen.line([[q, top(q) + h * 0.05], [q + side * h * 0.05, top(q) + h * pen.rng.range(0.2, 0.42)]], 1, { color: mix(r.color, INK, 0.45), alpha: r.hatch ?? 0.2, taper: [0.8, 0.05] }); }
+      face.push([far, r.base, 1]);
+      let out = x + side * reach * 0.34;
+      const turn: P[] = [[out, r.base, 1]];
+      for (let i = 9; i > 0; i--) { out = x + side * reach * (0.04 + 0.3 * (i / 10) ** 1.3 + (i % 2 ? -0.05 : 0.06) * (i / 10)) + pen.rng.range(-2, 2); turn.push([out, top(x) + (h * i) / 10 + pen.rng.range(-3, 3), 1]); }
+      pen.fill([...face, ...turn], fade(r.lit, top(x), top(x) + h * 0.92, 0.95));
+      for (let i = 0; i < 5; i++) { const t = pen.rng.range(0.25, 0.85); const q = x + side * reach * t; pen.line([[q, top(q) + 2], [q - side * reach * 0.1, top(q) + h * 0.16], [q - side * reach * 0.06, top(q) + h * 0.3]], 2.4, { color: r.color, alpha: 0.45, taper: [0.9, 0.05] }); }
+      for (let i = 0; i < 9; i++) { const q = x - side * h * (0.04 + i * 0.075); const l = h * pen.rng.range(0.16, 0.4); pen.line([[q, top(q) + 2], [q - side * l * 0.12, top(q) + l * 0.5], [q - side * l * 0.3, top(q) + l]], 1.5, { color: mix(r.color, INK, 0.5), alpha: (r.hatch ?? 0.2) * 1.2, taper: [0.9, 0.05] }); }
+      pen.fill([[x, top(x) - 1, 1], [x - side * h * 0.16, top(x - side * h * 0.16) - 1, 1], [x - side * h * 0.1, top(x) + h * 0.22, 1], [x - side * h * 0.06, top(x) + h * 0.15, 1], [x - side * h * 0.02, top(x) + h * 0.27, 1]], r.lit, 0.4);
     }
+  }); else if (r.kind === 'hill') pen.inside(shape, () => {
+    // Light lies along the slopes that face the sun.
+    let run: P[] = [];
+    const lay = (): void => { if (run.length > 4) { const n = run.length; pen.fill([...run, ...run.map(([x, y], i): P => [x, y + Math.sin((i / (n - 1)) * Math.PI) * Math.min(16, n * 0.7), 1]).reverse()], r.lit, 0.45); } run = []; };
+    for (let x = from; x < to; x += 7) { const slope = top(x + 7) - top(x); if (x < sunX ? slope > 0.25 : slope < -0.25) run.push([x, top(x) - 1, 1]); else lay(); }
+    lay();
   }); else pen.inside(shape, () => {
     // Faces that look towards the light.
     for (let x = from; x < to; x += 7) {

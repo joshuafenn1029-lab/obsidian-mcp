@@ -3,7 +3,7 @@ import { mix, tone } from '../../src/art/color';
 import { ellipse, type P } from '../../src/art/pen';
 import { Rng } from '../../src/core/rng';
 import { barrel, beamSkin, crate, house, plain, rail, shakes, stone, trough, wagon, wood, opening } from '../kit/build';
-import { horseArt, signArt, tuftArt } from '../kit/drawings';
+import { horseArt, signArt } from '../kit/drawings';
 import { blurred, pebble, scatter, sprite } from '../kit/nature';
 import { Noise, smooth } from '../kit/noise';
 import { seen, Spot, type Finish, type V3, type World } from '../kit/solid';
@@ -125,14 +125,13 @@ function build(w: World): void {
 
 const layers = (): Layer[] => [
   { name: 'ground', layers: ['ground'], depth: 1, floor: true, x0: -1050, y0: -EYE.h - 6, x1: 1050, y1: 172, res: 1.9, quality: 0.78, ink: 0,
-    under: (ctx, pen, t) => {
+    under: (_ctx, pen, t) => {
       const rng = new Rng(8);
       // Dry strokes across the street where boots and wheels have dragged the dust.
       for (let i = 0; i < 90; i++) { const z = rng.range(-420, 900); const q = t.put([rng.range(-900, 900), 0, z]); const l = rng.range(40, 170) * q.k; pen.dry([[q.x - l, q.y + rng.range(-1, 1)], [q.x, q.y], [q.x + l, q.y + rng.range(-1, 1)]], rng.range(3, 11) * q.k ** 1.5, rng.chance(0.55) ? mix('#f4cf92', t.hazeColor(q.x, q.y), 0.3) : '#7a5240', rng.range(0.08, 0.26)); }
       scatter(rng, 150, { x: 1500, z0: -560, z1: 2600 }, (p) => pebble(pen, t, p, rng.range(1.2, 4.2) * (rng.chance(0.06) ? 2.2 : 1), rng.pick(['#b08a62', '#a07a58', '#bd9a70', '#8f7058'])));
       // Hoof prints wander up the street.
       for (let i = 0; i < 46; i++) { const z = rng.range(-400, 1100); const q = t.put([rng.range(-420, 420), 0, z]); const s = 8 * q.k; pen.line([[q.x - s, q.y + s * 0.1], [q.x - s * 0.5, q.y - s * 0.32], [q.x + s * 0.5, q.y - s * 0.32], [q.x + s, q.y + s * 0.1]], 1.7 * q.k, { color: '#7a4e36', alpha: 0.3 }); }
-      void ctx;
     } },
   { name: 'far', layers: ['far'], depth: 0.2, x0: -420, y0: -292, x1: 420, y1: -40, res: 1.9, ink: 0.9, quality: 0.8,
     over: (ctx, pen, t) => {
@@ -143,7 +142,7 @@ const layers = (): Layer[] => [
 ];
 /** Weeds that grow where nobody walks: along the walls and posts. */
 export function grass(z0: number, z1: number, colors = ['#8a7240', '#6d5f3a', '#9a8048'], wall = WALL): Layer['over'] {
-  return (ctx, pen, t) => {
+  return (_ctx, pen, t) => {
     const rng = new Rng(z1);
     for (let i = 0; i < 26; i++) {
       const side = rng.sign();
@@ -154,7 +153,6 @@ export function grass(z0: number, z1: number, colors = ['#8a7240', '#6d5f3a', '#
       const c = tone(mix(rng.pick(colors), t.hazeColor(q.x, q.y), f));
       for (let k = 0; k < 11; k++) { const a = rng.normal(0, 0.55); pen.line([[q.x + a * 3, q.y], [q.x + a * s * 0.4, q.y - s * 0.6], [q.x + a * s, q.y - s * rng.range(0.7, 1)]], rng.range(0.8, 1.7) * Math.sqrt(q.k), { color: rng.pick([c.base, c.shade, c.deep]), taper: [1, 0.05] }); }
     }
-    void ctx;
   };
 }
 
@@ -186,8 +184,7 @@ export const eaves = (flip: boolean, color: string): HTMLCanvasElement => blurre
   pen.fill([[138, 62], [162, 62], [166, 92], [134, 92]], color);
 }), 5);
 
-const EYES = EYE;
-const at = (p: V3): { x: number; y: number; k: number } => seen(EYES, p);
+const at = (p: V3): { x: number; y: number; k: number } => seen(EYE, p);
 /** Two porches burn: the saloon's on the left, the sheriff's on the right. */
 const PORCH: { at: V3; reach: number; power: number }[] = [{ at: [-672, 236, 800], reach: 1150, power: 1.15 }, { at: [-672, 236, 1330], reach: 900, power: 1 }, { at: [676, 196, 2150], reach: 1000, power: 1.2 }];
 const lantern = (pen: import('../../src/art/pen').Pen): void => { const t = tone('#3c3438', 0.2); pen.line([[20, 0], [20, 14]], 2, { taper: [1, 1] }); pen.form([[12, 14, 1], [28, 14, 1], [32, 24, 1], [8, 24, 1]], t, { depth: 2, outline: 1.6 }); pen.form([[10, 24, 1], [30, 24, 1], [28, 56, 1], [12, 56, 1]], tone('#ffcf74'), { depth: 2, outline: 1.6 }); pen.fill([[20, 32], [24, 44], [20, 52], [16, 44]], '#fff6d2'); pen.form([[8, 56, 1], [32, 56, 1], [30, 64, 1], [10, 64, 1]], t, { depth: 2, outline: 1.6 }); };

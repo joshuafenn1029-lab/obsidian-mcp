@@ -25,7 +25,7 @@ export interface TerritoryDef {
   boss: BossId;
   /** First and last enemy level found here. */
   levels: [number, number];
-  /** Where fights happen and how often, picked by src/world/select.ts. */
+  /** Where fights happen and how often. */
   places: { env: EnvironmentId; time: TimeOfDay; weight: number }[];
   bossPlace: { env: EnvironmentId; time: TimeOfDay; distance: number };
   archetypes: Partial<Record<ArchetypeId, number>>;

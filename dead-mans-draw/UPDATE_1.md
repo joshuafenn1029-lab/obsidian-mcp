@@ -10,7 +10,7 @@ Nothing yet. For each: what happened, where, which phone.
 
 ## 2. Left out for certain
 
-- [ ] Second and third times of day for the nine places (14 of 23 paintings). First version: one each, plus Main Street at night if it fits, because the owner asked for that mood and the first boss fights there. `ENVIRONMENTS` and the territories list them all; the loader falls back to the first.
+- [x] All 23 paintings, every time of day of all nine places: done after all.
 - [ ] An independent QA engineer (agent 10). First version: tested by the lead with the touch and WebKit tests.
 - [ ] A full pass on a real iPhone and a real Android phone: sound, silent switch, notch, home-screen icon, saving, heat and battery over half an hour.
 - [ ] Something to spend money on after training is bought out (around duel 250): finishes sold by the gunsmith.
@@ -18,6 +18,7 @@ Nothing yet. For each: what happened, where, which phone.
 - [ ] A survival or endless run continues after the app was closed. Now the run is lost, its records are kept.
 - [ ] Figures: a serape or half-cape that drapes over a raised arm, hair pressed flat where a hat has just been shot off, the gun arm's shadow crossing the chest, more variety in women's calm faces.
 - [ ] Blood setting 'less' shows fewer drops but the same stains; paint smaller ones.
+- [ ] Places: faint bands on the pine trunks by day; the mine's wheel sits behind the exchange dots; the GENERAL STORE sign is hard to read; look at lightning in the pines and the shutter in the ghost town in motion.
 
 ## 3. Planned for the first version, first to slip if the allowance runs short
 

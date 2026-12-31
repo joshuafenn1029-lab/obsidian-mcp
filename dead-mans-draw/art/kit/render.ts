@@ -60,7 +60,7 @@ export class Easel {
   private readonly views = new Map<string, Seen>();
   private readonly casters: Poly[];
   private readonly corners: V3[];
-  constructor(readonly world: World, private readonly bounds: { x: number; y0?: number; y1: number; z0: number; z1: number }) {
+  constructor(readonly world: World, bounds: { x: number; y0?: number; y1: number; z0: number; z1: number }) {
     this.casters = world.solids.filter((s) => s.casts).flatMap((s) => world.polys.slice(s.from, s.to));
     const b = bounds;
     this.corners = [-b.x, b.x].flatMap((x) => [b.y0 ?? 0, b.y1].flatMap((y) => [b.z0, b.z1].map((z): V3 => [x, y, z])));
@@ -292,7 +292,7 @@ export class Easel {
     const pen = new Pen(page.ctx, 5);
     page.ctx.setTransform(slice.res, 0, 0, slice.res, -slice.x0 * slice.res, -slice.y0 * slice.res);
     const tools: SliceTools = {
-      haze: (_x, y, z, height = 0) => { void y; return this.haze(mood, z + world.eye.d, height); },
+      haze: (_x, _y, z, height = 0) => this.haze(mood, z + world.eye.d, height),
       hazeColor: (x, y) => mix(mood.haze.color, mood.haze.glow, this.hazeAt(mood, x, y)),
       put: (p) => seen(world.eye, p),
     };

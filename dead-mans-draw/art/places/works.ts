@@ -1,6 +1,6 @@
 /** Where people work: the Railroad, the Ranch, the Mining Camp. */
 import { INK, mix, tone } from '../../src/art/color';
-import { ellipse, type Pen, type P } from '../../src/art/pen';
+import { ellipse, type P } from '../../src/art/pen';
 import { Rng } from '../../src/core/rng';
 import { barrel, beamSkin, crate, house, metal, opening, plain, shakes, stone, trough, wagon, wheel, wood } from '../kit/build';
 import { horseArt, tuftArt } from '../kit/drawings';
