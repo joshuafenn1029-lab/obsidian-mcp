@@ -1,5 +1,5 @@
 {
- "bytes": 591180,
+ "bytes": 8375828,
  "files": [
   {
    "file": "core/after-ring.mp3",
@@ -18,13 +18,28 @@
   },
   {
    "file": "core/body-fall-1.mp3",
-   "bytes": 5352,
-   "hash": "a539994da9"
+   "bytes": 5328,
+   "hash": "0d0eb65156"
   },
   {
    "file": "core/body-fall-2.mp3",
-   "bytes": 5496,
-   "hash": "37d6f1af0d"
+   "bytes": 5520,
+   "hash": "9810e50865"
+  },
+  {
+   "file": "core/breath-1.mp3",
+   "bytes": 4140,
+   "hash": "ab916640c4"
+  },
+  {
+   "file": "core/breath-2.mp3",
+   "bytes": 5328,
+   "hash": "92df2f4381"
+  },
+  {
+   "file": "core/breath-3.mp3",
+   "bytes": 3888,
+   "hash": "e087ad8db7"
   },
   {
    "file": "core/click.mp3",
@@ -82,6 +97,26 @@
    "hash": "922a2c248f"
   },
   {
+   "file": "core/death.female-1.mp3",
+   "bytes": 11040,
+   "hash": "bc39721895"
+  },
+  {
+   "file": "core/death.female-2.mp3",
+   "bytes": 12816,
+   "hash": "db59244374"
+  },
+  {
+   "file": "core/death.male-1.mp3",
+   "bytes": 11328,
+   "hash": "685048b87f"
+  },
+  {
+   "file": "core/death.male-2.mp3",
+   "bytes": 13608,
+   "hash": "3a862580c4"
+  },
+  {
    "file": "core/draw-1.mp3",
    "bytes": 3504,
    "hash": "b5191b65c6"
@@ -92,9 +127,49 @@
    "hash": "9b699c125e"
   },
   {
+   "file": "core/eve.bell.mp3",
+   "bytes": 8352,
+   "hash": "4c58983b04"
+  },
+  {
+   "file": "core/foul.mp3",
+   "bytes": 9384,
+   "hash": "e064813e1a"
+  },
+  {
    "file": "core/grip.mp3",
    "bytes": 4008,
    "hash": "4fd71ccece"
+  },
+  {
+   "file": "core/grunt.female-1.mp3",
+   "bytes": 5184,
+   "hash": "367356488d"
+  },
+  {
+   "file": "core/grunt.female-2.mp3",
+   "bytes": 5640,
+   "hash": "41254c1713"
+  },
+  {
+   "file": "core/grunt.female-3.mp3",
+   "bytes": 4824,
+   "hash": "e416f26b9f"
+  },
+  {
+   "file": "core/grunt.male-1.mp3",
+   "bytes": 5592,
+   "hash": "bc43a8e50e"
+  },
+  {
+   "file": "core/grunt.male-2.mp3",
+   "bytes": 5952,
+   "hash": "bf948b6295"
+  },
+  {
+   "file": "core/grunt.male-3.mp3",
+   "bytes": 4848,
+   "hash": "11884bd620"
   },
   {
    "file": "core/gun-drop-1.mp3",
@@ -110,6 +185,11 @@
    "file": "core/hat-land.mp3",
    "bytes": 3600,
    "hash": "ecbcb6c21e"
+  },
+  {
+   "file": "core/heartbeat.mp3",
+   "bytes": 1320,
+   "hash": "7ee5e06a39"
   },
   {
    "file": "core/hit.armor-1.mp3",
@@ -203,8 +283,23 @@
   },
   {
    "file": "core/knee.mp3",
-   "bytes": 3576,
-   "hash": "de1c74b7a9"
+   "bytes": 3528,
+   "hash": "4197f7b1fd"
+  },
+  {
+   "file": "core/nerve-shake.mp3",
+   "bytes": 8928,
+   "hash": "855c2623a5"
+  },
+  {
+   "file": "core/nerve-steady.mp3",
+   "bytes": 11280,
+   "hash": "4c0aec39e9"
+  },
+  {
+   "file": "core/panel.mp3",
+   "bytes": 35832,
+   "hash": "f74e8e0b7c"
   },
   {
    "file": "core/ricochet-1.mp3",
@@ -223,108 +318,128 @@
   },
   {
    "file": "core/shot.crisp-1.mp3",
-   "bytes": 4248,
-   "hash": "c30e2f81ae"
+   "bytes": 4008,
+   "hash": "5c4a8324ad"
   },
   {
    "file": "core/shot.crisp-2.mp3",
-   "bytes": 4536,
-   "hash": "6e1795fc2d"
+   "bytes": 4296,
+   "hash": "64c9a22eaa"
   },
   {
    "file": "core/shot.crisp-3.mp3",
-   "bytes": 4368,
-   "hash": "c76ef075f2"
+   "bytes": 4128,
+   "hash": "9c3b15be0b"
   },
   {
    "file": "core/shot.grave-1.mp3",
-   "bytes": 8016,
-   "hash": "59da586445"
+   "bytes": 7536,
+   "hash": "cfef862778"
   },
   {
    "file": "core/shot.grave-2.mp3",
-   "bytes": 7512,
-   "hash": "162f543244"
+   "bytes": 7056,
+   "hash": "bd692592a8"
   },
   {
    "file": "core/shot.grave-3.mp3",
-   "bytes": 7944,
-   "hash": "3c08b6219a"
+   "bytes": 7392,
+   "hash": "15ee97afe3"
   },
   {
    "file": "core/shot.heavy-1.mp3",
-   "bytes": 8328,
-   "hash": "c5fb1b568c"
+   "bytes": 7752,
+   "hash": "610f0a46f1"
   },
   {
    "file": "core/shot.heavy-2.mp3",
-   "bytes": 8904,
-   "hash": "8116354b90"
+   "bytes": 8304,
+   "hash": "033d8ed9cf"
   },
   {
    "file": "core/shot.heavy-3.mp3",
-   "bytes": 7896,
-   "hash": "b8fc8524cf"
+   "bytes": 7392,
+   "hash": "17c844e0b1"
   },
   {
    "file": "core/shot.light-1.mp3",
-   "bytes": 3912,
-   "hash": "a8fc19ad17"
+   "bytes": 3720,
+   "hash": "a6419b06d8"
   },
   {
    "file": "core/shot.light-2.mp3",
-   "bytes": 3720,
-   "hash": "1f65dc2966"
+   "bytes": 3552,
+   "hash": "4d3684b1c4"
   },
   {
    "file": "core/shot.light-3.mp3",
-   "bytes": 3888,
-   "hash": "5bcdb375b0"
+   "bytes": 3720,
+   "hash": "732988bcd1"
   },
   {
    "file": "core/shot.silver-1.mp3",
-   "bytes": 5424,
-   "hash": "0590942ac7"
+   "bytes": 5088,
+   "hash": "4913a194bb"
   },
   {
    "file": "core/shot.silver-2.mp3",
-   "bytes": 5424,
-   "hash": "b94c35e5fb"
+   "bytes": 5112,
+   "hash": "99efa8982d"
   },
   {
    "file": "core/shot.silver-3.mp3",
-   "bytes": 5256,
-   "hash": "f1505a946e"
+   "bytes": 4968,
+   "hash": "5f4a1b46da"
   },
   {
    "file": "core/shot.standard-1.mp3",
-   "bytes": 5520,
-   "hash": "3dac4574bf"
+   "bytes": 5232,
+   "hash": "831f4e2a12"
   },
   {
    "file": "core/shot.standard-2.mp3",
-   "bytes": 5952,
-   "hash": "f48a0006ce"
+   "bytes": 5616,
+   "hash": "5f46fc6e79"
   },
   {
    "file": "core/shot.standard-3.mp3",
-   "bytes": 5880,
-   "hash": "70a4d99c0c"
+   "bytes": 5544,
+   "hash": "db8b0af5ea"
   },
   {
    "file": "core/shot.thunder-1.mp3",
-   "bytes": 16272,
-   "hash": "e96efb74f1"
+   "bytes": 15312,
+   "hash": "094ed9d1af"
   },
   {
    "file": "core/shot.thunder-2.mp3",
-   "bytes": 17544,
-   "hash": "a99239985e"
+   "bytes": 16536,
+   "hash": "c592e9ea35"
   },
   {
    "file": "core/shot.thunder-3.mp3",
-   "bytes": 18216,
-   "hash": "4da3dcacae"
+   "bytes": 16944,
+   "hash": "ed4224e25b"
+  },
+  {
+   "file": "core/signal.bell.mp3",
+   "bytes": 22320,
+   "hash": "9ac6db108b"
+  },
+  {
+   "file": "core/signal.dirty.mp3",
+   "bytes": 25296,
+   "hash": "f8b3308892"
+  },
+  {
+   "file": "core/slowmo-in.mp3",
+   "bytes": 9168,
+   "hash": "39b7d2f16c"
+  },
+  {
+   "file": "core/slowmo-out.mp3",
+   "bytes": 6312,
+   "hash": "5e94fddbf6"
   },
   {
    "file": "core/spur-1.mp3",
@@ -362,29 +477,69 @@
    "hash": "616dfa9ff8"
   },
   {
-   "file": "core/step.boards-1.mp3",
-   "bytes": 2736,
-   "hash": "46426e83cc"
-  },
-  {
-   "file": "core/step.boards-2.mp3",
-   "bytes": 1728,
-   "hash": "78f7f77fa8"
-  },
-  {
-   "file": "core/step.boards-3.mp3",
-   "bytes": 2808,
-   "hash": "c1ca1dfa79"
+   "file": "core/tension.mp3",
+   "bytes": 14724,
+   "hash": "4f3fb6a50f"
   },
   {
    "file": "core/thud-1.mp3",
-   "bytes": 2784,
-   "hash": "82b09644bb"
+   "bytes": 2736,
+   "hash": "5b67d8f2be"
   },
   {
    "file": "core/thud-2.mp3",
-   "bytes": 3480,
-   "hash": "180ae93e9a"
+   "bytes": 3552,
+   "hash": "2e0dbdae01"
+  },
+  {
+   "file": "core/ui.back.mp3",
+   "bytes": 1992,
+   "hash": "32954d8df2"
+  },
+  {
+   "file": "core/ui.deny.mp3",
+   "bytes": 1704,
+   "hash": "027fdeb588"
+  },
+  {
+   "file": "core/ui.equip.mp3",
+   "bytes": 4752,
+   "hash": "15af5cc5ea"
+  },
+  {
+   "file": "core/ui.open.mp3",
+   "bytes": 4368,
+   "hash": "1e927e2a36"
+  },
+  {
+   "file": "core/ui.page.mp3",
+   "bytes": 5520,
+   "hash": "029c212036"
+  },
+  {
+   "file": "core/ui.paper.mp3",
+   "bytes": 5184,
+   "hash": "29d44239b9"
+  },
+  {
+   "file": "core/ui.pin.mp3",
+   "bytes": 2160,
+   "hash": "9bcbc7e75b"
+  },
+  {
+   "file": "core/ui.tab.mp3",
+   "bytes": 1632,
+   "hash": "4415e0b2c2"
+  },
+  {
+   "file": "core/ui.tap.mp3",
+   "bytes": 1128,
+   "hash": "949693b5d5"
+  },
+  {
+   "file": "core/ui.toggle.mp3",
+   "bytes": 1752,
+   "hash": "469a575004"
   },
   {
    "file": "core/whizz-1.mp3",
@@ -402,6 +557,21 @@
    "hash": "6de9b1752a"
   },
   {
+   "file": "more/achievement.mp3",
+   "bytes": 24115,
+   "hash": "ee1588027a"
+  },
+  {
+   "file": "more/boss-down.mp3",
+   "bytes": 73373,
+   "hash": "758940132b"
+  },
+  {
+   "file": "more/boss-intro.mp3",
+   "bytes": 59667,
+   "hash": "933cfb9f64"
+  },
+  {
    "file": "more/bottle-break-1.mp3",
    "bytes": 8448,
    "hash": "0f8981002c"
@@ -417,6 +587,11 @@
    "hash": "1719e33e20"
   },
   {
+   "file": "more/buy.mp3",
+   "bytes": 6792,
+   "hash": "ce9e721be2"
+  },
+  {
    "file": "more/can-hit-1.mp3",
    "bytes": 4152,
    "hash": "caaff5a723"
@@ -425,6 +600,41 @@
    "file": "more/can-hit-2.mp3",
    "bytes": 4248,
    "hash": "9616a51ac3"
+  },
+  {
+   "file": "more/coin-1.mp3",
+   "bytes": 1824,
+   "hash": "ea11bc2e81"
+  },
+  {
+   "file": "more/coin-2.mp3",
+   "bytes": 1824,
+   "hash": "acfa1f09d9"
+  },
+  {
+   "file": "more/coin-3.mp3",
+   "bytes": 1824,
+   "hash": "c4f87fdd26"
+  },
+  {
+   "file": "more/coin-flip.mp3",
+   "bytes": 4848,
+   "hash": "bfef701d66"
+  },
+  {
+   "file": "more/coins.mp3",
+   "bytes": 5544,
+   "hash": "dfec4909e1"
+  },
+  {
+   "file": "more/coyote.mp3",
+   "bytes": 39060,
+   "hash": "bcc180ff50"
+  },
+  {
+   "file": "more/crow.mp3",
+   "bytes": 13032,
+   "hash": "c523c26ff1"
   },
   {
    "file": "more/cylinder-close.mp3",
@@ -437,9 +647,79 @@
    "hash": "a72cb5b860"
   },
   {
+   "file": "more/defeat.mp3",
+   "bytes": 60719,
+   "hash": "1008e9542d"
+  },
+  {
+   "file": "more/draw-game.mp3",
+   "bytes": 51471,
+   "hash": "2c6ffc2c65"
+  },
+  {
    "file": "more/gun-spin.mp3",
    "bytes": 8160,
    "hash": "67fafe499e"
+  },
+  {
+   "file": "more/horse.mp3",
+   "bytes": 13416,
+   "hash": "20a20c8230"
+  },
+  {
+   "file": "more/laugh.mp3",
+   "bytes": 7968,
+   "hash": "0516b221d1"
+  },
+  {
+   "file": "more/legend-appears.mp3",
+   "bytes": 75164,
+   "hash": "6836687883"
+  },
+  {
+   "file": "more/loot.boss.mp3",
+   "bytes": 62012,
+   "hash": "5b261257cd"
+  },
+  {
+   "file": "more/loot.common.mp3",
+   "bytes": 10418,
+   "hash": "48775e5caf"
+  },
+  {
+   "file": "more/loot.epic.mp3",
+   "bytes": 36380,
+   "hash": "03d07e8bb4"
+  },
+  {
+   "file": "more/loot.legendary.mp3",
+   "bytes": 59633,
+   "hash": "ec06e592ae"
+  },
+  {
+   "file": "more/loot.rare.mp3",
+   "bytes": 31863,
+   "hash": "3c7192f9b9"
+  },
+  {
+   "file": "more/loot.uncommon.mp3",
+   "bytes": 14224,
+   "hash": "e0bdf08a6a"
+  },
+  {
+   "file": "more/owl.mp3",
+   "bytes": 10632,
+   "hash": "3388866274"
+  },
+  {
+   "file": "more/poster-unroll.mp3",
+   "bytes": 10392,
+   "hash": "26443afd03"
+  },
+  {
+   "file": "more/rank-up.mp3",
+   "bytes": 32625,
+   "hash": "681a23ed24"
   },
   {
    "file": "more/reload-round-1.mp3",
@@ -457,9 +737,184 @@
    "hash": "36dcf17c18"
   },
   {
+   "file": "more/stamp.mp3",
+   "bytes": 9960,
+   "hash": "bba7ba3149"
+  },
+  {
+   "file": "more/step.boards-1.mp3",
+   "bytes": 2880,
+   "hash": "31e5e7027d"
+  },
+  {
+   "file": "more/step.boards-2.mp3",
+   "bytes": 1632,
+   "hash": "f036b373cf"
+  },
+  {
+   "file": "more/step.boards-3.mp3",
+   "bytes": 2808,
+   "hash": "193fd7f085"
+  },
+  {
    "file": "more/target-ding.mp3",
    "bytes": 5328,
    "hash": "fc69d6d532"
+  },
+  {
+   "file": "more/territory-open.mp3",
+   "bytes": 58872,
+   "hash": "fdb3bd56ed"
+  },
+  {
+   "file": "more/thunder-far.mp3",
+   "bytes": 42144,
+   "hash": "3ea722b2cd"
+  },
+  {
+   "file": "more/tick.mp3",
+   "bytes": 1200,
+   "hash": "08567757ec"
+  },
+  {
+   "file": "more/train-pass.mp3",
+   "bytes": 72864,
+   "hash": "b280e4fef8"
+  },
+  {
+   "file": "more/trick.card.mp3",
+   "bytes": 3624,
+   "hash": "307912b0ed"
+  },
+  {
+   "file": "more/trick.dark.mp3",
+   "bytes": 12864,
+   "hash": "bf1fcefe39"
+  },
+  {
+   "file": "more/trick.glint.mp3",
+   "bytes": 14280,
+   "hash": "1c5170fd2b"
+  },
+  {
+   "file": "more/trick.rope.mp3",
+   "bytes": 11016,
+   "hash": "f8389fdf50"
+  },
+  {
+   "file": "more/trick.sand.mp3",
+   "bytes": 12240,
+   "hash": "471875b861"
+  },
+  {
+   "file": "more/unlock.mp3",
+   "bytes": 18578,
+   "hash": "26ebb61d64"
+  },
+  {
+   "file": "more/upgrade.mp3",
+   "bytes": 16784,
+   "hash": "0af75a7b31"
+  },
+  {
+   "file": "more/victory.mp3",
+   "bytes": 53346,
+   "hash": "7a6d97b492"
+  },
+  {
+   "file": "more/wind-gust.mp3",
+   "bytes": 31488,
+   "hash": "5b68a42219"
+  },
+  {
+   "file": "music/music.board.mp3",
+   "bytes": 522000,
+   "hash": "dc05366f8d"
+  },
+  {
+   "file": "music/music.boss.mp3",
+   "bytes": 515520,
+   "hash": "95a8ead660"
+  },
+  {
+   "file": "music/music.duel-near.mp3",
+   "bytes": 385632,
+   "hash": "231d0bb7ff"
+  },
+  {
+   "file": "music/music.duel.mp3",
+   "bytes": 385632,
+   "hash": "9a69e048db"
+  },
+  {
+   "file": "music/music.final.mp3",
+   "bytes": 578160,
+   "hash": "ca208ee94d"
+  },
+  {
+   "file": "music/music.map.mp3",
+   "bytes": 482040,
+   "hash": "211636767c"
+  },
+  {
+   "file": "music/music.menu.mp3",
+   "bytes": 740160,
+   "hash": "3c48db446d"
+  },
+  {
+   "file": "music/music.victory-lap.mp3",
+   "bytes": 241920,
+   "hash": "68003a04f9"
+  },
+  {
+   "file": "world/ambience.desert.mp3",
+   "bytes": 225504,
+   "hash": "eb65d62a41"
+  },
+  {
+   "file": "world/ambience.forest.mp3",
+   "bytes": 225504,
+   "hash": "d6f806abe4"
+  },
+  {
+   "file": "world/ambience.ghost.mp3",
+   "bytes": 225504,
+   "hash": "e208f18334"
+  },
+  {
+   "file": "world/ambience.grave.mp3",
+   "bytes": 225504,
+   "hash": "19fb64d918"
+  },
+  {
+   "file": "world/ambience.mine.mp3",
+   "bytes": 225504,
+   "hash": "b49e4e224b"
+  },
+  {
+   "file": "world/ambience.night.mp3",
+   "bytes": 225504,
+   "hash": "69eabbb6b2"
+  },
+  {
+   "file": "world/ambience.railroad.mp3",
+   "bytes": 225504,
+   "hash": "4b974b33ef"
+  },
+  {
+   "file": "world/ambience.ranch.mp3",
+   "bytes": 225504,
+   "hash": "3e022366ae"
+  },
+  {
+   "file": "world/ambience.saloon.mp3",
+   "bytes": 225504,
+   "hash": "0d37c89588"
+  },
+  {
+   "file": "world/ambience.town.mp3",
+   "bytes": 225504,
+   "hash": "da4203b7dd"
   },
   {
    "file": "world/answer.canyon.mp3",
@@ -480,6 +935,101 @@
    "file": "world/answer.quarry.mp3",
    "bytes": 21276,
    "hash": "fa7bb70e72"
+  },
+  {
+   "file": "world/eve.anvil.mp3",
+   "bytes": 3720,
+   "hash": "bc29240cd8"
+  },
+  {
+   "file": "world/eve.coin.mp3",
+   "bytes": 2496,
+   "hash": "3a47366b7b"
+  },
+  {
+   "file": "world/eve.crow.mp3",
+   "bytes": 4848,
+   "hash": "7caaf32167"
+  },
+  {
+   "file": "world/eve.glass.mp3",
+   "bytes": 7344,
+   "hash": "4679b7e7ec"
+  },
+  {
+   "file": "world/eve.shutter.mp3",
+   "bytes": 9072,
+   "hash": "8f10bb42c8"
+  },
+  {
+   "file": "world/eve.steam.mp3",
+   "bytes": 5520,
+   "hash": "b3dad16460"
+  },
+  {
+   "file": "world/eve.thunder.mp3",
+   "bytes": 5328,
+   "hash": "8af758402d"
+  },
+  {
+   "file": "world/eve.toll.mp3",
+   "bytes": 8616,
+   "hash": "dfef0174b0"
+  },
+  {
+   "file": "world/eve.whistle.mp3",
+   "bytes": 5544,
+   "hash": "dcbc91f3eb"
+  },
+  {
+   "file": "world/signal.anvil.mp3",
+   "bytes": 18816,
+   "hash": "7656280dfd"
+  },
+  {
+   "file": "world/signal.coin.mp3",
+   "bytes": 16944,
+   "hash": "ba6b79d858"
+  },
+  {
+   "file": "world/signal.crow.mp3",
+   "bytes": 27288,
+   "hash": "83614177f1"
+  },
+  {
+   "file": "world/signal.glass.mp3",
+   "bytes": 12576,
+   "hash": "1bec498bca"
+  },
+  {
+   "file": "world/signal.shutter.mp3",
+   "bytes": 24816,
+   "hash": "0bd60b6c31"
+  },
+  {
+   "file": "world/signal.steam.mp3",
+   "bytes": 39000,
+   "hash": "b497fbc891"
+  },
+  {
+   "file": "world/signal.thunder.mp3",
+   "bytes": 58944,
+   "hash": "38f3bd3752"
+  },
+  {
+   "file": "world/signal.toll.mp3",
+   "bytes": 37872,
+   "hash": "358fb506d6"
+  },
+  {
+   "file": "world/signal.whistle.mp3",
+   "bytes": 44784,
+   "hash": "0691cf5237"
+  },
+  {
+   "file": "world/triangle.mp3",
+   "bytes": 9168,
+   "hash": "9a2b235fd8"
   }
  ]
 }
