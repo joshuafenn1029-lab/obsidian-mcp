@@ -51,7 +51,7 @@ const CROWD = 0.72;
 /** Lifting a thumb rolls it. Movement this recent and this small is the finger leaving the glass, not an opinion about where to shoot. */
 const LIFT_OFF = { back: 0.045, most: 16 };
 /** A man shot through the chest with his gun up has this long to let go. That is the dead man's draw. */
-const LAST_BREATH = { time: 0.3, open: 0.7, sag: 90 };
+const LAST_BREATH = { time: 0.10, open: 0.7, sag: 90 };
 /** Recoil: how much wider the first circle is after a shot in the exchange before, for a revolver that kicks as hard as they come. */
 const KICK = 0.35;
 /** Reload: the share of the time to a steady nerve that depends on it from the second exchange on, and the reload that changes nothing. */
