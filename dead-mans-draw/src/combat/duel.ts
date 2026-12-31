@@ -18,40 +18,41 @@ const STEP = 1 / 120;
  * and at normal sensitivity the sights travel 1.35 units for every pixel of thumb. */
 
 /** A sudden pull this long before the signal is a foul; the slow drift of a resting thumb is not. */
-const FOUL_PULL = 24;
+export const FOUL_PULL = 24;
 /** And this much after it means business. */
-const DRAW_PULL = 7;
+export const DRAW_PULL = 7;
 /** How readily the resting point follows a thumb that slides while it waits. */
-const DRIFT = 2.2;
+export const DRIFT = 2.2;
 /** Seconds of fumbling, the first time and every time after that. */
 const FUMBLE = [0.55, 0.8] as const;
 /** What the nerve is worth, from a cold hand to a steady one: time to draw, first circle, wander. */
-const NERVE = { draw: [1.3, 0.88], open: [1.35, 0.85], sway: [1.35, 0.85] } as const;
+export const NERVE = { draw: [1.3, 0.88], open: [1.35, 0.85], sway: [1.35, 0.85] } as const;
 /** Seconds the trembling costs: how fast the nerve sinks once the hand has been up too long, and how far. */
-const TREMBLE = { rate: 0.3, floor: 0.3 };
+export const TREMBLE = { rate: 0.3, floor: 0.3 };
 /** Where the sights first show, measured from between his boots: at his shins, a little in front of him. */
 const START: Vec = { x: -24, y: -36 };
 /** While the gun is on its way up: how much of a sideways thumb counts (thumbs move in arcs), and how the assist finds the man. */
 const RISE = { aside: 0.7, home: 3 };
 /** Thumb lifted while the gun is still coming up: it goes off this far through the draw, this much wider than the open circle. */
-const HIP = { at: 0.78, open: 1.25 };
+export const HIP = { at: 0.78, open: 1.25 };
 /** The circle closes quickly, then slowly, and is done after exactly the revolver's focus time. A longer tail makes it more even. */
-const TAIL = 0.16;
+export const TAIL = 0.16;
 /** Moving opens it: units per unit of thumb speed, at most this many, gone again at this rate. */
-const BLOOM = { per: 0.022, most: 16, fade: 14 };
+export const BLOOM = { per: 0.022, most: 16, fade: 14 };
 /** Sight travel once the circle has closed: a settled hand works finer. */
-const FINE = 0.75;
+export const FINE = 0.75;
 /** Assist: how much the sights drag while they are on him; how near they must rest to be drawn in, and how fast. */
-const DRAG = 0.38;
+export const DRAG = 0.38;
 const MAGNET = { reach: 16, pull: 22, rest: 60 };
 /** The barrel hardly wanders when it comes level, fully after a moment, and more and more once the arm tires. */
-const WANDER = { first: 0.45, full: 0.8, tired: 2.2, weary: 0.5 };
+export const WANDER = { first: 0.45, full: 0.8, tired: 2.2, weary: 0.5 };
 /** Bullets crowd the middle of the circle: 0.5 would spread them evenly, 1 pulls them in hard. */
-const CROWD = 0.72;
+export const CROWD = 0.72;
 /** Lifting a thumb rolls it. Movement this recent and this small is the finger leaving the glass, not an opinion about where to shoot. */
-const LIFT_OFF = { back: 0.045, most: 16 };
-/** A man shot through the chest with his gun up has this long to let go. That is the dead man's draw. */
-const LAST_BREATH = { time: 0.10, open: 0.7, sag: 90 };
+export const LIFT_OFF = { back: 0.045, most: 16 };
+/** Whoever fires first wins: a bullet fired by somebody with his own death already in the air only wounds. Two shots closer together
+ *  than this many seconds count as one moment, and then both can die of it. That is the dead man's draw. */
+const SAME_MOMENT = 0.04;
 /** Recoil: how much wider the first circle is after a shot in the exchange before, for a revolver that kicks as hard as they come. */
 const KICK = 0.35;
 /** Reload: the share of the time to a steady nerve that depends on it from the second exchange on, and the reload that changes nothing. */
@@ -68,6 +69,12 @@ const STANCE: Record<GunState, Intent['stance']> = { waiting: 'idle', hover: 'ho
 /** World distance between the two for a number of paces. */
 export const separation = (paces: number): number => 330 + (clamp(paces, 5, 80) - 8) * 10.8;
 
+/** Distance opens the circle: gently inside the revolver's range, quickly beyond it. */
+export function reach(stats: Pick<CombatStats, 'range' | 'passive'>, paces: number, beyond = true): number {
+  const open = (paces / 20) ** 0.55 * (beyond ? 1 + Math.max(0, paces - stats.range) / stats.range : 1);
+  return stats.passive === 'long-eye' && open > 1 ? 1 + (open - 1) * LONG_EYE : open;
+}
+
 const NOTHING: readonly Contact[] = [];
 
 export class Duelist {
@@ -75,6 +82,8 @@ export class Duelist {
   stateT = 0;
   hand: 'N' | 'F' = 'N';
   wounds: Wounds;
+  /** What he was carrying when this exchange began. */
+  before: Wounds;
   bullets: number;
   hat: boolean;
   drawT = 0;
@@ -92,6 +101,7 @@ export class Duelist {
 
   constructor(readonly side: Side, readonly setup: DuelistSetup, readonly x: number, bullets: number, seed: number) {
     this.wounds = { ...NO_WOUNDS, ...setup.wounds };
+    this.before = this.wounds;
     this.hand = handFor(this.wounds) ?? 'N';
     this.bullets = bullets;
     this.hat = setup.hasHat;
@@ -155,7 +165,7 @@ export interface AimView {
   settled: number;
 }
 
-interface Flight { hit: Impact; left: number }
+interface Flight { hit: Impact; left: number; fired: number }
 
 export class DuelSim {
   readonly events = new Emitter<DuelEvent>();
@@ -207,8 +217,6 @@ export class DuelSim {
   private spentT = 0;
   /** Earliest moment of the aftermath at which the next exchange may start: somebody is still getting to his feet. */
   private notBefore = 0;
-  /** Shot dead with the gun up: seconds until he drops. */
-  private dying: { left: number; zone: Zone } | null = null;
   private ropeAt = -1;
   private enemyShots = 0;
   private enemyAim = { left: 0, target: 'chest' as Zone };
@@ -260,11 +268,9 @@ export class DuelSim {
 
   /** 1 to 0 while he is spent and you are not: how much of your free moment is left. Null: there is none. */
   get grace(): number | null {
-    if (this.phase !== 'draw' || this.enemy.active || !this.player.active || this.dying) return null;
+    if (this.phase !== 'draw' || this.enemy.active || !this.player.active) return null;
     return clamp(1 - this.spentT / this.cfg.rules.grace);
   }
-  /** 1 to 0 while the player is shot dead but still standing, gun up: the last chance to let go. 0 otherwise. */
-  get lastBreath(): number { return this.dying ? clamp(this.dying.left / LAST_BREATH.time) : 0; }
 
   /** For interruptions (phone call, app switch): the current exchange starts over with a new wait. Once a shot has been fired it is too late for that. */
   restartExchange(): void {
@@ -388,6 +394,7 @@ export class DuelSim {
     this.wait = this.rng.range(rules.wait[0], rules.wait[1]);
     for (const d of [this.player, this.enemy]) {
       d.shotThisExchange = false;
+      d.before = d.wounds;
       d.drawT = 0;
       if (!again) d.rattled *= 0.45;
       const hand = handFor(d.wounds) ?? d.hand;
@@ -497,12 +504,7 @@ export class DuelSim {
   /* ------------------------------------------------------------------ aim */
 
   private playerHandicap(): Handicap { return handicap(this.player.wounds, this.player.hand); }
-  /** Distance opens the circle: gently inside the revolver's range, quickly beyond it. */
-  private far(stats: CombatStats, beyond = true): number {
-    const d = this.cfg.distance;
-    const open = (d / 20) ** 0.55 * (beyond ? 1 + Math.max(0, d - stats.range) / stats.range : 1);
-    return stats.passive === 'long-eye' && open > 1 ? 1 + (open - 1) * LONG_EYE : open;
-  }
+  private far(stats: CombatStats, beyond = true): number { return reach(stats, this.cfg.distance, beyond); }
   private get luck(): number { return this.lucky && this.tally.shots === 0 ? LUCKY_CIRCLE : 1; }
   /** Radius the instant the gun comes level. */
   private openSpread(): number {
@@ -541,7 +543,7 @@ export class DuelSim {
     this.playerTurn(h);
     this.sight(h);
 
-    if (this.flights.length || this.dying) { this.spentT = 0; return; }
+    if (this.flights.length) { this.spentT = 0; return; }
     if (this.player.state === 'down' || this.enemy.state === 'down') { if ((this.spentT += h) > 0.25) this.endExchange(); return; }
     if (!this.enemy.active) {
       // The free moment does not run while the gun is still on its way up.
@@ -554,11 +556,7 @@ export class DuelSim {
 
   private playerTurn(h: number): void {
     const { player } = this;
-    if (this.dying) {
-      this.dying.left -= h;
-      this.shove(0, LAST_BREATH.sag * h, 0);
-      if (this.dying.left <= 0 || player.state !== 'aiming') { const { zone } = this.dying; this.dying = null; this.drop(player, 'killed', zone); }
-    } else if (player.state === 'fumble') {
+    if (player.state === 'fumble') {
       this.fumbleLeft -= h;
       if (this.fumbleLeft <= 0) { player.set(this.gripping ? 'hover' : 'waiting'); this.anchor = { ...this.thumb }; }
     } else if (player.state === 'drawing') {
@@ -704,13 +702,27 @@ export class DuelSim {
     const id = ++this.shotId;
     const from = this.muzzle(by);
     const flight = clamp(this.cfg.distance * 0.0042, 0.05, 0.24);
-    const hit = this.judge(id, by, from, to);
+    let hit = this.judge(id, by, from, to);
+    if (hit.lethal && this.doomed(by)) hit = this.judge(id, by, from, this.spoiled(hit));
     by.shotThisExchange = true;
     if (by.side === 'player' || this.enemyShots <= 1) by.bullets = Math.max(0, by.bullets - 1);
     by.set('fired');
     by.animator.recoil(by.setup.stats.power);
-    this.flights.push({ hit, left: flight });
-    this.events.emit({ type: 'shot', id, by: by.side, from, to, flight, hip, outcome: hit });
+    this.flights.push({ hit, left: flight, fired: this.time });
+    this.events.emit({ type: 'shot', id, by: by.side, from, to: hit.at, flight, hip, outcome: hit });
+  }
+
+  /** His own death was fired before this shot, by more than a moment. Some men shoot straight all the same. */
+  private doomed(who: Duelist): boolean {
+    return this.flights.some((f) => f.hit.lethal && f.hit.victim === who.side && this.time - f.fired >= SAME_MOMENT - 1e-9) && !this.rng.chance(who.setup.traits.lastBreath ?? 0);
+  }
+  /** Where a mortal shot goes when the hand behind it is already falling: over the head, or into the arm in front of the heart. */
+  private spoiled(hit: Impact): Vec {
+    const victim = hit.victim === 'player' ? this.player : this.enemy;
+    const { solved } = victim.animator;
+    if (hit.zone === 'head') return victim.toWorld(fromBone(solved, 'head', { x: 2, y: -44 }));
+    const arm = victim.hand === 'N' ? 'armF' : 'armN';
+    return victim.toWorld({ x: (solved[`${arm}1`].x + solved[`${arm}2`].x) / 2, y: (solved[`${arm}1`].y + solved[`${arm}2`].y) / 2 });
   }
 
   /** Decided when the trigger breaks, delivered when the bullet arrives. */
@@ -816,15 +828,9 @@ export class DuelSim {
   }
 
   private fall(who: Duelist, manner: DownManner, zone: Zone): void {
-    if (who.down || (who.side === 'player' && this.dying)) return;
-    if (who.state === 'aiming' && !who.shotThisExchange && manner === 'killed' && zone !== 'head') {
-      if (who.side === 'player') {
-        this.dying = { left: LAST_BREATH.time, zone };
-        this.shove(0, 0, LAST_BREATH.open);
-        return;
-      }
-      if (this.rng.chance(who.setup.traits.lastBreath ?? 0)) { who.rattled += 1.2; this.enemyShoots(handicap(who.wounds, who.hand)); }
-    }
+    if (who.down) return;
+    // A few do it even after the bullet has arrived.
+    if (who.side === 'enemy' && who.state === 'aiming' && !who.shotThisExchange && manner === 'killed' && zone !== 'head' && this.rng.chance(who.setup.traits.lastBreath ?? 0)) { who.rattled += 1.2; this.enemyShoots(handicap(who.wounds, who.hand)); }
     this.drop(who, manner, zone);
   }
   private drop(who: Duelist, manner: DownManner, zone: Zone): void {
@@ -845,7 +851,10 @@ export class DuelSim {
     this.aim.settled = 0;
     for (const d of [this.player, this.enemy]) {
       const over = finished(d.wounds);
-      if (d.state !== 'down' && !d.playingDead && over) this.drop(d, over, d.wounds.stomach ? 'stomach' : d.wounds.legN && d.wounds.legF ? 'leg' : 'gunArm');
+      if (d.state === 'down' || d.playingDead || !over) continue;
+      // Nobody yields to a dead man, however much it hurts. The last thing he was given hurts less by the time the smoke clears.
+      if ((d.side === 'player' ? this.enemy : this.player).down?.manner === 'killed') d.wounds = { ...d.before, trauma: Math.min(WORST_WOUND, d.before.trauma + 12) };
+      else this.drop(d, over, d.wounds.stomach ? 'stomach' : d.wounds.legN && d.wounds.legF ? 'leg' : 'gunArm');
     }
     this.events.emit({ type: 'exchange-over', n: this.exchange });
   }

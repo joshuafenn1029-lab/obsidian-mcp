@@ -19,6 +19,8 @@ Nothing yet. For each: what happened, where, which phone.
 - [ ] Figures: a serape or half-cape that drapes over a raised arm, hair pressed flat where a hat has just been shot off, the gun arm's shadow crossing the chest, more variety in women's calm faces.
 - [ ] Blood setting 'less' shows fewer drops but the same stains; paint smaller ones.
 - [ ] Places: faint bands on the pine trunks by day; the mine's wheel sits behind the exchange dots; the GENERAL STORE sign is hard to read; look at lightning in the pines and the shutter in the ghost town in motion.
+- [ ] Sound after somebody has listened to it: levels, voices, animals; a stronger middle for the bass-heavy boss music on phone speakers.
+- [ ] Combat: a check that no revolver is simply best, tests for passives and recoil, a survival player who walks in wounded, duels at 80 paces; good players win a little too often against the last people (77 % where 70 % was meant).
 
 ## 3. Planned for the first version, first to slip if the allowance runs short
 
@@ -26,8 +28,8 @@ In the order in which they would be given up.
 
 - [ ] Finishing shots: eight sequences plus one each for The Undertaker and The Showstopper. Fewer would still work.
 - [ ] Ten gestures and eight ways to fall.
-- [ ] Music: seven pieces and a dozen stings. The guns, the signals and the wind come first.
-- [ ] Shooting Gallery and Quick-Draw Drill (the two challenges without an opponent).
+- [x] Music: all seven pieces and the stings.
+- [x] Shooting Gallery and Quick-Draw Drill: built.
 - [ ] Deep balance: thousands of simulated duels per level, archetype, boss and revolver.
 - [ ] Collection screen with an outline and a hint for everything still missing.
 
