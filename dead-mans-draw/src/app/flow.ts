@@ -88,6 +88,8 @@ export function afterOutcome(s: Settlement): void { if (s.drops.length || s.mile
 export function afterRewards(s: Settlement): void {
   if (s.encounter.mode !== 'frontier' && s.encounter.mode !== 'practice') { take(s.step); return; }
   leaveDuel();
+  // A lesson ends at the signpost: from there the road is the player's own.
+  if (s.encounter.mode === 'practice') { home(); return; }
   home({ at: 'map' });
   go({ at: 'territory', id: s.encounter.territory });
 }
