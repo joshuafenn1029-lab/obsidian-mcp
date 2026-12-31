@@ -35,3 +35,9 @@
 
 **A home of its own (31 December).** The owner made the public repository `joshuafenn1029-lab/dead-mans-draw` and asked for pushes straight to its `main`. It holds the game with its whole history. Until the first version is finished the work goes on in the `dead-mans-draw/` folder of `obsidian-mcp` (the agents know that path) and is carried over:
 `git subtree split --prefix=dead-mans-draw -b dmd-split`, then in the clone `git fetch <obsidian-mcp> dmd-split && git merge FETCH_HEAD && git push`. After the first version, work only in the new repository.
+
+**First version finished (31 December).** All nine phases have been through once; the game is live at https://joshuafenn1029-lab.github.io/dead-mans-draw/.
+- Built: the duel, 193 wearable things, 21 revolvers, 14 archetypes, 9 bosses, 12 legends, 9 places in 23 lights, 9 modes, the Bounty Board, training, contracts, milestones, sound, seven pieces of music, ten finishing shots.
+- Tested: 195 unit tests; duels by emulated touch, upright and sideways; the newcomer's whole path; every button that changes a save; 18 duels in a row through the real flow with 9 bosses, memory steady at 100 MB; starting with no connection; WebKit.
+- Not tested: any real phone, frame rate on one, and the sound by ear.
+- Next: `UPDATE_1.md`, after the reset on 2 January, starting with whatever the owner found while playing. From then on work in the game's own repository.

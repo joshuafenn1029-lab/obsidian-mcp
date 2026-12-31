@@ -11,7 +11,7 @@ Nothing yet. For each: what happened, where, which phone.
 ## 2. Left out for certain
 
 - [x] All 23 paintings, every time of day of all nine places: done after all.
-- [ ] An independent QA engineer (agent 10). First version: tested by the lead with the touch and WebKit tests.
+- [ ] An independent QA engineer (agent 10), and a speed measurement on a phone. First version: tested by the lead with the touch and WebKit tests.
 - [ ] A full pass on a real iPhone and a real Android phone: sound, silent switch, notch, home-screen icon, saving, heat and battery over half an hour.
 - [ ] Something to spend money on after training is bought out (around duel 250): finishes sold by the gunsmith.
 - [ ] Survival tuned for a real thumb with carried wounds and bullets. The rules are tested, the difficulty is not.
@@ -23,9 +23,7 @@ Nothing yet. For each: what happened, where, which phone.
 - [ ] Combat: a check that no revolver is simply best, tests for passives and recoil, a survival player who walks in wounded, duels at 80 paces; good players win a little too often against the last people (77 % where 70 % was meant).
 - [ ] Figures: both boots point the same way (the near one should be mirrored in `src/character/figure.ts`); a coin and a flask in the hand for two gestures; hats dip below the ground for a moment in some falls.
 
-## 3. Planned for the first version, first to slip if the allowance runs short
-
-In the order in which they would be given up.
+## 3. Was at risk for the first version
 
 - [x] Finishing shots: ten, two of them for particular guns.
 - [x] Ten gestures, eight ways to fall, two to yield.
