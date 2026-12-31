@@ -32,3 +32,6 @@
 - No status rounds. An agent reports once, when finished, or when truly blocked.
 - The lead does the QA work with the existing touch and WebKit tests instead of briefing a tenth agent from nothing.
 - Cut variants before quality: one painted time of day per place comes first, more only if they are nearly free.
+
+**A home of its own (31 December).** The owner made the public repository `joshuafenn1029-lab/dead-mans-draw` and asked for pushes straight to its `main`. It holds the game with its whole history. Until the first version is finished the work goes on in the `dead-mans-draw/` folder of `obsidian-mcp` (the agents know that path) and is carried over:
+`git subtree split --prefix=dead-mans-draw -b dmd-split`, then in the clone `git fetch <obsidian-mcp> dmd-split && git merge FETCH_HEAD && git push`. After the first version, work only in the new repository.
