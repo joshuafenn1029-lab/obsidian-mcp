@@ -6,7 +6,7 @@ It runs in the browser, installs to the home screen, plays offline, and keeps yo
 
 ## Play it on a phone
 
-1. Open the game's address in Safari (iPhone) or Chrome (Android).
+1. Open **https://joshuafenn1029-lab.github.io/dead-mans-draw/** in Safari (iPhone) or Chrome (Android).
 2. **iPhone:** tap Share, then **Add to Home Screen**. **Android:** choose **Install app** or **Add to Home screen**.
 3. Start it from the new icon and turn the phone sideways. It works with rotation lock on: the game turns itself.
 
@@ -45,8 +45,8 @@ Useful addresses while developing:
 
 `docs/` holds a finished build with relative paths. GitHub serves it without building anything:
 
-1. This folder has to be the root of its own repository, because a repository has only one Pages site.
-2. In that repository: **Settings → Pages → Deploy from a branch → `main`, folder `/docs` → Save**. Once.
+1. This repository has a Pages site of its own, so it never gets in the way of another game.
+2. Here: **Settings → Pages → Deploy from a branch → `main`, folder `/docs` → Save**. Once.
 3. From then on, `npm run build`, commit, push. Everybody gets the new version the next time they open the game online, and keeps their progress.
 
 ## Rights
