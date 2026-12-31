@@ -1,6 +1,9 @@
 /* At 16-20 paces a hat comes within 10rem of the right edge and 8rem of the left: everything here stays inside that. */
 .hud { position: absolute; inset: 0; pointer-events: none; --halo: 0 0 .12rem var(--ink), .07rem .07rem 0 var(--ink), -.07rem .07rem 0 var(--ink), .07rem -.07rem 0 var(--ink), -.07rem -.07rem 0 var(--ink); }
 .hud .side { position: absolute; top: calc(var(--safe-top, 0px) + .5rem); width: max-content; transition: opacity 120ms, transform 160ms var(--settle); text-shadow: var(--halo), 0 .13rem 0 var(--ink); }
+/* A finishing shot has the whole picture. */
+.hud > * { transition: opacity 160ms; }
+.hud.quiet > * { opacity: 0; }
 .hud .player { left: calc(var(--safe-left, 0px) + .9rem); }
 .hud .enemy { right: calc(var(--safe-right, 0px) + .9rem); text-align: right; }
 .hud .name { font-size: var(--t-label); line-height: 1.15; max-width: 9.4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: .1rem; margin: -.1rem; }

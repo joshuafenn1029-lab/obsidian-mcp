@@ -13,7 +13,8 @@ export const between = (a: number, b: number, t: number): number => {
 };
 
 /** What happens when a falling thing reaches its floor. */
-export const enum Land { through, die, lie, bounce, stain }
+export const Land = { through: 0, die: 1, bounce: 2, stain: 3 } as const;
+export type Land = (typeof Land)[keyof typeof Land];
 
 export class Bit {
   alive = false;
@@ -143,12 +144,18 @@ export class Layer {
       case Land.die: this.kill(b); break;
       case Land.stain: this.onStain?.(b); this.kill(b); break;
       case Land.bounce: b.y = b.floor; b.vy *= -0.34; b.vx *= 0.55; b.spin *= -0.5; if (b.vy > -26) { b.resting = true; b.spin = 0; } break;
-      case Land.lie: b.y = b.floor; b.resting = true; break;
     }
   }
   private kill(b: Bit): void { b.alive = false; b.sprite.visible = false; this.alive -= 1; }
 
   /** What floats goes within half a second; what lies on the ground may stay. */
-  thin(): void { for (const b of this.bits) if (b.alive && !b.resting && b.life - b.age > 0.5) { if (b.age < 0) { this.kill(b); continue; } const left = 0.5; const shown = Math.min(1, b.fadeOut > 0 ? (b.life - b.age) / b.life / b.fadeOut : 1); b.alpha *= shown; b.life = b.age + left; b.fadeOut = left / b.life; b.fadeIn = 0; } }
+  thin(): void {
+    for (const b of this.bits) {
+      if (!b.alive || b.resting || b.life - b.age <= 0.5) continue;
+      if (b.age < 0) { this.kill(b); continue; }
+      b.alpha *= Math.min(1, b.fadeOut > 0 ? (1 - b.age / b.life) / b.fadeOut : 1);
+      b.life = b.age + 0.5; b.fadeOut = 0.5 / b.life; b.fadeIn = 0;
+    }
+  }
   clear(): void { for (const b of this.bits) if (b.alive) this.kill(b); }
 }

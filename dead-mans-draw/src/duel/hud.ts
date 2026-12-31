@@ -23,13 +23,15 @@ export interface HudState {
   /** Under the sights, when the player wants body parts named. */
   zone: Zone | null;
   paused: boolean;
+  /** A finishing shot has the whole picture: names, wounds and buttons step aside. */
+  quiet: boolean;
   handed: 'right' | 'left';
   trigger: 'release' | 'button';
 }
 const side: HudSide = { name: '', sub: '', bullets: 3, wounds: NO_WOUNDS, hand: 'N', hat: true };
 export const hud = createStore<HudState>({
   on: false, phase: 'waiting', exchange: 0, exchanges: 3, bullets: 3, player: side, enemy: { ...side, stars: 1 }, weapon: '',
-  call: null, hint: null, gun: 'waiting', gripping: false, zone: null, paused: false, handed: 'right', trigger: 'release',
+  call: null, hint: null, gun: 'waiting', gripping: false, zone: null, paused: false, quiet: false, handed: 'right', trigger: 'release',
 });
 let calls = 0;
 export const call = (kind: Call['kind'], text: string, sub?: string): void => hud.set({ call: { id: ++calls, kind, text, ...(sub ? { sub } : {}) } });

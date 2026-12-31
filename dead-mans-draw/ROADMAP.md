@@ -6,13 +6,13 @@ Status of the owner's nine phases. "Done" means built, tested and looked at. Det
 |---|---|---|
 | 1 Foundation | Investigation, stack, contracts, landscape shell, art direction, tests | Done |
 | 2 Playable combat | Standoff, signal, draw, touch aim, body hits, injuries, three exchanges, win and loss | Done, with placeholder art |
-| 3 Combat polish | Animations, recoil, flashes, blood, slow motion, sound | In progress |
-| 4 Characters and weapons | Modular clothing, customisation, inventory, loot | Done, except the painted revolvers |
+| 3 Combat polish | Animations, recoil, flashes, blood, slow motion, sound | Done |
+| 4 Characters and weapons | Modular clothing, customisation, inventory, loot | Done |
 | 5 Enemies | Generator, archetypes, bosses, legends | Done |
 | 6 World | Nine places, parallax, weather, day and night | Done |
-| 7 Progression | Coins, training, territories, modes, statistics, achievements, Bounty Board | Done, except the two challenges |
-| 8 Final polish | Interface, audio mix, performance, balance, accessibility | Not started |
-| 9 Mobile deployment | Production build, offline, install, phone tests | Not started |
+| 7 Progression | Coins, training, territories, modes, statistics, achievements, Bounty Board | Done |
+| 8 Final polish | Interface, audio mix, performance, balance, accessibility | First pass done |
+| 9 Mobile deployment | Production build, offline, install, phone tests | Live on GitHub Pages; waiting for tests on real phones |
 
 ## After the first release
 

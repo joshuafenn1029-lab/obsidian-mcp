@@ -92,7 +92,7 @@ export function Hud() {
   if (!h.on) return null;
   const drawing = h.gun === 'drawing' || h.gun === 'aiming';
   return (
-    <div class={`hud ${drawing ? 'aiming' : ''} ${h.handed}`}>
+    <div class={`hud ${drawing ? 'aiming' : ''} ${h.quiet && !h.paused ? 'quiet' : ''} ${h.handed}`}>
       <Side side="player" who={h.player} bullets={h.bullets} />
       <Side side="enemy" who={h.enemy} bullets={h.bullets} stars={h.enemy.stars} />
       <div class="middle">

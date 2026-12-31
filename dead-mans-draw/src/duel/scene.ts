@@ -93,7 +93,7 @@ export class DuelScene implements Scene {
       seed: o.seed ?? freshSeed(), distance: e.distance, signal: ENVIRONMENTS[e.environment].signal, rules: e.rules,
       aim: { sensitivity: 1.35 * settings.sensitivity, assist: settings.assist, trigger: settings.trigger },
       player: { name: p.name, body: p.appearance.body, build: p.appearance.build, hasHat: Boolean(p.appearance.items.hat), style: 'upright', stats: p.stats, traits: e.playerTraits ?? {}, ...(e.playerWounds ? { wounds: e.playerWounds } : {}) },
-      enemy: enemySetup(e.enemy, { seed: freshSeed(), familiarity: o.familiarity ?? 0, ...(o.shadow ? { shadow: o.shadow } : {}) }),
+      enemy: enemySetup(e.enemy, { seed: o.seed ?? freshSeed(), familiarity: o.familiarity ?? 0, ...(o.shadow ? { shadow: o.shadow } : {}) }),
     });
     this.camera.shakeAllowed = settings.shake;
     me.root.x = this.sim.player.x;
@@ -106,7 +106,7 @@ export class DuelScene implements Scene {
     this.director = new Director({ sim: this.sim, camera: this.camera, fx: this.fx, env, views: { player: me, enemy: him }, settings, weapon, backdrop: (c) => this.backdrop(c) });
     this.offs.push(this.sim.events.onAny((ev) => this.hear(ev)), wireSound(this.sim, { player: weapon, enemy: weaponById(e.enemy.weaponId) }));
     hud.set({
-      on: true, phase: 'waiting', exchange: 0, exchanges: e.rules.exchanges, bullets: e.rules.bullets, weapon: weapon.name, call: null, hint: null, gun: 'waiting', gripping: false, zone: null, paused: false, handed: settings.handed, trigger: settings.trigger,
+      on: true, phase: 'waiting', exchange: 0, exchanges: e.rules.exchanges, bullets: e.rules.bullets, weapon: weapon.name, call: null, hint: null, gun: 'waiting', gripping: false, zone: null, paused: false, quiet: false, handed: settings.handed, trigger: settings.trigger,
       player: { name: p.name, sub: weapon.name, bullets: e.rules.bullets, wounds: this.sim.player.wounds, hand: 'N', hat: true },
       enemy: { name: fullName(e.enemy), sub: weaponById(e.enemy.weaponId).name, bullets: e.rules.bullets, wounds: this.sim.enemy.wounds, hand: 'N', hat: true, stars: e.enemy.stars },
     });
@@ -236,6 +236,8 @@ export class DuelScene implements Scene {
     const { sim } = this;
     if (sim.player.state === 'down' || sim.enemy.state === 'down') return;
     const r = this.lastRecord;
+    // He is lying there. Let the player believe it.
+    if (sim.enemy.intent.down) return;
     const words: Partial<Record<Zone, string>> = { miss: 'Wide', gun: 'Out of his hand', hat: 'Hat off', gunArm: 'Gun arm', offArm: 'Winged', leg: 'Leg', stomach: 'Gut shot', chest: 'It rang like a bell', head: 'It rang like a bell' };
     const text = r.zone ? words[r.zone] : null;
     if (text) call('grade', text, r.reaction === null ? undefined : `${gradeReaction(r.reaction)}. ${r.reaction.toFixed(2)} s`);
@@ -325,7 +327,8 @@ export class DuelScene implements Scene {
     this.sights.update(dt, camera.toScreen(sim.aim), sim.aim.spread * camera.scale, player.state === 'aiming' ? 1 : sim.aim.ready, sim.aim.zone !== 'miss');
     const zone = this.o.settings.zoneLabel && player.state === 'aiming' && sim.aim.zone !== 'miss' ? sim.aim.zone : null;
     const h = hud.get();
-    if (zone !== h.zone || player.state !== h.gun || sim.gripping !== h.gripping) hud.set({ zone, gun: player.state, gripping: sim.gripping });
+    const quiet = this.director.busy;
+    if (zone !== h.zone || player.state !== h.gun || sim.gripping !== h.gripping || quiet !== h.quiet) hud.set({ zone, gun: player.state, gripping: sim.gripping, quiet });
     const size = 40 * v.scale;
     const x = this.o.settings.handed === 'right' ? v.w - v.safe.right - size - 26 * v.scale : v.safe.left + size + 26 * v.scale;
     const home = { x, y: v.h - v.safe.bottom - size - 22 * v.scale };

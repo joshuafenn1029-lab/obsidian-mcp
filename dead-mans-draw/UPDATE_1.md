@@ -21,17 +21,18 @@ Nothing yet. For each: what happened, where, which phone.
 - [ ] Places: faint bands on the pine trunks by day; the mine's wheel sits behind the exchange dots; the GENERAL STORE sign is hard to read; look at lightning in the pines and the shutter in the ghost town in motion.
 - [ ] Sound after somebody has listened to it: levels, voices, animals; a stronger middle for the bass-heavy boss music on phone speakers.
 - [ ] Combat: a check that no revolver is simply best, tests for passives and recoil, a survival player who walks in wounded, duels at 80 paces; good players win a little too often against the last people (77 % where 70 % was meant).
+- [ ] Figures: both boots point the same way (the near one should be mirrored in `src/character/figure.ts`); a coin and a flask in the hand for two gestures; hats dip below the ground for a moment in some falls.
 
 ## 3. Planned for the first version, first to slip if the allowance runs short
 
 In the order in which they would be given up.
 
-- [ ] Finishing shots: eight sequences plus one each for The Undertaker and The Showstopper. Fewer would still work.
-- [ ] Ten gestures and eight ways to fall.
+- [x] Finishing shots: ten, two of them for particular guns.
+- [x] Ten gestures, eight ways to fall, two to yield.
 - [x] Music: all seven pieces and the stings.
 - [x] Shooting Gallery and Quick-Draw Drill: built.
 - [ ] Deep balance: thousands of simulated duels per level, archetype, boss and revolver.
-- [ ] Collection screen with an outline and a hint for everything still missing.
+- [x] Collection screen: built.
 
 ## 4. Ideas for later
 
