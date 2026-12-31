@@ -242,10 +242,10 @@ export const mine: Place = {
     // The headframe: four raked legs, a back stay, and a wheel over the shaft.
     const s = new Spot(HEAD);
     const t = beamSkin('#7d6650', 6);
-    const top = 610;
+    const top = 440;
     for (const [a, n] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) w.beam(s.at(a * 128, 0, n * 96), s.at(a * 48, top, n * 40), 21, 21, t);
     for (const m of [-1, 1]) w.beam(s.at(m * 60, top - 20, -40), s.at(m * 150, 0, -420), 19, 19, t);
-    for (const y of [120, 262, 396, 512]) { const r = 128 - (80 * y) / top; const q = 96 - (56 * y) / top; for (const n of [-1, 1]) { w.beam(s.at(-r - 8, y, n * q), s.at(r + 8, y, n * q), 12, 13, t, { ink: 0.9 }); const y1 = y - 132; const r1 = 128 - (80 * y1) / top; if (y > 120) { w.beam(s.at(-r1, y1, n * q), s.at(r, y, n * q), 8, 8, t, { ink: 0.7 }); w.beam(s.at(r1, y1, n * q), s.at(-r, y, n * q), 8, 8, t, { ink: 0.7 }); } } }
+    for (const y of [110, 220, 330, 420]) { const r = 128 - (80 * y) / top; const q = 96 - (56 * y) / top; for (const n of [-1, 1]) { w.beam(s.at(-r - 8, y, n * q), s.at(r + 8, y, n * q), 12, 13, t, { ink: 0.9 }); const y1 = y - 110; const r1 = 128 - (80 * y1) / top; if (y > 110) { w.beam(s.at(-r1, y1, n * q), s.at(r, y, n * q), 8, 8, t, { ink: 0.7 }); w.beam(s.at(r1, y1, n * q), s.at(-r, y, n * q), 8, 8, t, { ink: 0.7 }); } } }
     w.box(s, -92, 92, top, top + 14, -66, 66, wood('#84694f', { size: 18 })); for (const a of [-40, 40]) w.box(s, a - 5, a + 5, top + 14, top + 70, -10, 10, t);
     w.slab(s, [[-112, top + 118], [112, top + 118], [0, top + 172]], -80, 80, { front: wood('#6b5644', { size: 14 }), edge: shakes('#5b4a42') }); for (const a of [-88, 88]) w.box(s, a - 5, a + 5, top + 14, top + 120, 52, 62, t);
     w.box(s, -86, 86, -4, 16, -60, 60, wood('#6b5644', { size: 16, tall: true })); w.box(s, -56, 56, 16, 17, -40, 40, { color: '#120d12', what: 'dirt' }, { ink: 0 });
@@ -297,7 +297,7 @@ export const mine: Place = {
 const FIRE = [{ at: [768, 52, 1180] as V3, reach: 760, power: 0.95 }];
 const works = (filter: string, smoke: number, heat: number, lamps = false) => () => {
   const at = (x: number, y: number, z: number) => spot(MINE, x, y, z);
-  const [wheelAt, fire, chimney, whistle, pipe] = [at(HEAD[0], 662, HEAD[2] - 14), at(790, 50, 1246), at(832, 650, 1360), at(330, 314, 2100), at(250, 414, 2160)];
+  const [wheelAt, fire, chimney, whistle, pipe] = [at(HEAD[0], 492, HEAD[2] - 14), at(790, 50, 1246), at(832, 650, 1360), at(330, 314, 2100), at(250, 414, 2160)];
   const sheave = sprite(130, 130, 1.4, (pen, ctx) => { const t = tone('#5a5558', 0.2); for (let i = 0; i < 6; i++) { const a = (i / 6) * 3.1416; const l: P[] = [[65 - Math.cos(a) * 52, 65 - Math.sin(a) * 52], [65 + Math.cos(a) * 52, 65 + Math.sin(a) * 52]]; pen.line(l, 6, { taper: [1, 1] }); pen.line(l, 3, { color: t.base, taper: [1, 1] }); } for (const [w, c, r] of [[13, t.line, 54], [8, t.base, 54], [2, t.rim, 56.5]] as const) { ctx.lineWidth = w; ctx.strokeStyle = c; ctx.beginPath(); ctx.arc(65, 65, r, 0, 7); ctx.stroke(); } pen.form(ellipse(65, 65, 11, 11), t, { depth: 3, outline: 2 }); }, { filter });
   return { files: { 'sheave.webp': sheave }, movers: [
     { motion: 'spin' as const, file: 'sheave.webp', depth: 0.38, x: wheelAt.x, y: wheelAt.y, w: 118 * wheelAt.k, h: 118 * wheelAt.k, ax: 0.5, ay: 0.5, speed: 0.7 },

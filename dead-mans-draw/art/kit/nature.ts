@@ -26,13 +26,34 @@ export function range(pen: Pen, r: Range, sunX = 0): void {
   pts.push([to, r.base + 3, 1]);
   const shape = { closed: true, pts: pts.map(([x, y]) => ({ x, y })) };
   pen.fill(shape, r.color);
-  pen.inside(shape, () => {
+  if (r.kind === 'peak') pen.inside(shape, () => {
+    // Every summit has a lit face towards the sun, with a broken edge where it turns, and a rag of snow on the other side.
+    const step = 6;
+    for (let x = from + step; x < to - step; x += step) {
+      if (!(top(x) < top(x - step) && top(x) <= top(x + step))) continue;
+      const side = x < sunX ? 1 : -1;
+      const h = r.base - top(x);
+      if (h < r.tall * 0.22) continue;
+      let far = x;
+      while (Math.abs(far - x) < size * 0.9 && top(far + side * step) >= top(far) - 0.6) far += side * step;
+      const face: P[] = [];
+      for (let q = x; side > 0 ? q <= far : q >= far; q += side * step) face.push([q, top(q) - 1, 1]);
+      const low = Math.min(r.base, top(far) + h * 0.34);
+      face.push([far, low, 1]);
+      const turn = Array.from({ length: 8 }, (_, i): P => { const t = 1 - i / 8; return [x + side * Math.abs(far - x) * (0.1 + 0.2 * t) * (i % 2 ? 0.2 : 1.5) + pen.rng.range(-2, 2), top(x) + (low - top(x)) * t, 1]; });
+      pen.fill([...face, ...turn], r.lit, 0.92);
+      pen.line([[x, top(x)], ...[...turn].reverse()], 1.3, { color: mix(r.color, INK, 0.4), alpha: 0.45, taper: [0.9, 0.1] });
+      const cap = h * 0.2;
+      pen.fill([[x, top(x) - 1, 1], [x - side * cap * 0.9, top(x - side * cap * 0.9) - 1, 1], [x - side * cap * 0.62, top(x) + cap * 1.25, 1], [x - side * cap * 0.42, top(x) + cap * 0.85, 1], [x - side * cap * 0.16, top(x) + cap * 1.6, 1]], r.lit, 0.55);
+      for (let i = 0; i < 7; i++) { const q = x - side * h * (0.1 + i * 0.085); pen.line([[q, top(q) + h * 0.05], [q + side * h * 0.05, top(q) + h * pen.rng.range(0.2, 0.42)]], 1, { color: mix(r.color, INK, 0.45), alpha: r.hatch ?? 0.2, taper: [0.8, 0.05] }); }
+    }
+  }); else pen.inside(shape, () => {
     // Faces that look towards the light.
     for (let x = from; x < to; x += 7) {
       const slope = top(x + 7) - top(x);
       const towards = x < sunX ? slope > 0.4 : slope < -0.4;
       const h = r.base - top(x);
-      if ((r.kind === 'peak' ? Math.abs(slope) > 0.4 && slope > 0 === (Math.floor(x / 90) % 5 !== 0) : towards) && h > r.tall * 0.12) pen.line([[x, top(x) + 0.5], [x + (x < sunX ? 4 : -4), top(x) + h * pen.rng.range(0.3, r.kind === 'peak' ? 0.62 : 0.85)]], pen.rng.range(5, 10), { color: r.lit, alpha: r.kind === 'peak' ? 0.85 : 0.55, taper: [1, 0.1] });
+      if (towards && h > r.tall * 0.12) pen.line([[x, top(x)], [x + (x < sunX ? 4 : -4), top(x) + h * pen.rng.range(0.35, 0.85)]], pen.rng.range(4, 9), { color: r.lit, alpha: 0.55, taper: [1, 0.1] });
       else if (r.hatch && h > r.tall * 0.25 && pen.rng.chance(0.55)) pen.line([[x, top(x) + pen.rng.range(1, 6)], [x + pen.rng.range(-3, 3), top(x) + h * pen.rng.range(0.25, 0.7)]], 0.9, { color: mix(r.color, INK, 0.5), alpha: r.hatch, taper: [0.8, 0.05] });
     }
     if (r.kind === 'mesa') for (const k of [0.3, 0.52, 0.72]) { const c: P[] = []; for (let x = from; x <= to; x += 26) c.push([x, r.base - r.tall * k + noise.at(x * 0.01, k * 9) * 5]); pen.line(c, 1.2, { color: mix(r.color, INK, 0.35), alpha: 0.28 }); }

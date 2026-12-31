@@ -29,7 +29,7 @@ export const day = (o: Hour) => make(o, {
   sun: { at: [o.sun.x * 4, 5600, 1100], tint: '#fff1d6', lean: '#ffe0a0', hot: '#fff7e0', power: 1, rake: 1.9 },
   mood: { ambient: '#b9b2c6', shade: '#63506e', deep: '#2f2038', fill: 0.075, haze: { color: '#c9cfc6', glow: '#f6ecca', at: { x: 0, y: 0 }, reach: 380, density: 0.00015, from: 1300, height: 700, most: 0.84 }, windows: 0, rim: '#fff3d0' },
   disc: '#fffdf0', glow: '#fff4cf', r: 34, reach: 380, strength: 0.8,
-  data: { sun: { x: 0, y: 0, depth: 0.05, color: 0xfff0c0, strength: 0.42 }, dust: 0xf0e0bc, light: { tint: 0xffffff, rim: 0xfff0c8, rimStrength: 0.55, shadow: 0x3a2438, shadowAlpha: 0.42 }, dark: 0x1a1420, wind: 0.4, weather: [] },
+  data: { sun: { x: 0, y: 0, depth: 0.05, color: 0xfff0c0, strength: 0.3 }, dust: 0xf0e0bc, light: { tint: 0xffffff, rim: 0xfff0c8, rimStrength: 0.55, shadow: 0x3a2438, shadowAlpha: 0.42 }, dark: 0x1a1420, wind: 0.4, weather: [] },
 });
 export const dusk = (o: Hour) => make(o, {
   sun: { at: beyond(o.eye, o.sun.x, o.sun.y, 16000), tint: '#ffc284', lean: '#ff9650', hot: '#ffe7ae', power: 1, rake: 4.4 },

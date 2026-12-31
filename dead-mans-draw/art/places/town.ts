@@ -199,9 +199,10 @@ export const town: Place = {
       const s = at([-640, 262, 690]);
       return {
         ...day({ eye: EYE, weather: ['dust', 'tumbleweed'], sun: { x: -8, y: -206, r: 34 }, seed: 73,
-          bands: [[-640, '#3f86a4'], [-470, '#67a3b4'], [-340, '#97c1bf'], [-230, '#c9dac2'], [-140, '#f0e6be'], [-70, '#f8e2b0'], [0, '#e6c78e']],
+          bands: [[-640, '#2f7a9c'], [-470, '#4f97b0'], [-340, '#79b1ba'], [-230, '#a9ccbf'], [-140, '#dcdfbd'], [-70, '#f3dfae'], [0, '#e2c186']],
           clouds: [{ y: -390, tall: 140, sx: 380, sy: 70, cover: 0.52, dark: '#8fadb4', body: '#d3dfd4', lit: '#fffaea', seed: 5 }, { y: -196, tall: 44, sx: 340, sy: 15, cover: 0.4, dark: '#c2cdb8', body: '#ebe6cc', lit: '#fffaea', seed: 9, alpha: 0.8 }],
-          mood: { sun: { at: [0, 4300, 1250], rake: 2.3 }, ambient: '#b8a6b2', shade: '#5c3f58', deep: '#2a1a32', fill: 0.05, haze: { color: '#dcc9a2', glow: '#fbeec4', density: 0.00016 } } }),
+          sky: { light: { at: { x: -8, y: -206 }, r: 34, color: '#fffdf0', glow: '#fff0c4', reach: 270, strength: 0.6 } },
+          mood: { sun: { at: [0, 4300, 1250], rake: 2.3, power: 0.86, tint: '#ffe6bc' }, ambient: '#a998aa', shade: '#54385a', deep: '#241630', fill: 0.02, haze: { color: '#cdb68c', glow: '#f4e4b4', density: 0.00011, reach: 260 } } }),
         moving: () => ({
           files: { 'bell.webp': sprite(72, 78, 1.1, bell('#6a5140', '#ffe9b8'), { haze: '#dcc9a2', amount: 0.14 }), 'sign.webp': sprite(150, 66, 1.4, plaque('ROOMS', 150, 66, '#7a553a', '#ecd7a8')), 'eaves.webp': eaves(false, '#22161a') },
           movers: [
