@@ -203,6 +203,9 @@ export const reson = (sound, f, q, ring) => filter(sound, 'band', f, q, 0, ring)
 /** Several bumps and dips in a row: [kind, hz, q, dB]. */
 export const eq = (sound, list, ring) => list.reduce((x, [kind, f, q, g]) => filter(x, kind, f, q, g, ring), sound);
 
+/** For low things that must be heard on a phone: less of what it cannot play, more of what it can. */
+export const forPhones = (sound, much = 1) => eq(sound, [['lowshelf', 210, 0.7, -8 * much], ['peak', 640, 0.7, 5 * much], ['peak', 1700, 0.8, 3 * much]]);
+
 /** A filter whose cutoff moves: `f` maps seconds to hertz. Stable at any speed (trapezoidal state variable). */
 export function sweep(sound, kind, f, q = Math.SQRT1_2) {
   const out = new Float64Array(sound.length);

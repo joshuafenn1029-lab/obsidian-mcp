@@ -81,6 +81,8 @@ export async function faceOff(): Promise<void> {
 function finish(encounter: Encounter, result: DuelResult): void {
   const settlement = systems.settle(encounter, result);
   audio.setTension(0);
+  // A lap of honour is for people with a name.
+  if (result.outcome === 'win' && (encounter.enemy.kind === 'boss' || encounter.enemy.kind === 'legendary')) audio.music('victory-lap');
   swap({ at: 'outcome', settlement });
 }
 /** After the outcome screen: rewards if there are any, otherwise whatever comes next. */

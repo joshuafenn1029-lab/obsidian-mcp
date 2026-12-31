@@ -1,5 +1,5 @@
 /** Revolvers: seven voices, what the places answer, and everything a hand does with iron and leather. */
-import { add, band, creak, dB, dice, eq, fall, filter, high, hump, inSpace, level, line, low, noise, press, put, RATE, reson, scale, scatter, sec, shape, silence, smooth, space, struck, sum, sweep, swell, thump, vary, wide } from './dsp.mjs';
+import { add, band, creak, dice, eq, fall, high, hump, inSpace, level, line, low, noise, press, RATE, reson, scatter, shape, silence, smooth, space, struck, sweep, swell, thump, vary, wide } from './dsp.mjs';
 
 /* ------------------------------------------------------------------- shots */
 

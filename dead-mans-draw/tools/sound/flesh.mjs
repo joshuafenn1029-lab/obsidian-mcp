@@ -1,6 +1,6 @@
 /** What bullets do to things and people, and how people meet the ground. Heard once and gone: nobody lingers here. */
-import { add, band, creak, dB, dice, eq, fall, high, hump, level, line, low, noise, press, reson, scale, scatter, shape, silence, smooth, struck, sum, sweep, swell, thump, tone, vary } from './dsp.mjs';
-import { grain, leather, notch, rub } from './guns.mjs';
+import { add, forPhones, band, creak, dB, dice, fall, high, hump, level, line, low, noise, press, reson, scale, scatter, shape, silence, smooth, struck, sum, sweep, swell, thump, tone, vary } from './dsp.mjs';
+import { grain, leather, rub } from './guns.mjs';
 
 /** The slap every hit begins with: lead, going very fast, arriving at something. */
 function smack(random, { from = 400, to = 4200, t60 = 0.06, edge = 0.5 } = {}) {
@@ -189,7 +189,7 @@ export function bodyFall(n) {
   add(out, rub(0.32, random, 280, 2100, hump(0.32, 0.8)), 0, 0.42);
   add(out, leather(0.14, random, { pace: 80, pitch: 0.8 }), 0.09, 0.3);
   add(out, low(noise(0.55, random, swell(0.09, 0.5)), 900), 0.12, 0.35);
-  return high(press(out, 1.5), 42);
+  return forPhones(high(press(out, 1.5), 42));
 }
 /** A hand, a head, an elbow. */
 export function thudSmall(n) {
@@ -197,7 +197,7 @@ export function thudSmall(n) {
   const out = silence(0.4);
   add(out, thud(random, { from: 215, to: 118, t60: 0.1, dust: 0.7, cloth: 0.8 }), 0, 1);
   add(out, struck(0.08, vary([[340, 0.8, 0.045], [560, 0.6, 0.035]], random)), 0, 0.3);
-  return high(out, 70);
+  return forPhones(high(out, 70), 0.7);
 }
 export function knee() {
   const random = dice('knee');
@@ -206,7 +206,7 @@ export function knee() {
   add(out, rub(0.2, random, 350, 2400, hump(0.2)), 0.01, 0.34);
   add(out, jingle(random, 2), 0.035, 0.12);
   add(out, leather(0.1, random, { pace: 110 }), 0.07, 0.26);
-  return high(out, 60);
+  return forPhones(high(out, 60), 0.8);
 }
 
 /** A boot: heel, sole, and the ground giving way. `on`: dirt or boards. */
@@ -219,7 +219,7 @@ export function step(n, on = 'dirt') {
     add(out, struck(0.2, vary([[164, 0.8, 0.12], [262, 0.8, 0.1], [420, 0.4, 0.07]], random, 0.05), { soft: 0.0016 }), roll, 0.5);
     add(out, band(noise(0.03, random, fall(0.02)), 700, 3800), 0, 0.5);
     if (n % 2) add(out, creak(0.17, random, line([[0, 42], [0.17, 74]]), [[430, 9, 1], [790, 10, 0.7], [1260, 9, 0.4]]), 0.1, 0.16);
-    return high(out, 70);
+    return forPhones(high(out, 90), 1.7);
   }
   add(out, low(noise(0.08, random, fall(0.05)), 1000), 0, 1.8);
   add(out, thump(0.1, 160, 88, 0.075), 0, 0.6);

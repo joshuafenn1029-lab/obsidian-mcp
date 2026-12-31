@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>sound lab</title>
+<style>
+  body { margin: 0; padding: .8rem max(.8rem, env(safe-area-inset-left)) 4rem; background: #1a1216; color: #f4ead2; font: 15px/1.35 Georgia, serif; }
+  h2 { font-size: 1rem; margin: 1.1rem 0 .4rem; color: #d9ae4e; } p { margin: .2rem 0; }
+  .row { display: flex; flex-wrap: wrap; gap: .45rem; }
+  button { min-height: 44px; padding: .4rem .8rem; border: 1px solid #6b4a2c; border-radius: 4px; background: #3a261b; color: #f4ead2; font: inherit; touch-action: manipulation; }
+  button.on { background: #7d2f28; } button.gone { opacity: .35; }
+  label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-right: 1rem; } input[type=range] { width: 9rem; }
+  #state { position: sticky; top: 0; background: #1a1216ee; padding: .4rem 0; font: 12px/1.3 ui-monospace, monospace; color: #cbb68c; }
+</style>
+<div id="state">Tap anything to start.</div>
+<div id="desk"></div>
+<script type="module" src="./audio.ts"></script>

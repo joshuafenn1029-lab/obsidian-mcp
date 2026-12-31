@@ -121,6 +121,7 @@ export class DuelScene implements Scene {
     const boss = this.o.encounter.enemy.kind === 'boss' || this.o.encounter.enemy.kind === 'legendary';
     if (this.o.settings.finishers === 'off') { this.sim.begin(); return; }
     this.opening = boss ? 3.6 : 2.1;
+    for (let i = 0; i < (boss ? 5 : 3); i++) audio.play(i % 2 ? 'step' : 'spur', { pan: 0.35, volume: 0.5 + i * 0.08, delay: 0.1 + i * 0.52 });
     this.camera.cut(enemy.x - 18, -34, 2.3);
     this.camera.look(enemy.x - 14, boss ? -196 : -186, 2.3, boss ? 0.9 : 1.6);
     enemy.animator.gesture(GREETING[this.o.encounter.enemy.archetype] ?? 'crack-neck');
